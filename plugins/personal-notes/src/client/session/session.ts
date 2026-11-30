@@ -211,6 +211,11 @@ export class Session {
     }
   }
 
+  /** 另一個分頁可能已登出或切換帳號；舊分頁不能再把自己的摘要寫回共用儲存。 */
+  isPersistedAccountCurrent(): boolean {
+    return (this.readAccount()?.permissionId ?? null) === (this.account?.permissionId ?? null)
+  }
+
   private writeAccount(info: AccountInfo | null): void {
     this.deps.storage.set(ACCOUNT_KEY, info ? JSON.stringify(info) : null)
   }
@@ -369,6 +374,7 @@ export class Session {
   async clearLocal(): Promise<void> {
     if (this.account) return
     await this.ws.repo.clearAll()
+    this.clearShortcutSummary()
   }
 
   // ---------- 同步 ----------
@@ -543,6 +549,8 @@ export class Session {
       const { syncer, scheduler } = this.ws
       if (scheduler) await scheduler.withLock(() => syncer.deleteEverything())
       else await syncer.deleteEverything()
+      // 本機筆記已清空；即使稍後通知分頁或清理雲端備份失敗，也不能留下舊捷徑。
+      this.clearShortcutSummary()
       scheduler?.broadcastChanged()
       // 筆記刪除成功之後才動備份；備份移不成功不影響「已刪除全部筆記」，只另外告訴使用者
       let trashedBackups: number | null = null
@@ -554,7 +562,6 @@ export class Session {
           backupTrashFailed = true
         }
       }
-      this.clearShortcutSummary()
       this.prompts.notify({ type: "deleted-all", trashedBackups, backupTrashFailed })
     } catch (e) {
       this.prompts.notify({ type: "delete-failed", message: errorMessage(e) })

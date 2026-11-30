@@ -38,9 +38,11 @@ function renderHub(): void {
   if (!hub) return
   bindSearch(hub)
   const container = hub.querySelector<HTMLElement>("[data-hub-resume]")
-  if (!container) return
-  const view = buildResumeView(loadReading(), expandCatalog(hub.dataset.catalog), Date.now())
-  renderResume(container, view)
+  if (container) {
+    const view = buildResumeView(loadReading(), expandCatalog(hub.dataset.catalog), Date.now())
+    renderResume(container, view)
+  }
+
   const shortcuts = hub.querySelector<HTMLElement>("[data-hub-shortcuts-content]")
   if (shortcuts) renderShortcuts(shortcuts, buildShortcutView(loadShortcuts(), document.body.dataset.basepath ?? ""))
 }

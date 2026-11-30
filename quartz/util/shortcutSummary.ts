@@ -15,7 +15,7 @@ function isObject(value: unknown): value is Record<string, unknown> {
 }
 
 function isLocalPath(value: string): boolean {
-  if (!value || value.length > 500 || value.startsWith("/") || value.includes("\\") || /[\u0000-\u001f\s]/.test(value)) return false
+  if (!value || value.length > 500 || value.startsWith("/") || value.includes("\\") || value.includes(":") || /[\u0000-\u001f\s]/.test(value)) return false
   const [path, fragment, extra] = value.split("#")
   if (!path || extra !== undefined || path.includes("?") || path.split("/").some((part) => !part || part === "." || part === "..")) return false
   return fragment === undefined || /^[A-Za-z0-9_-]+$/.test(fragment)

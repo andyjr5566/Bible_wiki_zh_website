@@ -15,6 +15,7 @@ test("shortcut summary safely skips malformed fields and non-local paths", () =>
     item(0),
     { k: "x", label: "錯誤種類", href: "folder/page" },
     { k: "n", label: "外站", href: "https://example.com" },
+    { k: "v", label: "腳本網址", href: "javascript:alert(1)" },
     { k: "v", label: "上層", href: "../secret" },
     { k: "v", label: "", href: "folder/page" },
   ])

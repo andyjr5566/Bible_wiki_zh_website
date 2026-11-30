@@ -140,7 +140,7 @@ html:not([data-bwz-reading="has"]) .bwz-hub-shortcuts {
   min-height: 1.3em;
   color: var(--darkgray);
   font-size: 0.82rem;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .bwz-hub-shortcuts-grid {
@@ -222,6 +222,10 @@ html[data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content {
   }
   html[data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content {
     min-height: calc(64px * 2 + 0.5rem);
+  }
+  // 空狀態文字在窄螢幕或放大字級時可折成兩行，head 先預留高度避免書卷格跳動。
+  html[data-bwz-shortcuts="0"] .bwz-hub-shortcuts-content {
+    min-height: 2.6rem;
   }
 }
 

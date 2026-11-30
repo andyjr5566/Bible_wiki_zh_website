@@ -51,7 +51,7 @@ async function loadConfig(base: string): Promise<ClientConfig | null> {
   }
 }
 
-function createSession(config: ClientConfig): Session {
+function createSession(config: ClientConfig, invalidateShortcutSummary: () => void): Session {
   return new Session({
     config,
     prompts: browserPrompts,
@@ -66,7 +66,10 @@ function createSession(config: ClientConfig): Session {
     createDriveFiles: (getToken) => new DriveFiles({ getToken, maxCallsPerMinute: 60 }),
     createScheduler: ({ repo, syncer }, namespace) => new SyncScheduler({ repo, syncer, namespace, minPollSeconds: config.minPollSeconds }),
     requestPersistence: () => void navigator.storage?.persist?.().catch(() => undefined),
-    clearShortcutSummary: () => clearShortcutSummary(),
+    clearShortcutSummary: () => {
+      invalidateShortcutSummary()
+      clearShortcutSummary()
+    },
   })
 }
 
@@ -77,9 +80,11 @@ function getSession(): Promise<Session | null> {
     sessionPromise = (async () => {
       const config = (await loadConfig(document.body.dataset.basepath ?? "")) ?? DISABLED_CONFIG
       try {
-        const s = createSession(config)
+        let invalidateShortcutSummary = () => {}
+        const s = createSession(config, () => invalidateShortcutSummary())
         await s.init()
-        startShortcutSummaryWriter(s)
+        const writer = startShortcutSummaryWriter(s)
+        invalidateShortcutSummary = writer.invalidate
         return s
       } catch (e) {
         console.error("[personal-notes] 初始化失敗", e)

@@ -8,14 +8,21 @@ import { loadLinkIndex } from "../../ui/linkIndex"
 import { buildShortcutSummary } from "./summary"
 import { writeShortcutSummary } from "./storage"
 
-export function startShortcutSummaryWriter(session: Session): () => void {
+export interface ShortcutSummaryWriter {
+  /** 清除摘要時作廢尚未完成的非同步 refresh，避免它在清除後補寫舊摘要。 */
+  invalidate(): void
+  stop(): void
+}
+
+export function startShortcutSummaryWriter(session: Session): ShortcutSummaryWriter {
   let repo: Repository | null = null
   let stopRepo: () => void = () => {}
   let generation = 0
 
   const refresh = async () => {
     const current = repo
-    if (!current) return
+    // 另一分頁可能已登出或換帳號；先擋住舊分頁開始讀取並寫回摘要。
+    if (!current || !session.isPersistedAccountCurrent()) return
     const version = ++generation
     const records = current.visible().filter((r) => r.winner.type === "bookmark")
     const nodes = records.filter((r) => r.winner.anchor.kind === "node" && r.winner.anchor.node?.slug)
@@ -24,7 +31,8 @@ export function startShortcutSummaryWriter(session: Session): () => void {
       const index = await loadLinkIndex()
       if (index) relocations = locateNodeRecords(nodes, index.pages)
     }
-    if (version !== generation || current !== repo) return
+    // await 期間帳號可能在別的分頁切換，也可能剛清除摘要；兩者都要擋住回寫。
+    if (version !== generation || current !== repo || !session.isPersistedAccountCurrent()) return
     writeShortcutSummary(buildShortcutSummary(records, relocations))
   }
 
@@ -40,9 +48,14 @@ export function startShortcutSummaryWriter(session: Session): () => void {
   // Session.init() 已先載完本機 IndexedDB；立即寫入一次，之後由 repo 事件維持摘要。
   bindRepo()
 
-  return () => {
-    generation++
-    stopSession()
-    stopRepo()
+  return {
+    invalidate() {
+      generation++
+    },
+    stop() {
+      generation++
+      stopSession()
+      stopRepo()
+    },
   }
 }

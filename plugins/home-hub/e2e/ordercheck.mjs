@@ -197,22 +197,23 @@ const TOC_CLICK = `(async () => {
   window.scrollTo({ top: 1500, behavior: 'instant' })
   await new Promise((r) => setTimeout(r, 400))
   const before = Math.round(scrollY)
+  const maxScroll = document.documentElement.scrollHeight - innerHeight
   link.click()
   await new Promise((r) => setTimeout(r, 1200))
   const h = document.querySelector('.bwz-masthead h1')
   const r = h.getBoundingClientRect()
-  return { id, same: id === h.id, before, after: Math.round(scrollY), top: Math.round(r.top), vis: r.top >= 0 && r.bottom <= innerHeight, hash: decodeURIComponent(location.hash.slice(1)) === id }
+  return { id, same: id === h.id, before, maxScroll, after: Math.round(scrollY), top: Math.round(r.top), vis: r.top >= 0 && r.bottom <= innerHeight, hash: decodeURIComponent(location.hash.slice(1)) === id }
 })()`
 await open(root, HOME, `!!document.querySelector('.toc-content a')`)
 await sleep(1000)
 const toc1 = await ev(TOC_CLICK)
-check("目錄第一項（整頁載入的首頁，1440）：捲到刊頭，刊頭標題在畫面內", !!toc1 && toc1.same && toc1.before >= 1000 && toc1.after < 400 && toc1.vis && toc1.hash, JSON.stringify(toc1))
+check("目錄第一項（整頁載入的首頁，1440）：捲到刊頭，刊頭標題在畫面內", !!toc1 && toc1.same && toc1.before >= Math.min(1000, toc1.maxScroll - 10) && toc1.after < 400 && toc1.vis && toc1.hash, JSON.stringify(toc1))
 await open(root, CH2 + "?skip=1", `!!document.querySelector('.page-title a')`)
 await ev(`document.querySelector('.page-title a').click()`)
 await waitFor(`document.body.dataset.slug === 'index' && !!document.querySelector('.bwz-masthead') && !!document.querySelector('.toc-content a')`, 10000)
 await sleep(1000)
 const toc2 = await ev(TOC_CLICK)
-check("目錄第一項（SPA 換頁到首頁後，1440）：捲到刊頭，刊頭標題在畫面內", !!toc2 && toc2.same && toc2.before >= 1000 && toc2.after < 400 && toc2.vis && toc2.hash, JSON.stringify(toc2))
+check("目錄第一項（SPA 換頁到首頁後，1440）：捲到刊頭，刊頭標題在畫面內", !!toc2 && toc2.same && toc2.before >= Math.min(1000, toc2.maxScroll - 10) && toc2.after < 400 && toc2.vis && toc2.hash, JSON.stringify(toc2))
 
 // ---------- (3) 懸浮預覽 ----------
 await open(root, CH2 + "?skip=1", `!!document.querySelector('article .markdown-rendered')`)

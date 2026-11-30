@@ -7,7 +7,7 @@
 // 所有 UI 掛在 <html> 底下（不是 <body>），SPA 換頁時 body 被替換也不會被清掉。
 import { shouldRescrollAfterShift } from "../../../../../quartz/util/tourShift"
 import { READING_ATTR } from "../../../../home-hub/src/lib/readingOrder"
-import { shouldShowLauncher, TOUR_STATUSES, type TourStatus } from "../../lib/launcherVisibility"
+import { shouldShowLauncher, TOUR_STATUSES, type TourStatus } from "../../../../../quartz/util/tourLauncher"
 
 type Status = TourStatus
 

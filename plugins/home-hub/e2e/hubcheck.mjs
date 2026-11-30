@@ -55,7 +55,7 @@ async function checkBooksShift(label, width, height, mobile, reading, shortcuts,
   await sleep(2800)
   const tops = JSON.parse(await ev(`JSON.stringify(window.__booksTop ?? [])`))
   const shift = tops.length ? Math.max(...tops) - Math.min(...tops) : -1
-  check(`${label}：書卷格子位移 ≤ 2px`, shift >= 0 && shift <= 2, `位移 ${shift}px，${tops.length} 幀`)
+  check(`${label}：書卷格子位移 ≤ 1px`, shift >= 0 && shift <= 1, `位移 ${shift}px，${tops.length} 幀`)
 }
 const HOME = "/index.html?skip=1"
 const slug = () => ev(`document.body.dataset.slug`)
@@ -106,7 +106,7 @@ check("無紀錄：<html data-bwz-reading=none>", attr1 === "none", attr1)
 check("無紀錄：導覽卡在入口上面", await ev(`document.querySelector('.wiki-tour-launcher').getBoundingClientRect().top < document.querySelector('.bwz-hub').getBoundingClientRect().top`))
 check("無紀錄：每一幀（含第一次繪製）都是導覽卡在上", order1.length > 5 && /^T+$/.test(order1), `${order1.length} 幀`)
 const shift1 = tops1.length ? Math.max(...tops1) - Math.min(...tops1) : -1
-check("無紀錄：書卷區塊載入過程位移 ≤ 2px", shift1 >= 0 && shift1 <= 2, `位移 ${shift1}px，${tops1.length} 幀`)
+check("無紀錄：書卷區塊載入過程位移 ≤ 1px", shift1 >= 0 && shift1 <= 1, `位移 ${shift1}px，${tops1.length} 幀`)
 check("無紀錄：沒有可見的繼續閱讀卡", await ev(`!document.querySelector('.bwz-resume') || document.querySelector('.bwz-hub-resume').offsetHeight === 0`))
 await s.shot("home-none-1440-light")
 
@@ -291,7 +291,7 @@ const desktopShortcuts = JSON.parse(await ev(`JSON.stringify({
 check('回訪者摘要六筆：電腦顯示六張卡', desktopShortcuts.total === 6 && desktopShortcuts.visible === 6, JSON.stringify(desktopShortcuts))
 check('摘要六筆：早期屬性預留兩排', desktopShortcuts.attr === '2', desktopShortcuts.attr)
 const shortcutShift = desktopShortcuts.tops.length ? Math.max(...desktopShortcuts.tops) - Math.min(...desktopShortcuts.tops) : -1
-check('回訪者載入捷徑：書卷格子位移 ≤ 2px', shortcutShift >= 0 && shortcutShift <= 2, `位移 ${shortcutShift}px，${desktopShortcuts.tops.length} 幀`)
+check('回訪者載入捷徑：書卷格子位移 ≤ 1px', shortcutShift >= 0 && shortcutShift <= 1, `位移 ${shortcutShift}px，${desktopShortcuts.tops.length} 幀`)
 check('捷徑卡有類型與書籤名稱的朗讀標籤', desktopShortcuts.aria === '經文 出埃及記 12:13', desktopShortcuts.aria)
 
 await checkBooksShift(

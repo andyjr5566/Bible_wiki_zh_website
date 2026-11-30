@@ -25,10 +25,15 @@ $tint: color-mix(in srgb, var(--secondary) 12%, transparent);
     display: flex;
     flex-direction: column;
     font-size: 0.95rem;
+    // 行高用不帶單位的數字：normal 會跟著「目前用的字型」變，中文字型分段換上時段落每行高度跟著變，
+    // 導覽卡縮小，下面的首頁書卷格子就會跳（字型換上前後實測 6–8px）。1.32 是 LXGW WenKai TC 的 normal 比例，任何字級都成立。
+    line-height: 1.32;
     color: var(--darkgray);
 
     strong {
       font-family: var(--headerFont);
+      // 標題行的行高也用數字（1.25，等於目前實測的 19px），理由同上
+      line-height: 1.25;
       color: var(--dark);
     }
   }
@@ -37,6 +42,12 @@ $tint: color-mix(in srgb, var(--secondary) 12%, transparent);
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+  }
+
+  // 「?」鍵是等寬字型：用 normal 行高會把行框撐高，字型換上時再變一次。行高設 1、置中，只佔自己的字級高度
+  kbd {
+    line-height: 1;
+    vertical-align: middle;
   }
 
   // 「觀看序幕」是連結（<a>），外觀和旁邊的按鈕一致

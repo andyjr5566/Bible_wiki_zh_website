@@ -44,6 +44,9 @@ $mobile: "(max-width: 800px)";
   color: var(--darkgray);
   font: inherit;
   font-size: 1rem;
+  // 行高用不帶單位的數字：normal 會跟著「目前用的字型」變，中文字型分段換上時搜尋鈕會縮 2px，下面的書卷格子就跟著跳。
+  // 1.32 是 LXGW WenKai TC 的 normal 比例，載入完成後的外觀不變，而且任何字級都成立。
+  line-height: 1.32;
   text-align: left;
   cursor: pointer;
 
@@ -54,6 +57,9 @@ $mobile: "(max-width: 800px)";
   kbd {
     font: inherit;
     font-size: 0.75rem;
+    // 等寬字型的 kbd 用 normal 行高會撐高行框（字型換上時再變一次）：行高設 1、置中對齊，只佔自己的字級高度
+    line-height: 1;
+    vertical-align: middle;
     border: 1px solid var(--lightgray);
     border-radius: 6px;
     padding: 0.1rem 0.4rem;
@@ -211,6 +217,8 @@ html[data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content > [data-shortcut-skeleto
   display: block;
   overflow: hidden;
   font-weight: 700;
+  // 數字行高，理由同搜尋鈕（normal 會隨字型換上而變，捷徑卡跟著變高，書卷格子就會跳）
+  line-height: 1.32;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -260,14 +268,17 @@ html[data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content > [data-shortcut-skeleto
   .bwz-resume-meta {
     grid-column: 1;
   }
+  // 三行的行高都用數字（見 .bwz-hub-search 的說明）：normal 會隨字型換上而改變，繼續閱讀卡跟著縮，書卷格子就會跳
   .bwz-resume-kicker {
     font-size: 0.8rem;
+    line-height: 1.32;
     color: var(--darkgray);
     white-space: nowrap;
   }
   .bwz-resume-title {
     font-family: var(--headerFont);
     font-size: 1.25rem;
+    line-height: 1.45;
     font-weight: 700;
     color: var(--dark);
     overflow: hidden;
@@ -276,6 +287,7 @@ html[data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content > [data-shortcut-skeleto
   }
   .bwz-resume-meta {
     font-size: 0.85rem;
+    line-height: 1.32;
     color: var(--darkgray);
     overflow: hidden;
     text-overflow: ellipsis;

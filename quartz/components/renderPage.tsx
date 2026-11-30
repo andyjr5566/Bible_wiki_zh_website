@@ -21,6 +21,7 @@ import { transformYoutubeEmbeds } from "../util/youtubeFacade"
 import { wrapStrongNumbers } from "../util/strongNumbers"
 import { applyInteractiveSites, HUB_SLUG as INTERACTIVE_HUB_SLUG } from "../util/interactiveHast"
 import { applyKnowledgeHub } from "../util/knowledgeHast"
+import { applyHomeAbout } from "../util/homeAbout"
 import { loadInteractiveRegistry } from "../util/interactiveSitesLoader"
 import { applyReadingLayers } from "../util/readingLayers"
 import { loadSourceNames } from "../util/sourceNamesLoader"
@@ -357,6 +358,7 @@ export function renderPage(
   })
   // 知識節點（link_folder）：總入口與各類別頁在建置時產生分類卡、篩選工具與條目清單。其他頁面不動。
   applyKnowledgeHub(root, { slug, files: componentData.allFiles })
+  applyHomeAbout(root, { slug })
   root.children = wrapStrongNumbers(root).children
   // 分層閱讀（Stage A）：章節頁「本章整理」的經文原句、來源名稱、分層卡片與舊格式原文標籤。
   applyReadingLayers(root, {

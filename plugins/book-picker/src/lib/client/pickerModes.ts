@@ -1,5 +1,5 @@
-// 左欄選擇器的展開／收起：book 版面按「換卷」、home 版面按「書卷 ▸」。
-// 其他頁的書卷格子本來就是展開的，沒有按鈕。狀態不記住（U-22：每頁照規則）。
+// 左欄選擇器只在 book 版面按「換卷」展開／收起；其他頁的書卷格子本來就是展開的。
+// 狀態不記住（U-22：每頁照規則）。
 import { scrollTopToReveal } from "../pickerLogic"
 
 export function isBooksOpen(picker: HTMLElement): boolean {
@@ -11,7 +11,7 @@ export function setBooksOpen(picker: HTMLElement, open: boolean): void {
   if (!books || picker.dataset.mode === "other") return
   books.hidden = !open
   picker.classList.toggle("is-books-open", open)
-  for (const button of Array.from(picker.querySelectorAll<HTMLElement>(".bwz-pk-switch, .bwz-pk-collapse"))) {
+  for (const button of Array.from(picker.querySelectorAll<HTMLElement>(".bwz-pk-switch"))) {
     button.setAttribute("aria-expanded", String(open))
   }
   if (!open) revealCurrentChapter(picker)
@@ -34,7 +34,7 @@ export function revealCurrentChapter(picker: HTMLElement): void {
 export function initModes(picker: HTMLElement): () => void {
   const onClick = (event: MouseEvent) => {
     if (!(event.target instanceof Element)) return
-    if (event.target.closest(".bwz-pk-switch, .bwz-pk-collapse")) setBooksOpen(picker, !isBooksOpen(picker))
+    if (event.target.closest(".bwz-pk-switch")) setBooksOpen(picker, !isBooksOpen(picker))
   }
   picker.addEventListener("click", onClick)
   revealCurrentChapter(picker)

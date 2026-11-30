@@ -350,7 +350,6 @@ plugins:
       links:
         讀者意見回饋: *feedbackFormUrl
         隱私權政策: https://andyjr5566.github.io/Bible_wiki_zh_website/教學/隱私權政策
-        快速入門: https://andyjr5566.github.io/Bible_wiki_zh_website/教學/快速入門
   - source: github:quartz-community/recent-notes
     enabled: false
   - source: github:quartz-community/spacer

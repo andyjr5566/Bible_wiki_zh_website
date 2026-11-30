@@ -4,9 +4,8 @@ import script from "./scripts/tour.inline.ts";
 // @ts-expect-error - css imported as string by esbuild loader
 import style from "./styles/tour.scss";
 
-// The component itself only renders the launcher card on the home page.
-// The tour engine (welcome card, help button, `?` help center, contextual hints)
-// is mounted by the inline script on every page.
+// 首頁只預先放一張隱藏的卡片；導覽腳本依狀態與閱讀紀錄決定是否顯示。
+// 右下角說明中心與情境提示則由每頁載入的腳本掛上。
 const TourLauncher = ((() => {
   const Component: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
     const isIndex = fileData.slug === "index" || fileData.slug === "";
@@ -16,7 +15,7 @@ const TourLauncher = ((() => {
     }
 
     return (
-      <div class="wiki-tour-launcher" data-tour-launcher="true">
+      <div class="wiki-tour-launcher" data-tour-launcher="true" hidden>
         <span class="bwz-seal" aria-hidden="true">
           導
         </span>
@@ -31,10 +30,9 @@ const TourLauncher = ((() => {
           <button class="bwz-btn" type="button" data-tour-help="true" aria-label="打開說明中心（快捷鍵 ?）">
             說明中心 <kbd>?</kbd>
           </button>
-          {/* 序幕是獨立的一頁，不走 SPA 換頁（data-router-ignore）。序幕結尾的「翻開」「跳過序幕」會回到 ./index.html，並寫入 seen_opening，不會被首頁再轉回序幕。 */}
-          <a class="bwz-btn" href="./InTheBeginning.html" data-router-ignore="true" data-tour-opening="true">
-            觀看序幕
-          </a>
+          <button class="bwz-btn link wiki-tour-launcher-dismiss" type="button" data-tour-dismiss="true" aria-label="關閉導覽提示">
+            不用了
+          </button>
         </div>
       </div>
     );

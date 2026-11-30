@@ -1,6 +1,7 @@
-// 手機章節頁最後：「出埃及記・本卷章節」＋本卷章號格＋「換一卷書」。
+// 手機章節頁最後：「出埃及記・本卷章節」＋本卷章號格＋「換卷」。
 // 章號格直接複製伺服器端已畫好的那一份（不再算一次，也不會和左欄不一致）。桌機由 CSS 隱藏（左欄一直在畫面上）。
 import { OPEN_PICKER_EVENT, type OpenPickerDetail } from "../pickerLogic"
+import { CHANGE_BOOK_LABEL } from "../labels"
 
 const SECTION_CLASS = "bwz-chend"
 
@@ -30,7 +31,7 @@ export function initChapterEnd(picker: HTMLElement): void {
   const change = document.createElement("button")
   change.type = "button"
   change.className = "bwz-chend-change"
-  change.textContent = "換一卷書"
+  change.textContent = CHANGE_BOOK_LABEL
   change.addEventListener("click", () => {
     const detail: OpenPickerDetail = { showBooks: true }
     document.dispatchEvent(new CustomEvent(OPEN_PICKER_EVENT, { detail }))

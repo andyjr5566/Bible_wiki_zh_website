@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { buildCatalog } from "../../../quartz/util/bookCatalog"
 import { EMPTY_READING, recordReading, type ReadingState } from "../../../quartz/util/readingPosition"
-import { RECENT_LINK_COUNT, buildResumeView } from "../src/lib/resumeView"
+import { RECENT_LINK_COUNT, buildResumeView, resumeRecentCount } from "../src/lib/resumeView"
 
 const catalog = buildCatalog([
   "01-創世記/第1章",
@@ -54,5 +54,25 @@ describe("buildResumeView", () => {
   it("整卷都沒有頁面就不顯示那一筆", () => {
     const state = stateOf(["02-出埃及記/第12章", 0.5, now - 1000])
     expect(buildResumeView(state, buildCatalog([]), now)).toBeNull()
+  })
+
+  it("骨架使用和畫面相同的可用最近書卷數", () => {
+    const one = stateOf(["02-出埃及記/第12章", 0.5, now])
+    const two = stateOf(
+      ["02-出埃及記/第12章", 0.5, now],
+      ["04-民數記/第3章", 0.5, now - day],
+    )
+    const three = stateOf(
+      ["02-出埃及記/第12章", 0.5, now],
+      ["04-民數記/第3章", 0.5, now - day],
+      ["01-創世記/第5章", 0.5, now - 2 * day],
+    )
+
+    expect(resumeRecentCount(one, catalog)).toBe(0)
+    expect(resumeRecentCount(two, catalog)).toBe(1)
+    expect(resumeRecentCount(three, catalog)).toBe(2)
+    expect(resumeRecentCount(three, buildCatalog(["02-出埃及記/第12章"]))).toBe(0)
+    expect(resumeRecentCount(EMPTY_READING, catalog)).toBe(0)
+    expect(resumeRecentCount(three, catalog)).toBe(buildResumeView(three, catalog, now)?.recent.length)
   })
 })

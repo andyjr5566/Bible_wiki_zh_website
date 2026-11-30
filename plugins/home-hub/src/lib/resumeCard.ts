@@ -36,7 +36,8 @@ export function renderResume(container: HTMLElement, view: ResumeView | null): v
   container.append(card)
 
   if (recent.length === 0) return
-  const more = el("p", "bwz-resume-more", "最近也讀了：")
+  const more = el("p", "bwz-resume-more")
+  more.append(el("span", "bwz-resume-more-label", "最近也讀了："))
   for (const item of recent) {
     const link = el("a", "bwz-resume-link", item.label)
     link.href = hrefFor(item.slug)

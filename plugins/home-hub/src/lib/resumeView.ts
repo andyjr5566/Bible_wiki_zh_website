@@ -28,6 +28,32 @@ export interface ResumeView {
   recent: RecentLink[]
 }
 
+export const RESUME_RECENT_ATTR = "data-bwz-resume-recent"
+
+function resumePicks(state: ReadingState, catalog: readonly CatalogEntry[]): ResumeReading[] {
+  return pickResume(state, catalog, 1 + RECENT_LINK_COUNT)
+}
+
+/** 回傳能顯示的「最近也讀了」連結數，供首頁早期骨架與完成畫面共用。 */
+export function resumeRecentCount(state: ReadingState, catalog: readonly CatalogEntry[]): 0 | 1 | 2 {
+  const picks = resumePicks(state, catalog)
+  return Math.max(0, picks.length - 1) as 0 | 1 | 2
+}
+
+interface RootLike {
+  setAttribute(name: string, value: string): void
+}
+
+export function applyResumeRecentCount(
+  root: RootLike,
+  state: ReadingState,
+  catalog: readonly CatalogEntry[],
+): 0 | 1 | 2 {
+  const count = resumeRecentCount(state, catalog)
+  root.setAttribute(RESUME_RECENT_ATTR, String(count))
+  return count
+}
+
 function chapterTitle(resume: ResumeReading, spaced: boolean): string {
   if (resume.kind === "chapter") {
     return spaced ? `${resume.book.name} 第 ${resume.chapter} 章` : `${resume.book.name}第 ${resume.chapter} 章`
@@ -40,7 +66,7 @@ export function buildResumeView(
   catalog: readonly CatalogEntry[],
   now: number,
 ): ResumeView | null {
-  const picks = pickResume(state, catalog, 1 + RECENT_LINK_COUNT)
+  const picks = resumePicks(state, catalog)
   const [first, ...rest] = picks
   if (!first) return null
 

@@ -6,9 +6,10 @@ import { describe, expect, it } from "vitest"
 import { renderShortcuts } from "../src/lib/shortcutCard"
 
 const scss = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/components/styles/hub.scss"), "utf8")
+const component = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/components/HomeHub.tsx"), "utf8")
 
 describe("首頁捷徑空狀態提示", () => {
-  it("提示可自然折行，手機首次繪製預留兩行高度", () => {
+  it("提示可自然折行，隱藏骨架直接使用提示的字級與文字", () => {
     const container = document.createElement("div")
     renderShortcuts(container, { empty: true, cards: [] })
 
@@ -17,6 +18,8 @@ describe("首頁捷徑空狀態提示", () => {
     const hintRule = scss.match(/\.bwz-hub-shortcuts-hint\s*\{([^}]*)\}/)?.[1] ?? ""
     expect(hintRule).toMatch(/white-space:\s*normal/)
     expect(hintRule).not.toMatch(/white-space:\s*nowrap/)
-    expect(scss).toMatch(/html\[data-bwz-shortcuts="0"\] \.bwz-hub-shortcuts-content\s*\{\s*min-height:\s*2\.6rem;/)
+    expect(hintRule).toMatch(/min-height:\s*1\.3em/)
+    expect(component).toMatch(/data-shortcut-skeleton-hint aria-hidden="true"/)
+    expect(scss).not.toMatch(/html\[data-bwz-shortcuts="0"\] \.bwz-hub-shortcuts-content\s*\{\s*min-height:/)
   })
 })

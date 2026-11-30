@@ -10,7 +10,7 @@ import { loadReading } from "../../lib/readingStorage"
 import { takePending } from "../../lib/pendingResume"
 import { startRecording } from "../../lib/readingRecorder"
 import { renderResume } from "../../lib/resumeCard"
-import { buildResumeView } from "../../lib/resumeView"
+import { applyResumeRecentCount, buildResumeView } from "../../lib/resumeView"
 import { restoreScroll } from "../../lib/scrollRestore"
 
 function currentSlug(): string {
@@ -39,7 +39,10 @@ function renderHub(): void {
   bindSearch(hub)
   const container = hub.querySelector<HTMLElement>("[data-hub-resume]")
   if (container) {
-    const view = buildResumeView(loadReading(), expandCatalog(hub.dataset.catalog), Date.now())
+    const reading = loadReading()
+    const catalog = expandCatalog(hub.dataset.catalog)
+    applyResumeRecentCount(document.documentElement, reading, catalog)
+    const view = buildResumeView(reading, catalog, Date.now())
     renderResume(container, view)
   }
 

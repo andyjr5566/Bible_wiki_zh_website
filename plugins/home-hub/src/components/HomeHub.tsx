@@ -52,14 +52,36 @@ const HomeHub: QuartzComponent = ({ fileData, allFiles, tree }: QuartzComponentP
         </kbd>
       </button>
 
-      <div class="bwz-hub-resume" data-hub-resume data-state="pending"></div>
+      <div class="bwz-hub-resume" data-hub-resume data-state="pending">
+        <div class="bwz-resume" data-resume-skeleton aria-hidden="true">
+          <span class="bwz-resume-kicker">繼續閱讀</span>
+          <span class="bwz-resume-title">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>
+          <span class="bwz-resume-meta">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>
+          <span class="bwz-resume-go">繼續 ›</span>
+        </div>
+        <p class="bwz-resume-more" data-resume-skeleton-more aria-hidden="true">
+          <span class="bwz-resume-more-label">最近也讀了：</span>
+          <span class="bwz-resume-link">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>
+          <span class="bwz-resume-link">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>
+        </p>
+      </div>
 
       <section class="bwz-hub-shortcuts" data-hub-shortcuts aria-label="我的捷徑">
         <div class="bwz-hub-shortcuts-head">
           <div class="bwz-hub-h" role="heading" aria-level={2}>我的捷徑</div>
           <a class="bwz-hub-shortcuts-manage" href={link("my-notes")}>管理書籤 →</a>
         </div>
-        <div class="bwz-hub-shortcuts-content" data-hub-shortcuts-content></div>
+        <div class="bwz-hub-shortcuts-content" data-hub-shortcuts-content>
+          <p class="bwz-hub-shortcuts-hint" data-shortcut-skeleton-hint aria-hidden="true">在經文上選字按「書籤」，就會出現在這裡。</p>
+          <div class="bwz-hub-shortcuts-grid" data-shortcut-skeleton-grid aria-hidden="true">
+            {Array.from({ length: 6 }, (_, index) => (
+              <div class={`bwz-hub-shortcut bwz-hub-shortcut-${index < 4 ? "verse" : "node"}`}>
+                <span class="bwz-hub-shortcut-label">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</span>
+                <small class="bwz-hub-shortcut-kind">&#160;&#160;</small>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <div class="bwz-hub-books">

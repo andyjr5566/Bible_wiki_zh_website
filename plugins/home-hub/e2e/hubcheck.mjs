@@ -20,6 +20,14 @@ const CH2 = "/" + encodeURI("01-創世記/第2章")
 const DAY = 86_400_000
 const seedRecord = (ratio = 0.5, ageMs = DAY) =>
   JSON.stringify({ v: 1, books: { "01-創世記": { slug: "01-創世記/第2章", ratio, t: Date.now() - ageMs } } })
+const seedRecentRecord = () => {
+  const now = Date.now()
+  return JSON.stringify({ v: 1, books: {
+    "01-創世記": { slug: "01-創世記/第2章", ratio: 0.5, t: now },
+    "02-出埃及記": { slug: "02-出埃及記/第12章", ratio: 0.5, t: now - DAY },
+    "04-民數記": { slug: "04-民數記/第3章", ratio: 0.5, t: now - 2 * DAY },
+  } })
+}
 
 const s = await startBrowser({ root, profile, width: 1440, height: 900, shotDir, detailMax: Infinity })
 const { ev, send, check, errors, finish } = s
@@ -38,6 +46,16 @@ async function open(path, ready = "true", timeoutMs = 20000) {
   const target = new URL(root + path)
   await send("Page.navigate", { url: target.href })
   return waitFor(`location.pathname === ${JSON.stringify(target.pathname)} && document.readyState === 'complete' && !!document.querySelector('article') && (${ready})`, timeoutMs)
+}
+async function checkBooksShift(label, width, height, mobile, reading, shortcuts, ready) {
+  await s.setViewport(width, height, mobile ? { dpr: 2, mobile: true, touch: true } : {})
+  await ev(`localStorage.setItem('bwz-reading', ${JSON.stringify(reading)}); localStorage.setItem('bwz-shortcuts', ${JSON.stringify(shortcuts)});`)
+  const loaded = await open(HOME, ready)
+  if (!loaded) await waitFor(ready, 5000)
+  await sleep(2800)
+  const tops = JSON.parse(await ev(`JSON.stringify(window.__booksTop ?? [])`))
+  const shift = tops.length ? Math.max(...tops) - Math.min(...tops) : -1
+  check(`${label}：書卷格子位移 ≤ 2px`, shift >= 0 && shift <= 2, `位移 ${shift}px，${tops.length} 幀`)
 }
 const HOME = "/index.html?skip=1"
 const slug = () => ev(`document.body.dataset.slug`)
@@ -275,6 +293,52 @@ check('摘要六筆：早期屬性預留兩排', desktopShortcuts.attr === '2', 
 const shortcutShift = desktopShortcuts.tops.length ? Math.max(...desktopShortcuts.tops) - Math.min(...desktopShortcuts.tops) : -1
 check('回訪者載入捷徑：書卷格子位移 ≤ 2px', shortcutShift >= 0 && shortcutShift <= 2, `位移 ${shortcutShift}px，${desktopShortcuts.tops.length} 幀`)
 check('捷徑卡有類型與書籤名稱的朗讀標籤', desktopShortcuts.aria === '經文 出埃及記 12:13', desktopShortcuts.aria)
+
+await checkBooksShift(
+  '電腦回訪者＋0 筆捷徑提示',
+  1440,
+  900,
+  false,
+  seedRecord(),
+  '[]',
+  `document.querySelector('.bwz-hub-shortcuts-content')?.dataset.state === 'empty'`,
+)
+await checkBooksShift(
+  '電腦回訪者＋其他最近書卷',
+  1440,
+  900,
+  false,
+  seedRecentRecord(),
+  shortcutRaw,
+  `document.querySelector('.bwz-hub-resume')?.dataset.state === 'ready' && document.querySelectorAll('.bwz-resume-link').length === 2 && document.documentElement.getAttribute('data-bwz-resume-recent') === '2'`,
+)
+await checkBooksShift(
+  '手機回訪者＋6 筆捷徑',
+  390,
+  844,
+  true,
+  seedRecord(),
+  shortcutRaw,
+  `document.querySelector('.bwz-hub-shortcuts-content')?.dataset.state === 'ready' && document.querySelectorAll('.bwz-hub-shortcut').length === 6`,
+)
+await checkBooksShift(
+  '手機回訪者＋0 筆捷徑提示',
+  390,
+  844,
+  true,
+  seedRecord(),
+  '[]',
+  `document.querySelector('.bwz-hub-shortcuts-content')?.dataset.state === 'empty'`,
+)
+await checkBooksShift(
+  '手機回訪者＋其他最近書卷',
+  390,
+  844,
+  true,
+  seedRecentRecord(),
+  shortcutRaw,
+  `document.querySelector('.bwz-hub-resume')?.dataset.state === 'ready' && document.querySelectorAll('.bwz-resume-link').length === 2 && document.documentElement.getAttribute('data-bwz-resume-recent') === '2'`,
+)
 
 await disableSampler()
 await s.setViewport(390, 844, { dpr: 2, mobile: true, touch: true })

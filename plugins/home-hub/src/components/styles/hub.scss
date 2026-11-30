@@ -72,7 +72,7 @@ $mobile: "(max-width: 800px)";
 }
 
 /* ---------- 繼續閱讀 ---------- */
-// 紀錄是讀者本機的，卡片在瀏覽器裡才畫。有紀錄時先把位置留好（約一張卡的高度），畫出來時下面的內容不會被推開。
+// 紀錄是讀者本機的；pending 時先顯示同結構的隱藏骨架，讓字級與卡片樣式共同決定高度。
 .bwz-hub-resume {
   display: flex;
   flex-direction: column;
@@ -81,12 +81,25 @@ $mobile: "(max-width: 800px)";
   &[data-state="empty"] {
     display: none;
   }
-  &[data-state="pending"] {
-    min-height: 5.5rem;
-  }
 }
 html:not([data-bwz-reading="has"]) .bwz-hub-resume {
   display: none;
+}
+
+.bwz-hub-resume[data-state="pending"] > [data-resume-skeleton],
+.bwz-hub-resume[data-state="pending"] > [data-resume-skeleton-more] {
+  display: none;
+}
+html[data-bwz-reading="has"][data-bwz-resume-recent="0"] .bwz-hub-resume[data-state="pending"] > [data-resume-skeleton],
+html[data-bwz-reading="has"][data-bwz-resume-recent="1"] .bwz-hub-resume[data-state="pending"] > [data-resume-skeleton],
+html[data-bwz-reading="has"][data-bwz-resume-recent="2"] .bwz-hub-resume[data-state="pending"] > [data-resume-skeleton] {
+  display: grid;
+  visibility: hidden;
+}
+html[data-bwz-reading="has"][data-bwz-resume-recent="1"] .bwz-hub-resume[data-state="pending"] > [data-resume-skeleton-more],
+html[data-bwz-reading="has"][data-bwz-resume-recent="2"] .bwz-hub-resume[data-state="pending"] > [data-resume-skeleton-more] {
+  display: flex;
+  visibility: hidden;
 }
 
 /* ---------- 我的捷徑 ---------- */
@@ -133,6 +146,20 @@ html:not([data-bwz-reading="has"]) .bwz-hub-shortcuts {
 
 .bwz-hub-shortcuts-content {
   min-width: 0;
+}
+
+.bwz-hub-shortcuts-content > [data-shortcut-skeleton-hint],
+.bwz-hub-shortcuts-content > [data-shortcut-skeleton-grid] {
+  display: none;
+}
+html[data-bwz-reading="has"][data-bwz-shortcuts="0"] .bwz-hub-shortcuts-content > [data-shortcut-skeleton-hint] {
+  display: block;
+  visibility: hidden;
+}
+html[data-bwz-reading="has"][data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content > [data-shortcut-skeleton-grid],
+html[data-bwz-reading="has"][data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content > [data-shortcut-skeleton-grid] {
+  display: grid;
+  visibility: hidden;
 }
 
 .bwz-hub-shortcuts-hint {
@@ -189,17 +216,6 @@ html:not([data-bwz-reading="has"]) .bwz-hub-shortcuts {
   line-height: 1.2;
 }
 
-// 0＝空狀態的一行提示；1／2＝對應視窗寬度實際可見的一／兩排卡片。
-html[data-bwz-shortcuts="0"] .bwz-hub-shortcuts-content {
-  min-height: 1.3rem;
-}
-html[data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content {
-  min-height: 56px;
-}
-html[data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content {
-  min-height: calc(56px * 2 + 0.5rem);
-}
-
 @media #{$mobile} {
   .bwz-hub-shortcuts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -216,16 +232,6 @@ html[data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content {
   }
   .bwz-hub-shortcuts-grid .bwz-hub-shortcut:nth-child(n + 5) {
     display: none;
-  }
-  html[data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content {
-    min-height: 64px;
-  }
-  html[data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content {
-    min-height: calc(64px * 2 + 0.5rem);
-  }
-  // 空狀態文字在窄螢幕或放大字級時可折成兩行，head 先預留高度避免書卷格跳動。
-  html[data-bwz-shortcuts="0"] .bwz-hub-shortcuts-content {
-    min-height: 2.6rem;
   }
 }
 
@@ -249,16 +255,23 @@ html[data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content {
   .bwz-resume-kicker {
     font-size: 0.8rem;
     color: var(--darkgray);
+    white-space: nowrap;
   }
   .bwz-resume-title {
     font-family: var(--headerFont);
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .bwz-resume-meta {
     font-size: 0.85rem;
     color: var(--darkgray);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .bwz-resume-go {
     grid-column: 2;
@@ -291,19 +304,30 @@ html[data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content {
 }
 
 .bwz-resume-more {
+  display: flex;
+  align-items: center;
   margin: 0;
   padding: 0 0.25rem;
   font-size: 0.9rem;
   color: var(--darkgray);
 
+  .bwz-resume-more-label {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
   .bwz-resume-link {
     display: inline-flex;
     align-items: center;
     box-sizing: border-box;
+    min-width: 0;
     min-height: 44px;
+    overflow: hidden;
     margin-left: 0.5rem;
     color: var(--bwz-accent-strong, var(--secondary));
     font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

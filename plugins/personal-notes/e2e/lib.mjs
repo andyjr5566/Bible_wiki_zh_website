@@ -9,6 +9,8 @@
 //
 // 環境變數 CHROME_PATH 可指定 chrome.exe（預設 C:/Program Files/Google/Chrome/Application/chrome.exe）。
 // 環境變數 CHROME_FLAGS（空白分隔）會附加到 Chrome 旗標後面，例如 CI 用 "--no-sandbox --disable-dev-shm-usage"。
+// 已知、無害的錯誤（Mermaid 連續換頁時的未處理 promise）不算失敗，finish() 時印一行提醒（見下方 isKnownMermaidRace）。
+// 卡住的 CDP 指令會在 CDP_TIMEOUT_MS 後印出是哪一步、關掉自己開的 Chrome、以 1 結束（不會一直掛著）。
 
 import { spawn } from "node:child_process"
 import { writeFileSync } from "node:fs"
@@ -17,6 +19,22 @@ export const CHROME = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome
 // 額外的 Chrome 旗標（空白分隔；沒設定就是空陣列，不影響既有腳本）
 export const EXTRA_FLAGS = (process.env.CHROME_FLAGS || "").split(/\s+/).filter(Boolean)
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+// 單一 CDP 指令最久等這麼久（正常的檢查每個指令都在幾百毫秒內回應，所以不會變慢）
+export const CDP_TIMEOUT_MS = 60000
+// 這支腳本啟動的 Chrome 程序；卡住或連不上時要一起關掉
+const launched = new Set()
+// 印出原因、關掉自己啟動的 Chrome、以 1 結束
+function fatal(msg) {
+  console.error(`\n[e2e] ${msg}`)
+  for (const p of launched) p.kill()
+  process.exit(1)
+}
+// 卡住時印出是哪一步：有程式碼（Runtime.evaluate／callFunctionOn）或網址（Page.navigate）就附上開頭
+const whatOf = (params) => {
+  const code = params.expression ?? params.functionDeclaration ?? params.url
+  return typeof code === "string" ? `（${code.replace(/\s+/g, " ").slice(0, 80)}…）` : ""
+}
 
 // 第 1 章的站內路徑（已 encodeURI；使用時接在 root 後面）
 export const ch1 = "/" + encodeURI("01-創世記/第1章")
@@ -40,21 +58,76 @@ export const selectIn = (v1, text1, v2 = null, text2 = null) => `(() => {
 export const toolbarButtons = `[...document.querySelectorAll('.bwz-h-toolbar:not([hidden]) button')].map(b => b.textContent)`
 
 // 開一條 CDP WebSocket。onEvent 接收沒有 id 的事件（有 method 的訊息）。
+// 每個指令都有逾時（CDP_TIMEOUT_MS）：除錯埠連不上或 Chrome 不回應時，印出卡在哪一步後結束，不會一直掛著。
 function connect(url, onEvent) {
   const sock = new WebSocket(url)
-  const pending = new Map()
+  const pending = new Map() // id -> { res, timer }
   let seq = 0
+  let opened = false
   sock.onmessage = (e) => {
     const m = JSON.parse(e.data)
-    if (m.id && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id) }
-    else if (m.method) onEvent(m)
+    if (m.id && pending.has(m.id)) {
+      const { res, timer } = pending.get(m.id)
+      clearTimeout(timer)
+      pending.delete(m.id)
+      res(m.result)
+    } else if (m.method) onEvent(m)
   }
+  // 連線關掉（例如 Browser.close 之後）時，剩下的指令不再計時：照舊不回應，不會被誤判成卡住
+  sock.onclose = () => { for (const { timer } of pending.values()) clearTimeout(timer) }
   return {
-    ready: new Promise((r) => (sock.onopen = r)),
+    ready: new Promise((r) => {
+      sock.onopen = () => { opened = true; r() }
+      sock.onerror = () => { if (!opened) fatal(`連不上 Chrome 的除錯埠：${url}`) }
+    }),
     // sessionId（選填）：送給用 Target.attachToTarget（flatten）接上的其他目標，例如 Service Worker
-    send: (method, params = {}, sessionId) => new Promise((res) => { const id = ++seq; pending.set(id, res); sock.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) })) }),
+    send: (method, params = {}, sessionId) => new Promise((res) => {
+      const id = ++seq
+      const timer = setTimeout(() => fatal(`CDP 指令 ${CDP_TIMEOUT_MS / 1000} 秒沒有回應：${method}${whatOf(params)}`), CDP_TIMEOUT_MS)
+      pending.set(id, { res, timer })
+      sock.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }))
+    }),
     close: () => sock.close(),
   }
+}
+
+// ---------- 已知、無害的錯誤：Mermaid 連續換頁時的未處理 promise ----------
+// 上游 Mermaid 外掛在「很快連續換頁或連按深淺色」時，會在背景丟出一個無害的未處理 promise（圖最後都會畫好）。
+// 這段程式是上游外掛、網站不改，所以讓檢查認得它：記成已知警告、不算失敗；其他錯誤照樣算失敗。
+// 下面四個條件要**同時**符合才算（缺一就是真的錯誤）：
+//   1. 是未處理的 promise：exceptionDetails.text 是 "Uncaught (in promise)"
+//   2. 丟出的值是一般物件、不是 Error：CDP 給 type "object"、沒有 subtype "error"、description 是 "Object"
+//      （Error 的 description 是「TypeError: …」這種文字，所以用 description 就分得出來）
+//   3. 值是 Mermaid 的錯誤物件：有 str 與 hash 兩個欄位（見 readThrownValue）
+//   4. 來源或堆疊在網站打包的 resource-after-*.js（Mermaid 那段程式在這裡）
+// 為什麼第 3 步要另外問：CDP 的 exceptionThrown 只給 description: "Object"，看不到物件裡的欄位，
+// 必須用 exception.objectId 呼叫 Runtime.callFunctionOn 取得（非同步）。
+// 所以 1、2、4 在事件到達時就同步判斷；只有需要看欄位時才非同步查。查完之前，這個例外先算成錯誤，
+// 確定是已知的才移除（見 startBrowser 的 exceptionThrown 處理），所以時機不對只會多報失敗，不會漏掉真的錯誤。
+const MERMAID_RACE_TEXT = "Uncaught (in promise)"
+const RESOURCE_AFTER = /\/resource-after-[^/?#]*\.js(?:[?#]|$)/
+
+// 條件 1、2、4（只看 exceptionDetails 本身）
+export function looksLikeMermaidRace(d) {
+  if (!d || d.text !== MERMAID_RACE_TEXT) return false
+  const ex = d.exception
+  if (!ex?.objectId || ex.type !== "object" || ex.subtype === "error" || ex.description !== "Object") return false
+  return [d.url, ...(d.stackTrace?.callFrames ?? []).map((f) => f.url)].some((u) => RESOURCE_AFTER.test(u ?? ""))
+}
+
+// 全部四個條件。value 是 readThrownValue 的結果（沒有就是 null，回傳 false）
+export function isKnownMermaidRace(d, value) {
+  return looksLikeMermaidRace(d) && !!value && value.plain === true && Array.isArray(value.keys) && value.keys.includes("str") && value.keys.includes("hash")
+}
+
+// 條件 3：用 objectId 向瀏覽器要丟出的物件內容（只回傳原始值：是不是一般物件、有哪些欄位）
+export async function readThrownValue(send, objectId) {
+  const r = await send("Runtime.callFunctionOn", {
+    objectId,
+    functionDeclaration: "function () { return { plain: Object.prototype.toString.call(this) === '[object Object]' && !(this instanceof Error), keys: Object.getOwnPropertyNames(this) } }",
+    returnByValue: true,
+  })
+  return r?.result?.value ?? null
 }
 
 // 啟動 headless Chrome（隨機除錯埠）並連上第一個分頁。
@@ -70,6 +143,8 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
   const port = 9100 + Math.floor(Math.random() * 90)
   const flags = ["--headless=new", ...(incognito ? ["--incognito"] : []), `--window-size=${width},${height}`, `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", ...EXTRA_FLAGS, "about:blank"]
   const proc = spawn(CHROME, flags, { stdio: "ignore" })
+  launched.add(proc)
+  proc.on("exit", () => launched.delete(proc))
   // 路徑錯誤或沒有執行權限時，spawn 會丟出 error 事件；不接的話只會看到一長串看不懂的堆疊
   proc.on("error", (err) => {
     console.error(`無法啟動 Chrome：${CHROME}（${err.code ?? err.message}）。請確認路徑，或用環境變數 CHROME_PATH 指定 Chrome 的執行檔。`)
@@ -78,10 +153,11 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
 
   let pageWs
   for (let i = 0; i < 75 && !pageWs; i++) {
-    try { pageWs = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t) => t.type === "page")?.webSocketDebuggerUrl } catch {}
+    // 每次最久等 3 秒，避免除錯埠沒回應時整個迴圈卡住
+    try { pageWs = (await (await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(3000) })).json()).find((t) => t.type === "page")?.webSocketDebuggerUrl } catch {}
     if (!pageWs) await sleep(200)
   }
-  if (!pageWs) { proc.kill(); throw new Error(`Chrome 沒有在除錯埠 ${port} 開啟分頁`) }
+  if (!pageWs) fatal(`Chrome 沒有在除錯埠 ${port} 開啟分頁（等了 15 秒）`)
 
   // 事件分派：on(method, fn) 訂閱 CDP 事件
   const listeners = new Map()
@@ -90,8 +166,23 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
   const extra = []
   await page.ready
 
+  // errors：真的錯誤（會讓 check 失敗）；knownWarnings：已知、無害（只在結束時印一行）
   const errors = []
-  on("Runtime.exceptionThrown", (m) => errors.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text))
+  const knownWarnings = []
+  const pendingChecks = [] // 還在判斷的已知錯誤（finish 會等它們）
+  on("Runtime.exceptionThrown", (m) => {
+    const d = m.params.exceptionDetails
+    const text = d.exception?.description ?? d.text
+    // 先當成錯誤記下；只有確定是已知的 Mermaid 競態才移除（見上方 isKnownMermaidRace 的說明）
+    errors.push(text)
+    if (!looksLikeMermaidRace(d)) return
+    pendingChecks.push(readThrownValue(page.send, d.exception.objectId).then((value) => {
+      if (!isKnownMermaidRace(d, value)) return
+      const i = errors.indexOf(text)
+      if (i >= 0) errors.splice(i, 1)
+      knownWarnings.push(text)
+    }))
+  })
   const send = page.send
   await send("Page.enable")
   await send("Runtime.enable")
@@ -137,21 +228,26 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
 
   // 另外開一條瀏覽器層級（browser target）的 CDP 連線，例如要設定下載行為時使用
   const openBrowserSocket = async () => {
-    const v = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()
+    let v
+    try { v = await (await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(5000) })).json() }
+    catch (err) { fatal(`讀取 Chrome 的 /json/version 失敗（除錯埠 ${port}）：${err.message}`) }
     const c = connect(v.webSocketDebuggerUrl, () => {})
     await c.ready
     extra.push(c)
     return c
   }
 
-  // 印總結、關掉連線、殺掉 Chrome；有任何一項失敗就以 1 結束
-  const finish = () => {
+  // 印總結、關掉連線、殺掉 Chrome；有任何一項失敗就以 1 結束。
+  // 會先等還在判斷的已知錯誤判完，已知的只印一行提醒，不算失敗。
+  const finish = async () => {
+    await Promise.allSettled(pendingChecks)
     console.log(`\n${results.filter(Boolean).length}/${results.length} 通過`)
+    if (knownWarnings.length) console.log(`已知、無害：Mermaid 連續換頁時的未處理 promise（${knownWarnings.length} 次）`)
     for (const c of extra) c.close()
     page.close()
     proc.kill()
     process.exit(results.some((ok) => !ok) ? 1 : 0)
   }
 
-  return { root, shotDir, send, on, ev, check, go, errors, results, setViewport, capture, shot, saveShot, newNote, openBrowserSocket, finish, sleep }
+  return { root, shotDir, send, on, ev, check, go, errors, knownWarnings, results, setViewport, capture, shot, saveShot, newNote, openBrowserSocket, finish, sleep }
 }

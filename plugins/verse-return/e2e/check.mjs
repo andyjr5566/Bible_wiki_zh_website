@@ -32,6 +32,14 @@ const labelOf = (s) => s.ev(`document.querySelector('${BTN}')?.textContent ?? nu
 const ariaOf = (s) => s.ev(`document.querySelector('${BTN}')?.getAttribute('aria-label') ?? null`)
 const hasBtn = (s) => s.ev(`!!document.querySelector('.bwz-vr')`)
 const sleepNav = () => sleep(1200)
+// 返回按鈕不能蓋到的浮動按鈕。電腦版是右下角的「?」（.bwz-fab）；手機版「?」在頂端工具列，.bwz-fab 隱藏（寬高 0），
+// 這時改查左下角的「筆記」按鈕（.bwz-n-chip）。rectOf 找不到元素時回傳 null，所以只有寬高 > 0 才算看得到。
+const shownRect = (r) => (r && r.width > 0 && r.height > 0 ? r : null)
+async function floatingAnchor(s) {
+  const fab = shownRect(await rectOf(s, ".bwz-fab"))
+  if (fab) return { name: "右下「?」", rect: fab }
+  return { name: "左下「筆記」", rect: shownRect(await rectOf(s, ".bwz-n-chip")) }
+}
 
 // 從第 2 章第 7 節的連結走到條目（真實滑鼠點擊）
 async function verseToEntry(s, verse = 7) {
@@ -58,11 +66,11 @@ for (const theme of ["light", "dark"]) {
   const center = await rectOf(s, ".page > #quartz-body > .center")
   const left = await rectOf(s, ".sidebar.left")
   const right = await rectOf(s, ".sidebar.right")
-  const fab = await rectOf(s, ".bwz-fab")
+  const anchor = await floatingAnchor(s)
   const bottomGap = 900 - box.bottom
   check(`[${theme}] 位置：在中欄底部置中（左右差 ≤ 2px）`, Math.abs((box.left + box.right) / 2 - (center.left + center.right) / 2) <= 2, JSON.stringify({ box, center }))
   check(`[${theme}] 位置：離底部約 24px`, Math.abs(bottomGap - 24) <= 2, bottomGap)
-  check(`[${theme}] 沒有蓋到左欄、右欄、右下「?」`, !intersects(box, left) && !intersects(box, right) && !intersects(box, fab), JSON.stringify({ box, fab }))
+  check(`[${theme}] 沒有蓋到左欄、右欄、${anchor.name}`, !!anchor.rect && !intersects(box, left) && !intersects(box, right) && !intersects(box, anchor.rect), JSON.stringify({ box, anchor: anchor.rect }))
   check(`[${theme}] 觸控目標 ≥ 44px（兩顆按鈕的高度與 × 的寬度）`, go.height >= 44 && x.height >= 44 && x.width >= 44, `${go.height}/${x.height}/${x.width}`)
   const ratioGo = await s.ev(contrastExpr(".bwz-vr-go"))
   check(`[${theme}] 按鈕文字對比 ≥ 4.5:1`, ratioGo >= 4.5, ratioGo.toFixed(2))
@@ -303,10 +311,9 @@ for (const [w, h] of [[390, 844], [375, 667]]) {
     const go = await rectOf(s, ".bwz-vr-go")
     const x = await rectOf(s, ".bwz-vr-x")
     const box = { left: go.left, right: x.right, top: Math.min(go.top, x.top), bottom: Math.max(go.bottom, x.bottom) }
-    const fab = await rectOf(s, ".bwz-fab")
-    const chip = await rectOf(s, ".bwz-n-chip")
+    const anchor = await floatingAnchor(s)
     check(`${tag} 左右置中（差 ≤ 2px）、沒有超出畫面`, Math.abs((box.left + box.right) / 2 - w / 2) <= 2 && box.left >= 0 && box.right <= w, JSON.stringify(box))
-    check(`${tag} 在右下「?」上面、不重疊`, !intersects(box, fab) && box.bottom <= fab.top, JSON.stringify({ box, fab }))
+    check(`${tag} 在${anchor.name}上面、不重疊`, !!anchor.rect && !intersects(box, anchor.rect) && box.bottom <= anchor.rect.top, JSON.stringify({ box, anchor: anchor.rect }))
     check(`${tag} 沒有造成橫向捲動`, (await s.ev(`document.documentElement.scrollWidth <= innerWidth`)) === true)
     check(`${tag} 觸控目標 ≥ 44px`, go.height >= 44 && x.height >= 44 && x.width >= 44, `${go.height}/${x.width}`)
     const ratio = await s.ev(contrastExpr(".bwz-vr-go"))
@@ -323,10 +330,10 @@ for (const [w, h] of [[390, 844], [375, 667]]) {
       const banner = await rectOf(s, ".pwa-install-guide")
       const go2 = await rectOf(s, ".bwz-vr-go")
       const x2 = await rectOf(s, ".bwz-vr-x")
-      const fab2 = await rectOf(s, ".bwz-fab")
+      const anchor2 = await floatingAnchor(s)
       const box2 = { left: go2.left, right: x2.right, top: Math.min(go2.top, x2.top), bottom: Math.max(go2.bottom, x2.bottom) }
       if (banner) {
-        check(`${tag} 安裝橫幅出現時：按鈕不蓋到橫幅、也不蓋到「?」`, !intersects(box2, banner) && !intersects(box2, fab2) && box2.bottom <= banner.top, JSON.stringify({ box2, banner, fab2 }))
+        check(`${tag} 安裝橫幅出現時：按鈕不蓋到橫幅、也不蓋到${anchor2.name}`, !!anchor2.rect && !intersects(box2, banner) && !intersects(box2, anchor2.rect) && box2.bottom <= banner.top, JSON.stringify({ box2, banner, anchor2: anchor2.rect }))
         await s.shot(`btn-${w}-banner`)
       } else check(`${tag} 安裝橫幅（此環境沒有出現，略過）`, true, "no banner")
     }

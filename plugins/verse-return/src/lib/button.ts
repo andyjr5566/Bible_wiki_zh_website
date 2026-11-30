@@ -1,5 +1,5 @@
 // 「↩ 返回」浮動按鈕（DOM 層）：文字與朗讀文字由 quartz/util/returnPoint.ts 決定，這裡只負責畫與擺位置。
-// 位置：桌機在中欄底部置中、手機在左下「筆記」與右下「?」那一排的上面（CSS 見 verseReturn.scss）。
+// 位置：桌機在中欄底部置中、手機在左下「筆記」那一排的上面（手機的「?」在頂端工具列，不在這一排）。CSS 見 verseReturn.scss。
 import { returnAriaLabel, returnLabel, type ReturnPoint } from "../../../../quartz/util/returnPoint"
 
 export const BUTTON_CLASS = "bwz-vr"
@@ -15,7 +15,7 @@ export function removeButton(): void {
   for (const el of Array.from(document.querySelectorAll(`.${BUTTON_CLASS}`))) el.remove()
 }
 
-/** 桌機：用中欄的位置與寬度擺（左右欄與右下「?」都不會被蓋到）；手機：整排置中，由 CSS 處理。 */
+/** 桌機：用中欄的位置與寬度擺（左右欄與右下「?」都不會被蓋到）；手機：整排置中，放在左下「筆記」那一排上面，由 CSS 處理。 */
 function placeOverCenterColumn(root: HTMLElement): void {
   const center = document.querySelector<HTMLElement>(".page > #quartz-body > .center")
   if (!window.matchMedia(CENTER_QUERY).matches || !center) {

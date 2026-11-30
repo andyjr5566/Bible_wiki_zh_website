@@ -343,9 +343,9 @@ html[data-bwz-launcher="hide"] .wiki-tour-launcher {
   z-index: 10001;
 }
 
-// 導覽進行中隱藏問號按鈕，避免操作時遮住工具列或右下角目標
-html.bwz-touring .bwz-fab,
-html.bwz-touring .bwz-tour-help {
+// 導覽進行中只隱藏右下角的浮動「?」（電腦版），避免操作時遮住右下角的導覽目標。
+// 手機的「?」在頂端工具列（.bwz-tour-help）：它不會遮住導覽目標，藏起來反而讓搜尋框在導覽開始時變寬、整列跳動，所以不藏。
+html.bwz-touring .bwz-fab {
   display: none;
 }
 

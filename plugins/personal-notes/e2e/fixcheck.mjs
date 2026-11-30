@@ -66,8 +66,8 @@ check("登入說明視窗：隱私權政策連結（不顯示試用公告）", !
 await ev(`[...document.querySelectorAll('.bwz-n-dialog button')].find(b => b.textContent === '取消').click()`)
 await sleep(300)
 
-// 6. 說明中心有「看我的筆記」
-await ev(`document.querySelector('.bwz-fab')?.click()`)
+// 6. 說明中心有「看我的筆記」（電腦版是右下角 .bwz-fab，手機版是頂端工具列的 .bwz-tour-help；點看得到的那一顆）
+await ev(`[...document.querySelectorAll('[data-tour-help="toggle"]')].find((b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 })?.click()`)
 await sleep(600)
 check("說明中心有「看我的筆記」連結", await ev(`!!document.querySelector('[data-modal=help] a[data-slug="my-notes"]')`))
 await ev(`document.querySelector('[data-modal=help] [data-h=close]')?.click()`)

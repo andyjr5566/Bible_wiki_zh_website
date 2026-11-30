@@ -17,6 +17,11 @@ mkdirSync(shotDir, { recursive: true })
 let profileN = 0
 const profile = () => `${profileRoot}/p${++profileN}`
 const allResults = []
+// 「Aa 外觀」按鈕的選擇器。手機的「?」（.bwz-tour-help）也帶有 .site-ux-btn 的 class（借用外觀按鈕的樣式），
+// 所以凡是要選外觀按鈕的地方都用這個，把「?」排除掉。
+const AA = ".site-ux-btn:not(.bwz-tour-help)"
+// 頂端工具列的「?」：手機看得到（寬高 > 0）；電腦版寬高為 0（說明入口是右下角的 .bwz-fab）。
+const HELP_BOX = "(() => { const r = document.querySelector('.bwz-tour-help')?.getBoundingClientRect(); return r ? { w: r.width, h: r.height } : null })()"
 
 // 取回目前頁面上的各種計算後樣式（比對基準版與新版用）
 const MEASURE = `(() => {
@@ -68,9 +73,9 @@ async function mouse(s, x, y, type = "click") {
 const center = async (s, sel) => { for (let i = 0; i < 40 && !(await s.ev(`!!document.querySelector(${JSON.stringify(sel)})`)); i++) await sleep(250); return centerNow(s, sel) }
 const centerNow = (s, sel) => s.ev(`(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return JSON.stringify({ x: r.left + r.width / 2, y: r.top + r.height / 2 }) })()`).then(JSON.parse)
 const clickSel = async (s, sel) => { const c = await center(s, sel); await mouse(s, c.x, c.y) }
-const panelState = (s) => s.ev(`JSON.stringify({ open: !!document.querySelector('#site-ux-panel'), expanded: document.querySelector('.site-ux-btn')?.getAttribute('aria-expanded'), active: document.activeElement?.className + '|' + (document.activeElement?.textContent || '').slice(0, 8), checked: [...document.querySelectorAll('#site-ux-panel [role=radio][aria-checked=true]')].map((b) => b.textContent) })`).then(JSON.parse)
+const panelState = (s) => s.ev(`JSON.stringify({ open: !!document.querySelector('#site-ux-panel'), expanded: document.querySelector('${AA}')?.getAttribute('aria-expanded'), active: document.activeElement?.className + '|' + (document.activeElement?.textContent || '').slice(0, 8), checked: [...document.querySelectorAll('#site-ux-panel [role=radio][aria-checked=true]')].map((b) => b.textContent) })`).then(JSON.parse)
 const clickOpt = (s, name, value) => clickSel(s, `#site-ux-panel [role=radio][data-name=${name}][data-value=${value}]`)
-const openPanel = async (s) => { await clickSel(s, ".site-ux-btn"); await sleep(250) }
+const openPanel = async (s) => { await clickSel(s, AA); await sleep(250) }
 
 // ======================================================================
 // 1. 預設外觀和改動前完全一樣（桌機，亮／深）
@@ -216,9 +221,11 @@ console.log("\n== 4. 面板、儲存與換頁 ==")
   // 記錄 <html> 屬性第一次被設成字級時，<body> 是否已經存在（驗證在繪製前就套用）
   await s.send("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.wikiTourCompleted='1'}catch(e){}; new MutationObserver(() => { if (document.documentElement.hasAttribute('data-ux-fs') && !window.__fsAt) window.__fsAt = document.body ? 'body' : 'head' }).observe(document, { attributes: true, subtree: true })` })
   await s.go(ch1, 3000)
-  check("舊的「素」按鈕已移除，只剩一個外觀按鈕", (await s.ev(`document.querySelectorAll('.puremode').length`)) === 0 && (await s.ev(`document.querySelectorAll('.site-ux-btn').length`)) === 1)
-  const btn = await s.ev(`JSON.stringify((() => { const b = document.querySelector('.site-ux-btn'); return { label: b.getAttribute('aria-label'), text: b.textContent.trim(), exp: b.getAttribute('aria-expanded'), inToolbar: !!b.closest('.left.sidebar .flex-component'), prevIsDark: !!b.parentElement.previousElementSibling?.querySelector('.darkmode') } })())`).then(JSON.parse)
+  check("舊的「素」按鈕已移除，只剩一個外觀按鈕", (await s.ev(`document.querySelectorAll('.puremode').length`)) === 0 && (await s.ev(`document.querySelectorAll('${AA}').length`)) === 1)
+  const btn = await s.ev(`JSON.stringify((() => { const b = document.querySelector('${AA}'); return { label: b.getAttribute('aria-label'), text: b.textContent.trim(), exp: b.getAttribute('aria-expanded'), inToolbar: !!b.closest('.left.sidebar .flex-component'), prevIsDark: !!b.parentElement.previousElementSibling?.querySelector('.darkmode') } })())`).then(JSON.parse)
   check("按鈕：Aa、aria-label=外觀、在左上工具列、排在深色模式按鈕之後", btn.label === "外觀" && btn.text === "Aa" && btn.inToolbar && btn.exp === "false", JSON.stringify(btn))
+  const helpD = JSON.parse(await s.ev(`JSON.stringify(${HELP_BOX})`))
+  check("電腦：頂端工具列沒有看得到的「?」（寬高為 0，說明入口是右下角 .bwz-fab）", !helpD || helpD.w === 0 || helpD.h === 0, JSON.stringify(helpD))
   await s.shot("ui-toolbar-closed")
 
   await openPanel(s)
@@ -250,7 +257,7 @@ console.log("\n== 4. 面板、儲存與換頁 ==")
   await s.ev(`window.__marker = 'same-document'`)
   await s.ev(`[...document.querySelectorAll('a')].find((a) => decodeURIComponent(a.getAttribute('href') || '').endsWith('第2章')).click()`)
   await sleep(2500)
-  const spa = await s.ev(`JSON.stringify({ marker: window.__marker, path: decodeURIComponent(location.pathname), attrs: { bg: document.documentElement.getAttribute('data-bg'), fs: document.documentElement.getAttribute('data-ux-fs'), links: document.documentElement.getAttribute('data-ux-links') }, marked: !!document.querySelector('article ol.bwz-ux-verses'), btns: document.querySelectorAll('.site-ux-btn').length, p: getComputedStyle(document.querySelector('article p')).fontSize })`).then(JSON.parse)
+  const spa = await s.ev(`JSON.stringify({ marker: window.__marker, path: decodeURIComponent(location.pathname), attrs: { bg: document.documentElement.getAttribute('data-bg'), fs: document.documentElement.getAttribute('data-ux-fs'), links: document.documentElement.getAttribute('data-ux-links') }, marked: !!document.querySelector('article ol.bwz-ux-verses'), btns: document.querySelectorAll('${AA}').length, p: getComputedStyle(document.querySelector('article p')).fontSize })`).then(JSON.parse)
   check("SPA 換頁（沒有整頁重載）後設定仍然有效，新頁面的經文清單重新標記", spa.marker === "same-document" && spa.path.endsWith("第2章") && spa.attrs.bg === "pure" && spa.attrs.fs === "l" && spa.attrs.links === "quiet" && spa.marked && spa.btns === 1, JSON.stringify(spa))
   await openPanel(s)
   st = await panelState(s)
@@ -318,7 +325,7 @@ console.log("\n== 6. 鍵盤操作 ==")
   let reached = false
   for (let i = 0; i < 40 && !reached; i++) {
     await press(s, "Tab")
-    reached = await s.ev(`document.activeElement?.classList.contains('site-ux-btn')`)
+    reached = await s.ev(`document.activeElement?.matches('${AA}')`)
   }
   check("Tab 可以到達外觀按鈕", reached)
   const ring = await s.ev(`(() => { const c = getComputedStyle(document.activeElement); return c.outlineStyle + ' ' + c.outlineWidth })()`)
@@ -370,7 +377,7 @@ console.log("\n== 6. 鍵盤操作 ==")
   check("Tab 在面板內循環（不跑到頁面其他地方）", st.open && /site-ux-close|site-ux-opt/.test(st.active), JSON.stringify(st))
   await press(s, "Escape")
   st = await panelState(s)
-  check("Esc：面板關閉、焦點回到按鈕、aria-expanded=false", !st.open && st.expanded === "false" && st.active.startsWith("site-ux-btn"), JSON.stringify(st))
+  check("Esc：面板關閉、焦點回到按鈕、aria-expanded=false", !st.open && st.expanded === "false" && st.active.startsWith("site-ux-btn") && !st.active.includes("bwz-tour-help"), JSON.stringify(st))
   await press(s, "Enter")
   await sleep(200)
   await press(s, " ")
@@ -397,10 +404,12 @@ console.log("\n== 7. 手機 ==")
     await s.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
     await sleep(300)
   }
-  const bb = await s.ev(`JSON.stringify((() => { const r = document.querySelector('.site-ux-btn').getBoundingClientRect(); return { w: r.width, h: r.height, x: r.left, y: r.top } })())`).then(JSON.parse)
+  const bb = await s.ev(`JSON.stringify((() => { const r = document.querySelector('${AA}').getBoundingClientRect(); return { w: r.width, h: r.height, x: r.left, y: r.top } })())`).then(JSON.parse)
   check("手機：外觀按鈕在畫面內且至少 44×44", bb.w >= 44 && bb.h >= 44 && bb.x >= 0 && bb.x + bb.w <= 390, JSON.stringify(bb))
+  const helpM = JSON.parse(await s.ev(`JSON.stringify(${HELP_BOX})`))
+  check("手機：頂端工具列有看得到的「?」（.bwz-tour-help，寬高 > 0）", !!helpM && helpM.w > 0 && helpM.h > 0, JSON.stringify(helpM))
   await s.shot("mobile-toolbar-closed")
-  await tap(".site-ux-btn")
+  await tap(AA)
   let st = await panelState(s)
   check("手機：點一下（觸控）打開面板", st.open && st.expanded === "true", JSON.stringify(st))
   const geo = await s.ev(`JSON.stringify((() => { const p = document.querySelector('#site-ux-panel').getBoundingClientRect(); const small = [...document.querySelectorAll('#site-ux-panel button')].map((b) => { const r = b.getBoundingClientRect(); return { t: b.textContent, w: Math.round(r.width), h: Math.round(r.height) } }).filter((b) => b.w < 44 || b.h < 44); return { l: p.left, r: p.right, t: p.top, b: p.bottom, iw: innerWidth, ih: innerHeight, sw: document.documentElement.scrollWidth, bsw: document.body.scrollWidth, small } })())`).then(JSON.parse)
@@ -441,7 +450,7 @@ console.log("\n== 8. 手機：快捷列與外觀面板 ==")
   const { check } = s
   await s.send("Page.addScriptToEvaluateOnNewDocument", { source: "try{localStorage.wikiTourCompleted='1'}catch(e){}" })
   await s.go(ch1, 3500)
-  const rects = `JSON.stringify((() => { const r = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { t: Math.round(b.top), b: Math.round(b.bottom), l: Math.round(b.left), r: Math.round(b.right), vis: cs.display !== 'none' && cs.visibility !== 'hidden' && b.height > 0, pos: cs.position, z: cs.zIndex } }; return { btn: r(document.querySelector('.site-ux-btn')), bar: r(document.querySelector('.bwz-cqb')), toolbar: r(document.querySelector('.left.sidebar')), panel: r(document.querySelector('#site-ux-panel')) } })())`
+  const rects = `JSON.stringify((() => { const r = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { t: Math.round(b.top), b: Math.round(b.bottom), l: Math.round(b.left), r: Math.round(b.right), vis: cs.display !== 'none' && cs.visibility !== 'hidden' && b.height > 0, pos: cs.position, z: cs.zIndex } }; return { btn: r(document.querySelector('${AA}')), bar: r(document.querySelector('.bwz-cqb')), toolbar: r(document.querySelector('.left.sidebar')), panel: r(document.querySelector('#site-ux-panel')) } })())`
   let g = JSON.parse(await s.ev(rects))
   check("手機（頁首）：外觀按鈕可見，快捷列還沒出現", !!g.btn?.vis && (!g.bar || !g.bar.vis || g.bar.b <= 0), JSON.stringify(g))
   await s.shot("mobile-top-aa")
@@ -460,7 +469,7 @@ console.log("\n== 8. 手機：快捷列與外觀面板 ==")
   g = JSON.parse(await s.ev(rects))
   check("手機：捲回頁首後快捷列收起，外觀按鈕又露出來、沒有被蓋住", !!g.btn?.vis && (!g.bar || !g.bar.vis || g.bar.b <= 0), JSON.stringify(g))
   // 先在頁首打開面板，再往下捲到快捷列出現：面板要在快捷列上面、完整在視窗內
-  const c = await center(s, ".site-ux-btn")
+  const c = await center(s, AA)
   await s.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: c.x, y: c.y }] })
   await s.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
   await sleep(400)

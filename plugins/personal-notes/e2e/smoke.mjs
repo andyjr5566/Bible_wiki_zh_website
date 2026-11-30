@@ -86,6 +86,10 @@ await ev(`[...document.querySelectorAll('.bwz-picker a.bwz-ch')].find((a) => a.t
 check("選擇器：點章號會換到該章", !!(await waitFor(`decodeURIComponent(location.pathname).endsWith('第2章') && ${h1Text}.includes('第2章')`)), await curPath())
 await open(abraham + "?skip=1")
 check("選擇器：條目頁左欄直接有書卷格子（66 卷）", !!(await waitFor(`document.querySelectorAll('.bwz-picker .bwz-bg-book').length === 66`, 8000)))
+// 點之前先等「可以點」的確定訊號：灰色書卷的 title（提示文字）由 book-picker 的 initBookGrids 設定，
+// 點擊監聽就在同一段同步程式裡掛上，所以 title 有了＝腳本已綁好。不能只靠 open() 的 readyState=complete：
+// Quartz 發 nav 事件（書卷腳本在這裡才綁）可能晚於 complete，這時點了沒有任何反應（實測：complete 後立刻點，約半數沒有提示）。
+await waitFor(`!!document.querySelector('.bwz-picker .bwz-bg-book.is-locked')?.title`, 15000)
 await ev(`document.querySelector('.bwz-picker .bwz-bg-book.is-locked')?.click()`)
 check("選擇器：點灰色書卷跳出提示", !!(await waitFor(`document.querySelector('.bwz-toast[role=status]')?.textContent.includes('研讀頁還在整理中')`, 5000)))
 

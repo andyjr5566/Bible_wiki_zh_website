@@ -26,6 +26,8 @@ const ALLOWED: Record<string, string[]> = {
 const DOM_FREE = new Set(["model", "merge", "store", "repo", "adapter", "sync", "session"])
 const DOM_EXCEPTIONS = new Set(["sync/scheduler.ts"]) // 排程器本來就是瀏覽器端的計時與分頁協調
 const DOM_GLOBALS = /\b(document|window|localStorage|sessionStorage|location|navigator)\s*[.?[]/
+// Quartz 純共用規則（例如首頁摘要格式）是外部共用層，不屬於筆記外掛內的資料流層級。
+const SHARED_QUARTZ_UTILS = new Set(["../../../../quartz/util/shortcutSummary"])
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -57,6 +59,7 @@ describe("架構規則", () => {
     for (const f of files) {
       if (f.layer === "app") continue
       for (const target of f.imports) {
+        if (SHARED_QUARTZ_UTILS.has(target)) continue
         const t = layerOf(target)
         if (t === "app") violations.push(`${f.path} → ${target}（不可 import 組裝根）`)
         else if (t !== f.layer && !ALLOWED[f.layer].includes(t)) violations.push(`${f.path} → ${target}`)

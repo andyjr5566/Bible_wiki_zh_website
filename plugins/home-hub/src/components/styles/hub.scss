@@ -89,6 +89,142 @@ html:not([data-bwz-reading="has"]) .bwz-hub-resume {
   display: none;
 }
 
+/* ---------- 我的捷徑 ---------- */
+html:not([data-bwz-reading="has"]) .bwz-hub-shortcuts {
+  display: none;
+}
+
+.bwz-hub-shortcuts {
+  --bwz-shortcut-node-accent: #c9a64a;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bwz-hub-shortcuts-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.25rem;
+
+  .bwz-hub-h {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.bwz-hub-shortcuts-manage {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  color: var(--secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid var(--bwz-accent-strong, var(--secondary));
+    outline-offset: 2px;
+  }
+}
+
+.bwz-hub-shortcuts-content {
+  min-width: 0;
+}
+
+.bwz-hub-shortcuts-hint {
+  margin: 0;
+  min-height: 1.3em;
+  color: var(--darkgray);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.bwz-hub-shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.bwz-hub-shortcut {
+  display: flex;
+  min-width: 0;
+  min-height: 56px;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--lightgray);
+  border-left: 3px solid var(--bwz-accent-strong, var(--secondary));
+  border-radius: 10px;
+  background: var(--light);
+  color: var(--dark);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--bwz-accent-strong, var(--secondary));
+    outline-offset: 2px;
+  }
+}
+
+.bwz-hub-shortcut-node {
+  border-left-color: var(--bwz-shortcut-node-accent);
+}
+
+.bwz-hub-shortcut-label {
+  display: block;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bwz-hub-shortcut-kind {
+  color: var(--darkgray);
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+// 0＝空狀態的一行提示；1／2＝對應視窗寬度實際可見的一／兩排卡片。
+html[data-bwz-shortcuts="0"] .bwz-hub-shortcuts-content {
+  min-height: 1.3rem;
+}
+html[data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content {
+  min-height: 56px;
+}
+html[data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content {
+  min-height: calc(56px * 2 + 0.5rem);
+}
+
+@media #{$mobile} {
+  .bwz-hub-shortcuts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bwz-hub-shortcut {
+    min-height: 64px;
+    padding: 0.5rem 0.6rem;
+  }
+  .bwz-hub-shortcut-label {
+    font-size: 1.02rem;
+  }
+  .bwz-hub-shortcut-kind {
+    font-size: 0.78rem;
+  }
+  .bwz-hub-shortcuts-grid .bwz-hub-shortcut:nth-child(n + 5) {
+    display: none;
+  }
+  html[data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content {
+    min-height: 64px;
+  }
+  html[data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content {
+    min-height: calc(64px * 2 + 0.5rem);
+  }
+}
+
 .bwz-resume {
   position: relative;
   display: grid;

@@ -2,7 +2,8 @@
 // 知識庫條目的書籤（12 N2）放在「依書卷」最後的「知識庫條目」分組；條目搬移或改名後連到新網址，找不到時標示（D-46）。
 
 import type { Resolved } from "../../merge/merge"
-import { chapterLabel, chapterSlug } from "../../model/books"
+import { chapterLabel } from "../../model/books"
+import { bookmarkHref } from "../../model/bookmarkTarget"
 import type { Relocation } from "../../model/nodeLocate"
 import { locateNodeRecords } from "../../repo/nodeHeal"
 import type { Session } from "../../session/session"
@@ -67,17 +68,9 @@ export class HighlightsPage implements View {
 
   /** 該章（或該節）、或知識庫條目的網址。 */
   private href(r: Resolved): string | null {
-    const a = r.winner.anchor
     const base = document.body.dataset.basepath ?? ""
-    if (a.kind === "node") {
-      const loc = this.relocations?.get(r.id)
-      if (loc?.kind === "missing") return null
-      const slug = loc?.kind === "moved" ? loc.slug : a.node?.slug
-      return slug ? `${base}/${encodeURI(slug)}` : null
-    }
-    const slug = a.book && a.chapter ? chapterSlug(a.book, a.chapter) : null
-    if (!slug) return null
-    return `${base}/${encodeURI(slug)}${a.verseStart ? `#v${a.verseStart}` : ""}`
+    const path = bookmarkHref(r.winner.anchor, this.relocations?.get(r.id))
+    return path ? `${base}/${encodeURI(path)}` : null
   }
 
   private place(r: Resolved): string {

@@ -54,6 +54,14 @@ const HomeHub: QuartzComponent = ({ fileData, allFiles, tree }: QuartzComponentP
 
       <div class="bwz-hub-resume" data-hub-resume data-state="pending"></div>
 
+      <section class="bwz-hub-shortcuts" data-hub-shortcuts aria-label="我的捷徑">
+        <div class="bwz-hub-shortcuts-head">
+          <div class="bwz-hub-h" role="heading" aria-level={2}>我的捷徑</div>
+          <a class="bwz-hub-shortcuts-manage" href={link("my-notes")}>管理書籤 →</a>
+        </div>
+        <div class="bwz-hub-shortcuts-content" data-hub-shortcuts-content></div>
+      </section>
+
       <div class="bwz-hub-books">
         {/* 不用 <h2> 元素：主題外掛的 `html[saved-theme] body h2` 沒有分層，外掛的樣式贏不了它；用 role=heading 語意相同 */}
         <div class="bwz-hub-h" role="heading" aria-level={2}>

@@ -5,6 +5,8 @@ import { DriveAdapter } from "./adapter/drive"
 import { DriveFiles } from "./adapter/driveFiles"
 import { TokenManager } from "./auth/gis"
 import { viewFactories } from "./features"
+import { startShortcutSummaryWriter } from "./features/shortcuts/writer"
+import { clearShortcutSummary } from "./features/shortcuts/storage"
 import type { View } from "./features/types"
 import { Session, type ClientConfig, type KeyValueStore } from "./session/session"
 import { NotesStore } from "./store/db"
@@ -64,6 +66,7 @@ function createSession(config: ClientConfig): Session {
     createDriveFiles: (getToken) => new DriveFiles({ getToken, maxCallsPerMinute: 60 }),
     createScheduler: ({ repo, syncer }, namespace) => new SyncScheduler({ repo, syncer, namespace, minPollSeconds: config.minPollSeconds }),
     requestPersistence: () => void navigator.storage?.persist?.().catch(() => undefined),
+    clearShortcutSummary: () => clearShortcutSummary(),
   })
 }
 
@@ -76,6 +79,7 @@ function getSession(): Promise<Session | null> {
       try {
         const s = createSession(config)
         await s.init()
+        startShortcutSummaryWriter(s)
         return s
       } catch (e) {
         console.error("[personal-notes] 初始化失敗", e)

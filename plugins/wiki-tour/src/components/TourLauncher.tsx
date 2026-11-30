@@ -1,10 +1,12 @@
 import type { QuartzComponent, QuartzComponentProps } from "@quartz-community/types";
 // @ts-expect-error - inline script imported as string by esbuild loader
+import earlyScript from "./scripts/early.inline.ts";
+// @ts-expect-error - inline script imported as string by esbuild loader
 import script from "./scripts/tour.inline.ts";
 // @ts-expect-error - css imported as string by esbuild loader
 import style from "./styles/tour.scss";
 
-// 首頁只預先放一張隱藏的卡片；導覽腳本依狀態與閱讀紀錄決定是否顯示。
+// 首頁先輸出卡片，由 <head> 的早期腳本在第一次繪製前依狀態與閱讀紀錄決定是否隱藏。
 // 右下角說明中心與情境提示則由每頁載入的腳本掛上。
 const TourLauncher = ((() => {
   const Component: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
@@ -15,7 +17,7 @@ const TourLauncher = ((() => {
     }
 
     return (
-      <div class="wiki-tour-launcher" data-tour-launcher="true" hidden>
+      <div class="wiki-tour-launcher" data-tour-launcher="true">
         <span class="bwz-seal" aria-hidden="true">
           導
         </span>
@@ -30,7 +32,7 @@ const TourLauncher = ((() => {
           <button class="bwz-btn" type="button" data-tour-help="true" aria-label="打開說明中心（快捷鍵 ?）">
             說明中心 <kbd>?</kbd>
           </button>
-          <button class="bwz-btn link wiki-tour-launcher-dismiss" type="button" data-tour-dismiss="true" aria-label="關閉導覽提示">
+          <button class="bwz-btn link wiki-tour-launcher-dismiss" type="button" data-tour-dismiss="true" title="關閉導覽提示">
             不用了
           </button>
         </div>
@@ -38,6 +40,7 @@ const TourLauncher = ((() => {
     );
   };
 
+  Component.beforeDOMLoaded = earlyScript;
   Component.afterDOMLoaded = script;
   Component.css = style;
   return Component;

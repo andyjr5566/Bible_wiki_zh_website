@@ -2,13 +2,17 @@
 // 設計見 dev-notes/ux-improvements/README.md 的 U-22；樣稿外觀是使用者選定的。
 $mobile: "(max-width: 800px)";
 
-// 首次來訪提示在首頁入口之前；卡片消失時，首頁入口保留自然順序。刊頭由 masthead.scss 排在最前。
+// 順序是刊頭（masthead.scss 的 -1）→ 導覽卡（0）→ 入口（1）；卡片隱藏時就只剩刊頭與入口。
 .popover-hint:has(> .bwz-hub) {
   display: flex;
   flex-direction: column;
 
   > .wiki-tour-launcher {
-    order: -1;
+    order: 0;
+  }
+
+  > .bwz-hub {
+    order: 1;
   }
 }
 .bwz-hub {

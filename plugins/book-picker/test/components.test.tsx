@@ -4,7 +4,9 @@ import { describe, expect, it } from "vitest"
 import { BIBLE_BOOKS } from "../../../quartz/util/bibleBooks"
 import { buildCatalog } from "../../../quartz/util/bookCatalog"
 import { BookGrid } from "../src/components/BookGrid"
+import BookPickerConstructor from "../src/components/BookPicker"
 import { ChapterGrid } from "../src/components/ChapterGrid"
+import { CHANGE_BOOK_LABEL } from "../src/lib/labels"
 
 const folder = (name: string) => {
   const b = BIBLE_BOOKS.find((x) => x.name === name)!
@@ -85,5 +87,22 @@ describe("ChapterGrid", () => {
     expect(current.getAttribute("aria-label")).toBe("第 2 章（目前這一章）")
     expect(host.querySelector("a[href$='第4章']")?.getAttribute("aria-label")).toBe("第 4 章")
     expect(current.getAttribute("href")).toBe("../01-創世記/第2章")
+  })
+})
+
+describe("BookPicker", () => {
+  it("換卷按鈕的朗讀名稱以可見文字開頭", () => {
+    const BookPicker = BookPickerConstructor()
+    const host = mount(
+      <BookPicker
+        {...({
+          fileData: { slug: "02-出埃及記/第12章" },
+          allFiles: [{ slug: "02-出埃及記/第12章" }],
+        } as any)}
+      />,
+    )
+    expect(host.querySelector(".bwz-pk-switch")?.getAttribute("aria-label")).toBe(
+      `出埃及記 ${CHANGE_BOOK_LABEL}（目前所在的書卷）`,
+    )
   })
 })

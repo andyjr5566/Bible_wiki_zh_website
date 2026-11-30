@@ -7,6 +7,10 @@ import { chapterSlug, parseBookSlug, tocSlug, introSlug, type CatalogEntry } fro
 /** 有書卷內容的頁面顯示本卷章號；其他頁顯示完整書卷格子。 */
 export type PickerMode = "book" | "other"
 
+/**
+ * 決定書卷選擇器顯示本卷章號格或完整書卷格。
+ * 呼叫前要先用 isHomeSlug 排除首頁；首頁不畫選擇器（U-31）。
+ */
 export function pickerMode(slug: string): PickerMode {
   if (parseBookSlug(slug)) return "book"
   return "other"

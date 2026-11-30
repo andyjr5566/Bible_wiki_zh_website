@@ -832,7 +832,7 @@ var BookPicker = ({ fileData, allFiles }) => {
               class: "bwz-pk-switch",
               "aria-expanded": "false",
               "aria-controls": "bwz-pk-books",
-              "aria-label": `\u76EE\u524D\u5728${book.name}\uFF0C\u6309\u6B64${CHANGE_BOOK_LABEL}`,
+              "aria-label": `${book.name} ${CHANGE_BOOK_LABEL}\uFF08\u76EE\u524D\u6240\u5728\u7684\u66F8\u5377\uFF09`,
               children: [
                 book.name,
                 " ",

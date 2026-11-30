@@ -5,7 +5,7 @@ import {
   LEGACY_TOUR_STORAGE_KEY,
   TOUR_STORAGE_KEY,
 } from "../../../../../quartz/util/tourLauncher"
-import { hasReading } from "../../../home-hub/src/lib/readingStorage"
+import { hasReading } from "../../../../home-hub/src/lib/readingStorage"
 
 const hasReadingHistory = hasReading()
 try {

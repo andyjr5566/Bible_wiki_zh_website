@@ -7,7 +7,14 @@
 // 所有 UI 掛在 <html> 底下（不是 <body>），SPA 換頁時 body 被替換也不會被清掉。
 import { shouldRescrollAfterShift } from "../../../../../quartz/util/tourShift"
 import { READING_ATTR } from "../../../../home-hub/src/lib/readingOrder"
-import { shouldShowLauncher, TOUR_STATUSES, type TourStatus } from "../../../../../quartz/util/tourLauncher"
+import {
+  LAUNCHER_ATTR,
+  LEGACY_TOUR_STORAGE_KEY,
+  normalizeTourStatus,
+  shouldShowLauncher,
+  TOUR_STORAGE_KEY,
+  type TourStatus,
+} from "../../../../../quartz/util/tourLauncher"
 
 type Status = TourStatus
 
@@ -37,8 +44,6 @@ interface Step {
   onSkip?: () => void
 }
 
-const KEY = "bwz-tour-v2"
-const LEGACY_KEY = "wikiTourCompleted"
 // step 存的是 STEPS 的陣列索引。v2 在 notes 之後插入 notes-entry、mynotes 兩站，之後的索引都 +2；
 // 沒有 v 的舊進度要在載入時搬過去（見 migrateState）。
 const STATE_VERSION = 2
@@ -495,7 +500,7 @@ function ensureDom(): HTMLElement {
         <button class="bwz-btn link" type="button" data-w="never">不再提示</button>
       </div>
     </div>
-    <button class="bwz-fab" type="button" aria-label="打開使用說明" title="使用說明（快捷鍵 ?）"><span class="bwz-fab-icon" aria-hidden="true">?</span><span class="bwz-fab-label">使用說明</span><span class="bwz-fab-dot" hidden></span></button>
+    <button class="bwz-fab" type="button" aria-label="使用說明（快捷鍵 ?）" title="使用說明（快捷鍵 ?）"><span class="bwz-fab-icon" aria-hidden="true">?</span><span class="bwz-fab-label">使用說明</span><span class="bwz-fab-dot" hidden></span></button>
     <div class="bwz-modal" data-modal="help" hidden><div class="bwz-modal-card" role="dialog" aria-label="說明中心"></div></div>
     <div class="bwz-modal" data-modal="finish" hidden><div class="bwz-modal-card bwz-center" role="dialog" aria-label="導覽完成"></div></div>
     <div class="bwz-toast" role="status" hidden></div>
@@ -535,7 +540,7 @@ const RENAMED_SKILLS: Record<string, string> = { 反向連結: "相關條目" }
 function migrateState(raw: unknown): TourState | null {
   if (!raw || typeof raw !== "object") return null
   const r = raw as Partial<TourState>
-  const status = TOUR_STATUSES.includes(r.status as Status) ? (r.status as Status) : "new"
+  const status = normalizeTourStatus(r.status)
   let step = typeof r.step === "number" && Number.isInteger(r.step) && r.step >= 0 ? r.step : 0
   if (!r.v && step > OLD_NOTES_INDEX) step += INSERTED_AFTER_NOTES
   step = Math.min(step, STEPS.length)
@@ -548,15 +553,15 @@ function migrateState(raw: unknown): TourState | null {
 }
 
 function loadState(): TourState {
-  const rawSaved = local.get<unknown>(KEY, null)
+  const rawSaved = local.get<unknown>(TOUR_STORAGE_KEY, null)
   const saved = migrateState(rawSaved)
   if (saved) {
     // 搬過的進度馬上寫回去，下次不會再 +2
-    if ((rawSaved as { v?: number }).v !== STATE_VERSION) local.set(KEY, saved)
+    if ((rawSaved as { v?: number }).v !== STATE_VERSION) local.set(TOUR_STORAGE_KEY, saved)
     return saved
   }
   // 看過舊版導覽的讀者不再主動打擾，但問號按鈕會提示有新導覽
-  const legacyDone = attempt(() => localStorage.getItem(LEGACY_KEY) === "1", false)
+  const legacyDone = attempt(() => localStorage.getItem(LEGACY_TOUR_STORAGE_KEY) === "1", false)
   return { v: STATE_VERSION, status: legacyDone ? "dismissed" : "new", step: 0, skills: [], skipped: [] }
 }
 
@@ -571,7 +576,7 @@ let busy = false
 let ticker: ReturnType<typeof setInterval> | undefined
 
 function save() {
-  local.set(KEY, st)
+  local.set(TOUR_STORAGE_KEY, st)
   syncLauncher()
   updateFab()
   syncPrompt()
@@ -1041,20 +1046,18 @@ const PROMPT_ATTR = "data-bwz-prompt"
 let welcomeChains = 0 // 排程中、還沒決定要不要出現的歡迎卡數量
 
 function syncLauncher() {
-  const launcher = $<HTMLElement>("[data-tour-launcher]")
-  if (!launcher) return
   const hasReadingHistory = document.documentElement.getAttribute(READING_ATTR) === "has"
-  if (currentSlug() !== SLUG.home || !shouldShowLauncher({ status: st.status, hasReadingHistory })) {
-    launcher.remove()
-    return
-  }
-  launcher.hidden = false
+  const shouldShow = currentSlug() === SLUG.home && shouldShowLauncher({ status: st.status, hasReadingHistory })
+  document.documentElement.setAttribute(LAUNCHER_ATTR, shouldShow ? "show" : "hide")
+  const launcher = $<HTMLElement>("[data-tour-launcher]")
+  if (!shouldShow) launcher?.remove()
 }
 
 // 只有實際顯示首頁卡片時才佔用提示佇列，避免加入主畫面提示無限等待。
 const launcherPending = () => {
   const launcher = $<HTMLElement>("[data-tour-launcher]")
-  return !!launcher && !launcher.hidden
+  const hasReadingHistory = document.documentElement.getAttribute(READING_ATTR) === "has"
+  return !!launcher && currentSlug() === SLUG.home && shouldShowLauncher({ status: st.status, hasReadingHistory })
 }
 
 function promptState(): string {
@@ -1374,8 +1377,8 @@ function onClickCapture(e: MouseEvent) {
   if (target.closest("[data-tour-dismiss]")) {
     e.preventDefault()
     st.status = "dismissed"
-    $("[data-tour-launcher]")?.remove()
     save()
+    $<HTMLButtonElement>("[data-hub-search]")?.focus()
     return
   }
   const opener = target.closest<HTMLElement>("[data-tour-open]")

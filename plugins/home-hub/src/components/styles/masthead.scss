@@ -3,7 +3,7 @@
 // 外觀不在這裡：刊頭的 h1、引言、段落、連結和文章共用 quartz/styles/custom.scss 的樣式（那邊的選擇器多列了 .bwz-masthead），
 // 因為外掛的 CSS 在最低的 cascade layer，主題的 `html[saved-theme] body h1` 等規則蓋得過這裡。
 
-// 排在第一：容器是 hub.scss 的 `.popover-hint:has(> .bwz-hub)`（flex、column），導覽卡與入口的 order 是 0／1
+// 刊頭在最前（-1），接著導覽卡（0）與入口（1）：容器是 hub.scss 的 `.popover-hint:has(> .bwz-hub)`（flex、column）
 .popover-hint:has(> .bwz-hub) > .bwz-masthead {
   order: -1;
 }

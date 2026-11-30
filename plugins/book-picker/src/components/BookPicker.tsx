@@ -76,7 +76,7 @@ const BookPicker: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProp
                 class="bwz-pk-switch"
                 aria-expanded="false"
                 aria-controls="bwz-pk-books"
-                aria-label={`目前在${book.name}，按此${CHANGE_BOOK_LABEL}`}
+                aria-label={`${book.name} ${CHANGE_BOOK_LABEL}（目前所在的書卷）`}
               >
                 {book.name}{" "}
                 <span class="bwz-pk-arrow" aria-hidden="true">

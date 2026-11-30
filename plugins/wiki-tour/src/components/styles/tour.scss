@@ -48,7 +48,7 @@ $tint: color-mix(in srgb, var(--secondary) 12%, transparent);
     color: var(--darkgray);
   }
 }
-.wiki-tour-launcher[hidden] {
+html[data-bwz-launcher="hide"] .wiki-tour-launcher {
   display: none;
 }
 

@@ -1,7 +1,7 @@
 // 首頁入口與繼續閱讀的端對端檢查（無頭 Chrome / CDP），對 test_content 建出的小站跑。
-//   (1) 沒有紀錄：導覽卡在上、入口在下、沒有繼續閱讀卡；第一次繪製的每一格畫面順序都一樣（不跳動）
+//   (1) 沒有紀錄：刊頭、導覽卡、入口依序出現，沒有繼續閱讀卡；第一次繪製的每一格畫面順序都一樣（不跳動）
 //   (2) 章節頁捲動後有記錄（證明 home-hub 的腳本在非首頁也有載入）
-//   (3) 有紀錄：入口在上、卡片顯示「中段」、按「繼續」回到約同一位置（SPA 換頁與整頁載入兩種）
+//   (3) 有紀錄：沒有導覽卡，繼續閱讀卡顯示「中段」，按「繼續」回到約同一位置（SPA 換頁與整頁載入兩種）
 //   (4) 一般點進章節不捲動；搜尋鈕打開網站原本的搜尋；localStorage 被封鎖時首頁照常、沒有 JS 例外
 //   (5) 截圖：首頁 × 有／無紀錄 × 淺深 × 1440／390／375，並檢查沒有橫向捲動
 // 用法：node e2e/hubcheck.mjs <siteRoot，結尾不加 /> <profile> <shotDir>
@@ -123,9 +123,9 @@ check("記錄的比例約 0.5", !!rec && Math.abs(rec.ratio - 0.5) < 0.05, rec?.
 
 // ---------- (3) SPA：回首頁看到卡片，按繼續回到同一位置 ----------
 await ev(`document.querySelector('.page-title a').click()`)
-check("SPA 換頁回首頁", !!(await waitFor(`document.body.dataset.slug === 'index' && !!document.querySelector('.bwz-resume')`, 10000)))
+check("SPA 換頁回首頁", !!(await waitFor(`document.body.dataset.slug === 'index' && !!document.querySelector('.bwz-resume') && !document.querySelector('.wiki-tour-launcher')`, 10000)))
 check("有紀錄：<html data-bwz-reading=has>（SPA 換頁後立即更新）", (await ev(`document.documentElement.getAttribute('data-bwz-reading')`)) === "has")
-check("有紀錄：入口在導覽卡上面", await ev(`document.querySelector('.bwz-hub').getBoundingClientRect().top < document.querySelector('.wiki-tour-launcher').getBoundingClientRect().top`))
+check("有紀錄：沒有導覽卡", await ev(`!document.querySelector('.wiki-tour-launcher')`))
 const card = await ev(`JSON.stringify({ kicker: document.querySelector('.bwz-resume-kicker')?.textContent, title: document.querySelector('.bwz-resume-title')?.textContent, meta: document.querySelector('.bwz-resume-meta')?.textContent, go: document.querySelector('.bwz-resume-go')?.textContent, aria: document.querySelector('.bwz-resume-go')?.getAttribute('aria-label') })`)
 const c = JSON.parse(card)
 check("卡片文案：小標／標題／按鈕／朗讀名稱", c.kicker === "繼續閱讀" && c.title === "創世記 第 2 章" && c.go === "繼續 ›" && c.aria === "繼續閱讀創世記第 2 章", card)

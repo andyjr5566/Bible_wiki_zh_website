@@ -288,7 +288,7 @@ async function inspectHome(s) {
   const state = parseJson(
     await s.ev(`(() => {
       const links = [...document.querySelectorAll(".bwz-hub-links a")]
-      const labels = ["快速入門", "互動網站", "附錄"]
+      const labels = ["互動網站", "附錄"]
       const texts = links.map((link) => link.textContent.trim())
       const positions = labels.map((label) => texts.findIndex((text) => text.includes(label)))
       const interactive = links.find((link) => link.textContent.includes("互動網站"))
@@ -297,7 +297,7 @@ async function inspectHome(s) {
       return JSON.stringify({
         texts,
         inOrder: positions.every((index) => index >= 0) &&
-          positions[0] < positions[1] && positions[1] < positions[2],
+          positions[0] < positions[1],
         interactiveHref: href,
         interactiveHrefOk: href.includes("appendix/website"),
       })
@@ -306,7 +306,7 @@ async function inspectHome(s) {
 
   check(
     s,
-    "首頁快速入門、互動網站、附錄依序排列",
+    "首頁互動網站、附錄依序排列",
     state.inOrder,
     state.texts.join("、"),
   )

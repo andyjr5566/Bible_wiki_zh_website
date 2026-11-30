@@ -594,13 +594,15 @@ function introSlug(book) {
   return folderSlug(book) + "/\u66F8\u5377\u5C0E\u8AD6";
 }
 
+// ../../quartz/util/homeSlug.ts
+function isHomeSlug(slug) {
+  return slug === "index" || slug === "";
+}
+
 // src/lib/pickerLogic.ts
 function pickerMode(slug) {
   if (parseBookSlug(slug)) return "book";
   return "other";
-}
-function isHomeSlug(slug) {
-  return slug === "index" || slug === "";
 }
 function currentBookOf(slug) {
   return parseBookSlug(slug)?.book;

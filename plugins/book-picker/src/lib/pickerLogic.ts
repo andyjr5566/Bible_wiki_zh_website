@@ -3,6 +3,8 @@
 // 哪些頁面顯示選擇器、選擇器版面、預設開哪一個約、灰色書卷提示句、相對連結。
 import { BIBLE_BOOKS, BOOK_GROUPS, type BibleBook, type Testament } from "../../../../quartz/util/bibleBooks"
 import { chapterSlug, parseBookSlug, tocSlug, introSlug, type CatalogEntry } from "../../../../quartz/util/bookCatalog"
+// 首頁判斷只定義在 quartz/util/homeSlug.ts（所有外掛共用）；這裡重新匯出，既有的匯入路徑不用改。
+export { isHomeSlug } from "../../../../quartz/util/homeSlug"
 
 /** 有書卷內容的頁面顯示本卷章號；其他頁顯示完整書卷格子。 */
 export type PickerMode = "book" | "other"
@@ -14,10 +16,6 @@ export type PickerMode = "book" | "other"
 export function pickerMode(slug: string): PickerMode {
   if (parseBookSlug(slug)) return "book"
   return "other"
-}
-
-export function isHomeSlug(slug: string): boolean {
-  return slug === "index" || slug === ""
 }
 
 /** 目前頁面屬於哪一卷（章節頁、全書目錄、書卷導論都算）；其他頁回傳 undefined。 */

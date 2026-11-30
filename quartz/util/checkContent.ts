@@ -1,4 +1,4 @@
-import { appendFile, readdir } from "node:fs/promises"
+import { appendFile } from "node:fs/promises"
 import {
   scanBrokenLinks,
   type BrokenLinkStats,
@@ -45,15 +45,7 @@ function printBrokenLinkReport(stats: BrokenLinkStats): void {
   for (const item of stats.byPage) console.log(`- ${item.page}：${item.count} 個`)
 }
 
-async function main(contentDir: string, publicDir: string): Promise<void> {
-  try {
-    await readdir(contentDir)
-  } catch (error) {
-    console.error(`讀不到 contentDir「${contentDir}」：${(error as Error).message}`)
-    process.exitCode = 1
-    return
-  }
-
+async function main(publicDir: string): Promise<void> {
   console.log("建置後內容檢查（只是警告，不會擋部署）")
   let brokenStats: BrokenLinkStats = {
     total: 0,
@@ -94,9 +86,9 @@ async function main(contentDir: string, publicDir: string): Promise<void> {
 }
 
 const args = process.argv.slice(2)
-if (args.length !== 2 || args.some((arg) => arg.startsWith("--"))) {
-  console.error("Usage: npx tsx quartz/util/checkContent.ts <contentDir> <publicDir>")
+if (args.length !== 1 || args.some((arg) => arg.startsWith("--"))) {
+  console.error("Usage: npx tsx quartz/util/checkContent.ts <publicDir>")
   process.exitCode = 1
 } else {
-  await main(args[0], args[1])
+  await main(args[0])
 }

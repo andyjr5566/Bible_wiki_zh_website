@@ -4,6 +4,7 @@ import type {
   QuartzComponentProps,
 } from "@quartz-community/types";
 import { buildCatalog } from "../../../../quartz/util/bookCatalog";
+import { isHomeSlug } from "../../../../quartz/util/homeSlug";
 // 書卷格子是 book-picker 外掛提供的共用元件（打包進這個外掛的 dist）；分頁、鍵盤、灰色書卷提示由 book-picker 的腳本統一處理
 import { BookGrid } from "../../../book-picker/src/components/BookGrid";
 import { BOOKS_LABEL } from "../../../book-picker/src/lib/labels";
@@ -42,7 +43,7 @@ const WEBSITE_HUB = "appendix/website/index";
 // 繼續閱讀卡的內容是讀者本機的紀錄，只能在瀏覽器裡畫；這裡只嵌入「有哪些章」（章號而已）讓瀏覽器判斷章還在不在。
 // 腳本每頁都會載入（負責記錄閱讀位置），所以非首頁一律不畫任何東西。
 const HomeHub: QuartzComponent = ({ fileData, allFiles, tree }: QuartzComponentProps) => {
-  const isIndex = fileData.slug === "index" || fileData.slug === "";
+  const isIndex = isHomeSlug(fileData.slug);
   if (!isIndex) return null;
 
   const catalog = buildCatalog(allFiles.map((file) => file.slug ?? ""));

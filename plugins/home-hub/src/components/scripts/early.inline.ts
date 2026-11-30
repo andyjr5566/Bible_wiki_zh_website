@@ -5,6 +5,7 @@ import { applyShortcutRows } from "../../lib/shortcutOrder"
 import { expandCatalog } from "../../lib/catalogData"
 import { applyResumeRecentCount } from "../../lib/resumeView"
 import { loadReading } from "../../lib/readingStorage"
+import { isHomeSlug } from "../../../../../quartz/util/homeSlug"
 
 applyReadingOrder()
 applyShortcutRows()
@@ -18,9 +19,10 @@ function setResumeRecentCount(): boolean {
 }
 
 const resumeObserver = new MutationObserver(() => {
-  // 只有首頁需要；<body> 出現後若不是首頁就立刻停止觀察（章節頁很大，不必一路查到底）
+  // 只有首頁需要；<body> 出現後若不是首頁就立刻停止觀察（章節頁很大，不必一路查到底）。
+  // slug 是 undefined 代表 <body> 還沒出現，還不知道，不能當成「不是首頁」而停止。
   const slug = document.body?.dataset.slug
-  if (slug !== undefined && slug !== "index" && slug !== "") {
+  if (slug !== undefined && !isHomeSlug(slug)) {
     resumeObserver.disconnect()
     return
   }

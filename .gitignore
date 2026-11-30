@@ -6,6 +6,8 @@ prof
 tsconfig.tsbuildinfo
 .obsidian
 .quartz-cache
+# 改名的備份（例如 .quartz-cache-old）也忽略
+.quartz-cache*/
 private/
 .replit
 replit.nix

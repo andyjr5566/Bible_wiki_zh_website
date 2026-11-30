@@ -48,6 +48,13 @@ $tint: color-mix(in srgb, var(--secondary) 12%, transparent);
     color: var(--darkgray);
   }
 }
+html[data-bwz-launcher="hide"] .wiki-tour-launcher {
+  display: none;
+}
+
+.wiki-tour-launcher-dismiss {
+  font-size: 0.8rem;
+}
 
 /* ---------- 共用元件 ---------- */
 #bwz-tour-root {
@@ -228,17 +235,41 @@ $tint: color-mix(in srgb, var(--secondary) 12%, transparent);
   right: 20px;
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   z-index: 900;
-  width: 46px;
+  width: auto;
+  min-width: 46px;
   height: 46px;
-  border-radius: 50%;
+  padding: 0 0.75rem;
+  border-radius: 999px;
   border: 1px solid var(--lightgray);
   background: var(--light);
   box-shadow: $shadow;
   color: var(--secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   font-family: var(--headerFont);
   font-weight: 700;
   font-size: 20px;
   cursor: pointer;
+  white-space: nowrap;
+
+  .bwz-fab-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--lightgray);
+    border-radius: 50%;
+    line-height: 1;
+  }
+
+  .bwz-fab-label {
+    color: var(--darkgray);
+    font-family: var(--bodyFont);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
 
   &:hover {
     border-color: var(--secondary);
@@ -258,6 +289,17 @@ $tint: color-mix(in srgb, var(--secondary) 12%, transparent);
     border-radius: 50%;
     background: var(--tertiary);
     border: 2px solid var(--light);
+  }
+}
+
+@media #{$mobile} {
+  .bwz-fab {
+    width: 46px;
+    padding: 0;
+
+    .bwz-fab-label {
+      display: none;
+    }
   }
 }
 

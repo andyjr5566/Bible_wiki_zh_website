@@ -6,8 +6,17 @@
 //
 // 所有 UI 掛在 <html> 底下（不是 <body>），SPA 換頁時 body 被替換也不會被清掉。
 import { shouldRescrollAfterShift } from "../../../../../quartz/util/tourShift"
+import { READING_ATTR } from "../../../../home-hub/src/lib/readingOrder"
+import {
+  LAUNCHER_ATTR,
+  LEGACY_TOUR_STORAGE_KEY,
+  normalizeTourStatus,
+  shouldShowLauncher,
+  TOUR_STORAGE_KEY,
+  type TourStatus,
+} from "../../../../../quartz/util/tourLauncher"
 
-type Status = "new" | "active" | "paused" | "done" | "dismissed"
+type Status = TourStatus
 
 interface TourState {
   v?: number // 進度格式版本；見 STATE_VERSION
@@ -35,8 +44,6 @@ interface Step {
   onSkip?: () => void
 }
 
-const KEY = "bwz-tour-v2"
-const LEGACY_KEY = "wikiTourCompleted"
 // step 存的是 STEPS 的陣列索引。v2 在 notes 之後插入 notes-entry、mynotes 兩站，之後的索引都 +2；
 // 沒有 v 的舊進度要在載入時搬過去（見 migrateState）。
 const STATE_VERSION = 2
@@ -205,7 +212,7 @@ const STEPS: Step[] = [
     id: "map",
     page: SLUG.home,
     skill: "書卷結構",
-    // 首頁入口（home-hub）裡的書卷格子；限定在入口區塊內，才不會抓到左欄選擇器那一份
+    // 首頁中欄的書卷格子；限定在入口區塊內，確保導覽指向這一份
     targets: () => $$(".bwz-hub .bwz-bookgrid").slice(0, 1),
     title: () => "從書卷開始",
     text: () => "先選書卷，再選章。灰色的書卷研讀頁還在整理中，會陸續開放。",
@@ -493,7 +500,7 @@ function ensureDom(): HTMLElement {
         <button class="bwz-btn link" type="button" data-w="never">不再提示</button>
       </div>
     </div>
-    <button class="bwz-fab" type="button" aria-label="打開說明中心（快捷鍵 ?）" title="說明中心（?）">?<span class="bwz-fab-dot" hidden></span></button>
+    <button class="bwz-fab" type="button" aria-label="使用說明（快捷鍵 ?）" title="使用說明（快捷鍵 ?）"><span class="bwz-fab-icon" aria-hidden="true">?</span><span class="bwz-fab-label">使用說明</span><span class="bwz-fab-dot" hidden></span></button>
     <div class="bwz-modal" data-modal="help" hidden><div class="bwz-modal-card" role="dialog" aria-label="說明中心"></div></div>
     <div class="bwz-modal" data-modal="finish" hidden><div class="bwz-modal-card bwz-center" role="dialog" aria-label="導覽完成"></div></div>
     <div class="bwz-toast" role="status" hidden></div>
@@ -533,8 +540,7 @@ const RENAMED_SKILLS: Record<string, string> = { 反向連結: "相關條目" }
 function migrateState(raw: unknown): TourState | null {
   if (!raw || typeof raw !== "object") return null
   const r = raw as Partial<TourState>
-  const statuses: Status[] = ["new", "active", "paused", "done", "dismissed"]
-  const status = statuses.includes(r.status as Status) ? (r.status as Status) : "new"
+  const status = normalizeTourStatus(r.status)
   let step = typeof r.step === "number" && Number.isInteger(r.step) && r.step >= 0 ? r.step : 0
   if (!r.v && step > OLD_NOTES_INDEX) step += INSERTED_AFTER_NOTES
   step = Math.min(step, STEPS.length)
@@ -547,15 +553,15 @@ function migrateState(raw: unknown): TourState | null {
 }
 
 function loadState(): TourState {
-  const rawSaved = local.get<unknown>(KEY, null)
+  const rawSaved = local.get<unknown>(TOUR_STORAGE_KEY, null)
   const saved = migrateState(rawSaved)
   if (saved) {
     // 搬過的進度馬上寫回去，下次不會再 +2
-    if ((rawSaved as { v?: number }).v !== STATE_VERSION) local.set(KEY, saved)
+    if ((rawSaved as { v?: number }).v !== STATE_VERSION) local.set(TOUR_STORAGE_KEY, saved)
     return saved
   }
   // 看過舊版導覽的讀者不再主動打擾，但問號按鈕會提示有新導覽
-  const legacyDone = attempt(() => localStorage.getItem(LEGACY_KEY) === "1", false)
+  const legacyDone = attempt(() => localStorage.getItem(LEGACY_TOUR_STORAGE_KEY) === "1", false)
   return { v: STATE_VERSION, status: legacyDone ? "dismissed" : "new", step: 0, skills: [], skipped: [] }
 }
 
@@ -570,7 +576,8 @@ let busy = false
 let ticker: ReturnType<typeof setInterval> | undefined
 
 function save() {
-  local.set(KEY, st)
+  local.set(TOUR_STORAGE_KEY, st)
+  syncLauncher()
   updateFab()
   syncPrompt()
 }
@@ -1015,9 +1022,9 @@ function onBubbleClick(e: Event) {
 
 let welcomeVisible = false
 
-// 頁面上已有導覽入口（首頁啟動卡、快速入門的按鈕）時不再跳歡迎卡，
+// 首頁或教學文章已有導覽入口時不再重複跳歡迎卡，
 // 歡迎卡主要照顧從搜尋引擎直接進到某一章的讀者
-const onHome = () => !!$("[data-tour-launcher], article [data-tour-open]")
+const onHome = () => currentSlug() === SLUG.home || !!$("article [data-tour-open]")
 
 // 歡迎卡固定在右下角，寬度會跨進內文欄。讀者已經讀到頁面下半部（例如章節底部的「我的筆記」），
 // 或正在輸入框打字時，先收起來，免得蓋住內文右側的按鈕；換頁後照常出現（不算「之後再說」）。
@@ -1038,9 +1045,20 @@ function yieldWelcomeIfNeeded() {
 const PROMPT_ATTR = "data-bwz-prompt"
 let welcomeChains = 0 // 排程中、還沒決定要不要出現的歡迎卡數量
 
-// 首頁有啟動卡、導覽狀態還是「new」（沒開始過、也沒按「不再提示」）時，加入主畫面橫幅整頁都不出現，
-// 不管捲到哪裡（捲回上面時才不會和啟動卡同時出現）。
-const launcherPending = () => !!$("[data-tour-launcher]")
+function syncLauncher() {
+  const hasReadingHistory = document.documentElement.getAttribute(READING_ATTR) === "has"
+  const shouldShow = currentSlug() === SLUG.home && shouldShowLauncher({ status: st.status, hasReadingHistory })
+  document.documentElement.setAttribute(LAUNCHER_ATTR, shouldShow ? "show" : "hide")
+  const launcher = $<HTMLElement>("[data-tour-launcher]")
+  if (!shouldShow) launcher?.remove()
+}
+
+// 只有實際顯示首頁卡片時才佔用提示佇列，避免加入主畫面提示無限等待。
+const launcherPending = () => {
+  const launcher = $<HTMLElement>("[data-tour-launcher]")
+  const hasReadingHistory = document.documentElement.getAttribute(READING_ATTR) === "has"
+  return !!launcher && currentSlug() === SLUG.home && shouldShowLauncher({ status: st.status, hasReadingHistory })
+}
 
 function promptState(): string {
   if (st.status === "active" || helpOpen() || finishOpen()) return "tour"
@@ -1169,6 +1187,7 @@ function openHelp() {
     </div>`
     : ""
   const card = $(".bwz-modal-card", el('[data-modal="help"]'))!
+  const openingHref = `${slugUrl("index").pathname}InTheBeginning.html`
   card.innerHTML = `
     <div class="bwz-modal-head">
       <span class="bwz-seal bwz-big" aria-hidden="true">助</span>
@@ -1189,6 +1208,7 @@ function openHelp() {
     <dl class="bwz-keys">
       <dt>互動網站</dt><dd>把經文畫成場景和地圖，可以自己動手看。讀到有互動網站的章節，經文上方會提示；各卷〈全書目錄及綱要〉最下方也有。<a data-h="doc" data-slug="${SLUG.websites}">看全部 →</a>　<a data-h="outline">看出埃及記的例子 →</a></dd>
       <dt>聖經地圖</dt><dd>章節頁最下方的「附錄 · 相關地圖」，或從 <a data-h="maps">地圖索引</a> 進入。</dd>
+      <dt>觀看序幕</dt><dd>介紹聖經與研讀方式的序幕。<a href="${openingHref}" data-router-ignore="true">播放序幕 →</a></dd>
       <dt>導讀影片</dt><dd>大衛鮑森舊約縱覽，同樣放在各卷〈全書目錄及綱要〉。</dd>
       <dt>我的筆記</dt><dd>每一章最下方可以寫自己的研經筆記，登入 Google 後手機、電腦同步。<a data-h="doc" data-slug="my-notes">看我的筆記 →</a>　<a data-h="doc" data-slug="教學/個人筆記使用說明">怎麼用 →</a></dd>
     </dl>
@@ -1354,6 +1374,13 @@ function onClickCapture(e: MouseEvent) {
     setTimeout(check, 60)
   }
   if (target.closest(".search-button")) setTimeout(check, 60)
+  if (target.closest("[data-tour-dismiss]")) {
+    e.preventDefault()
+    st.status = "dismissed"
+    save()
+    $<HTMLButtonElement>("[data-hub-search]")?.focus()
+    return
+  }
   const opener = target.closest<HTMLElement>("[data-tour-open]")
   if (opener) {
     e.preventDefault()
@@ -1394,6 +1421,7 @@ function reposition() {
 
 function onNav() {
   ensureDom()
+  syncLauncher()
   navSinceStep = true
   runAfterNav()
   mountHints()
@@ -1407,11 +1435,13 @@ function onNav() {
     startTicker()
     setTimeout(show, 120)
   }
+  syncPrompt()
 }
 
 function init() {
   const w = window as unknown as { __bwzTourBound?: boolean }
   ensureDom()
+  syncLauncher()
   updateFab()
   if (w.__bwzTourBound) return
   w.__bwzTourBound = true

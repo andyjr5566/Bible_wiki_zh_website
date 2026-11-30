@@ -590,7 +590,7 @@ a.bwz-site-link .external-icon { display: none; }
 }
 
 /* ---------- 素雅段落折疊樣式（Collapsible Sections） ----------
-   全站所有折疊段落（本章知識節點、來源依據、按書卷研讀、按書卷累積…）共用同一套配色，全部取自主題 token，淺色／深色自動跟著換：
+   全站所有折疊段落（本章知識節點、來源依據、按書卷累積…）共用同一套配色，全部取自主題 token，淺色／深色自動跟著換：
    - 外盒底色用 --light 混透明，不寫死 rgba(250,247,240,…)——寫死的米白在深色模式會變成一塊灰板。
    - 標題與小箭頭用強調色 --bwz-accent-strong：--secondary 在淺色底只有 3.99:1，加深版才過 4.5:1（變數定義在檔案最上面）。
    - 收合時 summary 是淡底；展開時不再用 --highlight 實心底（深色模式下是橄欖綠底配紫字，對比只有 1.11），
@@ -715,6 +715,19 @@ details.collapsible-section {
         padding: 2px 6px;
       }
     }
+  }
+}
+
+/* 首頁「關於本站」摘要分成標題與段落清單兩行，配色沿用共用折疊段落的主題變數。 */
+details.collapsible-section.bwz-home-about > summary.collapsible-summary {
+  display: block;
+
+  .bwz-home-about-headings {
+    display: block;
+    margin: 0.2rem 0 0 1.13rem;
+    color: var(--darkgray);
+    font-size: 0.78rem;
+    line-height: 1.4;
   }
 }
 

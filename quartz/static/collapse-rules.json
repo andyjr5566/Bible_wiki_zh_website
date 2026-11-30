@@ -11,11 +11,6 @@
                          "books":  false
                      },
                      {
-                         "title":  "按書卷研讀",
-                         "subheadings":  false,
-                         "books":  false
-                     },
-                     {
                          "title":  "按書卷累積",
                          "subheadings":  false,
                          "books":  true

@@ -1,16 +1,23 @@
 // 書卷選擇器的判斷規則（純函式，不碰 DOM、不讀儲存），方便單元測試。
 // 書卷資料、章節目錄、閱讀位置規則都在 quartz/util（單一來源），這裡只放「選擇器自己的決定」：
-// 左欄用哪一種版面、預設開哪一個約、灰色書卷的提示句、相對連結。
+// 哪些頁面顯示選擇器、選擇器版面、預設開哪一個約、灰色書卷提示句、相對連結。
 import { BIBLE_BOOKS, BOOK_GROUPS, type BibleBook, type Testament } from "../../../../quartz/util/bibleBooks"
 import { chapterSlug, parseBookSlug, tocSlug, introSlug, type CatalogEntry } from "../../../../quartz/util/bookCatalog"
 
-/** 左欄的三種情況（U-22）：書卷相關頁只放本卷、首頁收成一行、其他頁直接展開書卷格子。 */
-export type PickerMode = "book" | "home" | "other"
+/** 有書卷內容的頁面顯示本卷章號；其他頁顯示完整書卷格子。 */
+export type PickerMode = "book" | "other"
 
+/**
+ * 決定書卷選擇器顯示本卷章號格或完整書卷格。
+ * 呼叫前要先用 isHomeSlug 排除首頁；首頁不畫選擇器（U-31）。
+ */
 export function pickerMode(slug: string): PickerMode {
   if (parseBookSlug(slug)) return "book"
-  if (slug === "index") return "home"
   return "other"
+}
+
+export function isHomeSlug(slug: string): boolean {
+  return slug === "index" || slug === ""
 }
 
 /** 目前頁面屬於哪一卷（章節頁、全書目錄、書卷導論都算）；其他頁回傳 undefined。 */
@@ -101,7 +108,7 @@ export function scrollTopToReveal(
 /** 手機版面（沒有左欄、探索收進 ☰ 抽屜）的斷點；和 explorer 外掛、custom.scss 的 800px 一致。 */
 export const MOBILE_QUERY = "(max-width: 800px)"
 
-/** 「請打開選擇器」事件：章節快捷列的書名、章末的「換一卷書」發出，由選擇器的腳本處理。 */
+/** 「請打開選擇器」事件：章節快捷列的書名、章末的「換卷」發出，由選擇器的腳本處理。 */
 export const OPEN_PICKER_EVENT = "bwz:open-picker"
 
 export interface OpenPickerDetail {

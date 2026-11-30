@@ -12,7 +12,8 @@ import {
 } from "../../../../quartz/util/bookCatalog";
 import { BookGrid } from "./BookGrid";
 import { ChapterGrid } from "./ChapterGrid";
-import { currentBookOf, defaultTestament, pickerMode, relativeHref } from "../lib/pickerLogic";
+import { currentBookOf, defaultTestament, isHomeSlug, pickerMode, relativeHref } from "../lib/pickerLogic";
+import { BOOKS_LABEL, CHANGE_BOOK_LABEL } from "../lib/labels";
 // @ts-expect-error - inline script imported as string by esbuild loader
 import script from "./scripts/picker.inline.ts";
 // @ts-expect-error - css imported as string by esbuild loader
@@ -20,9 +21,8 @@ import gridStyle from "./styles/bookGrid.scss";
 // @ts-expect-error - css imported as string by esbuild loader
 import pickerStyle from "./styles/picker.scss";
 
-// 左欄的書卷／章節選擇器（U-22 方案 B）。三種版面由 pickerMode 決定：
-//   book＝章節頁、全書目錄、書卷導論：本卷章號格＋「換卷」；  home＝首頁：收成一行；  other＝其他頁：直接展開書卷格子。
-// 所有版面的標記都由伺服器端一次畫好，腳本（picker.inline.ts）只負責展開／收起、手機搬進抽屜、提示。
+// 左欄的書卷／章節選擇器（U-22 方案 B）。書卷頁顯示本卷章號格＋「換卷」；其他頁直接展開書卷格子。
+// 首頁不輸出這個元件；腳本（picker.inline.ts）只負責展開／收起、手機搬進抽屜、提示。
 
 /** 同一次建置每一頁都要這份目錄；allFiles 是同一個陣列，所以只算一次。 */
 const catalogCache = new WeakMap<object, CatalogEntry[]>();
@@ -38,6 +38,8 @@ function catalogOf(allFiles: QuartzComponentProps["allFiles"]): CatalogEntry[] {
 
 const BookPicker: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
   const slug = String(fileData.slug ?? "index");
+  if (isHomeSlug(slug)) return null;
+
   const mode = pickerMode(slug);
   const parsed = parseBookSlug(slug);
   const book = currentBookOf(slug);
@@ -60,45 +62,27 @@ const BookPicker: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProp
       <div
         class="bwz-picker"
         role="group"
-        aria-label="書卷與章節"
+        aria-label={`${BOOKS_LABEL}與章節`}
         data-mode={mode}
         data-kind={parsed?.kind}
         data-book-name={book?.name}
       >
-        {mode === "home" ? (
-          <>
-            <button
-              type="button"
-              class="bwz-pk-collapse"
-              aria-expanded="false"
-              aria-controls="bwz-pk-books"
-              aria-label="瀏覽全部書卷"
-            >
-              <span class="bwz-pk-title">書卷</span>
-              <span class="bwz-pk-arrow" aria-hidden="true">
-                ▸
-              </span>
-            </button>
-            <div id="bwz-pk-books" class="bwz-pk-books" hidden>
-              {grid}
-            </div>
-          </>
-        ) : mode === "book" && book && entry ? (
+        {mode === "book" && book && entry ? (
           <>
             <div class="bwz-pk-head">
-              <h2 class="bwz-pk-title">書卷</h2>
+              <h2 class="bwz-pk-title">{BOOKS_LABEL}</h2>
               <button
                 type="button"
                 class="bwz-pk-switch"
                 aria-expanded="false"
                 aria-controls="bwz-pk-books"
-                aria-label={`目前在${book.name}，換別的書卷`}
+                aria-label={`${book.name} ${CHANGE_BOOK_LABEL}（目前所在的書卷）`}
               >
                 {book.name}{" "}
                 <span class="bwz-pk-arrow" aria-hidden="true">
                   ▾
                 </span>{" "}
-                換卷
+                {CHANGE_BOOK_LABEL}
               </button>
             </div>
             <div class="bwz-pk-current">
@@ -120,7 +104,7 @@ const BookPicker: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProp
           </>
         ) : (
           <>
-            <h2 class="bwz-pk-title">書卷</h2>
+            <h2 class="bwz-pk-title">{BOOKS_LABEL}</h2>
             <div id="bwz-pk-books" class="bwz-pk-books">
               {grid}
             </div>

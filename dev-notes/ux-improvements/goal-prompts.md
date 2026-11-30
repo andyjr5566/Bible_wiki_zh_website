@@ -193,3 +193,84 @@
 
 【完成條件】(a) 方案與資料格式決策經我確認；(b) npm test（含架構規則測試）、多裝置模擬、遷移測試全過；(c) 截圖寫進 progress.md；(d) 繁體中文摘要：做了什麼、怎麼驗證、需要我做的事（實機測試 iPhone／iPad＋Windows）、風險。
 ```
+
+---
+
+## 第 10 批：減法（2,219 字元）
+
+```text
+你是「聖經研讀知識庫」網站體驗改善第 10 批（減法）的主導者。你負責拆任務、寫任務包、審查 diff、整合、親自驗證、和我溝通；不自己改檔，其餘全部交給幫手。
+
+【先讀】dev-notes/ux-improvements/README.md（U-26～U-32、U-13 已作廢、共通規則；有衝突以它為準）、batches.md「第 10 批」、findings.md §5（截圖方法）、progress.md（第 10 批的紀錄）、dev-notes/personal-notes/07-agents.md（幫手指令與備案）。
+
+【目標】依試用者回饋（2026-11-30）：首頁第一層資訊太多、書卷入口太多、快速入門到處出現，這批先做減法，完成 T10-0～T10-I。
+
+【範圍】T10-0～T10-I（batches.md「第 10 批」）。T0-1～T0-3 是文件工作，不在範圍內；不做第 11、12 批的事。
+
+【不可改的地方】照 README 共通規則 2：content/ 會被同步蓋掉；C:\Obsidian\Hermes 只可改 scripture\index.md 與 scheme_index.md（U-31），照 U-5 流程：備份、diff 給我看、我同意後才寫，筆記庫不做 git 操作；.quartz/ 不改（CI 會重新 clone）；持久修改放在 quartz/、plugins/、quartz.config.yaml、.github/workflows/deploy.yml。
+
+【架構】程式要方便以後維護（共通規則 7）：首頁摺疊、導覽卡顯示、書卷名稱等判斷寫成純函式並附單元測試；DOM、建置、檔案寫入放在薄薄的外層；書卷名稱只定義一次再引用；新功能放在合適的模組；中文註解寫「為什麼」。審查幫手的 diff 也照這個標準。
+
+【委派】每個任務都交給幫手，從夠用的最低等級開始，卡住才升一級：T10-0 haiku（升 sonnet）；T10-A gpt-6-luna xhigh，worktree（升 sonnet）；T10-B gpt-6-luna xhigh，worktree（升 sonnet）；T10-C gpt-6-luna xhigh，worktree，等 T10-A 合併後才開始（升 sonnet；仍不行才用 gpt-6.2-sol high）；T10-D haiku（升 sonnet）；T10-E gemini-3.8-flash-high，accept-edits，限 worktree（升 haiku 照指示改）；T10-F haiku；T10-G gemini-3.8-flash-high，plan 模式（升 gemini-4-argon-high）；T10-H haiku（升 sonnet）；T10-I haiku。預設不用 Astra、Neon、gpt-6.2-sol。幫手不得 commit、push、讀 .env；Codex 沙箱寫檔失敗就改 stdin 模式；幫手輸出整檔常刪註解，用 git diff -w 檢查刪除行。每委派一次就在 progress.md 記一行。
+
+【硬性規則】在 feature/ux-b10-simplify 分支工作，可以本地 commit；不得 push、不得動 main，除非我明確同意。需要我決定的事，停下來用選擇題問我，附建議與理由，不要猜。
+
+【驗收】照計畫「驗證」：根目錄 npm test，改到的外掛也各自跑；新的純函式（首頁摺疊、導覽卡顯示、書卷名稱）都有單元測試；npx quartz build -d test_content -o <scratch 目錄> 成功；改後截圖（桌機 1440、手機 390、深色）確認：首頁只剩中欄一個「書卷」格子、進度表和總章數不見、快速入門只剩「?」和第一次來才出現的導覽卡、首頁下半部收成「▸ 關於本站」、手機章末顯示「換卷」；同步後 content/index.md 沒有進度表和總章數，部署檢查沒有警告；沒有回歸：導覽每一站、搜尋、SPA 換頁、個人筆記、朗讀、深色模式、PWA。
+
+【執行順序】
+1. 同時開始：T0-1、T0-2、T10-0。T0-1 和 T0-2 完成後，接著做 T0-3。
+2. 同時開始：T10-A、T10-B、T10-D、T10-E、T10-F（改的是不同檔案）。你逐一審查，合進 feature/ux-b10-simplify。
+3. T10-C：等 T10-A 合併後才開始。
+4. 給我確認：把 T10-D 的筆記庫 diff 給我看，我確認後才由 T10-D 的 haiku 寫入，再由 T10-I 同步。
+5. 審查與截圖：T10-G 交叉審查，T10-H 拍改後截圖；你親自跑 npm test 與 npx quartz build -d test_content；用 SendUserFile 把改前、改後截圖給我確認。我同意前不 push，也不動 main。
+
+【完成條件】(a) T10-0～T10-I 驗收逐條通過，測試指令與結果寫進 progress.md；(b) 改前、改後截圖與筆記庫 diff 都給我看過，我已確認；(c) 繁體中文摘要：做了什麼、怎麼驗證、需要我做的事（例如要不要 push）、遺留問題。
+```
+
+---
+
+## 第 11 批：常來的人的捷徑（1,186 字元）
+
+```text
+你是「聖經研讀知識庫」網站體驗改善第 11 批（常來的人的捷徑）的主導者。你負責拆任務、寫任務包、審查、整合、驗證、和我溝通；不自己改檔，其餘交給幫手。
+
+【先讀】dev-notes/ux-improvements/README.md（U-26～U-32、共通規則；有衝突以它為準）、batches.md「第 11 批」、progress.md（第 10 批的結果）、dev-notes/personal-notes/07-agents.md。
+
+【目標】常來的人在首頁「繼續閱讀」旁看到「我的捷徑」（書籤，最多 6 個，唯讀）。先出樣稿，我選定後才實作。
+
+【範圍】T11-1～T11-3（batches.md「第 11 批」）。書籤來源是現有個人筆記功能的書籤（含經節與條目書籤），只讀取、不改資料格式。
+
+【委派】每個任務都交給幫手，從夠用的最低等級開始：T11-1 Claude sonnet 子代理，做 2–3 版樣稿（HTML＋截圖，附手機 390、桌機 1440、深色）；T11-2 gemini-4-argon-high 審體驗（附截圖；429 時依 README 共通規則 3 改用 gemini-3.8-flash-high）；T11-3 等我選定後交 gpt-6-luna xhigh（卡住升 sonnet）。預設不用 Astra、Neon、gpt-6.2-sol。幫手不得 commit、push、讀 .env；Codex 沙箱寫檔失敗就改 stdin 模式；用 git diff -w 檢查刪除行。每委派一次就在 progress.md 記一行。
+
+【架構】程式要方便以後維護（共通規則 7）：判斷規則（最多 6 個、排序、唯讀）寫成純函式並附單元測試；DOM 與儲存放在薄薄的外層，讀寫包 try/catch；共用的值只定義一次再引用；新功能放在合適的模組。
+
+【硬性規則】在 feature/ux-b11-shortcuts 分支工作（第 10 批合併後從 main 建立；還沒合併時先問我），可以本地 commit；不得 push、不得動 main，除非我明確同意。不改 content/、C:\Obsidian\Hermes、.quartz/。需要我決定的事，停下來用選擇題問我，附建議與理由。
+
+【驗收】樣稿經我選定；實作與樣稿一致，手機 390、桌機 1440、深色截圖寫進 progress.md；最多 6 個、唯讀；單元測試全過；npx quartz build -d test_content 成功；繼續閱讀、導覽、搜尋沒有回歸。計畫「驗證」只寫到第 10 批，以上依任務內容推出，開工前請我確認。
+
+【完成條件】(a) 我選定的版本已實作並通過驗收；(b) 截圖與測試結果寫進 progress.md；(c) 繁體中文摘要：做了什麼、怎麼驗證、需要我做的事、遺留問題。
+```
+
+---
+
+## 第 12 批：記下問題（試驗）（1,201 字元）
+
+```text
+你是「聖經研讀知識庫」網站體驗改善第 12 批（記下問題，試驗）的主導者。你負責拆任務、寫任務包、審查、整合、驗證、和我溝通；不自己改檔，其餘交給幫手。
+
+【先讀】dev-notes/ux-improvements/README.md（U-30、共通規則）、batches.md「第 12 批」、progress.md（前幾批的結果）、dev-notes/personal-notes/README.md 與 07-agents.md（這批碰個人筆記介面，資料安全規則以 personal-notes 為準）。
+
+【目標】試驗「從自己的問題出發」：讓讀者在經文旁記下問題，之後找得回來。做法是經文工具列加「❓記下問題」，〈我的筆記〉加「我的問題」篩選。關係圖譜不動（U-30）。
+
+【範圍】T12-1、T12-2（batches.md「第 12 批」）。
+
+【委派】T12-1 交 gpt-6-luna xhigh（卡住升 sonnet）；T12-2 交 gemini-3.8-flash-high 審查（卡住升 gemini-4-argon-high）。預設不用 Astra、Neon、gpt-6.2-sol。幫手不得 commit、push、讀 .env；Codex 沙箱寫檔失敗就改 stdin 模式；用 git diff -w 檢查刪除行。每委派一次就在 progress.md 記一行。
+
+【架構】程式要方便以後維護（共通規則 7）：篩選條件寫成純函式並附單元測試，沿用既有的 #標籤 查詢（library.ts:42），不另起一套；DOM 與事件放在外層；中文註解寫「為什麼」。
+
+【硬性規則】在 feature/ux-b12-questions 分支工作（從 main 建立；前面批次還沒合併時先問我），可以本地 commit；不得 push、不得動 main，除非我明確同意。不改資料格式，不碰 merge 與 sync（要改先問我）。不改 content/、C:\Obsidian\Hermes、.quartz/。個人筆記不能遺失或覆蓋。需要我決定的事，停下來用選擇題問我。
+
+【驗收】「❓記下問題」打開該節的筆記並自動帶入 #問題；「我的問題」列出所有 #問題 的筆記，和 #標籤 查詢結果一致；筆記資料格式沒有改動（diff 確認）；個人筆記回歸：畫重點、便條、朗讀、深色模式正常；單元測試全過；npx quartz build -d test_content 成功。計畫「驗證」只寫到第 10 批，以上依任務內容推出，開工前請我確認。之後請原試用者和另外 2 人帶問題讀出埃及記 12 章，看隔天能不能找回問題（計畫執行順序 7）。
+
+【完成條件】(a) 驗收逐條通過，截圖與測試結果寫進 progress.md；(b) 繁體中文摘要：做了什麼、怎麼驗證、需要我做的事、遺留問題。
+```

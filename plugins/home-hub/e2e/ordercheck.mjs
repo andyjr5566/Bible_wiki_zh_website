@@ -1,5 +1,5 @@
 // 首頁刊頭與區塊順序的端對端檢查（無頭 Chrome / CDP），對 test_content 建出的小站跑。
-// 要驗證的規則：網站標題（h1）＋兩行介紹在最上面，接著才是導覽卡與入口（有閱讀紀錄時入口在前），再來是文章其餘內容。
+// 要驗證的規則：刊頭最前；無紀錄時接著是導覽卡與入口，有紀錄時只有入口；然後是文章其餘內容。
 //   (1) 首頁 × 有／無閱讀紀錄 × 淺深 × 1440／834／390：順序、第一次繪製不跳動、只有一個可見 h1、
 //       原本的 h1／引言／分隔線已隱藏、刊頭與原件外觀一致、刊頭 h1 帶原件的 id（沒有 aria 指向它）、沒有橫向捲動
 //   (2) SPA 換頁：章節頁 → 首頁 → 章節頁，章節頁自己的 h1 不受影響；點右欄目錄第一項（整頁載入與 SPA 換頁後）會捲到刊頭
@@ -42,14 +42,14 @@ async function open(base, path, ready = "true", timeoutMs = 20000) {
   return waitFor(`location.pathname === ${JSON.stringify(target.pathname)} && document.readyState === 'complete' && !!document.querySelector('article') && (${ready})`, timeoutMs)
 }
 
-// 每個畫面幀記下刊頭、導覽卡、入口的先後（M／T／H 依由上到下排成字串）、刊頭相對於中欄頂端的位置、可見的 h1 數量
+// 每個畫面幀記下可見的刊頭、導覽卡、入口先後（M／T／H 依由上到下排成字串）、刊頭相對於中欄頂端的位置、可見的 h1 數量
 // （手機上中欄本身會因為頁首載入而整個位移，那和刊頭無關，所以量相對位置）
 const SAMPLER = `(() => {
   window.__frames = []
   const sample = () => {
     const m = document.querySelector('.bwz-masthead'), t = document.querySelector('.wiki-tour-launcher'), h = document.querySelector('.bwz-hub')
     if (h) {
-      const items = [['M', m], ['T', t], ['H', h]].filter(([, e]) => e).map(([k, e]) => [k, e.getBoundingClientRect().top])
+      const items = [['M', m], ['T', t], ['H', h]].filter(([, e]) => e && e.checkVisibility()).map(([k, e]) => [k, e.getBoundingClientRect().top])
       window.__frames.push({ order: items.sort((a, b) => a[1] - b[1]).map(([k]) => k).join(''), mastTop: m ? Math.round(m.getBoundingClientRect().top - document.querySelector('.center').getBoundingClientRect().top) : -1, h1: [...document.querySelectorAll('h1')].filter((e) => e.checkVisibility()).length })
     }
     if (performance.now() < 2500) requestAnimationFrame(sample)
@@ -97,7 +97,7 @@ const STATE = `(() => {
   const m = document.querySelector(".bwz-masthead"), t = document.querySelector(".wiki-tour-launcher"), h = document.querySelector(".bwz-hub")
   const top = (e) => Math.round(e.getBoundingClientRect().top + scrollY)
   return {
-    top: { m: m && top(m), t: t && top(t), h: h && top(h), art: top(art) },
+    top: { m: m && top(m), t: t && t.checkVisibility() ? top(t) : null, h: h && top(h), art: top(art) },
     visibleH1: [...document.querySelectorAll("h1")].filter((e) => e.checkVisibility()).map((e) => (e.closest(".bwz-masthead") ? "masthead" : e.className || "other")),
     mastText: m?.querySelector("h1")?.textContent,
     origText: orig.h1?.textContent,
@@ -143,17 +143,17 @@ for (const [name, w, h, mobile] of VIEWS) {
       await sleep(2800)
       const frames = (await ev(`window.__frames`)) ?? []
       await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: again?.identifier })
-      const want = withRecord ? "MHT" : "MTH"
+      const want = withRecord ? "MH" : "MTH"
       const orders = [...new Set(frames.map((f) => f.order))]
-      check(`${tag}：每一幀（含第一次繪製）順序都是 ${want}（刊頭、${withRecord ? "入口、導覽卡" : "導覽卡、入口"}）`, frames.length > 5 && orders.length === 1 && orders[0] === want, `${frames.length} 幀，順序 ${orders.join("/")}`)
+      check(`${tag}：每一幀（含第一次繪製）都是 ${want}（刊頭、${withRecord ? "入口，且沒有導覽卡" : "導覽卡、入口"}）`, frames.length > 5 && orders.length === 1 && orders[0] === want, `${frames.length} 幀，順序 ${orders.join("/")}`)
       const mastTops = frames.map((f) => f.mastTop)
       const shift = mastTops.length ? Math.max(...mastTops) - Math.min(...mastTops) : -1
       check(`${tag}：刊頭載入過程相對中欄的位移 ≤ 2px`, shift >= 0 && shift <= 2, `位移 ${shift}px`)
       check(`${tag}：每一幀都只有一個可見的 h1`, frames.length > 5 && frames.every((f) => f.h1 === 1), [...new Set(frames.map((f) => f.h1))].join("/"))
 
       const st = await getState()
-      const sorted = Object.entries({ M: st.top.m, T: st.top.t, H: st.top.h }).sort((a, b) => a[1] - b[1]).map(([k]) => k).join("")
-      check(`${tag}：最後的版面順序是 ${want}，文章在入口後面`, sorted === want && st.top.art > Math.max(st.top.h, st.top.t), JSON.stringify(st.top))
+      const sorted = Object.entries({ M: st.top.m, T: st.top.t, H: st.top.h }).filter(([, top]) => top !== null).sort((a, b) => a[1] - b[1]).map(([k]) => k).join("")
+      check(`${tag}：最後順序是 ${want}，文章在入口後面`, sorted === want && st.top.art > st.top.h && (st.top.t === null || st.top.art > st.top.t), JSON.stringify(st.top))
       check(`${tag}：頁面上只有一個可見的 h1，而且是刊頭的`, st.visibleH1.length === 1 && st.visibleH1[0] === "masthead", JSON.stringify(st.visibleH1))
       check(`${tag}：刊頭的文字就是文章裡原件的文字（單一來源）`, !!st.mastText && st.mastText === st.origText && st.quoteSame, `${st.mastText} / ${st.origText}`)
       check(`${tag}：文章裡原本的 h1、引言、分隔線都隱藏，文章從下一個區塊開始`, st.hidden.h1 && st.hidden.q && st.hidden.hr === true && ["H2", "DETAILS"].includes(st.firstShown), JSON.stringify({ hidden: st.hidden, firstShown: st.firstShown }))
@@ -197,22 +197,23 @@ const TOC_CLICK = `(async () => {
   window.scrollTo({ top: 1500, behavior: 'instant' })
   await new Promise((r) => setTimeout(r, 400))
   const before = Math.round(scrollY)
+  const maxScroll = document.documentElement.scrollHeight - innerHeight
   link.click()
   await new Promise((r) => setTimeout(r, 1200))
   const h = document.querySelector('.bwz-masthead h1')
   const r = h.getBoundingClientRect()
-  return { id, same: id === h.id, before, after: Math.round(scrollY), top: Math.round(r.top), vis: r.top >= 0 && r.bottom <= innerHeight, hash: decodeURIComponent(location.hash.slice(1)) === id }
+  return { id, same: id === h.id, before, maxScroll, after: Math.round(scrollY), top: Math.round(r.top), vis: r.top >= 0 && r.bottom <= innerHeight, hash: decodeURIComponent(location.hash.slice(1)) === id }
 })()`
 await open(root, HOME, `!!document.querySelector('.toc-content a')`)
 await sleep(1000)
 const toc1 = await ev(TOC_CLICK)
-check("目錄第一項（整頁載入的首頁，1440）：捲到刊頭，刊頭標題在畫面內", !!toc1 && toc1.same && toc1.before >= 1000 && toc1.after < 400 && toc1.vis && toc1.hash, JSON.stringify(toc1))
+check("目錄第一項（整頁載入的首頁，1440）：捲到刊頭，刊頭標題在畫面內", !!toc1 && toc1.same && toc1.before >= Math.min(1000, toc1.maxScroll - 10) && toc1.after < 400 && toc1.vis && toc1.hash, JSON.stringify(toc1))
 await open(root, CH2 + "?skip=1", `!!document.querySelector('.page-title a')`)
 await ev(`document.querySelector('.page-title a').click()`)
 await waitFor(`document.body.dataset.slug === 'index' && !!document.querySelector('.bwz-masthead') && !!document.querySelector('.toc-content a')`, 10000)
 await sleep(1000)
 const toc2 = await ev(TOC_CLICK)
-check("目錄第一項（SPA 換頁到首頁後，1440）：捲到刊頭，刊頭標題在畫面內", !!toc2 && toc2.same && toc2.before >= 1000 && toc2.after < 400 && toc2.vis && toc2.hash, JSON.stringify(toc2))
+check("目錄第一項（SPA 換頁到首頁後，1440）：捲到刊頭，刊頭標題在畫面內", !!toc2 && toc2.same && toc2.before >= Math.min(1000, toc2.maxScroll - 10) && toc2.after < 400 && toc2.vis && toc2.hash, JSON.stringify(toc2))
 
 // ---------- (3) 懸浮預覽 ----------
 await open(root, CH2 + "?skip=1", `!!document.querySelector('article .markdown-rendered')`)

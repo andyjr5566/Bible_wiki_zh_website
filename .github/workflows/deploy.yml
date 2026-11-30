@@ -105,7 +105,7 @@ jobs:
         run: npx tsx quartz/util/checkContentIndex.ts public
 
       - name: Content check report
-        # 首頁進度數字與壞掉的內部連結 → 警告與步驟摘要（U-11：只警告，不擋部署）
+        # 壞掉的內部連結 → 警告與步驟摘要（U-11：只警告，不擋部署）
         continue-on-error: true
         run: npx tsx quartz/util/checkContent.ts content public
 

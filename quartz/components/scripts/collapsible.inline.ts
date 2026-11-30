@@ -13,7 +13,6 @@ interface CollapseRule {
 const defaultRules: CollapseRule[] = [
   { title: "本章知識節點", subheadings: false },
   { title: "來源依據", subheadings: false },
-  { title: "按書卷研讀", subheadings: false },
   { title: "按書卷累積", subheadings: false, books: true },
 ]
 
@@ -173,16 +172,52 @@ function processCollapsibleSections() {
   }
 }
 
+// 右欄目錄與網址片段可能連到預設收合區內的標題；先展開所有祖先 details，再校正捲動位置。
+function openHashTarget() {
+  const rawId = window.location.hash.slice(1)
+  if (!rawId) return
+
+  let id = rawId
+  try {
+    id = decodeURIComponent(rawId)
+  } catch {
+    // 無效的百分比編碼仍嘗試以原始片段尋找。
+  }
+
+  const target = document.getElementById(id)
+  if (!target) return
+
+  let opened = false
+  let parent: HTMLElement | null = target
+  while (parent) {
+    if (parent instanceof HTMLDetailsElement && !parent.open) {
+      parent.open = true
+      opened = true
+    }
+    parent = parent.parentElement
+  }
+
+  if (opened) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }))
+}
+
 // 註冊 SPA 頁面切換與首次載入事件
 document.addEventListener("nav", async () => {
   await loadCollapseRules()
   processCollapsibleSections()
+  openHashTarget()
 })
+window.addEventListener("hashchange", openHashTarget)
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
-    loadCollapseRules().then(processCollapsibleSections)
+    loadCollapseRules().then(() => {
+      processCollapsibleSections()
+      openHashTarget()
+    })
   })
 } else {
-  loadCollapseRules().then(processCollapsibleSections)
+  loadCollapseRules().then(() => {
+    processCollapsibleSections()
+    openHashTarget()
+  })
 }

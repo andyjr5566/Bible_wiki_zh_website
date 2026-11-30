@@ -628,3 +628,31 @@
 - 實測對比（截圖取背景色）：淺色最低 4.50（人物印章，18px 粗體字）、4.82（紫色標題）；深色最低 6.19；選中書卷淺色 5.55、深色改深字後見下方。
 - 測試用縮小版內容（每類 45 條，人物與互文全收）建置，約 3 分鐘；完整站建置約 7.5 分鐘。
 
+## 第 10 批（2026-11-30 開工）
+
+| 任務 | 給誰 | 結果 | 是否採用 | 主導者修了什麼 |
+|---|---|---|---|---|
+| T0-1 紀錄檔 | Claude haiku | 寫成 feedback-2026-11-30.md | 採用 | 無 |
+| T0-2 文件 | Claude haiku | README 加 U-26～U-32、批次 10～12；batches、goal-prompts、progress | 採用 | 第 11 批補上書籤來源（現有個人筆記的書籤，唯讀） |
+| T0-3 文案審閱 | Antigravity gemini-3.8-flash-high | 30 條建議 | 採用 13 條（haiku 套用） | 沒採用：路徑改正斜線、口語改書面語（使用者偏好白話） |
+| T10-0 改前截圖 | Claude haiku | 9 張（正式站） | 採用 | 無 |
+| worktree 準備 | Claude haiku | 2 個 worktree＋node_modules junction | 採用 | 發現在 worktree 建置會把 dist 裡的模組路徑寫錯 → dist 一律在主 repo 重建 |
+| T10-A 首頁與導覽 | Codex gpt-6-luna xhigh | labels.ts（「書卷」「換卷」只定義一次）、首頁不畫左欄選擇器、拿掉首頁快速入門鈕與頁尾連結、導覽卡只給第一次來的人、「觀看序幕」移到說明中心、右下角「使用說明」 | 採用（`340e11c0`） | 新測試原本放在沒有 vitest 的 wiki-tour（不會被執行）→ haiku 移到 quartz/util/tourLauncher.test.ts |
+| T10-B 拿掉進度表的程式 | Codex gpt-6-luna xhigh | 刪 Update-HomeProgress、首頁進度部署檢查與測試、摺疊規則 | 採用（`0e281f5b`） | haiku 補：bibleBooks.test 舊斷言、deploy.yml 註解、test_content 兩處教學 |
+| T10-C 關於本站摺疊 | Codex gpt-6-luna xhigh | quartz/util/homeAbout.ts（建置時從第一個 h2 起收合、摘要自動列段落標題）；錨點指到收合區自動展開 | 採用（`50696cec`） | Codex 順手跑了 Prettier，改了 custom.scss 一百多行無關格式 → haiku 還原，只留 13 行 |
+| T10-D 筆記庫 | Claude haiku | 備份、草稿與 diff；使用者確認後寫入時被自動安全檢查擋下 | 採用 | 使用者授權後由主導者寫入並驗證（與草稿逐位元相同） |
+| T10-E 教學文字 | Antigravity gemini-3.8-flash-high | 5 處過時說法 | 採用（`fabd31f5`） | 無 |
+| T10-F 沒用的樣式 | Claude haiku | 刪 .result-filters 77 行＋一句註解 | 採用（`d8388af3`） | 無 |
+| T10-G 交叉審查 | Antigravity gemini-3.8-flash-high | 9 條（沒有功能 bug） | 採用 6 條（無障礙名稱、關閉後焦點、首頁順序、JSDoc）→ T10-A2 | 留待之後：「是不是首頁」判斷三處重複；checkContent 的 contentDir 參數已用不到 |
+| T10-H 建置、改後截圖、e2e | Claude haiku | 13 張截圖、35 支 e2e | 採用 | 找出兩個回歸：導覽卡排到刊頭上面、第一次來時入口被推下 146px |
+| T10-A2 回歸修正 | Codex gpt-6-luna xhigh | <head> 早期判斷 data-bwz-launcher、順序刊頭→導覽卡→入口、審查意見、過時 e2e 期望 | 採用（`368c5982`） | 早期腳本匯入路徑少一層，wiki-tour 建置失敗 → haiku 改一行（`28b197b1`） |
+| T10-I 同步 | Claude haiku | sync_content.ps1 -NoPush；只改了 content/index.md | 採用（`1e4d737b`） | 無 |
+| 驗證（乾淨快取） | Claude haiku | 本機 .quartz-cache 舊快取讓章節頁 wiki 連結沒解析（出埃及記 12 章的經文連結本機 0 個、正式站約 190 個）→ 快取搬開重建（219 個）；13 支 e2e 與正式站逐條比對，只有改動後才失敗的 0 條 | 採用 | ordercheck 前提改成「已捲到頁面下方」（`24754a50`）；vr_check「點預覽裡的連結離開：記成第 3 節」無法和正式站配對（正式站更早一步就失敗），verse-return 這批沒動 |
+
+### 注意
+
+- 本機建置前要確認 `.quartz-cache` 不是舊的：章節頁經文的 wiki 連結若沒有 `class="internal"`，把 `.quartz-cache` 搬開再建。`.gitignore` 只忽略 `.quartz-cache` 這個名稱，改名後的資料夾會出現在 git 的未追蹤清單，要搬到 repo 外。
+- 外掛 dist 一律在主 repo 建（worktree 的 junction 會把路徑寫進 dist）。book-picker 要先 `npm ci`。
+- Codex 會順手跑 Prettier：任務包要寫「不要跑格式化工具」，審查時看 `git diff -w --stat` 有沒有異常大的檔。
+- e2e 截圖資料夾要先建立，否則 helpcheck、relatedcheck 會在截圖時崩潰。
+

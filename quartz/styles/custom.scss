@@ -718,6 +718,19 @@ details.collapsible-section {
   }
 }
 
+/* 首頁「關於本站」摘要分成標題與段落清單兩行，配色沿用共用折疊段落的主題變數。 */
+details.collapsible-section.bwz-home-about > summary.collapsible-summary {
+  display: block;
+
+  .bwz-home-about-headings {
+    display: block;
+    margin: 0.2rem 0 0 1.13rem;
+    color: var(--darkgray);
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+}
+
 /* 按書卷分組（按書卷累積）：單層版面。
    結構是 h3 書名 → h4 章（內含連回該章的連結）→ ul 清單。
    手機文章欄只有約 340px，所以盒內左右留白壓到最小、清單只留一般的縮排，字級跟正文一樣大（不再縮小），

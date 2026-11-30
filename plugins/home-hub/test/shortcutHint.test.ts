@@ -19,7 +19,7 @@ describe("首頁捷徑空狀態提示", () => {
     expect(hintRule).toMatch(/white-space:\s*normal/)
     expect(hintRule).not.toMatch(/white-space:\s*nowrap/)
     expect(hintRule).toMatch(/min-height:\s*1\.3em/)
-    expect(component).toMatch(/data-shortcut-skeleton-hint aria-hidden="true"/)
+    expect(component).toMatch(/shortcutHintNode\(\)\} data-shortcut-skeleton-hint="" aria-hidden="true"/)
     expect(scss).not.toMatch(/html\[data-bwz-shortcuts="0"\] \.bwz-hub-shortcuts-content\s*\{\s*min-height:/)
   })
 })

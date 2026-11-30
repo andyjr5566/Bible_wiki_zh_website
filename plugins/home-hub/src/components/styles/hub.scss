@@ -162,6 +162,11 @@ html[data-bwz-reading="has"][data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content 
   visibility: hidden;
 }
 
+// 只有一排時，骨架只留第一排的卡（電腦 3 張、手機 2 張），高度才和實際卡片一致
+html[data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content > [data-shortcut-skeleton-grid] > .bwz-hub-shortcut:nth-child(n + 4) {
+  display: none;
+}
+
 .bwz-hub-shortcuts-hint {
   margin: 0;
   min-height: 1.3em;
@@ -231,6 +236,9 @@ html[data-bwz-reading="has"][data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content 
     font-size: 0.78rem;
   }
   .bwz-hub-shortcuts-grid .bwz-hub-shortcut:nth-child(n + 5) {
+    display: none;
+  }
+  html[data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content > [data-shortcut-skeleton-grid] > .bwz-hub-shortcut:nth-child(n + 3) {
     display: none;
   }
 }

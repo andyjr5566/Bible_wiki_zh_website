@@ -294,12 +294,7 @@ html[data-bwz-launcher="hide"] .wiki-tour-launcher {
 
 @media #{$mobile} {
   .bwz-fab {
-    width: 46px;
-    padding: 0;
-
-    .bwz-fab-label {
-      display: none;
-    }
+    display: none;
   }
 }
 
@@ -348,8 +343,9 @@ html[data-bwz-launcher="hide"] .wiki-tour-launcher {
   z-index: 10001;
 }
 
-// 導覽進行中隱藏問號按鈕，避免蓋住右下角的目標
-html.bwz-touring .bwz-fab {
+// 導覽進行中隱藏問號按鈕，避免操作時遮住工具列或右下角目標
+html.bwz-touring .bwz-fab,
+html.bwz-touring .bwz-tour-help {
   display: none;
 }
 
@@ -762,10 +758,6 @@ html.bwz-touring .popover {
     left: 16px;
     right: 16px;
     width: auto;
-  }
-
-  .bwz-fab {
-    right: 16px;
   }
 
   // 首頁啟動卡與歡迎卡的按鈕：手機要好點（≥44px）

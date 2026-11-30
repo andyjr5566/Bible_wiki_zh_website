@@ -1,4 +1,5 @@
 import type { QuartzComponent, QuartzComponentProps } from "@quartz-community/types";
+import { isHomeSlug } from "../../../../quartz/util/homeSlug";
 // @ts-expect-error - inline script imported as string by esbuild loader
 import earlyScript from "./scripts/early.inline.ts";
 // @ts-expect-error - inline script imported as string by esbuild loader
@@ -7,12 +8,10 @@ import script from "./scripts/tour.inline.ts";
 import style from "./styles/tour.scss";
 
 // 首頁先輸出卡片，由 <head> 的早期腳本在第一次繪製前依狀態與閱讀紀錄決定是否隱藏。
-// 右下角說明中心與情境提示則由每頁載入的腳本掛上。
+// 手機說明按鈕由工具列元件預先輸出；面板與情境提示由每頁載入的腳本掛上。
 const TourLauncher = ((() => {
   const Component: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
-    const isIndex = fileData.slug === "index" || fileData.slug === "";
-
-    if (!isIndex) {
+    if (!isHomeSlug(fileData.slug)) {
       return null;
     }
 

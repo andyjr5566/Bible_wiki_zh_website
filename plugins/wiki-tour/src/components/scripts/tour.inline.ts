@@ -2,10 +2,16 @@
 // 三層教學：
 //   1. 第一次來訪時，右下角的邀請卡（不遮擋內容）
 //   2. 「逾越節之旅」主線：聚光燈 + 指向泡泡，部分步驟要讀者實際操作才前進，可跨頁延續
-//   3. `?` 說明中心、右下角問號按鈕，以及〈全書目錄及綱要〉的「互動網站」情境提示點
+//   3. `?` 說明中心、依裝置位置顯示的使用說明按鈕，以及〈全書目錄及綱要〉的「互動網站」情境提示點
 //
 // 所有 UI 掛在 <html> 底下（不是 <body>），SPA 換頁時 body 被替換也不會被清掉。
 import { shouldRescrollAfterShift } from "../../../../../quartz/util/tourShift"
+import {
+  TOUR_HELP_BUTTON_ATTR,
+  TOUR_HELP_BUTTON_SELECTOR,
+  TOUR_HELP_LABEL,
+  TOUR_HELP_TOGGLE_VALUE,
+} from "../../../../../quartz/util/tourHelp"
 import { READING_ATTR } from "../../../../home-hub/src/lib/readingOrder"
 import {
   LAUNCHER_ATTR,
@@ -500,7 +506,7 @@ function ensureDom(): HTMLElement {
         <button class="bwz-btn link" type="button" data-w="never">不再提示</button>
       </div>
     </div>
-    <button class="bwz-fab" type="button" aria-label="使用說明（快捷鍵 ?）" title="使用說明（快捷鍵 ?）"><span class="bwz-fab-icon" aria-hidden="true">?</span><span class="bwz-fab-label">使用說明</span><span class="bwz-fab-dot" hidden></span></button>
+    <button class="bwz-fab" type="button" ${TOUR_HELP_BUTTON_ATTR}="${TOUR_HELP_TOGGLE_VALUE}" aria-label="${TOUR_HELP_LABEL}" title="${TOUR_HELP_LABEL}"><span class="bwz-fab-icon" aria-hidden="true">?</span><span class="bwz-fab-label">使用說明</span><span class="bwz-fab-dot" hidden></span></button>
     <div class="bwz-modal" data-modal="help" hidden><div class="bwz-modal-card" role="dialog" aria-label="說明中心"></div></div>
     <div class="bwz-modal" data-modal="finish" hidden><div class="bwz-modal-card bwz-center" role="dialog" aria-label="導覽完成"></div></div>
     <div class="bwz-toast" role="status" hidden></div>
@@ -511,7 +517,6 @@ function ensureDom(): HTMLElement {
   $(".bwz-welcome", root)!.addEventListener("click", onWelcomeClick)
   window.addEventListener("scroll", yieldWelcomeIfNeeded, { passive: true })
   document.addEventListener("focusin", yieldWelcomeIfNeeded)
-  $(".bwz-fab", root)!.addEventListener("click", () => (helpOpen() ? closeHelp() : openHelp()))
   $('[data-modal="help"]', root)!.addEventListener("click", onHelpClick)
   $('[data-modal="finish"]', root)!.addEventListener("click", onFinishClick)
   return root
@@ -613,7 +618,7 @@ function pauseTour(msg?: string) {
   st.status = "paused"
   save()
   hideLayer()
-  toast(msg ?? "導覽已暫停。按 ? 或右下角的問號可以繼續。")
+  toast(msg ?? "導覽已暫停。按 ? 或點「使用說明」可以繼續。")
 }
 
 function advance(skipped: boolean) {
@@ -1143,13 +1148,13 @@ function onWelcomeClick(e: Event) {
     st.status = "dismissed"
     save()
     hideWelcome()
-    toast("不會再主動提示了。右下角的問號隨時可以打開教學。")
+    toast("不會再主動提示了。按 ? 或點「使用說明」隨時可以打開教學。")
   }
 }
 
 function updateFab() {
-  const dot = el(".bwz-fab-dot")
-  dot.hidden = st.status === "done" || st.status === "active"
+  const hidden = st.status === "done" || st.status === "active"
+  for (const dot of $$(".bwz-fab-dot, .bwz-tour-help-dot")) dot.hidden = hidden
 }
 
 /* ---------------- 說明中心 ---------------- */
@@ -1369,7 +1374,17 @@ function onKeydown(e: KeyboardEvent) {
 
 function onClickCapture(e: MouseEvent) {
   const target = e.target as HTMLElement
-  if (target.closest(".darkmode, .site-ux-btn")) {
+  const helpButton = target.closest<HTMLElement>(TOUR_HELP_BUTTON_SELECTOR)
+  if (helpButton) {
+    e.preventDefault()
+    if (helpButton.getAttribute(TOUR_HELP_BUTTON_ATTR) === TOUR_HELP_TOGGLE_VALUE) {
+      helpOpen() ? closeHelp() : openHelp()
+    } else {
+      openHelp()
+    }
+    return
+  }
+  if (target.closest(".darkmode, .site-ux-btn:not(.bwz-tour-help)")) {
     toolTouched = true
     setTimeout(check, 60)
   }
@@ -1386,10 +1401,6 @@ function onClickCapture(e: MouseEvent) {
     e.preventDefault()
     startTour(true)
     return
-  }
-  if (target.closest("[data-tour-help]")) {
-    e.preventDefault()
-    openHelp()
   }
 }
 
@@ -1422,6 +1433,7 @@ function reposition() {
 function onNav() {
   ensureDom()
   syncLauncher()
+  updateFab()
   navSinceStep = true
   runAfterNav()
   mountHints()

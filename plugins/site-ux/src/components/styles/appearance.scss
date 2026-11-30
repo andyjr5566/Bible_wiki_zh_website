@@ -4,6 +4,12 @@
    ══════════════════════════════════════════════════════════════ */
 
 /* ---------- 1. 工具列按鈕（和 .darkmode 同一排） ---------- */
+.site-ux-toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
 .site-ux-btn {
   cursor: pointer;
   position: relative;
@@ -39,6 +45,31 @@
   &:focus-visible {
     outline: 2px solid var(--secondary);
     outline-offset: 2px;
+  }
+}
+
+// 手機把說明入口放在 Aa 右側，避免右下角浮動按鈕壓住首頁卡片；桌機保留原本的浮動入口。
+.bwz-tour-help {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .bwz-tour-help {
+    display: inline-flex;
+    min-width: 44px;
+    height: 44px;
+    position: relative;
+  }
+
+  .bwz-tour-help-dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--tertiary);
+    border: 2px solid var(--light);
   }
 }
 

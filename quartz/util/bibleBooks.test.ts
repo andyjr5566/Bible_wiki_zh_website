@@ -63,9 +63,8 @@ test("folder helpers accept slug, spaced folder name, and encoded forms", () => 
 })
 
 test("the canonical list matches the sync script and existing plugin book tables", () => {
-  // 同步腳本直接讀 config/bible-books.json；確認它沒有又抄回一份寫死的書卷清單
+  // 同步腳本不能再抄一份寫死的書卷清單（2026-11-30 起它不再需要書卷資料，見 U-31）
   const syncText = readFileSync(new URL("../../sync_content.ps1", import.meta.url), "utf8")
-  assert.match(syncText, /config\\bible-books\.json/)
   assert.doesNotMatch(syncText, /\$bookSpec\s*=/)
 
   const personalNotes = readFileSync(

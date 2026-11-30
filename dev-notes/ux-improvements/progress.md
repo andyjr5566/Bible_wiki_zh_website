@@ -662,6 +662,17 @@
 |---|---|---|---|---|
 | T11-1 樣稿 | Claude sonnet | A 並排、B 分頁、C 一排小卡＋空狀態，共 11 張截圖；可行性：書籤在 IndexedDB（未登入與登入不同資料庫），建議筆記功能寫 localStorage 摘要 | 採用 | 無 |
 | T11-2 體驗審查 | Antigravity gemini-4-argon-high | 推薦 C；手機建議 4 張（右下角「?」會壓到第 6 張）；空狀態建議不顯示 | 採用 C 與手機 4 張；空狀態使用者選提示 | 無 |
-| T11-3 實作 | Codex gpt-6-luna xhigh | 進行中 | — | — |
+| T11-3 實作 | Codex gpt-6-luna xhigh | quartz/util/shortcutSummary.ts（key、格式只定義一次）；personal-notes 寫摘要、登出／換帳號／刪除全部清除；書籤路徑抽成共用 bookmarkTarget；home-hub 讀摘要畫小卡、手機 4 張 | 採用（`c168668a`） | 為了型別檢查改了 personal-notes 的 tsconfig rootDir（dist 結構不變） |
+| 交叉審查 | Antigravity gemini-3.8-flash-high | 7 條：多分頁會把舊帳號的書籤寫回（高）、登出時非同步寫入蓋掉清除（高）、clearLocal 沒清、刪除全部失敗時沒清、提示不折行、渲染互相牽連、href 沒擋冒號 | 全部採用 → T11-4 | 無 |
+| T11-4 隱私修正 | Codex gpt-6-luna xhigh | 寫入前比對目前生效的帳號、清除時作廢進行中的更新、其餘 5 條 | 採用（`3ad1b967`） | 無 |
+| 建置與 e2e | Claude haiku | 捷徑功能正確；回訪者首頁書卷格子仍跳約 10px（「繼續閱讀」卡的預留高度比實際矮，第 6 批就有，正式站量到 8px） | 採用 | 無 |
+| T11-5 骨架 | Codex gpt-6-luna xhigh | 伺服器端先畫同結構骨架；最近書卷數由早期腳本算 | 部分採用（`897dfbda`） | 位移仍 10px → 升級給 sonnet；主導者請 haiku 讓早期腳本在非首頁立刻停止觀察（`a884ecc2`） |
+| 骨架高度（升級） | Claude sonnet | 根因：骨架佔位用半形空白，行高比中文矮（卡片 87.2 vs 97.2px）；一排捷徑時骨架仍畫兩排。改成骨架與真卡片由 hubStructure.ts 同一份結構產生、佔位用全形空白 | 採用（`959f1c35`） | 無；各種回訪狀態與字級大皆 0px，hubcheck 63/63、ordercheck 142/142 |
 | 第 10 批收尾 | Claude haiku | 正式站複驗（hubcheck 重跑 3 次，偶發失敗、無穩定回歸）；刪除兩個 worktree（先拆 junction）、5 個已合併分支、舊快取 | 採用 | 無 |
+
+### 注意
+
+- 骨架佔位字要用全形空白：半形空白走不同的行高（CJK 後備字型），高度會比中文矮。
+- 卡片結構只在 `plugins/home-hub/src/lib/hubStructure.ts` 定義一次，伺服器端骨架與瀏覽器端真卡片共用。
+- smoke 偶爾抓到 Mermaid 放大彈窗的未處理 promise（第 10 批就有），之後另外修。
 

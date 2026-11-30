@@ -368,7 +368,9 @@ function setup(): void {
   // 無障礙修補（B5-4）和外觀面板無關，只是借這個每頁都會載入的腳本執行；邏輯在 lib/a11yPatches.ts
   applyA11yPatches()
 
-  for (const button of Array.from(document.querySelectorAll<HTMLElement>(".site-ux-btn"))) {
+  // 外觀按鈕。手機的「?」（.bwz-tour-help）借用了 .site-ux-btn 的樣式，但它的點擊由 wiki-tour 處理（開說明中心），
+  // 所以這裡要排除它；不排除的話，點「?」會同時打開外觀面板並搶走焦點。
+  for (const button of Array.from(document.querySelectorAll<HTMLElement>(".site-ux-btn:not(.bwz-tour-help)"))) {
     const onClick = () => {
       if (current && current.button === button) closePanel(true)
       else openPanel(button)

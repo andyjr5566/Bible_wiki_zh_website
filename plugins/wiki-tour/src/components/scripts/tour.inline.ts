@@ -454,7 +454,8 @@ const STEPS: Step[] = [
     page: "any",
     skill: "閱讀設定",
     gate: true,
-    targets: () => $$(".darkmode, .site-ux-btn").filter(visible),
+    // 手機的「?」（.bwz-tour-help）也有 .site-ux-btn 樣式，但它是說明中心的按鈕、不是外觀，所以排除（和 onClickCapture 的 toolTouched 判斷一致）
+    targets: () => $$(".darkmode, .site-ux-btn:not(.bwz-tour-help)").filter(visible),
     title: () => "調成你習慣的樣子",
     text: () => "明暗模式，還有「Aa 外觀」：底色、字級、經文連結樣式。點一個試試。",
     done: () => toolTouched,

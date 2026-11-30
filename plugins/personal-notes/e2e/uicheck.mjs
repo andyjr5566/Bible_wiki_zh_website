@@ -82,5 +82,5 @@ check("手機版入口看得到", mob && mob.w >= 18 && mob.top < 200, JSON.stri
 check("手機版不顯示文字按鈕（頂部空間有限）", await ev(`(() => { const a = document.querySelector('a.bwz-notes-entry-text'); return !a || a.getBoundingClientRect().height === 0 })()`))
 await saveShot(shotFile, { x: 0, y: 0, width: 390, height: 160, scale: 1 })
 
-check("沒有 JavaScript 例外", errors.length === 0, errors.slice(0, 2).join(" | "))
+check("沒有 JavaScript 例外", (await s.settledErrors()).length === 0, (await s.settledErrors()).slice(0, 2).join(" | "))
 finish()

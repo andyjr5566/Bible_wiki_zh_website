@@ -273,6 +273,10 @@
   align-items: center;
   gap: 0.35rem;
   margin: -0.5rem 0 1rem;
+  // 觸控時按鈕變高，換行後的上下間距也放大一點
+  @media (pointer: coarse) {
+    gap: 0.5rem;
+  }
   button.bwz-n-tag {
     font: inherit;
     font-size: 0.82rem;
@@ -282,8 +286,9 @@
     background: transparent;
     color: var(--tertiary);
     cursor: pointer;
+    // 觸控目標至少 44px（和 .site-ux-btn、經文工具列一致）
     @media (pointer: coarse) {
-      min-height: 36px;
+      min-height: 44px;
     }
     &.on {
       background: var(--secondary);

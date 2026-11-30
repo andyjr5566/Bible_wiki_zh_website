@@ -107,5 +107,5 @@ await ev(typeInto(".bwz-shell-search", "創世記 第1章"))
 await sleep(300)
 check("我的筆記搜尋：可用書卷章節", (await ev(`document.querySelectorAll('[aria-labelledby="bwz-tab-notes"] .bwz-lib-card').length`)) > 0)
 
-check("沒有 JavaScript 例外", errors.length === 0, errors.slice(0, 2).join(" | "))
+check("沒有 JavaScript 例外", (await s.settledErrors()).length === 0, (await s.settledErrors()).slice(0, 2).join(" | "))
 finish()

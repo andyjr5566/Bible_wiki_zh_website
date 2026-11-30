@@ -149,5 +149,5 @@ await sleep(1500)
 i = await info()
 check(`[${tag}] 圖示不在時 notes-entry 改成「下一步」、不擋路`, i.step === "notes-entry" && i.btns.some((b) => b.tt === "next") && !i.btns.some((b) => b.tt === "skip"), JSON.stringify({ step: i.step, btns: i.btns }))
 
-check(`[${tag}] 沒有 JavaScript 例外`, s.errors.length === 0, s.errors.join(" | "))
+check(`[${tag}] 沒有 JavaScript 例外`, (await s.settledErrors()).length === 0, (await s.settledErrors()).join(" | "))
 s.finish()

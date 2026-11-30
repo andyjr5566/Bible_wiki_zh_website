@@ -170,5 +170,5 @@ for (const [name, path, ready] of mobilePages) {
 }
 
 // ---------- 全程 ----------
-check("全程沒有 JavaScript 例外", errors.length === 0, errors.slice(0, 3).join(" | "))
+check("全程沒有 JavaScript 例外", (await s.settledErrors()).length === 0, (await s.settledErrors()).slice(0, 3).join(" | "))
 finish()

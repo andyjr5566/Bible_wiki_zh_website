@@ -43,5 +43,5 @@ for (const [name, w, h, opts] of [["電腦", 1280, 900, {}], ["手機", 390, 844
   await sleep(300)
   await shot(`checkbox-${w}`)
 }
-check("沒有 JavaScript 例外", errors.length === 0, errors.slice(0, 2).join(" | "))
+check("沒有 JavaScript 例外", (await s.settledErrors()).length === 0, (await s.settledErrors()).slice(0, 2).join(" | "))
 await finish()

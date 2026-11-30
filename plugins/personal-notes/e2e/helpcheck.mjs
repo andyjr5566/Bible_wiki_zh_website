@@ -40,5 +40,5 @@ check("手機：❝ 那行寫「長按」、沒有「滑鼠」", !!d && d.lines[
 check("手機：其他行（🗒️ 🔗 📚 ☁️）跟電腦版一樣", !!d && [2, 3, 5, 6].every((i) => !d.lines[i].includes("長按") && !d.lines[i].includes("滑鼠")), JSON.stringify(d?.lines))
 check("手機：📝 行用「點「＋ 新增筆記」」", !!d && d.lines[0].includes("點「＋ 新增筆記」") && !d.lines[0].includes("按「"), d?.lines[0])
 await shot("help-phone")
-check("沒有 JavaScript 例外", errors.length === 0, errors.slice(0, 2).join(" | "))
+check("沒有 JavaScript 例外", (await s.settledErrors()).length === 0, (await s.settledErrors()).slice(0, 2).join(" | "))
 await finish()

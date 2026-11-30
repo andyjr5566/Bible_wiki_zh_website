@@ -77,6 +77,6 @@ if (!mode) {
   check("一般「寫筆記」的標籤欄仍是空白", regularTags === "", JSON.stringify(regularTags))
   await ev(clickText(".bwz-n-card.editing button", "完成"))
 
-  check("沒有 JavaScript 例外", s.errors.length === 0, s.errors.slice(0, 2).join(" | "))
+  check("沒有 JavaScript 例外", (await s.settledErrors()).length === 0, (await s.settledErrors()).slice(0, 2).join(" | "))
   finish()
 }

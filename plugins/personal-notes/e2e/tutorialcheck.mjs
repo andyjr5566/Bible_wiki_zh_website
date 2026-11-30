@@ -150,7 +150,7 @@ for (let i = 0; i < 8; i++) {
   if (i === 0) check("手機：示範用手指圓點、不是箭頭", seen.finger && !seen.arrow, JSON.stringify(seen))
   if (i < 7) { await ev(`document.querySelector('.bwz-tut-btn.primary').click()`); await sleep(200) }
 }
-check("手機：8 段都播到「換你試試」、沒有 JavaScript 例外", titles9.every((t) => t.endsWith(":try")) && errors.length === 0, titles9.join("｜") + " " + errors.slice(0, 2).join(" | "))
+check("手機：8 段都播到「換你試試」、沒有 JavaScript 例外", titles9.every((t) => t.endsWith(":try")) && (await s.settledErrors()).length === 0, titles9.join("｜") + " " + (await s.settledErrors()).slice(0, 2).join(" | "))
 check("手機：第 1 段（寫整章筆記）打字時鍵盤升起", seenAll[0].kbd, JSON.stringify(seenAll[0]))
 // 第 1 段重播，確認「完成」之後鍵盤收起
 await ev(`document.querySelectorAll('.bwz-tut-dot')[0].click()`)
@@ -282,5 +282,5 @@ fi = await J(frameInfo)
 check("電腦：關掉觸控模擬、清掉記住的選擇後重新打開 → 自動是電腦版（箭頭游標）", !fi.coarse && p9?.device === "desktop" && p9.arrow && !p9.finger, JSON.stringify([fi, p9]))
 await shot("tutp-back-desktop")
 await ev(`document.querySelector('.bwz-tut-close')?.click()`)
-check("沒有 JavaScript 例外", errors.length === 0, errors.slice(0, 2).join(" | "))
+check("沒有 JavaScript 例外", (await s.settledErrors()).length === 0, (await s.settledErrors()).slice(0, 2).join(" | "))
 await finish()

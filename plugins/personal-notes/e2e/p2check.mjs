@@ -161,5 +161,5 @@ if (!only || only.includes("4")) {
   check("C4：匯出後頁面留在我的筆記", (await ev(`location.pathname`)).endsWith("my-notes"))
 }
 
-check("沒有 JavaScript 例外", errors.length === 0, errors.slice(0, 2).join(" | "))
+check("沒有 JavaScript 例外", (await s.settledErrors()).length === 0, (await s.settledErrors()).slice(0, 2).join(" | "))
 finish()

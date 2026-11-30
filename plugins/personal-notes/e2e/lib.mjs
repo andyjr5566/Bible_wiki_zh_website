@@ -3,8 +3,9 @@
 // 每支檢查腳本的寫法：
 //   import { startBrowser, sleep, ch1, setVal, clickText, selectIn, toolbarButtons } from "./lib.mjs"
 //   const s = await startBrowser({ root, profile, width, height, mobile, incognito, shotDir })
-//   const { send, ev, check, go, errors, finish } = s
+//   const { send, ev, check, go, errors, settledErrors, finish } = s
 //   ...只寫這支腳本自己的步驟...
+//   check("沒有 JavaScript 例外", (await settledErrors()).length === 0)  // 讀錯誤前一定要先 await settledErrors()
 //   finish()
 //
 // 環境變數 CHROME_PATH 可指定 chrome.exe（預設 C:/Program Files/Google/Chrome/Application/chrome.exe）。
@@ -98,7 +99,9 @@ function connect(url, onEvent) {
 //   1. 是未處理的 promise：exceptionDetails.text 是 "Uncaught (in promise)"
 //   2. 丟出的值是一般物件、不是 Error：CDP 給 type "object"、沒有 subtype "error"、description 是 "Object"
 //      （Error 的 description 是「TypeError: …」這種文字，所以用 description 就分得出來）
-//   3. 值是 Mermaid 的錯誤物件：有 str 與 hash 兩個欄位（見 readThrownValue）
+//   3. 值是「換頁／換色競態」的那一種：hash 是 "TypeError"，而且訊息（str 或 message）是
+//      Cannot read properties of null (reading '…')。Mermaid 的真正語法錯誤也有 str、hash 欄位，
+//      但 hash 是物件、訊息是 Parse error／No diagram type detected 之類，所以一律不算（見 isKnownMermaidRace）
 //   4. 來源或堆疊在網站打包的 resource-after-*.js（Mermaid 那段程式在這裡）
 // 為什麼第 3 步要另外問：CDP 的 exceptionThrown 只給 description: "Object"，看不到物件裡的欄位，
 // 必須用 exception.objectId 呼叫 Runtime.callFunctionOn 取得（非同步）。
@@ -115,16 +118,24 @@ export function looksLikeMermaidRace(d) {
   return [d.url, ...(d.stackTrace?.callFrames ?? []).map((f) => f.url)].some((u) => RESOURCE_AFTER.test(u ?? ""))
 }
 
-// 全部四個條件。value 是 readThrownValue 的結果（沒有就是 null，回傳 false）
+// 「換頁／換色競態」的訊息：Cannot read properties of null (reading '…')（整段比對，不是只比對開頭）
+const RACE_MESSAGE = /^Cannot read properties of null \(reading '[^']+'\)$/
+
+// 全部四個條件。value 是 readThrownValue 的結果（沒有就是 null，回傳 false）。
+// 語法錯誤（hash 是物件、或訊息是 Parse error／No diagram type detected）不會通過這裡。
 export function isKnownMermaidRace(d, value) {
-  return looksLikeMermaidRace(d) && !!value && value.plain === true && Array.isArray(value.keys) && value.keys.includes("str") && value.keys.includes("hash")
+  if (!looksLikeMermaidRace(d) || !value || value.plain !== true || !Array.isArray(value.keys)) return false
+  if (!value.keys.includes("str") || !value.keys.includes("hash")) return false
+  if (value.hash !== "TypeError") return false
+  return [value.str, value.message].some((m) => typeof m === "string" && RACE_MESSAGE.test(m))
 }
 
-// 條件 3：用 objectId 向瀏覽器要丟出的物件內容（只回傳原始值：是不是一般物件、有哪些欄位）
+// 條件 3：用 objectId 向瀏覽器要丟出的物件內容。只回傳原始值（plain、欄位名、hash 與訊息的字串值）；
+// hash 不是字串（例如語法錯誤的解析資訊物件）就回傳 null，判斷時就不會通過。
 export async function readThrownValue(send, objectId) {
   const r = await send("Runtime.callFunctionOn", {
     objectId,
-    functionDeclaration: "function () { return { plain: Object.prototype.toString.call(this) === '[object Object]' && !(this instanceof Error), keys: Object.getOwnPropertyNames(this) } }",
+    functionDeclaration: "function () { const str = (k) => (typeof this[k] === 'string' ? this[k] : null); return { plain: Object.prototype.toString.call(this) === '[object Object]' && !(this instanceof Error), keys: Object.getOwnPropertyNames(this), str: str('str'), message: str('message'), hash: str('hash') } }",
     returnByValue: true,
   })
   return r?.result?.value ?? null
@@ -166,23 +177,42 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
   const extra = []
   await page.ready
 
-  // errors：真的錯誤（會讓 check 失敗）；knownWarnings：已知、無害（只在結束時印一行）
+  // errors：真的錯誤（會讓 check 失敗，各腳本直接讀 s.errors，所以一定是字串陣列）；
+  // knownWarnings：已知、無害（只在結束時印一行）。
+  // entries 與 errors 一一對應（同樣的位置、同時增刪）。每一筆例外都有自己的物件，
+  // 判斷為已知時用物件找到「自己那一筆」再移除，不會誤刪別的同名（例如也叫 "Object"）真錯誤。
   const errors = []
+  const entries = []
   const knownWarnings = []
-  const pendingChecks = [] // 還在判斷的已知錯誤（finish 會等它們）
+  const pendingChecks = [] // 還在判斷的例外（settledErrors／finish 會等它們）
   on("Runtime.exceptionThrown", (m) => {
     const d = m.params.exceptionDetails
     const text = d.exception?.description ?? d.text
     // 先當成錯誤記下；只有確定是已知的 Mermaid 競態才移除（見上方 isKnownMermaidRace 的說明）
+    const entry = { text }
+    entries.push(entry)
     errors.push(text)
     if (!looksLikeMermaidRace(d)) return
     pendingChecks.push(readThrownValue(page.send, d.exception.objectId).then((value) => {
       if (!isKnownMermaidRace(d, value)) return
-      const i = errors.indexOf(text)
-      if (i >= 0) errors.splice(i, 1)
+      const i = entries.indexOf(entry)
+      if (i >= 0) {
+        entries.splice(i, 1)
+        errors.splice(i, 1)
+      }
       knownWarnings.push(text)
     }))
   })
+  // 等所有還在判斷的例外判完，再回傳錯誤陣列（讀 errors 之前先 await 這個，才不會把還沒判完的 Mermaid 競態算成失敗）。
+  // 等待期間又冒出新的例外也會一起等，直到沒有待判的為止。
+  const settledErrors = async () => {
+    let n
+    do {
+      n = pendingChecks.length
+      await Promise.allSettled(pendingChecks)
+    } while (pendingChecks.length !== n)
+    return errors
+  }
   const send = page.send
   await send("Page.enable")
   await send("Runtime.enable")
@@ -240,7 +270,7 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
   // 印總結、關掉連線、殺掉 Chrome；有任何一項失敗就以 1 結束。
   // 會先等還在判斷的已知錯誤判完，已知的只印一行提醒，不算失敗。
   const finish = async () => {
-    await Promise.allSettled(pendingChecks)
+    await settledErrors()
     console.log(`\n${results.filter(Boolean).length}/${results.length} 通過`)
     if (knownWarnings.length) console.log(`已知、無害：Mermaid 連續換頁時的未處理 promise（${knownWarnings.length} 次）`)
     for (const c of extra) c.close()
@@ -249,5 +279,5 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
     process.exit(results.some((ok) => !ok) ? 1 : 0)
   }
 
-  return { root, shotDir, send, on, ev, check, go, errors, knownWarnings, results, setViewport, capture, shot, saveShot, newNote, openBrowserSocket, finish, sleep }
+  return { root, shotDir, send, on, ev, check, go, errors, settledErrors, knownWarnings, results, setViewport, capture, shot, saveShot, newNote, openBrowserSocket, finish, sleep }
 }

@@ -80,5 +80,5 @@ const mob = await J(`(() => { const n = document.querySelector('[data-notice="ba
 check("手機：提醒不左右捲、按鈕至少 44px", mob.shown && mob.scroll && mob.b.length > 0 && mob.b.every((h) => h >= 44), JSON.stringify(mob))
 await shot("backup-mobile")
 await shift(0)
-check("沒有 JavaScript 例外", errors.length === 0, errors.slice(0, 2).join(" | "))
+check("沒有 JavaScript 例外", (await s.settledErrors()).length === 0, (await s.settledErrors()).slice(0, 2).join(" | "))
 await finish()

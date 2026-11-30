@@ -59,7 +59,7 @@ const dupIds = `(() => { const ids = [...document.querySelectorAll('[id^=bwz-]')
   const { check, ev, go, shot } = s
   await go(ch(2), 2500)
   check("桌機章節頁：左欄有選擇器、書卷標題與換卷按鈕", await ev(`!!document.querySelector('.bwz-picker[data-mode=book] .bwz-pk-switch') && document.querySelector('.bwz-pk-title').textContent === '書卷'`))
-  check("換卷按鈕文字與無障礙名稱", await ev(`(() => { const b = document.querySelector('.bwz-pk-switch'); return b.textContent.replace(/\\s+/g,' ').trim() + '|' + b.getAttribute('aria-label') })()`) === "創世記 ▾ 換卷|目前在創世記，換別的書卷", await ev(`document.querySelector('.bwz-pk-switch').textContent`))
+  check("換卷按鈕文字與無障礙名稱", await ev(`(() => { const b = document.querySelector('.bwz-pk-switch'); return b.textContent.replace(/\\s+/g,' ').trim() + '|' + b.getAttribute('aria-label') })()`) === "創世記 ▾ 換卷|目前在創世記，按此換卷", await ev(`document.querySelector('.bwz-pk-switch').textContent`))
   check("選擇器在探索之前、在左欄內（桌機）", await ev(`(() => { const p = document.querySelector('.bwz-picker'); const x = document.querySelector('.explorer'); return !!(p.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING) && !!p.closest('.sidebar.left') })()`))
   check("本卷連結：有全書目錄及綱要；沒有書卷導論的書卷不顯示該連結", await ev(`[...document.querySelectorAll('.bwz-pk-link')].map((a) => a.textContent).join('|')`) === "全書目錄及綱要")
   check("本卷章號格：50 格，缺號灰掉（3 章有頁面）、第 2 章 aria-current=page", await ev(`document.querySelectorAll('.bwz-picker .bwz-chgrid li').length === 50 && document.querySelectorAll('.bwz-picker a.bwz-ch').length === 3 && document.querySelectorAll('.bwz-picker .bwz-ch.is-missing').length === 47 && document.querySelector('.bwz-picker a.bwz-ch[aria-current=page]')?.textContent === '2'`))
@@ -117,13 +117,8 @@ const dupIds = `(() => { const ids = [...document.querySelectorAll('[id^=bwz-]')
   check("條目頁：直接展開書卷格子，沒有換卷按鈕", await ev(`document.querySelector('.bwz-picker').dataset.mode === 'other' && ${visible(".bwz-pk-books")} && !document.querySelector('.bwz-pk-switch')`))
   await shot("d1440-entry")
   await go("/index.html?skip=1", 3000)
-  check("首頁：收成一行「書卷 ▸」，無障礙名稱「瀏覽全部書卷」", await ev(`(() => { const b = document.querySelector('.bwz-pk-collapse'); return !!b && b.textContent.replace(/\\s+/g, '') === '書卷▸' && b.getAttribute('aria-label') === '瀏覽全部書卷' && !${visible(".bwz-pk-books")} })()`))
+  check("首頁：沒有左欄選擇器，保留中欄書卷格子", await ev(`!document.querySelector('.bwz-picker') && !!document.querySelector('.bwz-hub .bwz-bookgrid')`))
   await shot("d1440-home")
-  await ev(`document.querySelector('.bwz-pk-collapse').click()`); await sleep(200)
-  check("首頁按了展開書卷格子（66 卷）", await ev(`${visible(".bwz-pk-books")} && document.querySelector('.bwz-pk-collapse').getAttribute('aria-expanded') === 'true'`))
-  await shot("d1440-home-open")
-  await ev(`document.querySelector('.bwz-pk-collapse').click()`); await sleep(200)
-  check("再按一次收起", await ev(`!${visible(".bwz-pk-books")}`))
   check("沒有 JavaScript 例外", s.errors.length === 0, JSON.stringify(s.errors))
   await closeBrowser(s)
 }
@@ -184,12 +179,12 @@ for (const width of [390, 375]) {
   // 章末
   await go(ch(2), 3000)
   const chend = await ev(`(() => { const e = document.querySelector('article > .bwz-chend'); return !!e && e.querySelector('.bwz-chend-title').textContent + '|' + e.querySelectorAll('li').length + '|' + e.querySelector('.bwz-chend-change').textContent })()`)
-  check(`${width} 手機章末：標題「創世記・本卷章節」、章號格 50、按鈕「換一卷書」`, chend === "創世記・本卷章節|50|換一卷書", chend)
+  check(`${width} 手機章末：標題「創世記・本卷章節」、章號格 50、按鈕「換卷」`, chend === "創世記・本卷章節|50|換卷", chend)
   await ev(`document.querySelector('.bwz-chend').scrollIntoView({ block: 'center' })`); await sleep(400)
   await shot(`m${width}-chend`)
   check(`${width} 章末的章號連結沒有 id 重複`, (await ev(dupIds)).length === 0)
   await ev(`document.querySelector('.bwz-chend-change').click()`); await sleep(1000)
-  check(`${width} 按「換一卷書」：抽屜打開、顯示書卷格子、回到最上面`, await ev(`!document.querySelector('.explorer').classList.contains('collapsed') && ${visible(".bwz-pk-books")} && document.querySelector('.explorer-content').scrollTop === 0`))
+  check(`${width} 按「換卷」：抽屜打開、顯示書卷格子、回到最上面`, await ev(`!document.querySelector('.explorer').classList.contains('collapsed') && ${visible(".bwz-pk-books")} && document.querySelector('.explorer-content').scrollTop === 0`))
   await ev(`document.querySelector('.explorer-toggle.mobile-explorer').click()`); await sleep(600)
   // 章節快捷列：書名按鈕
   await go(ch(2), 3000)
@@ -206,6 +201,8 @@ for (const width of [390, 375]) {
   await ev(`document.querySelector('.bwz-bg-book.is-locked').click()`); await sleep(500)
   await shot(`m${width}-toast`)
   check(`${width} 灰色書卷提示出現在畫面內`, await ev(`(() => { const t = document.querySelector('.bwz-toast'); if (!t) return false; const r = t.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight })()`))
+  await go("/index.html?skip=1", 3000)
+  check(`${width} 手機首頁（含抽屜）：不顯示左欄選擇器，保留中欄書卷格子`, await ev(`!document.querySelector('.bwz-picker') && !!document.querySelector('.bwz-hub .bwz-bookgrid')`))
   check(`${width} 沒有 JavaScript 例外`, s.errors.length === 0, JSON.stringify(s.errors))
   await closeBrowser(s)
 }
@@ -216,7 +213,7 @@ if (AXE) {
     ["章節", 1440, false, ch(2), ""],
     ["章節（展開書卷）", 1440, false, ch(2), `document.querySelector('.bwz-pk-switch').click()`],
     ["條目", 1440, false, entry, ""],
-    ["首頁（展開）", 1440, false, "/index.html?skip=1", `document.querySelector('.bwz-pk-collapse').click()`],
+    ["首頁", 1440, false, "/index.html?skip=1", ""],
     ["手機抽屜（章節）", 390, true, ch(2), `document.querySelector('.explorer-toggle.mobile-explorer').click()`],
     ["手機抽屜（展開書卷）", 390, true, ch(2), `document.querySelector('.explorer-toggle.mobile-explorer').click(); setTimeout(() => document.querySelector('.bwz-pk-switch').click(), 400)`],
     ["手機抽屜（條目）", 390, true, entry, `document.querySelector('.explorer-toggle.mobile-explorer').click()`],

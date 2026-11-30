@@ -5,6 +5,7 @@ import {
   bookLinkSlug,
   currentBookOf,
   defaultTestament,
+  isHomeSlug,
   isBookOpen,
   lockedMessage,
   openBooksSummary,
@@ -35,12 +36,20 @@ describe("pickerMode", () => {
     expect(pickerMode("02-出埃及記/全書目錄及綱要")).toBe("book")
     expect(pickerMode("02-出埃及記/書卷導論")).toBe("book")
   })
-  it("首頁是 home，其他頁是 other", () => {
-    expect(pickerMode("index")).toBe("home")
+  it("首頁不再有專用版面，其他非書卷頁都顯示完整格子", () => {
+    expect(pickerMode("index")).toBe("other")
     expect(pickerMode("link_folder/亞伯拉罕")).toBe("other")
     expect(pickerMode("my-notes")).toBe("other")
     // 章號超過本卷章數、或不是書卷的資料夾，都不算書卷頁
     expect(pickerMode("02-出埃及記/第99章")).toBe("other")
+  })
+})
+
+describe("isHomeSlug", () => {
+  it("辨認首頁的兩種 slug 寫法", () => {
+    expect(isHomeSlug("index")).toBe(true)
+    expect(isHomeSlug("")).toBe(true)
+    expect(isHomeSlug("01-創世記/第1章")).toBe(false)
   })
 })
 

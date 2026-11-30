@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { BIBLE_BOOKS } from "../../../quartz/util/bibleBooks"
 import { buildCatalog } from "../../../quartz/util/bookCatalog"
 import { READING_STORAGE_KEY } from "../../../quartz/util/readingPosition"
+import { CHANGE_BOOK_LABEL } from "../src/lib/labels"
 import { BookGrid } from "../src/components/BookGrid"
 import { ChapterGrid } from "../src/components/ChapterGrid"
 import { initBookGrids } from "../src/lib/client/bookGridBehavior"
@@ -104,7 +105,7 @@ describe("書卷格子行為", () => {
 })
 
 describe("左欄展開／收起與章末", () => {
-  function mountPicker(mode: "book" | "home"): HTMLElement {
+  function mountPicker(mode: "book" | "other"): HTMLElement {
     const picker = document.createElement("div")
     picker.className = "bwz-picker"
     picker.dataset.mode = mode
@@ -157,7 +158,7 @@ describe("左欄展開／收起與章末", () => {
     expect(sections).toHaveLength(1)
     expect(sections[0].querySelector(".bwz-chend-title")?.textContent).toBe("創世記・本卷章節")
     expect(sections[0].querySelectorAll("a.bwz-ch")).toHaveLength(2)
-    expect(sections[0].querySelector(".bwz-chend-change")?.textContent).toBe("換一卷書")
+    expect(sections[0].querySelector(".bwz-chend-change")?.textContent).toBe(CHANGE_BOOK_LABEL)
     expect(sections[0].querySelector(".bwz-chend-toc")?.getAttribute("href")).toBe("../01-創世記/全書目錄及綱要")
   })
 
@@ -168,7 +169,7 @@ describe("左欄展開／收起與章末", () => {
     expect(document.querySelector(".bwz-chend")).toBeNull()
   })
 
-  it("章末的「換一卷書」發出 bwz:open-picker（showBooks）", () => {
+  it("章末的「換卷」發出 bwz:open-picker（showBooks）", () => {
     const picker = mountPicker("book")
     initChapterEnd(picker)
     const handler = vi.fn()

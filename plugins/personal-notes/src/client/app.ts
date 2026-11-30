@@ -5,6 +5,8 @@ import { DriveAdapter } from "./adapter/drive"
 import { DriveFiles } from "./adapter/driveFiles"
 import { TokenManager } from "./auth/gis"
 import { viewFactories } from "./features"
+import { startShortcutSummaryWriter } from "./features/shortcuts/writer"
+import { clearShortcutSummary } from "./features/shortcuts/storage"
 import type { View } from "./features/types"
 import { Session, type ClientConfig, type KeyValueStore } from "./session/session"
 import { NotesStore } from "./store/db"
@@ -49,7 +51,7 @@ async function loadConfig(base: string): Promise<ClientConfig | null> {
   }
 }
 
-function createSession(config: ClientConfig): Session {
+function createSession(config: ClientConfig, invalidateShortcutSummary: () => void): Session {
   return new Session({
     config,
     prompts: browserPrompts,
@@ -64,6 +66,10 @@ function createSession(config: ClientConfig): Session {
     createDriveFiles: (getToken) => new DriveFiles({ getToken, maxCallsPerMinute: 60 }),
     createScheduler: ({ repo, syncer }, namespace) => new SyncScheduler({ repo, syncer, namespace, minPollSeconds: config.minPollSeconds }),
     requestPersistence: () => void navigator.storage?.persist?.().catch(() => undefined),
+    clearShortcutSummary: () => {
+      invalidateShortcutSummary()
+      clearShortcutSummary()
+    },
   })
 }
 
@@ -74,8 +80,11 @@ function getSession(): Promise<Session | null> {
     sessionPromise = (async () => {
       const config = (await loadConfig(document.body.dataset.basepath ?? "")) ?? DISABLED_CONFIG
       try {
-        const s = createSession(config)
+        let invalidateShortcutSummary = () => {}
+        const s = createSession(config, () => invalidateShortcutSummary())
         await s.init()
+        const writer = startShortcutSummaryWriter(s)
+        invalidateShortcutSummary = writer.invalidate
         return s
       } catch (e) {
         console.error("[personal-notes] 初始化失敗", e)

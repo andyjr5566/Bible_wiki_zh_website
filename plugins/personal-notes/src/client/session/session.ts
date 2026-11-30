@@ -88,6 +88,8 @@ export interface SessionDeps {
   createDriveFiles?(getToken: () => string | null): DriveFilesLike
   createScheduler(parts: { repo: Repository; syncer: Syncer }, namespace: string): SchedulerLike
   requestPersistence?(): void
+  /** 清掉首頁書籤摘要；由瀏覽器外層注入，帳號層不依賴 localStorage 或 UI 模組。 */
+  clearShortcutSummary?(): void
   /** 測試用：控制時間。 */
   now?: () => number
 }
@@ -209,13 +211,30 @@ export class Session {
     }
   }
 
+  /** 另一個分頁可能已登出或切換帳號；舊分頁不能再把自己的摘要寫回共用儲存。 */
+  isPersistedAccountCurrent(): boolean {
+    return (this.readAccount()?.permissionId ?? null) === (this.account?.permissionId ?? null)
+  }
+
   private writeAccount(info: AccountInfo | null): void {
     this.deps.storage.set(ACCOUNT_KEY, info ? JSON.stringify(info) : null)
   }
 
+  /** 摘要可能留在共用電腦的瀏覽器；帳號切換後不能沿用上一位使用者的快捷入口。 */
+  private clearShortcutSummary(): void {
+    try {
+      this.deps.clearShortcutSummary?.()
+    } catch {
+      // localStorage 被封鎖時無法清除，但不影響登出、切換或刪除筆記。
+    }
+  }
+
   /** 切換到某個帳號（或未登入）的本機資料庫，並視情況啟動同步。 */
   private async openNamespace(account: AccountInfo | null): Promise<void> {
-    if (this.ws) await this.runBeforeSwitch()
+    if (this.ws) {
+      await this.runBeforeSwitch()
+      if ((this.account?.permissionId ?? null) !== (account?.permissionId ?? null)) this.clearShortcutSummary()
+    }
     this.ws?.scheduler?.stop()
     for (const fn of this.unsubscribe) fn()
     this.unsubscribe = []
@@ -355,6 +374,7 @@ export class Session {
   async clearLocal(): Promise<void> {
     if (this.account) return
     await this.ws.repo.clearAll()
+    this.clearShortcutSummary()
   }
 
   // ---------- 同步 ----------
@@ -490,6 +510,7 @@ export class Session {
     this.deps.tokens?.forgetEmail()
     this.writeAccount(null)
     await this.openNamespace(null)
+    this.clearShortcutSummary()
     if (choice === "clear") {
       // 先清空內容（其他分頁開著也能清），再盡量刪除資料庫（Codex 審查 #9）
       const s = await this.deps.openStore(name)
@@ -509,6 +530,7 @@ export class Session {
     await this.deps.tokens?.revoke()
     this.writeAccount(null)
     await this.openNamespace(null)
+    this.clearShortcutSummary()
     this.prompts.notify({ type: "disconnected", revoked: canRevoke })
   }
 
@@ -527,6 +549,8 @@ export class Session {
       const { syncer, scheduler } = this.ws
       if (scheduler) await scheduler.withLock(() => syncer.deleteEverything())
       else await syncer.deleteEverything()
+      // 本機筆記已清空；即使稍後通知分頁或清理雲端備份失敗，也不能留下舊捷徑。
+      this.clearShortcutSummary()
       scheduler?.broadcastChanged()
       // 筆記刪除成功之後才動備份；備份移不成功不影響「已刪除全部筆記」，只另外告訴使用者
       let trashedBackups: number | null = null

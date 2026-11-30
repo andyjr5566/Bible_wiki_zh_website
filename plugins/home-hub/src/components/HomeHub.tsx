@@ -9,6 +9,7 @@ import { BookGrid } from "../../../book-picker/src/components/BookGrid";
 import { BOOKS_LABEL } from "../../../book-picker/src/lib/labels";
 import { compactCatalog } from "../lib/catalogData";
 import { extractMasthead } from "../lib/masthead";
+import { resumeCardNode, resumeMoreNode, shortcutHintNode, shortcutSkeletonGridNode, type HubNode } from "../lib/hubStructure";
 import { Masthead } from "./Masthead";
 // @ts-expect-error - inline script imported as string by esbuild loader
 import earlyScript from "./scripts/early.inline.ts";
@@ -20,6 +21,18 @@ import gridStyle from "../../../book-picker/src/components/styles/bookGrid.scss"
 import style from "./styles/hub.scss";
 // @ts-expect-error - css imported as string by esbuild loader
 import mastheadStyle from "./styles/masthead.scss";
+
+// 把 hubStructure 的結構畫成 JSX（骨架用；真卡片由瀏覽器端的 hubDom 依同一份結構建立）。
+// 骨架裡的 <a> 沒有 href，不能被 Tab 到；aria-hidden 讓螢幕閱讀器略過。
+function HubTree({ node, ...rootAttrs }: { node: HubNode; [attr: string]: unknown }) {
+  const Tag = node.tag as "div";
+  return (
+    <Tag class={node.className} {...rootAttrs}>
+      {node.text}
+      {node.children?.map((child) => <HubTree node={child} />)}
+    </Tag>
+  );
+}
 
 // 入口按鈕連到的頁面（只在這裡定義一次）。互動網站的總入口就是「附錄 › 互動網站」那一頁（網址不變，版面由 quartz/util/interactiveHast.ts 產生）。
 const APPENDIX_INDEX = "appendix/index";
@@ -52,7 +65,21 @@ const HomeHub: QuartzComponent = ({ fileData, allFiles, tree }: QuartzComponentP
         </kbd>
       </button>
 
-      <div class="bwz-hub-resume" data-hub-resume data-state="pending"></div>
+      <div class="bwz-hub-resume" data-hub-resume data-state="pending">
+        <HubTree node={resumeCardNode(null)} data-resume-skeleton="" aria-hidden="true" />
+        <HubTree node={resumeMoreNode(null)} data-resume-skeleton-more="" aria-hidden="true" />
+      </div>
+
+      <section class="bwz-hub-shortcuts" data-hub-shortcuts aria-label="我的捷徑">
+        <div class="bwz-hub-shortcuts-head">
+          <div class="bwz-hub-h" role="heading" aria-level={2}>我的捷徑</div>
+          <a class="bwz-hub-shortcuts-manage" href={link("my-notes")}>管理書籤 →</a>
+        </div>
+        <div class="bwz-hub-shortcuts-content" data-hub-shortcuts-content>
+          <HubTree node={shortcutHintNode()} data-shortcut-skeleton-hint="" aria-hidden="true" />
+          <HubTree node={shortcutSkeletonGridNode()} data-shortcut-skeleton-grid="" aria-hidden="true" />
+        </div>
+      </section>
 
       <div class="bwz-hub-books">
         {/* 不用 <h2> 元素：主題外掛的 `html[saved-theme] body h2` 沒有分層，外掛的樣式贏不了它；用 role=heading 語意相同 */}

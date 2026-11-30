@@ -72,7 +72,7 @@ $mobile: "(max-width: 800px)";
 }
 
 /* ---------- 繼續閱讀 ---------- */
-// 紀錄是讀者本機的，卡片在瀏覽器裡才畫。有紀錄時先把位置留好（約一張卡的高度），畫出來時下面的內容不會被推開。
+// 紀錄是讀者本機的；pending 時先顯示同結構的隱藏骨架，讓字級與卡片樣式共同決定高度。
 .bwz-hub-resume {
   display: flex;
   flex-direction: column;
@@ -81,12 +81,166 @@ $mobile: "(max-width: 800px)";
   &[data-state="empty"] {
     display: none;
   }
-  &[data-state="pending"] {
-    min-height: 5.5rem;
-  }
 }
 html:not([data-bwz-reading="has"]) .bwz-hub-resume {
   display: none;
+}
+
+.bwz-hub-resume[data-state="pending"] > [data-resume-skeleton],
+.bwz-hub-resume[data-state="pending"] > [data-resume-skeleton-more] {
+  display: none;
+}
+html[data-bwz-reading="has"][data-bwz-resume-recent="0"] .bwz-hub-resume[data-state="pending"] > [data-resume-skeleton],
+html[data-bwz-reading="has"][data-bwz-resume-recent="1"] .bwz-hub-resume[data-state="pending"] > [data-resume-skeleton],
+html[data-bwz-reading="has"][data-bwz-resume-recent="2"] .bwz-hub-resume[data-state="pending"] > [data-resume-skeleton] {
+  display: grid;
+  visibility: hidden;
+}
+html[data-bwz-reading="has"][data-bwz-resume-recent="1"] .bwz-hub-resume[data-state="pending"] > [data-resume-skeleton-more],
+html[data-bwz-reading="has"][data-bwz-resume-recent="2"] .bwz-hub-resume[data-state="pending"] > [data-resume-skeleton-more] {
+  display: flex;
+  visibility: hidden;
+}
+
+/* ---------- 我的捷徑 ---------- */
+html:not([data-bwz-reading="has"]) .bwz-hub-shortcuts {
+  display: none;
+}
+
+.bwz-hub-shortcuts {
+  --bwz-shortcut-node-accent: #c9a64a;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bwz-hub-shortcuts-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.25rem;
+
+  .bwz-hub-h {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.bwz-hub-shortcuts-manage {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  color: var(--secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid var(--bwz-accent-strong, var(--secondary));
+    outline-offset: 2px;
+  }
+}
+
+.bwz-hub-shortcuts-content {
+  min-width: 0;
+}
+
+.bwz-hub-shortcuts-content > [data-shortcut-skeleton-hint],
+.bwz-hub-shortcuts-content > [data-shortcut-skeleton-grid] {
+  display: none;
+}
+html[data-bwz-reading="has"][data-bwz-shortcuts="0"] .bwz-hub-shortcuts-content > [data-shortcut-skeleton-hint] {
+  display: block;
+  visibility: hidden;
+}
+html[data-bwz-reading="has"][data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content > [data-shortcut-skeleton-grid],
+html[data-bwz-reading="has"][data-bwz-shortcuts="2"] .bwz-hub-shortcuts-content > [data-shortcut-skeleton-grid] {
+  display: grid;
+  visibility: hidden;
+}
+
+// 只有一排時，骨架只留第一排的卡（電腦 3 張、手機 2 張），高度才和實際卡片一致
+html[data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content > [data-shortcut-skeleton-grid] > .bwz-hub-shortcut:nth-child(n + 4) {
+  display: none;
+}
+
+.bwz-hub-shortcuts-hint {
+  margin: 0;
+  min-height: 1.3em;
+  color: var(--darkgray);
+  font-size: 0.82rem;
+  white-space: normal;
+}
+
+.bwz-hub-shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.bwz-hub-shortcut {
+  display: flex;
+  min-width: 0;
+  min-height: 56px;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--lightgray);
+  border-left: 3px solid var(--bwz-accent-strong, var(--secondary));
+  border-radius: 10px;
+  background: var(--light);
+  color: var(--dark);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--bwz-accent-strong, var(--secondary));
+    outline-offset: 2px;
+  }
+}
+
+.bwz-hub-shortcut-node {
+  border-left-color: var(--bwz-shortcut-node-accent);
+}
+
+.bwz-hub-shortcut-label {
+  display: block;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bwz-hub-shortcut-kind {
+  color: var(--darkgray);
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+@media #{$mobile} {
+  .bwz-hub-shortcuts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bwz-hub-shortcut {
+    min-height: 64px;
+    padding: 0.5rem 0.6rem;
+  }
+  .bwz-hub-shortcut-label {
+    font-size: 1.02rem;
+  }
+  .bwz-hub-shortcut-kind {
+    font-size: 0.78rem;
+  }
+  .bwz-hub-shortcuts-grid .bwz-hub-shortcut:nth-child(n + 5) {
+    display: none;
+  }
+  html[data-bwz-shortcuts="1"] .bwz-hub-shortcuts-content > [data-shortcut-skeleton-grid] > .bwz-hub-shortcut:nth-child(n + 3) {
+    display: none;
+  }
 }
 
 .bwz-resume {
@@ -109,16 +263,23 @@ html:not([data-bwz-reading="has"]) .bwz-hub-resume {
   .bwz-resume-kicker {
     font-size: 0.8rem;
     color: var(--darkgray);
+    white-space: nowrap;
   }
   .bwz-resume-title {
     font-family: var(--headerFont);
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .bwz-resume-meta {
     font-size: 0.85rem;
     color: var(--darkgray);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .bwz-resume-go {
     grid-column: 2;
@@ -151,19 +312,30 @@ html:not([data-bwz-reading="has"]) .bwz-hub-resume {
 }
 
 .bwz-resume-more {
+  display: flex;
+  align-items: center;
   margin: 0;
   padding: 0 0.25rem;
   font-size: 0.9rem;
   color: var(--darkgray);
 
+  .bwz-resume-more-label {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
   .bwz-resume-link {
     display: inline-flex;
     align-items: center;
     box-sizing: border-box;
+    min-width: 0;
     min-height: 44px;
+    overflow: hidden;
     margin-left: 0.5rem;
     color: var(--bwz-accent-strong, var(--secondary));
     font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

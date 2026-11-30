@@ -2,11 +2,15 @@
 // 所以「記錄章節的閱讀位置」和「首頁的繼續閱讀卡」共用同一份儲存層，邏輯只有一份。
 import { expandCatalog } from "../../lib/catalogData"
 import { applyReadingOrder } from "../../lib/readingOrder"
+import { applyShortcutRows } from "../../lib/shortcutOrder"
+import { loadShortcuts } from "../../lib/shortcutStorage"
+import { renderShortcuts } from "../../lib/shortcutCard"
+import { buildShortcutView } from "../../lib/shortcutView"
 import { loadReading } from "../../lib/readingStorage"
 import { takePending } from "../../lib/pendingResume"
 import { startRecording } from "../../lib/readingRecorder"
 import { renderResume } from "../../lib/resumeCard"
-import { buildResumeView } from "../../lib/resumeView"
+import { applyResumeRecentCount, buildResumeView } from "../../lib/resumeView"
 import { restoreScroll } from "../../lib/scrollRestore"
 
 function currentSlug(): string {
@@ -34,15 +38,23 @@ function renderHub(): void {
   if (!hub) return
   bindSearch(hub)
   const container = hub.querySelector<HTMLElement>("[data-hub-resume]")
-  if (!container) return
-  const view = buildResumeView(loadReading(), expandCatalog(hub.dataset.catalog), Date.now())
-  renderResume(container, view)
+  if (container) {
+    const reading = loadReading()
+    const catalog = expandCatalog(hub.dataset.catalog)
+    applyResumeRecentCount(document.documentElement, reading, catalog)
+    const view = buildResumeView(reading, catalog, Date.now())
+    renderResume(container, view)
+  }
+
+  const shortcuts = hub.querySelector<HTMLElement>("[data-hub-shortcuts-content]")
+  if (shortcuts) renderShortcuts(shortcuts, buildShortcutView(loadShortcuts(), document.body.dataset.basepath ?? ""))
 }
 
 function onNav(): void {
   const slug = currentSlug()
   // 每次換頁都重算順序：剛讀完第一章再回首頁時，入口要已經排在最上面
   applyReadingOrder()
+  applyShortcutRows()
   renderHub()
 
   const pending = takePending(slug, Date.now())

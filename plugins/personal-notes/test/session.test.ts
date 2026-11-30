@@ -175,10 +175,11 @@ function env(opts: { cloud?: MemoryCloud; inAppBrowser?: string } = {}) {
     createAdapter: (getToken) => guarded(new MemoryAdapter(cloud), getToken),
     createDriveFiles: () => drive,
     createScheduler: ({ syncer }) => ({ start() {}, stop() {}, syncNow: () => syncer.sync(), withLock: (fn) => fn(), broadcastChanged() {} }),
+    clearShortcutSummary: () => { storage.delete("bwz-shortcuts") },
     now: () => clock.t,
   }
   const session = new Session(deps)
-  return { session, cloud, tokens, prompts, storage, factory, clock, drive, notes: new NotesService(() => session.repo) }
+  return { session, deps, cloud, tokens, prompts, storage, factory, clock, drive, notes: new NotesService(() => session.repo) }
 }
 
 const note = (body: string) => ({ book: "GEN", chapter: 1, verseStart: null, verseEnd: null, title: "", body, tags: [] })
@@ -224,6 +225,20 @@ describe("Session：未登入時不連到 Google（D-34）", () => {
     expect(e.session.status.kind).toBe("needs-reconnect")
     await e.session.ws.syncer.sync()
     expect(e.cloud.calls).toEqual({})
+  })
+
+  it("判斷持久化帳號是否仍是本分頁的帳號", async () => {
+    const e = await signedIn()
+    expect(e.session.isPersistedAccountCurrent()).toBe(true)
+
+    // 模擬另一分頁登出：本分頁的 Session 還舊著，但瀏覽器保存的帳號已變更。
+    const otherTab = new Session(e.deps)
+    await otherTab.init()
+    e.prompts.answers.signOut = "keep"
+    await otherTab.signOut()
+
+    expect(e.session.account?.permissionId).toBe("perm123")
+    expect(e.session.isPersistedAccountCurrent()).toBe(false)
   })
 })
 
@@ -325,6 +340,7 @@ describe("Session：先同步再編輯（D-03、D-04）", () => {
 describe("Session：登出與刪除", () => {
   it("登出並清除：這台裝置上的帳號資料被清空，回到未登入", async () => {
     const e = await signedIn()
+    e.storage.set("bwz-shortcuts", "上一位使用者的捷徑")
     await e.notes.create(note("帳號裡的"))
     await e.session.ws.syncer.sync()
     e.prompts.answers.signOut = "clear"
@@ -332,6 +348,7 @@ describe("Session：登出與刪除", () => {
     expect(e.session.account).toBeNull()
     expect(e.session.status.kind).toBe("local-only")
     expect(e.storage.has("bwz-notes-account")).toBe(false)
+    expect(e.storage.has("bwz-shortcuts")).toBe(false)
     expect(e.notes.all()).toHaveLength(0)
     const s = await NotesStore.open(accountDbName("perm123"), e.factory)
     expect(await s.getAllOwn()).toHaveLength(0)
@@ -354,12 +371,14 @@ describe("Session：Codex 重構審查回歸測試", () => {
   it("A1 切換帳號時，畫面收到通知當下讀到的一定是新帳號的資料庫", async () => {
     const e = env()
     await e.session.init()
+    e.storage.set("bwz-shortcuts", "上一位使用者的捷徑")
     const mismatches: string[] = []
     e.session.onChange(() => {
       const expected = e.session.account ? accountDbName(e.session.account.permissionId) : ANON_DB
       if (e.session.ws.store.name !== expected) mismatches.push(`${e.session.ws.store.name} ≠ ${expected}`)
     })
     await e.session.signInFromClick()
+    expect(e.storage.has("bwz-shortcuts")).toBe(false)
     e.prompts.answers.signOut = "keep"
     await e.session.signOut()
     expect(mismatches).toEqual([])
@@ -429,8 +448,10 @@ describe("Session：多方檢查回歸測試（Antigravity）", () => {
     const e = env()
     await e.session.init()
     await e.notes.create(note("公用電腦上寫的"))
+    e.storage.set("bwz-shortcuts", "本機筆記的捷徑")
     await e.session.clearLocal()
     expect(e.notes.all()).toHaveLength(0)
+    expect(e.storage.has("bwz-shortcuts")).toBe(false)
   })
 
   it("第二輪 #7 編輯中的內容存不進去也無法備份：不切換帳號，告知使用者", async () => {
@@ -474,6 +495,7 @@ describe("刪除全部筆記與 Drive 備份（D-50）", () => {
 
   it("有權限、勾了：筆記刪掉之後，本站備份全部移到垃圾桶", async () => {
     const e = await signedIn()
+    e.storage.set("bwz-shortcuts", "已刪除筆記的捷徑")
     e.tokens.backupGranted = true
     twoBackups(e)
     e.prompts.deleteAll = async (opts) => {
@@ -482,6 +504,7 @@ describe("刪除全部筆記與 Drive 備份（D-50）", () => {
     }
     await e.notes.create(note("x"))
     await e.session.deleteEverything()
+    expect(e.storage.has("bwz-shortcuts")).toBe(false)
     expect(e.notes.all()).toHaveLength(0)
     expect(e.drive.trashed.sort()).toEqual(["b1", "b2"])
     expect(e.prompts.notices).toContainEqual({ type: "deleted-all", trashedBackups: 2, backupTrashFailed: false })
@@ -489,6 +512,7 @@ describe("刪除全部筆記與 Drive 備份（D-50）", () => {
 
   it("勾了但刪除筆記失敗：備份完全不動（還是安全網）", async () => {
     const e = await signedIn()
+    e.storage.set("bwz-shortcuts", "仍有效的捷徑")
     e.tokens.backupGranted = true
     twoBackups(e)
     e.prompts.deleteAll = async () => ({ trashBackups: true })
@@ -496,8 +520,38 @@ describe("刪除全部筆記與 Drive 備份（D-50）", () => {
     await e.session.ws.syncer.sync()
     e.cloud.offline = true
     await e.session.deleteEverything()
+    expect(e.storage.get("bwz-shortcuts")).toBe("仍有效的捷徑")
     expect(e.drive.trashed).toEqual([])
     expect(e.prompts.notices.some((n) => n.type === "delete-failed")).toBe(true)
+  })
+
+  it("本機刪除完成後即使通知其他分頁失敗，也清除捷徑摘要", async () => {
+    const e = await signedIn()
+    e.storage.set("bwz-shortcuts", "已刪除筆記的捷徑")
+    await e.notes.create(note("x"))
+    e.session.ws.scheduler!.broadcastChanged = () => { throw new Error("broadcast failed") }
+
+    await e.session.deleteEverything()
+
+    expect(e.notes.all()).toHaveLength(0)
+    expect(e.storage.has("bwz-shortcuts")).toBe(false)
+    expect(e.prompts.notices.some((n) => n.type === "delete-failed")).toBe(true)
+  })
+
+  it("Drive 備份清理失敗時仍清除已刪除筆記的捷徑摘要", async () => {
+    const e = await signedIn()
+    e.storage.set("bwz-shortcuts", "已刪除筆記的捷徑")
+    e.tokens.backupGranted = true
+    twoBackups(e)
+    e.prompts.deleteAll = async () => ({ trashBackups: true })
+    e.drive.trash = async () => { throw new Error("Drive unavailable") }
+    await e.notes.create(note("x"))
+
+    await e.session.deleteEverything()
+
+    expect(e.notes.all()).toHaveLength(0)
+    expect(e.storage.has("bwz-shortcuts")).toBe(false)
+    expect(e.prompts.notices).toContainEqual({ type: "deleted-all", trashedBackups: null, backupTrashFailed: true })
   })
 })
 

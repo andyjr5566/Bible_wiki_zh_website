@@ -65,7 +65,7 @@ check("首頁：標題含「聖經研讀知識庫」", String(title).includes("�
 // 首頁入口（home-hub）：沒有閱讀紀錄時導覽卡在刊頭下方、入口在卡片下方、沒有繼續閱讀卡
 const hubTopOrder = await ev(`(() => { const t = document.querySelector('.wiki-tour-launcher'), h = document.querySelector('.bwz-hub'); return t && h ? t.getBoundingClientRect().top < h.getBoundingClientRect().top : null })()`)
 check("首頁入口：有入口區塊（搜尋鈕＋書卷格子）", !!(await ev(`!!document.querySelector('.bwz-hub .bwz-hub-search') && !!document.querySelector('.bwz-hub .bwz-bookgrid')`)))
-check("首頁入口：沒有紀錄時導覽卡在上、沒有繼續閱讀卡", hubTopOrder === true && !(await ev(`!!document.querySelector('.bwz-resume')`)), `導覽卡在上=${hubTopOrder}`)
+check("首頁入口：沒有紀錄時導覽卡在上、沒有繼續閱讀卡", hubTopOrder === true && !(await ev(`(() => { const c = document.querySelector('.bwz-hub-resume'); return !!c && getComputedStyle(c).display !== 'none' && c.dataset.state === 'ready' })()`)), `導覽卡在上=${hubTopOrder}；繼續閱讀卡：${await ev(`(() => { const c = document.querySelector('.bwz-hub-resume'); return c ? 'state=' + c.dataset.state + ' display=' + getComputedStyle(c).display : '無容器' })()`)}`)
 
 // ---------- (2) 章節上一章／下一章 ----------
 const ch1Ok = await open(ch1 + "?skip=1", `${h1Text}.includes('第1章')`)
@@ -89,19 +89,30 @@ check("選擇器：條目頁左欄直接有書卷格子（66 卷）", !!(await w
 await ev(`document.querySelector('.bwz-picker .bwz-bg-book.is-locked')?.click()`)
 check("選擇器：點灰色書卷跳出提示", !!(await waitFor(`document.querySelector('.bwz-toast[role=status]')?.textContent.includes('研讀頁還在整理中')`, 5000)))
 
-// ---------- (2c) 繼續閱讀：讀第 2 章捲到一半 → 回首頁有卡片 → 按「繼續」回到約同一位置 ----------
+// ---------- (2c) 繼續閱讀：讀第 2 章捲到一半 → 回首頁有卡片 → 按「繼續」回到離開時的位置 ----------
+// 比較的兩個比例：(a) 離開章節時記在 localStorage 的比例，(b) 按「繼續」還原捲動後量到的比例；兩者誤差 ±0.05。
+// 不拿 0.5 當目標：章節頁載入時版面還會變（實測 16146px 縮到 13866px），50% 只是大致往中段捲。
+// 紀錄的鍵與格式來源（本檔是純 node 的 .mjs，無法 import 那兩個 TypeScript 模組，所以寫在這裡）：
+//   plugins/home-hub/src/lib/readingStorage.ts（用 READING_STORAGE_KEY）與 quartz/util/readingPosition.ts
+//   READING_STORAGE_KEY = "bwz-reading"；books 以資料夾名為鍵（例如 "01-創世記"，folderSlug），值是 { slug, ratio, t }。
+// 離開章節時 readingRecorder 會在換頁前強制寫入（prenav），所以回到首頁時讀到的就是離開前的比例。
 await open(ch2 + "?skip=1", `${h1Text}.includes('第2章')`)
 const pageRange = `(document.documentElement.scrollHeight - window.innerHeight)`
+const ch2Slug = decodeURI(ch2).slice(1) // 紀錄裡的 slug，例如 "01-創世記/第2章"（不帶開頭的 /）
+const ch2Book = ch2Slug.split("/")[0] // 紀錄的鍵：資料夾名，例如 "01-創世記"
+const recordedRatioExpr = `(() => { try { const r = JSON.parse(localStorage.getItem('bwz-reading') || 'null')?.books?.[${JSON.stringify(ch2Book)}]; return r && r.slug === ${JSON.stringify(ch2Slug)} ? r.ratio : null } catch { return null } })()`
 await ev(`window.scrollTo({ top: ${pageRange} * 0.5, behavior: 'instant' })`)
 await sleep(1500)
 await ev(`document.querySelector('.page-title a')?.click()`)
 const hasCard = await waitFor(`document.body.dataset.slug === 'index' && !!document.querySelector('.bwz-resume') && !document.querySelector('.wiki-tour-launcher')`, 10000)
 check("首頁入口：讀過一章後回首頁有繼續閱讀卡、沒有導覽卡", !!hasCard && !(await ev(`document.querySelector('.wiki-tour-launcher')`)), await ev(`document.querySelector('.bwz-resume-title')?.textContent + ' ' + document.querySelector('.bwz-resume-meta')?.textContent`))
+const recorded = await ev(recordedRatioExpr) // (a) 離開章節前記下的比例
+check("首頁入口：離開章節時記下的捲動比例大於 0.2（真的有往下捲）", typeof recorded === "number" && recorded > 0.2, `記下的比例 ${recorded ?? "無紀錄"}`)
 await ev(`document.querySelector('.bwz-resume-go')?.click()`)
 await waitFor(`document.body.dataset.slug.endsWith('第2章')`, 10000)
 await sleep(2200)
-const resumedRatio = await ev(`${pageRange} > 0 ? window.scrollY / ${pageRange} : 0`)
-check("首頁入口：按「繼續」回到約同一位置（±10%）", Math.abs(resumedRatio - 0.5) <= 0.1, `比例 ${Number(resumedRatio).toFixed(2)}`)
+const resumedRatio = await ev(`${pageRange} > 0 ? window.scrollY / ${pageRange} : 0`) // (b) 按「繼續」後的比例
+check("首頁入口：按「繼續」回到離開時的位置（與記下的比例誤差 ±0.05）", typeof recorded === "number" && Math.abs(resumedRatio - recorded) <= 0.05, `記下 ${recorded ?? "無紀錄"} ／ 還原後 ${Number(resumedRatio).toFixed(3)}`)
 
 // ---------- (3) 搜尋 ----------
 await ev(`document.querySelector('.search-button')?.click()`)

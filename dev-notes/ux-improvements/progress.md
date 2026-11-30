@@ -656,3 +656,12 @@
 - Codex 會順手跑 Prettier：任務包要寫「不要跑格式化工具」，審查時看 `git diff -w --stat` 有沒有異常大的檔。
 - e2e 截圖資料夾要先建立，否則 helpcheck、relatedcheck 會在截圖時崩潰。
 
+## 第 11 批（2026-11-30 開工）
+
+| 任務 | 給誰 | 結果 | 是否採用 | 主導者修了什麼 |
+|---|---|---|---|---|
+| T11-1 樣稿 | Claude sonnet | A 並排、B 分頁、C 一排小卡＋空狀態，共 11 張截圖；可行性：書籤在 IndexedDB（未登入與登入不同資料庫），建議筆記功能寫 localStorage 摘要 | 採用 | 無 |
+| T11-2 體驗審查 | Antigravity gemini-4-argon-high | 推薦 C；手機建議 4 張（右下角「?」會壓到第 6 張）；空狀態建議不顯示 | 採用 C 與手機 4 張；空狀態使用者選提示 | 無 |
+| T11-3 實作 | Codex gpt-6-luna xhigh | 進行中 | — | — |
+| 第 10 批收尾 | Claude haiku | 正式站複驗（hubcheck 重跑 3 次，偶發失敗、無穩定回歸）；刪除兩個 worktree（先拆 junction）、5 個已合併分支、舊快取 | 採用 | 無 |
+

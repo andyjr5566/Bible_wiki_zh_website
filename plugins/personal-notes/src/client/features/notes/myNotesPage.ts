@@ -3,12 +3,13 @@
 
 import type { Resolved } from "../../merge/merge"
 import { chapterLabel, chapterSlug } from "../../model/books"
+import { QUESTION_TAG, orderNoteTagFilters } from "../../model/noteTags"
 import { importBackup } from "../../repo/backup"
 import { downloadBackupFile } from "../../ui/backupFile"
 import type { Session } from "../../session/session"
 import { dialog, formatTime, h, toast, verseLabel } from "../../ui/dom"
 import { isIOS, isStandalone } from "../../ui/env"
-import { Library, type LibraryItem } from "../../ui/library"
+import { Library, matchesQuery, type LibraryItem } from "../../ui/library"
 import { renderMarkdown } from "../../ui/markdown"
 import { shellFor, type MyNotesShell } from "../../ui/myNotesShell"
 import type { View } from "../types"
@@ -161,24 +162,27 @@ export class MyNotesPage implements View {
   /** 所有標籤與筆數；點一下就加進搜尋，再點一次取消（12 C5）。 */
   private renderTags(): void {
     const counts = new Map<string, number>()
-    for (const r of this.notes.all()) for (const t of r.winner.tags) counts.set(t, (counts.get(t) ?? 0) + 1)
+    const notes = this.notes.all()
+    for (const r of notes) for (const t of r.winner.tags) counts.set(t, (counts.get(t) ?? 0) + 1)
     if (counts.size === 0) {
       this.tagsEl.replaceChildren()
       return
     }
+    if (counts.has(QUESTION_TAG)) {
+      const items = notes.map((r) => this.item(r))
+      counts.set(QUESTION_TAG, items.filter((item) => matchesQuery(item, `#${QUESTION_TAG}`)).length)
+    }
     const terms = this.shell.currentQuery.toLowerCase().split(/\s+/).filter(Boolean)
-    const chips = [...counts.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-Hant"))
-      .map(([tag, n]) => {
-        const term = `#${tag.toLowerCase()}`
-        const on = terms.includes(term)
-        return h("button", {
-          class: `bwz-n-tag${on ? " on" : ""}`,
-          text: `#${tag}（${n}）`,
-          attrs: { type: "button", "aria-pressed": String(on) },
-          on: { click: () => this.shell.setQuery((on ? terms.filter((t) => t !== term) : [...terms, term]).join(" ")) },
-        })
+    const chips = orderNoteTagFilters(counts).map(({ tag, label }) => {
+      const term = `#${tag.toLowerCase()}`
+      const on = terms.includes(term)
+      return h("button", {
+        class: `bwz-n-tag${on ? " on" : ""}`,
+        text: label,
+        attrs: { type: "button", "aria-pressed": String(on) },
+        on: { click: () => this.shell.setQuery((on ? terms.filter((t) => t !== term) : [...terms, term]).join(" ")) },
       })
+    })
     this.tagsEl.replaceChildren(h("span", { class: "bwz-n-muted", text: "標籤：" }), ...chips)
   }
 

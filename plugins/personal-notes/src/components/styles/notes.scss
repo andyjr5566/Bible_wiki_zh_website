@@ -651,6 +651,8 @@ li.bwz-v-flash {
   border-radius: 10px;
   background: var(--light);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  // max-width 要包含 padding 與框線，否則窄手機的外框會比 place() 量到的寬度更大。
+  box-sizing: border-box;
   max-width: calc(100vw - 16px);
   .bwz-h-label {
     font-size: 0.8rem;

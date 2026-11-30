@@ -1,10 +1,11 @@
-// 章節頁的畫重點與書籤（12 C2、C3）：
-// - 選取經文 → 浮出工具列〔🖍 畫重點〕〔🔖 書籤〕〔📝 寫筆記〕；點已畫的重點 →〔移除這個重點〕。
+// 章節頁的畫重點、書籤與問題筆記：
+// - 選取經文 → 浮出工具列〔🖍 畫重點〕〔🔖 書籤〕〔🗒️ 便條〕〔📝 寫筆記〕〔❓ 記下問題〕；點已畫的重點 →〔移除這個重點〕。
 // - 在經文上標出本章的重點（找不到原文的列在下方，不會默默消失）。
 // - 筆記面板下方一列：這一章的書籤開關、本章重點清單。
-// 「寫筆記」透過 COMPOSE_NOTE_EVENT 交給筆記功能（功能之間不互相 import）。
+// 「寫筆記」與「記下問題」透過 COMPOSE_NOTE_EVENT 交給筆記功能（功能之間不互相 import）；問題用既有標籤，讓資料格式與同步規則維持相容。
 
 import { chapterLabel } from "../../model/books"
+import { QUESTION_BUTTON_LABEL, QUESTION_TAG } from "../../model/noteTags"
 import type { Session } from "../../session/session"
 import { h, toast, verseLabel } from "../../ui/dom"
 import { annotateVerses, locateQuote, selectionToVerses, textHash, unwrapAll, verseElement, verseText, wrapText, type Quote } from "../../ui/verses"
@@ -183,6 +184,7 @@ export class ChapterHighlights implements View {
         document.dispatchEvent(new CustomEvent(COMPOSE_STICKY_EVENT, { detail: { book: this.book, chapter: this.chapter, verse: p.start } }))
       } } }),
       h("button", { class: "bwz-n-btn small", text: "📝 寫筆記", attrs: { type: "button" }, on: { click: () => this.composeNote(p) } }),
+      h("button", { class: "bwz-n-btn small", text: QUESTION_BUTTON_LABEL, attrs: { type: "button" }, on: { click: () => this.composeNote(p, [QUESTION_TAG]) } }),
     )
     this.place(p.rect)
   }
@@ -200,7 +202,8 @@ export class ChapterHighlights implements View {
   private place(rect: DOMRect): void {
     this.toolbar.hidden = false
     const w = this.toolbar.offsetWidth
-    const left = Math.min(Math.max(8, rect.left + rect.width / 2 - w / 2), window.innerWidth - w - 8)
+    const inset = Math.min(8, window.innerWidth / 2)
+    const left = Math.max(inset, Math.min(rect.left + rect.width / 2 - w / 2, window.innerWidth - w - inset))
     this.toolbar.style.left = `${left + window.scrollX}px`
     this.toolbar.style.top = `${rect.bottom + window.scrollY + 10}px`
   }
@@ -256,9 +259,9 @@ export class ChapterHighlights implements View {
     }
   }
 
-  private composeNote(p: Picked): void {
+  private composeNote(p: Picked, tags?: string[]): void {
     this.done()
-    const detail: ComposeNoteDetail = { book: this.book, chapter: this.chapter, verseStart: p.start, verseEnd: p.end === p.start ? null : p.end, quote: p.quote?.exact }
+    const detail: ComposeNoteDetail = { book: this.book, chapter: this.chapter, verseStart: p.start, verseEnd: p.end === p.start ? null : p.end, quote: p.quote?.exact, ...(tags ? { tags } : {}) }
     document.dispatchEvent(new CustomEvent(COMPOSE_NOTE_EVENT, { detail }))
   }
 }

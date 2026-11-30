@@ -41,6 +41,7 @@ interface Prefill {
   verseStart: number | null
   verseEnd: number | null
   body: string
+  tags?: string[]
   /** 內容是程式放進去的（引文）：不必等使用者打字就自動儲存。 */
   save?: boolean
 }
@@ -155,7 +156,7 @@ export class NotesPanel implements View {
       const onCompose = (e: Event) => {
         const d = (e as CustomEvent<ComposeNoteDetail>).detail
         if (!d || !this.target.acceptsCompose(d)) return
-        void this.openEditor(null, undefined, { verseStart: d.verseStart, verseEnd: d.verseEnd, body: d.quote ? `> ${d.quote}\n\n` : "" })
+        void this.openEditor(null, undefined, { verseStart: d.verseStart, verseEnd: d.verseEnd, body: d.quote ? `> ${d.quote}\n\n` : "", tags: d.tags })
       }
       document.addEventListener(COMPOSE_NOTE_EVENT, onCompose)
       this.cleanups.push(() => document.removeEventListener(COMPOSE_NOTE_EVENT, onCompose))
@@ -568,7 +569,7 @@ export class NotesPanel implements View {
     vEnd.value = num(note?.anchor.verseEnd ?? prefill?.verseEnd ?? null)
     title.value = note?.title ?? ""
     body.value = note?.body ?? prefill?.body ?? ""
-    tags.value = note?.tags.join(" ") ?? ""
+    tags.value = note?.tags.join(" ") ?? prefill?.tags?.join(" ") ?? ""
 
     const key = newDraftKey(this.session.account?.permissionId ?? "anon")
     let timer: ReturnType<typeof setTimeout> | null = null

@@ -60,4 +60,6 @@ export interface ComposeNoteDetail {
   verseEnd: number | null
   /** 選取的經文（會放進筆記開頭當引用） */
   quote?: string
+  /** 新筆記預填的標籤；省略時維持一般「寫筆記」的空白標籤。 */
+  tags?: string[]
 }

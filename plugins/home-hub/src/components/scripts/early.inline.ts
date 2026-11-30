@@ -18,6 +18,12 @@ function setResumeRecentCount(): boolean {
 }
 
 const resumeObserver = new MutationObserver(() => {
+  // 只有首頁需要；<body> 出現後若不是首頁就立刻停止觀察（章節頁很大，不必一路查到底）
+  const slug = document.body?.dataset.slug
+  if (slug !== undefined && slug !== "index" && slug !== "") {
+    resumeObserver.disconnect()
+    return
+  }
   if (!setResumeRecentCount()) return
   resumeObserver.disconnect()
 })

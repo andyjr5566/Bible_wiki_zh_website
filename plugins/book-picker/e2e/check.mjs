@@ -1,6 +1,8 @@
 // 書卷章節選擇器：無頭 Chrome（CDP）驗證。重用 plugins/personal-notes/e2e/lib.mjs（不修改它）。
 // 用法：node e2e/check.mjs <siteRoot，結尾不加 /> <profileRoot> [shotDir]
-//   siteRoot    用 test_content 建出的站（子路徑伺服器，見 personal-notes/e2e/README.md）
+//   siteRoot    建置出的站（子路徑伺服器，見 personal-notes/e2e/README.md）：完整站或 test_content 小站都可以。
+//               期待值（章號格、本卷連結、定稿提示句）都從站上實際有的頁推出，不寫死站的內容。
+//               需要是 01-創世記 有章節的站；沒有這一卷的站不適用。
 //   profileRoot 放 Chrome user-data-dir 的資料夾（每個情境開新的子資料夾）
 // 環境變數：
 //   AXE_PATH      axe.min.js 的路徑（有設定才跑 axe：章節、條目、首頁、展開、手機抽屜、章末 × 淺深）
@@ -53,16 +55,49 @@ const overflowX = `document.documentElement.scrollWidth - document.documentEleme
 // 只看本外掛的 id（探索清單的 list-0 是 explorer 外掛本來就重複的，不在這個檢查範圍）
 const dupIds = `(() => { const ids = [...document.querySelectorAll('[id^=bwz-]')].map((e) => e.id); return ids.filter((id, i) => ids.indexOf(id) !== i) })()`
 
+// 站上實際有哪些頁（用 HEAD 問伺服器）。小站與完整站的章數、有沒有書卷導論不一樣，
+// 所以章號格與本卷連結的期待值從這裡推出，不寫死在檢查裡（舊的寫法是小站的數字，小站也早就對不上了）。
+const siteHas = async (p) => (await fetch(ROOT + p, { method: "HEAD" })).ok
+const GEN_CHAPTERS = 50 // 創世記的章數是聖經本身的事實，不是站的內容
+const genHavePages = (await Promise.all(Array.from({ length: GEN_CHAPTERS }, (_, i) => siteHas(ch(i + 1)))))
+  .flatMap((ok, i) => (ok ? [i + 1] : []))
+const genHasToc = await siteHas(toc)
+const genHasIntro = await siteHas("/" + encodeURI("01-創世記/書卷導論"))
+// 一卷是否開放（可點）：站上有第 1 章、全書目錄或書卷導論任一頁（與 lib/pickerLogic.ts 的 isBookOpen 同定義）。
+// 只看第 1 章會把「只有目錄」的卷誤判成灰色，所以三者任一。folder 是 NN-書名（同 quartz/util/bibleBooks.ts 的 folderSlug）。
+const bookOpenOnSite = async (folder) =>
+  (await Promise.all(["/第1章", "/全書目錄及綱要", "/書卷導論"].map((tail) => siteHas("/" + encodeURI(folder + tail))))).some(Boolean)
+
+// 定稿提示句的期待值（與 lib/pickerLogic.ts 的 lockedMessage、openBooksSummary 同規則）：
+// 第一本灰色書卷的名字，加上站上開放書卷的合併寫法（連續的寫「甲到乙」，不連續用頓號）。books 依書卷順序排好。
+function lockedTitleFrom(books) {
+  const first = books.find((b) => !b.open)
+  if (!first) return undefined
+  const runs = []
+  books.forEach((b, i) => {
+    if (!b.open) return
+    const last = runs.at(-1)
+    if (last && last.at(-1) === i - 1) last.push(i)
+    else runs.push([i])
+  })
+  const summary = runs.map((r) => (r.length === 1 ? books[r[0]].name : `${books[r[0]].name}到${books[r.at(-1)].name}`)).join("、")
+  return `${first.name}的研讀頁還在整理中，${summary ? `目前已開放${summary}。` : "會陸續開放。"}`
+}
+
 // ---------------- 桌機 1440 ----------------
 {
   const s = await open({ width: 1440, height: 900 })
   const { check, ev, go, shot } = s
   await go(ch(2), 2500)
   check("桌機章節頁：左欄有選擇器、書卷標題與換卷按鈕", await ev(`!!document.querySelector('.bwz-picker[data-mode=book] .bwz-pk-switch') && document.querySelector('.bwz-pk-title').textContent === '書卷'`))
-  check("換卷按鈕文字與無障礙名稱", await ev(`(() => { const b = document.querySelector('.bwz-pk-switch'); return b.textContent.replace(/\\s+/g,' ').trim() + '|' + b.getAttribute('aria-label') })()`) === "創世記 ▾ 換卷|目前在創世記，按此換卷", await ev(`document.querySelector('.bwz-pk-switch').textContent`))
+  // 無障礙名稱：書名＋換卷＋「（目前所在的書卷）」（plugins/book-picker/src/components/BookPicker.tsx，與 test/components.test.tsx 一致）
+  check("換卷按鈕文字與無障礙名稱", await ev(`(() => { const b = document.querySelector('.bwz-pk-switch'); return b.textContent.replace(/\\s+/g,' ').trim() + '|' + b.getAttribute('aria-label') })()`) === "創世記 ▾ 換卷|創世記 換卷（目前所在的書卷）", await ev(`document.querySelector('.bwz-pk-switch').textContent`))
   check("選擇器在探索之前、在左欄內（桌機）", await ev(`(() => { const p = document.querySelector('.bwz-picker'); const x = document.querySelector('.explorer'); return !!(p.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING) && !!p.closest('.sidebar.left') })()`))
-  check("本卷連結：有全書目錄及綱要；沒有書卷導論的書卷不顯示該連結", await ev(`[...document.querySelectorAll('.bwz-pk-link')].map((a) => a.textContent).join('|')`) === "全書目錄及綱要")
-  check("本卷章號格：50 格，缺號灰掉（3 章有頁面）、第 2 章 aria-current=page", await ev(`document.querySelectorAll('.bwz-picker .bwz-chgrid li').length === 50 && document.querySelectorAll('.bwz-picker a.bwz-ch').length === 3 && document.querySelectorAll('.bwz-picker .bwz-ch.is-missing').length === 47 && document.querySelector('.bwz-picker a.bwz-ch[aria-current=page]')?.textContent === '2'`))
+  // 本卷連結：站上有全書目錄、有書卷導論才顯示（小站只有目錄；完整站兩者都有）
+  const wantLinks = [genHasToc && "全書目錄及綱要", genHasIntro && "書卷導論"].filter(Boolean).join("|")
+  check(`本卷連結：站上有哪一頁就顯示哪個連結（期待：${wantLinks}）`, await ev(`[...document.querySelectorAll('.bwz-pk-link')].map((a) => a.textContent).join('|')`) === wantLinks)
+  // 本卷章號格：50 格；站上有頁的章是連結、沒有頁的灰掉（期待值依站上實際的章頁，所以小站與完整站都適用）
+  check(`本卷章號格：50 格，站上有頁的 ${genHavePages.length} 章是連結、其餘灰掉，第 2 章 aria-current=page`, await ev(`(() => { const want = ${JSON.stringify(genHavePages)}; const links = [...document.querySelectorAll('.bwz-picker a.bwz-ch')].map((a) => Number(a.textContent)); return document.querySelectorAll('.bwz-picker .bwz-chgrid li').length === 50 && JSON.stringify(links) === JSON.stringify(want) && document.querySelectorAll('.bwz-picker .bwz-ch.is-missing').length === 50 - want.length && document.querySelector('.bwz-picker a.bwz-ch[aria-current=page]')?.textContent === '2' })()`))
   check("目前章的無障礙名稱「第 2 章（目前這一章）」", await ev(`document.querySelector('a.bwz-ch[aria-current=page]').getAttribute('aria-label')`) === "第 2 章（目前這一章）")
   check("書卷格子預設收起（章節頁）", !(await ev(visible(".bwz-pk-books"))))
   check("探索選單沒有書卷資料夾（01-創世記…），仍有知識節點、教學", await waitFor(s, `(() => { const t = document.querySelector('.explorer-ul')?.innerText ?? ''; return t.includes('知識節點') && t.includes('教學') && !/創世記|^0\\d/m.test(t) })()`), await ev(`document.querySelector('.explorer-ul')?.innerText`))
@@ -79,12 +114,19 @@ const dupIds = `(() => { const ids = [...document.querySelectorAll('[id^=bwz-]')
   await ev(`document.querySelector('.bwz-bg-tab[aria-selected=true]').focus()`)
   await key(s, "ArrowRight", "ArrowRight")
   check("鍵盤：右方向鍵切到新約，焦點跟著、面板切換", await ev(`document.activeElement.dataset.testament === 'nt' && !document.querySelector('#bwz-pk-panel-nt').hidden && document.querySelector('#bwz-pk-panel-ot').hidden`))
-  check("新約的書卷全部是灰色（尚未開放）", await ev(`[...document.querySelectorAll('#bwz-pk-panel-nt .bwz-bg-book')].every((b) => b.getAttribute('aria-disabled') === 'true')`))
+  // 每一卷可點（開放）或灰色，必須和站上有沒有它的頁一致；舊約、新約都查，書卷陸續開放時不用改檢查
+  const gridNames = await ev(`[...document.querySelectorAll('.bwz-picker .bwz-bg-book')].map((el) => ({ name: el.textContent.trim(), open: el.tagName === 'A' }))`)
+  const siteOpen = await Promise.all(gridNames.map((b, i) => bookOpenOnSite(`${String(i + 1).padStart(2, "0")}-${b.name}`)))
+  const mismatch = gridNames.filter((b, i) => b.open !== siteOpen[i]).map((b) => b.name)
+  check(`書卷格子：每一卷可點或灰色，與站上有沒有該卷的頁一致（${gridNames.length} 卷，不一致 ${mismatch.length} 卷）`, gridNames.length === 66 && mismatch.length === 0, mismatch.join("、"))
   await key(s, "ArrowLeft", "ArrowLeft")
   check("鍵盤：左方向鍵回舊約", await ev(`document.activeElement.dataset.testament === 'ot'`))
   // 灰色書卷：滑鼠 title、點擊提示、Enter
   const title = await ev(`document.querySelector('.bwz-bg-book.is-locked').title`)
-  check("灰色書卷 title 是定稿提示句（依開放書卷產生）", title === "出埃及記的研讀頁還在整理中，目前已開放創世記。", title)
+  // 期待值從頁面上的書卷格子推出：哪些書卷可點（開放）、哪些灰色，不寫死在檢查裡
+  const gridBooks = await ev(`[...document.querySelectorAll('.bwz-picker .bwz-bg-book')].map((el) => ({ name: el.textContent.trim(), open: el.tagName === 'A' }))`)
+  const wantTitle = lockedTitleFrom(gridBooks)
+  check("灰色書卷 title 是定稿提示句（依站上開放的書卷產生）", title === wantTitle, `${title}`)
   await ev(`document.querySelector('.bwz-bg-book.is-locked').click()`); await sleep(400)
   check("點灰色書卷：出現 role=status 的提示", await ev(`document.querySelector('.bwz-toast')?.getAttribute('role') === 'status' && document.querySelector('.bwz-toast').textContent.includes('的研讀頁還在整理中')`), await ev(`document.querySelector('.bwz-toast')?.textContent`))
   await shot("d1440-toast")

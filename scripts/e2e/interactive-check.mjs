@@ -488,10 +488,13 @@ async function inspectHub(s) {
     expectedBooks.every((book, index) => state.books[index] === book),
     state.books.join("、"),
   )
+  // 停靠點數量跟內容走：2026-10-27 加入「至於我和我家」（約書亞記 24）後是 7 站，不能寫死個數。
+  // 要守的是規格「從左邊開始、依序左右交錯」；至少 6 站則避免少站時仍然通過。
+  const expectedSides = state.stops.map((_, index) => (index % 2 === 0 ? "l" : "r"))
   check(
     s,
-    "長軸六個停靠點左右交錯",
-    JSON.stringify(state.stops) === JSON.stringify(["l", "r", "l", "r", "l", "r"]),
+    `長軸停靠點左右交錯（${state.stops.length} 站，至少 6 站、從左開始依序交錯）`,
+    state.stops.length >= 6 && JSON.stringify(state.stops) === JSON.stringify(expectedSides),
     state.stops.join("、"),
   )
   check(

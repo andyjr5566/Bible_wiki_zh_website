@@ -213,7 +213,9 @@ async function runHashCase(s) {
     })
   })()`).then(JSON.parse)
 
-  const ok = result.top !== null && result.top >= 0 && result.top <= result.height
+  // 允許 1px 誤差：瀏覽器把捲動量取整數，標題在文件裡 196.6px 時會捲到 197px，頂緣落在 -0.4px。
+  // 整頁直接開 #錨點（瀏覽器原生捲動）也是 -0.4px，所以這裡只容許取整數的差；標題仍必須在畫面內。
+  const ok = result.top !== null && result.top >= -1 && result.top <= result.height
   const state = await detail(s)
   s.check(
     "有錨點的 SPA 換頁定位",

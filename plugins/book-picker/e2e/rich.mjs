@@ -1,9 +1,16 @@
 // 內容比 test_content 豐富的站（詩篇 150 章、士師記只有全書目錄、馬太福音有章節與導論）：
 // 驗證章號很多時的捲動、「目前可以讀…」的句子（不連續）、只有目錄的書卷可以點、預設分頁。
 // 用法：node e2e/rich.mjs <siteRoot> <profileRoot> [shotDir]
-// 這個站要用 scratch 內容建（見 dev-notes 或回報），不是 CI 的 test_content，所以不接進 CI。
+// 這支只適用「豐富站」，完整站（只有 6 卷章節、沒有詩篇）與 test_content 都沒有這些頁，所以不接進 CI。
+// 豐富站要用 scratch 內容另外建（不是 test_content），建好後用它當 siteRoot；站上沒有 19-詩篇/第150章 或 40-馬太福音/書卷導論 時會直接說明並結束（exit 2）。
 import { startBrowser, sleep } from "../../personal-notes/e2e/lib.mjs"
 const [ROOT, profileRoot, shotDir] = process.argv.slice(2)
+// 先確認站上真的是豐富站：不然會在第一個 info 讀取處丟 TypeError，看不出是站不對。
+const hasPage = async (p) => (await fetch(ROOT + p, { method: "HEAD" })).ok
+if (!((await hasPage("/" + encodeURI("19-詩篇/第150章"))) && (await hasPage("/" + encodeURI("40-馬太福音/書卷導論"))))) {
+  console.error(`這支需要豐富站（詩篇第 150 章、馬太福音書卷導論）；${ROOT} 沒有這些頁，見檔頭用法。`)
+  process.exit(2)
+}
 const results = []
 const open = async (o) => {
   const s = await startBrowser({ root: ROOT, profile: `${profileRoot}/r${Math.random().toString(36).slice(2, 6)}`, shotDir, detailMax: 400, ...o })

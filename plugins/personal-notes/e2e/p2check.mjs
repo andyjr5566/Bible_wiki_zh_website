@@ -61,7 +61,18 @@ if (!only || only.includes("2") || only.includes("3")) {
   const target = await ev(`(() => { const c = [...document.querySelectorAll('[aria-labelledby="bwz-tab-notes"] .bwz-lib-card')].find(x => x.textContent.includes('有標籤的筆記')); const a = c.querySelector('.bwz-lib-card-foot a.bwz-n-link'); return a.getAttribute('href') })()`)
   await ev(`[...document.querySelectorAll('[aria-labelledby="bwz-tab-notes"] .bwz-lib-card')].find(x => x.textContent.includes('有標籤的筆記')).querySelector('.bwz-lib-card-foot a.bwz-n-link').click()`)
   for (let i = 0; i < 25 && !(await ev(`!!document.querySelector('.bwz-notes .bwz-n-flash')`)); i++) await sleep(150)
-  const focus = JSON.parse(await ev(`(() => { const c = [...document.querySelectorAll('.bwz-notes .bwz-n-card')].find(x => x.textContent.includes('有標籤的筆記')); if (!c) return 'null'; const r = c.getBoundingClientRect(); return JSON.stringify({ top: Math.round(r.top), h: innerHeight, flash: c.classList.contains('bwz-n-flash') }) })()`))
+  // 前往該章用 scrollIntoView；網站的 CSS 是平滑捲動（scroll-behavior: smooth），捲到位要 0.3～1 秒。
+  // 旗標一出現就讀位置，會讀到還沒捲完的值（實測 top 約 22600）。所以等卡片進入畫面、位置連兩次讀到一樣才判斷（最多約 4 秒）；
+  // 若真的沒捲到（卡片一直在畫面外），迴圈會逾時，檢查照樣失敗。
+  const readFocus = `(() => { const c = [...document.querySelectorAll('.bwz-notes .bwz-n-card')].find(x => x.textContent.includes('有標籤的筆記')); if (!c) return 'null'; const r = c.getBoundingClientRect(); return JSON.stringify({ top: Math.round(r.top), h: innerHeight, flash: c.classList.contains('bwz-n-flash') }) })()`
+  let focus = null
+  let prevTop = undefined
+  for (let i = 0; i < 27; i++) {
+    focus = JSON.parse(await ev(readFocus))
+    if (focus && focus.top > 0 && focus.top < focus.h && focus.top === prevTop) break
+    prevTop = focus?.top
+    await sleep(150)
+  }
   check("C10：從我的筆記點「前往該章編輯」，停在那一則並標示", focus && focus.top > 0 && focus.top < focus.h && focus.flash, `${decodeURIComponent(target)} ${JSON.stringify(focus)}`)
 }
 

@@ -676,3 +676,45 @@
 - 卡片結構只在 `plugins/home-hub/src/lib/hubStructure.ts` 定義一次，伺服器端骨架與瀏覽器端真卡片共用。
 - smoke 偶爾抓到 Mermaid 放大彈窗的未處理 promise（第 10 批就有），之後另外修。
 
+## 第 12 批（2026-12-01）
+
+第 12 批原本只做「❓ 記下問題」（U-30）；使用者要求把第 10、11 批留下的已知問題一起在這批修掉（2026-12-01）。
+
+### 委派紀錄
+
+| 任務 | 給誰 | 做了什麼 | 結果 |
+|---|---|---|---|
+| T12-M | Claude haiku | 「❓ 記下問題」樣稿截圖 | 使用者看過後選「照做，按鈕寫「❓ 記下問題」」 |
+| T12-3 | Claude haiku | 查正式站首頁書卷格子跳 6–8px | 原因：中文字型分段換上，上方元件 `line-height: normal` 跟著字型度量變高度；另發現本機建置字型與正式站不同（假通過） |
+| T12-4 | Claude haiku | smoke「點灰色書卷跳出提示」時好時壞 | 測試點太早；改成等書卷腳本綁好（`58bf0095`） |
+| T12-5 | Claude haiku | 查 Mermaid 未處理 promise | 快速連續換頁或連按深淺色時兩次繪圖競爭，上游外掛，圖最後都會畫好 |
+| T12-6 | Claude haiku | 三項整理：`isHomeSlug` 集中到 `quartz/util/homeSlug.ts`、`checkContent` 只收 publicDir、`.gitignore` 忽略 `.quartz-cache*/` | `dc424d07` |
+| T12-7 | Codex gpt-6-luna xhigh | 手機「?」移到頂端工具列 Aa 右邊（共用屬性 `quartz/util/tourHelp.ts`） | `f8069e60` |
+| T12-1 | Codex gpt-6-luna xhigh | 「❓記下問題」＋〈我的筆記〉「❓ 我的問題」（`plugins/personal-notes/src/client/model/noteTags.ts`） | `3c57772b` |
+| T12-8 | Claude haiku | 「?」搬家收尾（導覽不藏工具列「?」、verse-return 檢查與註解、fixcheck）、e2e 認得 Mermaid 已知錯誤、CDP 指令 60 秒逾時 | `97b7ac46` |
+| T12-9 | Claude haiku | 本機建置字型與正式站一致 | 本機 `.quartz/plugins/fonts` 更新到 CI 安裝的 1.0.3（會讀 `theme.typography`），`quartz.config.yaml` 不變（`e8542c08`） |
+| T12-2 | Antigravity gemini-3.8-flash-high（唯讀） | 交叉審查第 12 批 diff | 6 項成立：手機點「?」同時打開 Aa 面板（高）、導覽圈到「?」、lib.mjs 移除已知錯誤可能刪錯筆、已知錯誤判斷太寬、檢查在判斷完成前讀錯誤、標籤按鈕觸控 36px |
+| T12-11 | Claude haiku（T12-8 同一位續做） | 修 T12-2 的 6 項 | `088c8ea7` |
+| T12-10 | Claude haiku（T12-3 同一位續做） | 首頁上半部行高改成不帶單位的數字（搜尋鈕、繼續閱讀、捷徑、導覽卡；kbd `line-height:1`） | 1440／390 × 第一次來／回訪 × 正常／慢網 × Aa 字級大：位移 6–8px → 0px；hubcheck 門檻改成 ≤1px（`ab5014d6`） |
+| T12-12 | Claude haiku | 完整建置 38 支 e2e＋給使用者的 9 張截圖 | 27 支全過；10 支舊建置（第 11 批）也一樣失敗；3 支與本批有關 → T12-13、T12-14 |
+| T12-13 | Claude haiku | 外觀（site-ux）與返回按鈕（verse-return）檢查跟著「?」搬家更新 | site-ux 112/122、verse-return 90/92，剩下的都是舊失敗（`67a502a0`） |
+| T12-14 | Claude sonnet（查時好時壞的原因，直接用第 2 級） | home-hub ordercheck「SPA 進首頁」3 次失敗 2 次 | 新舊建置都會：檢查在 SPA 路由器掛好前就點標題，變成整頁載入、被「每天一次序幕」導走；改成等 `window.spaNavigate` 再點，修後連續 5 次 142/142（`a02e000a`）。網站沒有問題 |
+
+### 驗證（主導者）
+
+- 根目錄 `npm test` 通過；完整建置 10,367 個檔案，出埃及記 12 章 219 個 wiki 連結。
+- e2e：questioncheck 12/12、lib-known-errors 17/17、smoke 28/28、regress 39/39、tourcheck 24/24、helpcheck 14/14、mynotescheck 24/24、hubcheck 63/63、ordercheck 142/142（修後 5 次）。
+- 舊失敗（第 11 批建置也一樣，非本批造成）：landingcheck、p2check、fixcheck（匯出備份 records=-1）、book-picker check 4 項、book-picker rich（TypeError）、site-ux「經文清單以外的連結…完全不變」10 項、verse-return 2 項、verse-return 6 卷抽樣 100 項、study-companion chapter 3 項、interactive 6 項。
+- 使用者截圖 9 張：scratchpad `b12/e2e/user/`（電腦與手機工具列、新筆記、我的問題、手機首頁「?」、點「?」只開說明中心、電腦首頁、回訪者首頁）。
+
+### 已知後續（這批沒修）
+
+- 書卷選擇器在 `nav` 綁定前點擊沒有反應（小，原本就有）。
+- 本機 `.quartz/plugins` 其他外掛版本和 CI 不同：heading-collapse-indicator、bases、note-properties、OFM、katex。
+- 手機的筆記教學動畫還是畫 4 顆工具列按鈕（現在是 5 顆）。
+- 電腦首頁還有約 0.008 的版面位移，來自左右欄，不是書卷格子。
+- 「我的問題」的數量用前綴比對；其他標籤按鈕的數量可能和搜尋結果略不同。
+- Aa 字級小沒有量首頁位移。
+- verse-return 的 dist `.map` 沒重建（只改了註解）。
+- 第 10、11 批留下的舊 e2e 失敗（上列）。
+

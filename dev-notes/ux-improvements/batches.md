@@ -176,3 +176,23 @@
 - 筆記資料格式沒有改動（diff 確認）；merge、sync 沒有改動。
 - 個人筆記沒有回歸：畫重點、便條、朗讀、深色模式正常；`npm test` 與 test_content 建置成功。
 - 之後請原試用者和另外 2 人帶自己的問題讀出埃及記 12 章，看隔天能不能找回問題並接著寫（計畫執行順序 7）。
+
+### 追加：已知問題一起修（2026-12-01，使用者要求）
+
+| 編號 | 做什麼 | 交給誰 |
+|---|---|---|
+| T12-M | 「❓ 記下問題」樣稿截圖，讓使用者選按鈕文字 | Claude haiku |
+| T12-3 | 查正式站首頁書卷格子跳 6–8px 的原因 | Claude haiku |
+| T12-4 | 查 smoke「點灰色書卷跳出提示」時好時壞的原因，並修測試 | Claude haiku |
+| T12-5 | 查 Mermaid 未處理 promise 的來源 | Claude haiku |
+| T12-6 | 整理：`isHomeSlug` 集中到 `quartz/util/homeSlug.ts`、`checkContent` 只收 publicDir、`.gitignore` 忽略 `.quartz-cache*/` | Claude haiku |
+| T12-7 | 手機「?」移到頂端工具列 Aa 右邊（共用屬性 `quartz/util/tourHelp.ts`） | Codex gpt-6-luna xhigh |
+| T12-8 | 「?」搬家收尾：導覽不藏工具列「?」、verse-return 檢查與註解、fixcheck；e2e 認得 Mermaid 已知錯誤；CDP 指令 60 秒逾時 | Claude haiku |
+| T12-9 | 本機字型與正式站一致：`.quartz/plugins/fonts` 更新到 CI 安裝的 1.0.3 | Claude haiku |
+| T12-10 | 首頁上半部行高改成不帶單位的數字（搜尋鈕、繼續閱讀、捷徑、導覽卡） | Claude haiku（T12-3 同一位續做） |
+| T12-11 | 修 T12-2 審查出的 6 項 | Claude haiku（T12-8 同一位續做） |
+| T12-12 | 完整建置後跑 38 支 e2e，並拍給使用者看的 9 張截圖 | Claude haiku |
+| T12-13 | 外觀（site-ux）與返回按鈕（verse-return）檢查跟著「?」搬家更新 | Claude haiku |
+| T12-14 | 查 home-hub ordercheck「SPA 進首頁」時好時壞的原因，改成等 `window.spaNavigate` 再點 | Claude sonnet（直接用第 2 級） |
+
+狀態（2026-12-01）：完成，使用者核准後合併到 main 並上線。上線後請原試用者和另外 2 人帶問題讀出埃及記 12 章。

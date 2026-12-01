@@ -98,7 +98,7 @@ const MARKS_2: Mark[] = [
 const selectVerse: Scene = {
   id: "select",
   title: "選經文",
-  caption: "在經文上選一段字，會跳出工具列：畫重點、書籤、便條、寫筆記。",
+  caption: "在經文上選一段字，會跳出工具列：畫重點、書籤、便條、寫筆記、記下問題。",
   steps: ["用手指或滑鼠選取一段經文", "選好後，下方跳出工具列", "按「🖍 畫重點」，那段字就畫上螢光筆", "再選一段，按「📝 寫筆記」，會開一則針對這幾節的筆記，並把經文帶進來"],
   tryText: "點一下有虛線的經文（當作選好了），再按工具列上的按鈕。",
   tryTarget: "sel",
@@ -113,6 +113,7 @@ const selectVerse: Scene = {
     { sweep: "sel", ms: 900 },
     pop("sel"),
     { wait: 250 },
+    { hover: "question", ms: 320 },
     { hover: "note", ms: 420 },
     { hover: "st", ms: 320 },
     { hover: "bm", ms: 320 },
@@ -128,7 +129,7 @@ const selectVerse: Scene = {
     { type: "ta", text: "天地萬物都是神造的", ms: 90 },
     { wait: 1300 },
   ],
-  // 手機版：長按選字（不用 hover——手機沒有游標；四顆按鈕的名稱直接寫在工具列上，所以省略）
+  // 手機版：長按選字（不用 hover——手機沒有游標；五顆按鈕的名稱直接寫在工具列上，所以省略）
   demoTouch: [
     { wait: 400 },
     { longpress: "sel" },
@@ -145,7 +146,7 @@ const selectVerse: Scene = {
     { type: "ta", text: "天地萬物都是神造的", ms: 90 },
     { wait: 1300 },
   ],
-  captionTouch: "長按經文並拉動藍色把手選好範圍，下方跳出工具列：畫重點、書籤、便條、寫筆記。",
+  captionTouch: "長按經文並拉動藍色把手選好範圍，下方跳出工具列：畫重點、書籤、便條、寫筆記、記下問題。",
   stepsTouch: ["用手指長按一段經文，拉動藍色把手選出範圍", "放手後，上方是手機自己的選單，下方跳出筆記工具列", "點「🖍 畫重點」，那段字就畫上螢光筆", "再選一段，點「📝 寫筆記」，會開一則針對這幾節的筆記，並把經文帶進來"],
   tryTextTouch: "長按有虛線的經文（點一下也可以），再點工具列上的按鈕。",
 }

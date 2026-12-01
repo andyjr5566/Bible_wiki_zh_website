@@ -1060,6 +1060,8 @@ mark.bwz-tut-hl {
   left: 8px !important;
   justify-content: space-between;
   width: auto;
+  // 工具列有五顆按鈕，手機示範區放不下一排，要換行（和真的 .bwz-h-toolbar 一樣）
+  flex-wrap: wrap;
 }
 
 // 手機版：選取範圍的工具列在「下方」，按鈕比電腦版大一點好點

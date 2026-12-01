@@ -2,6 +2,7 @@
 // 外觀盡量沿用真正的 class（工具列、便條紙、重點、候選清單…），這樣樣式、深色模式與真的畫面一致；
 // 行為則是單純的假行為，全部只改 DOM，不讀寫任何資料。
 
+import { QUESTION_BUTTON_LABEL, QUESTION_TAG } from "../../model/noteTags"
 import { h } from "../../ui/dom"
 import type { Stage } from "./engine"
 import { watchSelection } from "./selection"
@@ -490,9 +491,12 @@ export function entryHead(): HTMLElement[] {
   ]
 }
 
-// ---------- 經文選取工具列的四個按鈕 ----------
+// ---------- 經文選取工具列的五個按鈕 ----------
 
-/** 選了經文（name 那一段字）之後的工具列：畫重點、書籤、便條、寫筆記。沒有筆記面板的情境，「寫筆記」只提示。 */
+/**
+ * 選了經文（name 那一段字）之後的工具列：畫重點、書籤、便條、寫筆記、記下問題（順序與真的工具列一樣）。
+ * 沒有筆記面板的情境，「寫筆記」「記下問題」只提示；有面板的情境，「記下問題」開一則帶「問題」標籤的筆記。
+ */
 export function verseTools(s: Stage, name: string, panel?: MockPanel): ToolDef[] {
   const phrase = () => s.q(name)
   const li = () => phrase().closest("li") as HTMLElement
@@ -537,6 +541,18 @@ export function verseTools(s: Stage, name: string, panel?: MockPanel): ToolDef[]
         hideToolbar(s)
         if (panel) panel.open(`> ${text}\n`, `第 ${v} 節`)
         else toast(s, "「寫筆記」在第 2 段示範")
+      },
+    },
+    {
+      name: "question",
+      label: QUESTION_BUTTON_LABEL,
+      run: () => {
+        const text = phrase().textContent ?? ""
+        const v = verse()
+        hideToolbar(s)
+        // 標籤寫在獨立一行，之後打的字換行接在後面，不會被併進標籤
+        if (panel) panel.open(`> ${text}\n#${QUESTION_TAG}\n`, `第 ${v} 節`)
+        else toast(s, `「${QUESTION_BUTTON_LABEL}」會開一則新筆記，標籤自動填「${QUESTION_TAG}」`)
       },
     },
   ]

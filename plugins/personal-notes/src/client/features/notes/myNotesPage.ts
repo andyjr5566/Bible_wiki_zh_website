@@ -3,13 +3,13 @@
 
 import type { Resolved } from "../../merge/merge"
 import { chapterLabel, chapterSlug } from "../../model/books"
-import { QUESTION_TAG, orderNoteTagFilters } from "../../model/noteTags"
+import { orderNoteTagFilters } from "../../model/noteTags"
 import { importBackup } from "../../repo/backup"
 import { downloadBackupFile } from "../../ui/backupFile"
 import type { Session } from "../../session/session"
 import { dialog, formatTime, h, toast, verseLabel } from "../../ui/dom"
 import { isIOS, isStandalone } from "../../ui/env"
-import { Library, matchesQuery, type LibraryItem } from "../../ui/library"
+import { Library, countTagMatches, type LibraryItem } from "../../ui/library"
 import { renderMarkdown } from "../../ui/markdown"
 import { shellFor, type MyNotesShell } from "../../ui/myNotesShell"
 import type { View } from "../types"
@@ -159,19 +159,15 @@ export class MyNotesPage implements View {
     return card
   }
 
-  /** 所有標籤與筆數；點一下就加進搜尋，再點一次取消（12 C5）。 */
+  /** 所有標籤與筆數；點一下就加進搜尋，再點一次取消（12 C5）。筆數和點下去列出的筆數用同一個規則算（countTagMatches）。 */
   private renderTags(): void {
-    const counts = new Map<string, number>()
     const notes = this.notes.all()
-    for (const r of notes) for (const t of r.winner.tags) counts.set(t, (counts.get(t) ?? 0) + 1)
-    if (counts.size === 0) {
+    const tags = [...new Set(notes.flatMap((r) => r.winner.tags))]
+    if (tags.length === 0) {
       this.tagsEl.replaceChildren()
       return
     }
-    if (counts.has(QUESTION_TAG)) {
-      const items = notes.map((r) => this.item(r))
-      counts.set(QUESTION_TAG, items.filter((item) => matchesQuery(item, `#${QUESTION_TAG}`)).length)
-    }
+    const counts = countTagMatches(notes.map((r) => this.item(r)), tags)
     const terms = this.shell.currentQuery.toLowerCase().split(/\s+/).filter(Boolean)
     const chips = orderNoteTagFilters(counts).map(({ tag, label }) => {
       const term = `#${tag.toLowerCase()}`

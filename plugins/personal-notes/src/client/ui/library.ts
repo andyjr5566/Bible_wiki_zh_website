@@ -46,6 +46,14 @@ export function matchesQuery(item: LibraryItem, query: string): boolean {
   return terms.every((t) => (t.startsWith("#") ? tags.some((tag) => tag.startsWith(t.slice(1))) : text.includes(t)))
 }
 
+/**
+ * 每個標籤的筆數＝點它（加進搜尋的 #標籤）之後列出的筆數：和 matchesQuery 同一個規則，所以「罪」會算到「罪人」。
+ * 一則筆記只算一次，即使它有好幾個以同字開頭的標籤。標籤清單由呼叫的人決定（通常是所有筆記的標籤，去掉重複）。
+ */
+export function countTagMatches(items: readonly LibraryItem[], tags: readonly string[]): Map<string, number> {
+  return new Map(tags.map((tag) => [tag, items.filter((item) => matchesQuery(item, `#${tag}`)).length]))
+}
+
 export interface ChapterGroup {
   key: string
   chapter: number | null

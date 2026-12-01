@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { byPlace, groupByBook, matchesQuery, recent, type LibraryItem } from "../src/client/ui/library"
+import { byPlace, countTagMatches, groupByBook, matchesQuery, recent, type LibraryItem } from "../src/client/ui/library"
 
 const item = (id: string, book: string | null, chapter: number | null, verse: number | null, updated: string, text = "", tags: string[] = [], groupLabel?: string): LibraryItem => ({
   id,
@@ -63,5 +63,36 @@ describe("我的筆記清單：分組、搜尋、最近（D-42）", () => {
     expect(g.flatMap((b) => b.chapters.flatMap((c) => c.items)).length).toBe(1200)
     expect(new Set(g.flatMap((b) => b.chapters.map((c) => c.key))).size).toBe(g.reduce((s, b) => s + b.chapters.length, 0))
     expect(recent(many, 10)).toHaveLength(10)
+  })
+})
+
+describe("標籤筆數＝點下去列出的筆數（countTagMatches）", () => {
+  const tagged = [
+    item("1", "GEN", 1, 1, "2026-10-01T00:00:00Z", "", ["罪"]),
+    item("2", "GEN", 3, 15, "2026-10-02T00:00:00Z", "", ["罪人"]),
+    item("3", "EXO", 1, 1, "2026-10-03T00:00:00Z", "", ["問題", "問題集"]),
+    item("4", "EXO", 2, 1, "2026-10-04T00:00:00Z", "", ["問題"]),
+  ]
+
+  it("前綴：「罪」也算到「罪人」（和點「罪」列出的 2 則一樣）；「罪人」只有 1 則", () => {
+    const c = countTagMatches(tagged, ["罪", "罪人"])
+    expect(c.get("罪")).toBe(2)
+    expect(c.get("罪人")).toBe(1)
+  })
+
+  it("同一則筆記有兩個同字開頭的標籤只算一次（筆記 3 同時有「問題」「問題集」）", () => {
+    const c = countTagMatches(tagged, ["問題", "問題集"])
+    expect(c.get("問題")).toBe(2)
+    expect(c.get("問題集")).toBe(1)
+  })
+
+  it("每個標籤的筆數都等於 matchesQuery 列出的筆數（同一個規則，不再特別處理「問題」）", () => {
+    const tags = ["罪", "罪人", "問題", "問題集"]
+    const c = countTagMatches(tagged, tags)
+    for (const tag of tags) expect(c.get(tag), tag).toBe(tagged.filter((i) => matchesQuery(i, `#${tag}`)).length)
+  })
+
+  it("沒有標籤時回傳空的", () => {
+    expect(countTagMatches(tagged, []).size).toBe(0)
   })
 })

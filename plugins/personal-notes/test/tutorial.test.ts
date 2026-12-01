@@ -6,7 +6,9 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 import { stageSize } from "../src/client/features/tutorial/engine"
 import { forDevice, SCENES } from "../src/client/features/tutorial/scenes"
-import type { Step } from "../src/client/features/tutorial/engine"
+import { verseTools } from "../src/client/features/tutorial/mock"
+import type { Stage, Step } from "../src/client/features/tutorial/engine"
+import { QUESTION_BUTTON_LABEL } from "../src/client/model/noteTags"
 
 const DIR = fileURLToPath(new URL("../src/client/features/tutorial/", import.meta.url))
 const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1")
@@ -112,6 +114,15 @@ describe("教學段落資料", () => {
         }
       }
     }
+  })
+})
+
+describe("選取工具列（示範）", () => {
+  it("五顆按鈕，順序與真的工具列一樣，最後一顆是「記下問題」（文字共用 QUESTION_BUTTON_LABEL）", () => {
+    // verseTools 只在按下按鈕時才用到 Stage，這裡只看按鈕清單，所以不需要真的示範區
+    const defs = verseTools({} as Stage, "sel")
+    expect(defs.map((d) => d.name)).toEqual(["hl", "bm", "st", "note", "question"])
+    expect(defs.at(-1)!.label).toBe(QUESTION_BUTTON_LABEL)
   })
 })
 

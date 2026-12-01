@@ -718,3 +718,36 @@
 - verse-return 的 dist `.map` 沒重建（只改了註解）。
 - 第 10、11 批留下的舊 e2e 失敗（上列）。
 
+## 第 13 批（2026-12-01）
+
+背景：使用者要求把第 12 批留下的「還沒修的小事」都修掉（教學動畫 4→5 顆按鈕、標籤數量不一致、改版前就失敗的自動檢查），並說「好了之後合併上線」、「也可以分配給 gemini and codex」、「Gemini 用 hydrogen」、「Codex 也可以多用一點」。
+
+### 委派紀錄
+
+| 任務 | 給誰 | 做了什麼 | 結果／commit |
+|---|---|---|---|
+| T13-1 | Claude haiku | 教學假工具列補「❓ 記下問題」（手機示範區換行搬進 tutorial.scss）；標籤筆數改用 `countTagMatches`（和點下去同一規則） | `1189df46` |
+| T13-2 | Claude haiku | 個人筆記三支舊失敗：landingcheck（1px 取整）、p2check（等平滑捲動到位）、fixcheck（本機 headless 取消下載） | 全是檢查問題；`634e0385` |
+| T13-3 | Claude haiku | 書卷選擇器 check／rich 舊失敗 | 檢查寫死小站內容（換卷名稱、章數、開放書卷）→ 改由站上 HEAD 推出；rich 需要豐富站，沒有就說明後 exit 2；`634e0385` |
+| T13-4 | Claude haiku → T13-8 Claude sonnet | site-ux 外觀「清單外連結不變」10 項、verse-return 2 項、booksample 100 項 | 全是檢查問題：內距只有 `.bwz-rl-vref` 依字級等比例、素色深色只有原本跟 `--dark` 的連結變色、booksample 還在點已移除的 Aa 純經文選項、verse-return 的條目路徑在完整站是假頁（回 200 的備援頁）而空過；`e50cf32f` |
+| T13-5 | Claude haiku | 章節導覽與互動網站舊失敗調查＋第一版網站修正 | 2 個真的網站問題（點目錄從頂端只捲到畫面中間；民 8 目錄拿錯表）；互動網站長軸改不寫死站數；其餘是並行負載 |
+| T13-6 | Claude haiku | e2e Chrome 除錯埠改由 Chrome 自選 | 並行跑時不再連到別人的 Chrome；`4c88489d` |
+| T13-9 | Claude sonnet | smoke 偶發失敗根因 | Mermaid 已知競爭在換頁當下讀不到值 → 當場取值；手機書卷選擇器載入瞬間撐寬是真的網站問題；`be677f6a` |
+| G1 | Antigravity gemini-4-hydrogen-high（唯讀） | 交叉審查 | 高：第一版備援表格會讓創 1、創 18、書 1、利 4 等十幾章目錄變差（掃描所有表格、純數字當經節）；中：fixcheck 自動降級通過；低：捲動時每幀暫改 position；低：DevToolsActivePort 讀到半截 |
+| T13-10 | Codex gpt-6-luna xhigh | 依審查修章節導覽與 fixcheck | 只看第一張小節表格、每列第一欄都是明確經節範圍才採用，否則用 ### 小節標題；211 章比對：50 章改用小節標題（皆為改善），其他不變；`7b82335b` |
+| T13-11 | Codex gpt-6-luna xhigh | 手機書卷選擇器載入時撐寬 | 有抽屜可搬時，slot 脫離排版並隱藏；`2a4e6223` |
+
+### 驗證（主導者）
+
+- 根目錄 `npm test`：353/353。
+- chapter-guide-check：22/22（兩次）；3 支 smoke 並行 45 次，全 28/28。
+- site-ux：122/122（三次）；verse-return：94/94；booksample：280/280（兩次）；book-picker：78/78（本機與正式站）。
+- 完整建置與 e2e（主導者，`S/b13/final`，10,367 檔）：38 支一次一支跑，37 支結束碼 0；bp_rich 依設計略過（沒有豐富內容站，exit 2）。第 12 批時失敗的 landingcheck、p2check、fixcheck、bp_check、hub_order、sux_check、vr_check、vr_booksample、sc_chapter 全部轉為通過。sc_interactive「點上方一行後 300ms 內標題在畫面內」3 次都失敗 → T13-12（Claude sonnet）查出是 `base.scss` 的平滑捲動要 1.5 秒才捲完 2 萬像素，第 12 批建置一樣會失敗，檢查改成等捲動停住再量（最久 6 秒），修後 124/124 兩次。手機創 1 載入期間 scrollWidth 最大 390（不再撐寬）。
+
+### 已知後續
+
+- book-picker 的 rich.mjs 需要豐富內容站（詩篇 150 章、馬太福音導論）才能跑。
+- 本機 headless Chrome 會取消所有下載，fixcheck 要設 `E2E_DOWNLOADS_UNSUPPORTED=1`。
+- Mermaid 未處理 promise 的根本修法在上游外掛（`mermaid.run` 外面接 `.catch`）；`.quartz/plugins` 每次 CI 重抓，不能改。
+- verse-return 的 `axe.mjs` 仍用小站條目路徑。
+- 書卷「開放」判斷只看第 1 章／目錄／導論。

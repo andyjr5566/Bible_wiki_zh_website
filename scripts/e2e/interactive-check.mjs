@@ -160,17 +160,28 @@ async function inspectChapter6(s) {
   if (state.lineExists) clicked = await clickSel(s, ".bwz-ia-line")
   check(s, "可以點擊創世記第 6 章上方一行", clicked)
 
-  const position = parseJson(
-    await s.ev(`(() => {
+  // 站台樣式 base.scss 設了 scroll-behavior: smooth，點同頁錨點是「平滑捲動」；創 6 的小卡在約 2 萬～3.6 萬像素外，
+  // 動畫要 1.5～3 秒，機器忙時更久，所以不能只等 300 毫秒就量（那是偶發／穩定假失敗，第 12、13 批建置都一樣）。
+  // 要守的是「點了之後標題真的捲進畫面」：等捲動停住（scrollY 連續 3 次、每次間隔 100 毫秒都沒變），最久 6 秒，再量標題上緣。
+  const measureHeading = async () =>
+    parseJson(
+      await s.ev(`(() => {
       const heading = document.querySelector('h3[id="互動網站"]')
       if (!heading) return null
       const rect = heading.getBoundingClientRect()
-      return JSON.stringify({ top: rect.top, height: window.innerHeight })
+      return JSON.stringify({ top: rect.top, height: window.innerHeight, y: window.scrollY })
     })()`),
-  )
+    )
+  let position = await measureHeading()
+  for (let i = 0, last = null, still = 0; i < 60 && still < 3; i++) {
+    await sleep(100)
+    position = await measureHeading()
+    still = position.y === last ? still + 1 : 0
+    last = position.y
+  }
   check(
     s,
-    "點擊上方一行後 300ms 內標題上緣在畫面內",
+    "點擊上方一行後標題上緣捲進畫面（等平滑捲動停住，最久 6 秒）",
     typeof position.top === "number" && position.top >= -2 && position.top <= position.height,
     `top=${position.top ?? "—"}，innerHeight=${position.height ?? "—"}`,
   )

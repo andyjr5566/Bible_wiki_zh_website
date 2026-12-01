@@ -196,3 +196,22 @@
 | T12-14 | 查 home-hub ordercheck「SPA 進首頁」時好時壞的原因，改成等 `window.spaNavigate` 再點 | Claude sonnet（直接用第 2 級） |
 
 狀態（2026-12-01）：完成，使用者核准後合併到 main 並上線。上線後請原試用者和另外 2 人帶問題讀出埃及記 12 章。
+
+## 第 13 批：已知小事與舊檢查（`feature/ux-b13-fixes`）
+
+目標：修好第 12 批留下的小問題，並更新改版前就失敗的自動檢查。
+
+| 編號 | 做什麼 | 交給誰 |
+|---|---|---|
+| T13-1 | 教學示範工具列補上「❓ 記下問題」，手機示範區換行搬進教學樣式；修正〈我的筆記〉標籤筆數 | Claude haiku |
+| T13-2 | 修正個人筆記 landingcheck、p2check、fixcheck 舊失敗 | Claude haiku |
+| T13-3 | 修正書卷選擇器 check／rich 舊失敗 | Claude haiku |
+| T13-4 | 修正 site-ux、verse-return、booksample 舊檢查 | Claude haiku → Claude sonnet |
+| T13-5 | 調查章節導覽與互動網站舊失敗，修正目錄捲動和目錄來源 | Claude haiku |
+| T13-6 | e2e Chrome 除錯埠改由 Chrome 自選 | Claude haiku |
+| T13-9 | 查明 smoke 偶發失敗原因，修 Mermaid 讀值時機與手機書卷選擇器載入撐寬 | Claude sonnet |
+| G1 | 唯讀交叉審查 | Antigravity gemini-4-hydrogen-high |
+| T13-10 | 依交叉審查調整章節目錄規則與 fixcheck | Codex gpt-6-luna xhigh |
+| T13-11 | 修正手機書卷選擇器載入瞬間撐寬 | Codex gpt-6-luna xhigh |
+
+狀態（2026-12-01）：完成，使用者已同意完成後合併上線。

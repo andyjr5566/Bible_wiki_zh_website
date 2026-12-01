@@ -163,6 +163,11 @@ const mobilePages = [
 ]
 for (const [name, path, ready] of mobilePages) {
   const loaded = await open(path, ready)
+  // 手機版的書卷選擇器一開始在左欄（那一欄在手機是橫排的工具列）的 .bwz-picker-slot 裡，載入完成後
+  // 由 pickerPlacement 的 nav 處理搬進 ☰ 抽屜。搬走之前它排在工具列按鈕的右邊，短暫把頁面撐到 402／458 寬
+  // （每次載入都會出現約 0.1～0.5 秒；機器忙時 nav 處理晚到，剛好撞上 readyState=complete 後的量測就誤判）。
+  // 這是載入中的過渡狀態，不是穩定版面，所以先等選擇器搬完再量（沒有選擇器的頁面立刻成立）。網站端的建議修法見調查回報。
+  await waitFor(`!document.querySelector('.bwz-picker-slot .bwz-picker')`, 10000)
   await sleep(800) // 版面穩定（圖片、字型、面板）後再量
   const ok = await ev(`document.documentElement.scrollWidth <= ${PHONE_W}`)
   const info = JSON.parse(await ev(overflowInfo))

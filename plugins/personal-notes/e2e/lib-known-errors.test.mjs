@@ -2,7 +2,7 @@
 // 執行：node --test e2e/lib-known-errors.test.mjs（在 plugins/personal-notes 底下）
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { isKnownMermaidRace, looksLikeMermaidRace, readThrownValue } from "./lib.mjs"
+import { isKnownMermaidRace, looksLikeMermaidRace, readThrownValue, PICK_VALUE_FN, parseDevToolsPort } from "./lib.mjs"
 
 const SITE = "http://localhost:8795/Bible_wiki_zh_website/static/resource-after-5eb75950.js"
 const SCRIPT = "http://localhost:8795/Bible_wiki_zh_website/static/script-11-175bd120.js"
@@ -128,4 +128,36 @@ test("readThrownValue 回傳瀏覽器給的值；拿不到就回傳 null", async
   assert.deepEqual(await readThrownValue(send, "obj-1"), raceValue())
   assert.deepEqual(seen, ["Runtime.callFunctionOn", "obj-1"])
   assert.equal(await readThrownValue(async () => ({}), "obj-1"), null)
+})
+
+test("換頁當下讀不到值（Cannot find context）→ 不算已知，回傳 unreadable 說明原因", async () => {
+  const send = async () => ({ error: { message: "Cannot find context with specified id" } })
+  const v = await readThrownValue(send, "obj-1")
+  assert.deepEqual(v, { unreadable: "Cannot find context with specified id" })
+  assert.equal(isKnownMermaidRace(objectDetails(), v), false)
+})
+
+// 換頁時 objectId 讀不到，改用頁面裡 unhandledrejection 當場記下的值；那段函式在頁面外也能照樣執行，這裡驗證它的輸出格式
+// 與 isKnownMermaidRace 相容（已知競態 → true；語法錯誤、一般 Error → false）。
+const pick = (reason) => new Function(`return (${PICK_VALUE_FN})`)().call(reason)
+
+test("頁面內記錄版（PICK_VALUE_FN）：Mermaid 換頁競態的物件 → 已知", () => {
+  const reason = { str: RACE, message: RACE, hash: "TypeError", error: new TypeError(RACE) }
+  assert.equal(isKnownMermaidRace(objectDetails(), pick(reason)), true)
+})
+
+test("頁面內記錄版：語法錯誤物件（hash 是物件）與一般 Error → 不算已知", () => {
+  const syntax = { str: "Parse error on line 1", message: "Parse error on line 1", hash: { line: 1, loc: {} } }
+  assert.equal(isKnownMermaidRace(objectDetails(), pick(syntax)), false)
+  assert.equal(isKnownMermaidRace(objectDetails(), pick(new TypeError(RACE))), false)
+})
+
+test("parseDevToolsPort：完整的兩行檔案才採用；寫到一半（只有一行、第二行不是路徑）→ null", () => {
+  assert.equal(parseDevToolsPort("41234\n/devtools/browser/abc-def"), 41234)
+  assert.equal(parseDevToolsPort("41234\r\n/devtools/browser/abc"), 41234)
+  assert.equal(parseDevToolsPort("412"), null)
+  assert.equal(parseDevToolsPort("412\n"), null)
+  assert.equal(parseDevToolsPort("412\ndevtools"), null)
+  assert.equal(parseDevToolsPort("4x2\n/devtools/browser/a"), null)
+  assert.equal(parseDevToolsPort(""), null)
 })

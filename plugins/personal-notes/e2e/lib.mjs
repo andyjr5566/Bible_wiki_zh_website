@@ -72,7 +72,7 @@ function connect(url, onEvent) {
       const { res, timer } = pending.get(m.id)
       clearTimeout(timer)
       pending.delete(m.id)
-      res(m.result)
+      res(m.error ? { error: m.error } : m.result) // 指令失敗時回 { error }（原本是 undefined），讓呼叫端能印出原因
     } else if (m.method) onEvent(m)
   }
   // 連線關掉（例如 Browser.close 之後）時，剩下的指令不再計時：照舊不回應，不會被誤判成卡住
@@ -131,23 +131,41 @@ export function isKnownMermaidRace(d, value) {
   return [value.str, value.message].some((m) => typeof m === "string" && RACE_MESSAGE.test(m))
 }
 
+// 取出丟出的值的原始資料（在頁面裡執行：objectId 版與下面的 unhandledrejection 記錄版共用同一段，格式才會一樣）
+export const PICK_VALUE_FN = "function () { const str = (k) => (typeof this[k] === 'string' ? this[k] : null); return { plain: Object.prototype.toString.call(this) === '[object Object]' && !(this instanceof Error), keys: Object.getOwnPropertyNames(this), str: str('str'), message: str('message'), hash: str('hash'), dump: (() => { try { return JSON.stringify(this, Object.getOwnPropertyNames(this)).slice(0, 600) } catch { return String(this).slice(0, 600) } })() } }"
+
+// 在每個新文件載入前裝一個 unhandledrejection 監聽，把被拒絕的值當場（同步）記到 console。
+// 為什麼需要：Mermaid 競態常發生在「換頁的當下」，等 CDP 的 exceptionThrown 到達再用 objectId 回頭讀，
+// 頁面的執行環境已被換掉，會得到 "Cannot find context with specified id"（讀不到值，就無法確認是不是已知競態）。
+// 這裡在事件當下就把值讀好、經 Runtime.consoleAPICalled 送出，換頁也來得及。
+const REJECTION_MARK = "__bwz_e2e_rejection__"
+const REJECTION_HOOK = `window.addEventListener('unhandledrejection', (e) => { try { const r = e.reason; const v = r !== null && typeof r === 'object' ? (${PICK_VALUE_FN}).call(r) : null; console.debug('${REJECTION_MARK}' + JSON.stringify(v)) } catch (_) { console.debug('${REJECTION_MARK}null') } })`
+
 // 條件 3：用 objectId 向瀏覽器要丟出的物件內容。只回傳原始值（plain、欄位名、hash 與訊息的字串值）；
 // hash 不是字串（例如語法錯誤的解析資訊物件）就回傳 null，判斷時就不會通過。
 export async function readThrownValue(send, objectId) {
   const r = await send("Runtime.callFunctionOn", {
     objectId,
-    functionDeclaration: "function () { const str = (k) => (typeof this[k] === 'string' ? this[k] : null); return { plain: Object.prototype.toString.call(this) === '[object Object]' && !(this instanceof Error), keys: Object.getOwnPropertyNames(this), str: str('str'), message: str('message'), hash: str('hash') } }",
+    functionDeclaration: PICK_VALUE_FN,
     returnByValue: true,
   })
-  return r?.result?.value ?? null
+  return r?.result?.value ?? (r?.error ? { unreadable: r.error.message } : null)
 }
 
 // Chrome 把實際的除錯埠寫在 profile 資料夾的 DevToolsActivePort 檔（第一行是埠號）。
-// 檔案還沒寫好、或內容不是數字時回傳 null，呼叫端會在等待迴圈裡再試。
+// 檔案是兩行：第一行埠號、第二行以 / 開頭的瀏覽器路徑。只有「至少兩行且第二行以 / 開頭」才採用，
+// 避免讀到寫到一半的檔案（例如第一行還沒寫完，會把不完整的數字當成埠號）。
+// 檔案還沒寫好、或內容不合時回傳 null，呼叫端會在等待迴圈裡再試。
+export const parseDevToolsPort = (text) => {
+  const lines = text.split(/\r?\n/)
+  if (lines.length < 2 || !lines[1].trim().startsWith("/")) return null
+  const first = lines[0].trim()
+  const n = /^\d+$/.test(first) ? Number(first) : NaN
+  return Number.isInteger(n) && n > 0 ? n : null
+}
 const readDevToolsPort = (profile) => {
   try {
-    const n = Number(readFileSync(join(profile, "DevToolsActivePort"), "utf8").split(/\r?\n/)[0].trim())
-    return Number.isInteger(n) && n > 0 ? n : null
+    return parseDevToolsPort(readFileSync(join(profile, "DevToolsActivePort"), "utf8"))
   } catch {
     return null
   }
@@ -180,18 +198,19 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
   // 等 Chrome 寫好 DevToolsActivePort、再用那個埠找到第一個分頁；哪一步還沒好就每 200 毫秒重試（約 15 秒）
   const t0 = Date.now()
   let port = null
+  let lastPort = null // 只用在失敗訊息（連線失敗時 port 會重設為 null 以便重讀檔案）
   let pageWs
   for (let i = 0; i < 75 && !pageWs; i++) {
     if (port == null) port = readDevToolsPort(profile)
     if (port != null) {
       // 每次最久等 3 秒，避免除錯埠沒回應時整個迴圈卡住
-      try { pageWs = (await (await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(3000) })).json()).find((t) => t.type === "page")?.webSocketDebuggerUrl } catch {}
+      try { pageWs = (await (await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(3000) })).json()).find((t) => t.type === "page")?.webSocketDebuggerUrl } catch { lastPort = port; port = null }
     }
     if (!pageWs) await sleep(200)
   }
   if (!pageWs) {
     const waited = Math.round((Date.now() - t0) / 1000)
-    const why = port == null ? `${join(profile, "DevToolsActivePort")} 一直沒有寫出來` : `除錯埠 ${port} 上找不到分頁`
+    const why = port == null && lastPort == null ? `${join(profile, "DevToolsActivePort")} 一直沒有寫出來` : `除錯埠 ${port ?? lastPort} 上找不到分頁`
     fatal(`Chrome 沒有開啟分頁：profile「${profile}」，等了 ${waited} 秒（${why}）`)
   }
 
@@ -210,6 +229,21 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
   const entries = []
   const knownWarnings = []
   const pendingChecks = [] // 還在判斷的例外（settledErrors／finish 會等它們）
+  // unhandledrejection 記錄（依發生順序），與 "Uncaught (in promise)" 的 exceptionThrown 依序一一對應（ticket）
+  const rejectionLog = []
+  let rejectionTickets = 0
+  on("Runtime.consoleAPICalled", (m) => {
+    const a = m.params.args?.[0]?.value
+    if (typeof a !== "string" || !a.startsWith(REJECTION_MARK)) return
+    try { rejectionLog.push(JSON.parse(a.slice(REJECTION_MARK.length))) } catch { rejectionLog.push(null) }
+  })
+  // 先讀 objectId；讀不到（頁面已換）就改用對應的 unhandledrejection 記錄（最多等 1 秒）
+  const readValue = async (d, ticket) => {
+    let value = d.exception?.objectId ? await readThrownValue(page.send, d.exception.objectId).catch(() => null) : null
+    if (value?.plain === true) return value
+    for (let i = 0; i < 20 && ticket != null && rejectionLog.length <= ticket; i++) await sleep(50)
+    return (ticket != null ? rejectionLog[ticket] : null) ?? value
+  }
   on("Runtime.exceptionThrown", (m) => {
     const d = m.params.exceptionDetails
     const text = d.exception?.description ?? d.text
@@ -217,9 +251,22 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
     const entry = { text }
     entries.push(entry)
     errors.push(text)
-    if (!looksLikeMermaidRace(d)) return
-    pendingChecks.push(readThrownValue(page.send, d.exception.objectId).then((value) => {
-      if (!isKnownMermaidRace(d, value)) return
+    // 沒被認出來的例外：把完整內容（類型、訊息、丟出的值、堆疊、來源檔與行號）印到 stderr，讓偶發失敗留下線索
+    // （只有在判定「不是已知競態」時才印；已知的不印，避免洗版）。
+    const describeUnknown = (value) =>
+      console.error("[未認出的例外] " + JSON.stringify({
+        text: d.text, description: d.exception?.description, type: d.exception?.type, subtype: d.exception?.subtype,
+        url: d.url, line: d.lineNumber, col: d.columnNumber,
+        stack: (d.stackTrace?.callFrames ?? []).slice(0, 6).map((f) => `${f.functionName || "(匿名)"} ${f.url}:${f.lineNumber}:${f.columnNumber}`),
+        value,
+      }))
+    const ticket = d.text === MERMAID_RACE_TEXT ? rejectionTickets++ : null
+    if (!looksLikeMermaidRace(d)) {
+      pendingChecks.push(readValue(d, ticket).then(describeUnknown, () => describeUnknown(null)))
+      return
+    }
+    pendingChecks.push(readValue(d, ticket).then((value) => {
+      if (!isKnownMermaidRace(d, value)) return describeUnknown(value)
       const i = entries.indexOf(entry)
       if (i >= 0) {
         entries.splice(i, 1)
@@ -241,6 +288,7 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
   const send = page.send
   await send("Page.enable")
   await send("Runtime.enable")
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: REJECTION_HOOK })
   await setViewport(width, height, { dpr: mobile ? 2 : 1, mobile, touch: mobile })
   if (userAgent) await send("Emulation.setUserAgentOverride", { userAgent })
 

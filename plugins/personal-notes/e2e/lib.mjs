@@ -14,7 +14,8 @@
 // 卡住的 CDP 指令會在 CDP_TIMEOUT_MS 後印出是哪一步、關掉自己開的 Chrome、以 1 結束（不會一直掛著）。
 
 import { spawn } from "node:child_process"
-import { writeFileSync } from "node:fs"
+import { readFileSync, rmSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
 
 export const CHROME = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe"
 // 額外的 Chrome 旗標（空白分隔；沒設定就是空陣列，不影響既有腳本）
@@ -141,7 +142,18 @@ export async function readThrownValue(send, objectId) {
   return r?.result?.value ?? null
 }
 
-// 啟動 headless Chrome（隨機除錯埠）並連上第一個分頁。
+// Chrome 把實際的除錯埠寫在 profile 資料夾的 DevToolsActivePort 檔（第一行是埠號）。
+// 檔案還沒寫好、或內容不是數字時回傳 null，呼叫端會在等待迴圈裡再試。
+const readDevToolsPort = (profile) => {
+  try {
+    const n = Number(readFileSync(join(profile, "DevToolsActivePort"), "utf8").split(/\r?\n/)[0].trim())
+    return Number.isInteger(n) && n > 0 ? n : null
+  } catch {
+    return null
+  }
+}
+
+// 啟動 headless Chrome（除錯埠由 Chrome 自己挑空閒的）並連上第一個分頁。
 //   root        站台根網址，例如 http://localhost:8090/Bible_wiki_zh_website（結尾不加 /）
 //   profile     Chrome user-data-dir
 //   width/height 視窗與視埠大小（預設 1280x900）
@@ -151,8 +163,11 @@ export async function readThrownValue(send, objectId) {
 //   userAgent   選填，覆寫 User-Agent
 //   detailMax   check 的說明文字最多印幾個字（預設 220）
 export async function startBrowser({ root, profile, width = 1280, height = 900, mobile = false, incognito = true, shotDir = null, userAgent = null, detailMax = 220 } = {}) {
-  const port = 9100 + Math.floor(Math.random() * 90)
-  const flags = ["--headless=new", ...(incognito ? ["--incognito"] : []), `--window-size=${width},${height}`, `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", ...EXTRA_FLAGS, "about:blank"]
+  // 不再自己隨機選埠：並行跑好幾支檢查時，隨機埠會撞號，後啟動的 Chrome 開不了埠，
+  // 檢查就會連到「別人的」Chrome 分頁，造成錯頁、卡住等假失敗。改由 Chrome 挑空閒的埠（=0），
+  // 再從 DevToolsActivePort 讀出來。先刪掉舊檔：重用 profile 時不能讀到上一次的埠。
+  rmSync(join(profile, "DevToolsActivePort"), { force: true })
+  const flags = ["--headless=new", ...(incognito ? ["--incognito"] : []), `--window-size=${width},${height}`, "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", ...EXTRA_FLAGS, "about:blank"]
   const proc = spawn(CHROME, flags, { stdio: "ignore" })
   launched.add(proc)
   proc.on("exit", () => launched.delete(proc))
@@ -162,13 +177,23 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
     process.exit(1)
   })
 
+  // 等 Chrome 寫好 DevToolsActivePort、再用那個埠找到第一個分頁；哪一步還沒好就每 200 毫秒重試（約 15 秒）
+  const t0 = Date.now()
+  let port = null
   let pageWs
   for (let i = 0; i < 75 && !pageWs; i++) {
-    // 每次最久等 3 秒，避免除錯埠沒回應時整個迴圈卡住
-    try { pageWs = (await (await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(3000) })).json()).find((t) => t.type === "page")?.webSocketDebuggerUrl } catch {}
+    if (port == null) port = readDevToolsPort(profile)
+    if (port != null) {
+      // 每次最久等 3 秒，避免除錯埠沒回應時整個迴圈卡住
+      try { pageWs = (await (await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(3000) })).json()).find((t) => t.type === "page")?.webSocketDebuggerUrl } catch {}
+    }
     if (!pageWs) await sleep(200)
   }
-  if (!pageWs) fatal(`Chrome 沒有在除錯埠 ${port} 開啟分頁（等了 15 秒）`)
+  if (!pageWs) {
+    const waited = Math.round((Date.now() - t0) / 1000)
+    const why = port == null ? `${join(profile, "DevToolsActivePort")} 一直沒有寫出來` : `除錯埠 ${port} 上找不到分頁`
+    fatal(`Chrome 沒有開啟分頁：profile「${profile}」，等了 ${waited} 秒（${why}）`)
+  }
 
   // 事件分派：on(method, fn) 訂閱 CDP 事件
   const listeners = new Map()
@@ -256,7 +281,7 @@ export async function startBrowser({ root, profile, width = 1280, height = 900, 
     await sleep(900)
   }
 
-  // 另外開一條瀏覽器層級（browser target）的 CDP 連線，例如要設定下載行為時使用
+  // 另外開一條瀏覽器層級（browser target）的 CDP 連線，例如要設定下載行為時使用（port 是上面讀到的實際埠）
   const openBrowserSocket = async () => {
     let v
     try { v = await (await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(5000) })).json() }

@@ -39,6 +39,7 @@ const MEASURE = `(() => {
     liColor: getComputedStyle(li).color, liWeight: getComputedStyle(li).fontWeight,
     verse: verseLinks.map(sty), other: otherLinks.map(sty), nVerse: verseLinks.length, nOther: otherLinks.length,
     marked: ol.classList.contains('bwz-ux-verses'),
+    darkVar: (() => { const d = document.createElement('span'); d.style.color = 'var(--dark)'; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return c })(),
   }
 })()`
 
@@ -54,6 +55,54 @@ const setLS = (s, obj) => s.ev(`(() => { ${Object.entries(obj).map(([k, v]) => v
 const attrs = (s) => s.ev(`JSON.stringify({ bg: document.documentElement.getAttribute('data-bg'), fs: document.documentElement.getAttribute('data-ux-fs'), links: document.documentElement.getAttribute('data-ux-links') })`).then(JSON.parse)
 const reload = async (s, path = ch1, wait = 3500) => { await s.go(path, wait) }
 const num = (px) => parseFloat(px)
+// 量測頁面樣式。機器忙時 reload 後頁面可能還沒好（article／清單還沒出現，評估回 undefined 或丟錯），
+// 所以有上限地重試（最多 20 次、每次等 500ms），不要直接 JSON.parse(undefined)。
+async function measure(s) {
+  let last = ""
+  for (let i = 0; i < 20; i++) {
+    try {
+      const r = await s.ev(`JSON.stringify(${MEASURE})`)
+      if (typeof r === "string") return JSON.parse(r)
+      last = `評估回傳 ${r}`
+    } catch (e) {
+      last = String(e?.message || e)
+    }
+    await sleep(500)
+  }
+  throw new Error(`量測樣式失敗（重試 20 次仍沒有結果）：${last}`)
+}
+
+// 比對「經文清單以外的連結」（本章整理等）與預設的樣式。下面三種差異是設計本來就會有的，不算被改動
+// （T13-8 逐一量過：light/dark × 小、大字級 × 低調，只有第 1 種；dark/pure 只有第 3 種）：
+//  1. 有些連結的內距是 em 單位（例如研讀區 .bwz-ux-hide 裡的經節小標籤 .bwz-rl-vref），會隨字級等比例變；
+//     其餘連結（標題、表格、內部連結）內距是固定 px，不變。所以內距「等於預設」或「等於預設 × 字級倍率 k」都算沒被改；
+//     若被經文清單的設定誤傷（例如被設成 0px）兩者都不符，仍然抓得到。
+//  2. 有底色的連結（例如「本章有互動網站」那一行）底色是用 --lightgray 調出來的，素色模式會換成另一組灰
+//     （quartz/styles/custom.scss），所以底色只比「有沒有底色」：透明不能變成有色，有色也不能變透明。
+//  3. 素色深色模式會重設 --dark（custom.scss:233）：文字顏色本來就是 var(--dark) 的連結
+//     （互動網站那一行與其標題連結），顏色會跟著變。所以顏色差異只在「預設時等於 --dark、現在時也等於 --dark」才允許，
+//     其餘連結的顏色仍須完全相同（低調設定把本章整理的連結變淡就會被抓到）。
+// 字重、底線、透明度、圓角仍然要完全相同。
+function sameOtherLinks(base, now, k, baseDark, nowDark) {
+  if (base.length !== now.length) return false
+  const hasBg = (bg) => bg !== "rgba(0, 0, 0, 0)"
+  const padOk = (n, b) => Math.abs(num(n) - num(b)) < 0.02 || Math.abs(num(n) - num(b) * k) < 0.02
+  return base.every((b, i) => {
+    const [bc, bb, bl, br, bfw, bdl, bds, bop, brad] = b.split("|")
+    const [nc, nb, nl, nr, nfw, ndl, nds, nop, nrad] = now[i].split("|")
+    return (
+      (bc === nc || (bc === baseDark && nc === nowDark)) &&
+      hasBg(bb) === hasBg(nb) &&
+      padOk(nl, bl) &&
+      padOk(nr, br) &&
+      bfw === nfw &&
+      bdl === ndl &&
+      bds === nds &&
+      bop === nop &&
+      brad === nrad
+    )
+  })
+}
 
 // ---- 真實輸入 ----
 const KEYS = { Tab: [9, "Tab", ""], Enter: [13, "Enter", "\r"], Escape: [27, "Escape", ""], ArrowLeft: [37, "ArrowLeft", ""], ArrowUp: [38, "ArrowUp", ""], ArrowRight: [39, "ArrowRight", ""], ArrowDown: [40, "ArrowDown", ""], " ": [32, "Space", " "] }
@@ -89,7 +138,7 @@ for (const theme of ["light", "dark"]) {
     await s.go(ch1, 3000)
     await setLS(s, { theme })
     await reload(s)
-    out[label] = await s.ev(`JSON.stringify(${MEASURE})`).then(JSON.parse)
+    out[label] = await measure(s)
     out[label].htmlAttrs = await s.ev(`document.documentElement.getAttributeNames().sort().join(',')`)
     const clip = JSON.parse(await s.ev(ARTICLE_CLIP))
     out[label].png = await s.capture(clip)
@@ -130,7 +179,7 @@ console.log("\n== 2. 設定組合（桌機 1440） ==")
   for (const theme of ["light", "dark"]) {
     await setLS(s, { theme, "theme-bg": "paper", "bwz-ux-fontsize": null, "bwz-ux-verselinks": null })
     await reload(s)
-    baseM = JSON.parse(await s.ev(`JSON.stringify(${MEASURE})`))
+    baseM = await measure(s)
     // 先算出每個組合：底色 × 經文連結（字級中），再加小、大各一張
     const combos = []
     for (const bg of ["paper", "pure"]) for (const links of ["normal", "quiet", "hidden"]) combos.push({ bg, fs: "m", links })
@@ -138,7 +187,7 @@ console.log("\n== 2. 設定組合（桌機 1440） ==")
     for (const c of combos) {
       await setLS(s, { theme, "theme-bg": c.bg, "bwz-ux-fontsize": c.fs, "bwz-ux-verselinks": c.links })
       await reload(s)
-      const m = JSON.parse(await s.ev(`JSON.stringify(${MEASURE})`))
+      const m = await measure(s)
       const at = await attrs(s)
       const tag = `${theme}/${c.bg}/字級${{ s: "小", m: "中", l: "大" }[c.fs]}/連結${{ normal: "明顯", quiet: "低調", hidden: "隱藏" }[c.links]}`
       await s.ev(`window.scrollTo(0, document.querySelector('article ol').getBoundingClientRect().top + scrollY - 120)`)
@@ -152,8 +201,8 @@ console.log("\n== 2. 設定組合（桌機 1440） ==")
       const k = { s: 0.9, m: 1, l: 1.15 }[c.fs]
       const near = (a, b) => Math.abs(num(a) - num(b) * k) < 0.02
       check(`[${tag}] 字級倍率 ×${k}（p／li／可收合清單／可收合標題）`, near(m.p, baseM.p) && near(m.li, baseM.li) && near(m.cli, baseM.cli) && near(m.ctitle, baseM.ctitle), `p ${baseM.p}→${m.p}, li ${baseM.li}→${m.li}, cli ${baseM.cli}→${m.cli}, title ${baseM.ctitle}→${m.ctitle}`)
-      // 本章整理等經文清單以外的連結：任何設定下都和預設相同
-      check(`[${tag}] 經文清單以外的連結（本章整理等 ${m.nOther} 個）完全不變`, JSON.stringify(m.other) === JSON.stringify(baseM.other))
+      // 本章整理等經文清單以外的連結：任何設定下都和預設相同（內距隨字級等比例、有底色的仍有底色，見 sameOtherLinks）
+      check(`[${tag}] 經文清單以外的連結（本章整理等 ${m.nOther} 個）樣式不變（內距不變或依字級等比例、--dark 連結顏色可跟主題變）`, sameOtherLinks(baseM.other, m.other, k, baseM.darkVar, m.darkVar))
       // 經文連結
       const textColor = m.liColor
       const parts = m.verse.map((x) => x.split("|"))

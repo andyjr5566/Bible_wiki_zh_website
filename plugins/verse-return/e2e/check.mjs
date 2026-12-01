@@ -8,7 +8,7 @@
 // 條目之間連續跳與懸停預覽的檢查沒有東西可測。
 import { mkdirSync } from "node:fs"
 import {
-  chapterPath, entryPath, open, clickSel, centerOf, mouse, sleep, waitFor, rectOf, intersects,
+  chapterPath, open, clickSel, centerOf, mouse, sleep, waitFor, rectOf, intersects,
   contrastExpr, storedPoint, scrollY, urlPath,
 } from "./helpers.mjs"
 
@@ -24,6 +24,29 @@ const mk = async (opts = {}) => {
   const orig = s.check
   s.check = (name, ok, detail = "") => { all.push(ok); orig(name, ok, detail) }
   return s
+}
+
+// 條目頁的路徑。完整站的條目在 /link_folder/神學/<名稱>（舊版寫死的 /知識節點/<名稱> 在完整站不存在，
+// 卻因為 SPA 備援頁回 200，「直接開條目沒有按鈕」等項目其實是在一個假頁面上空過）；
+// test_content＋make-content.mjs 的小站則是 /知識節點/<名稱>。所以兩種都試，用 HEAD 確認，
+// 完整站路徑優先（小站沒有 link_folder，會是真的 404）。
+const ENTRY_DIRS = ["link_folder/神學", "知識節點"]
+const entryDir = {}
+const entryPath = (name = "安息") => "/" + encodeURI(`${entryDir[name] || ENTRY_DIRS[0]}/${name}`)
+{
+  console.log("\n== 0. 前提：條目頁存在（HEAD 200） ==")
+  for (const name of ["安息", "安息日"]) {
+    const tried = []
+    for (const dir of ENTRY_DIRS) {
+      const url = ROOT + "/" + encodeURI(`${dir}/${name}`)
+      const code = await fetch(url, { method: "HEAD" }).then((r) => r.status).catch((e) => `錯誤 ${e.message}`)
+      tried.push(`${dir}/${name}=${code}`)
+      if (code === 200) { entryDir[name] = dir; break }
+    }
+    const ok = !!entryDir[name]
+    all.push(ok)
+    console.log(`${ok ? "PASS" : "FAIL"}  條目頁「${name}」存在：${tried.join("，")}`)
+  }
 }
 const close = (s) => { s.send("Browser.close").catch(() => {}) }
 const BTN = ".bwz-vr-go"
@@ -172,7 +195,10 @@ console.log("\n== 4. 懸停預覽：從經文連結打開預覽，再點預覽�
   const shown = await waitFor(s, `!!document.querySelector('.popover.active-popover a.internal')`, 6000)
   check("滑過第 3 節的連結：預覽出現", !!shown)
   if (shown) {
-    const target = await s.ev(`(() => { const a = [...document.querySelectorAll('.popover.active-popover a.internal')].find((x) => !x.getAttribute('href').includes('#')); if (!a) return null; const r = a.getBoundingClientRect(); return JSON.stringify({ x: r.left + r.width / 2, y: r.top + r.height / 2 }) })()`)
+    // 預覽是整個條目的內容，可能很長（要在預覽裡捲動才看得到連結），裡面的站內連結也不一定會離開本頁：
+    // 有的指向本章。點到章節不會出現返回按鈕（章節頁不記返回點，見 quartz/util/returnPoint.ts 的 shouldClearOnPage），
+    // 所以這裡挑「指向條目（不是章節）」的連結，並捲到它在預覽裡可以點到的位置。
+    const target = await s.ev(`(() => { const a = [...document.querySelectorAll('.popover.active-popover a.internal')].find((x) => { const h = x.getAttribute('href'); return !h.startsWith('#') && !/第\\d+章$/.test(decodeURIComponent(new URL(h, location.href).pathname)) }); if (!a) return null; a.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = a.getBoundingClientRect(); return JSON.stringify({ x: r.left + r.width / 2, y: r.top + r.height / 2 }) })()`)
     if (target) {
       const t = JSON.parse(target)
       // 像真人一樣先垂直往下進入預覽（預覽就貼在連結下方），再在預覽裡橫移到要點的連結。
@@ -289,7 +315,8 @@ console.log("\n== 6. sessionStorage 被封鎖：不丟例外、功能退回 ==")
   await s.go(chapterPath(2), 3500)
   await clickSel(s, VERSE7)
   await sleepNav()
-  check("封鎖時點經文連結仍可換頁、沒有按鈕", !(await hasBtn(s)) && (await urlPath(s)).includes("知識節點"), await urlPath(s))
+  // 不寫死條目的網址：測試內容的條目在「知識節點/」底下，完整內容的條目在「link_folder/」底下；這裡只要求「真的離開了第 2 章」
+  check("封鎖時點經文連結仍可換頁（離開第 2 章）、沒有按鈕", !(await hasBtn(s)) && !(await urlPath(s)).endsWith("第2章"), await urlPath(s))
   const OWN_MARKERS = ["bwz-return-point", "bwz-ux-view"]
   const own = []
   for (const url of thrownFrom) {

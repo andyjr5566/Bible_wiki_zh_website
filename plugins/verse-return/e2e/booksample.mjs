@@ -1,4 +1,4 @@
-// 第 7 批抽樣：用「完整內容」建的站，6 卷各抽首、中、末章，檢查純經文與「↩ 返回」在真實章節上都正常。
+// 第 7 批抽樣：用「完整內容」建的站，6 卷各抽首、中、末章，檢查「經文｜研讀」分頁與「↩ 返回」在真實章節上都正常。
 // 用法：node plugins/verse-return/e2e/booksample.mjs <root> <profileRoot> <shotDir>
 import { mkdirSync } from "node:fs"
 import { open, clickSel, centerOf, mouse, storedPoint, scrollY, urlPath } from "./helpers.mjs"
@@ -24,9 +24,9 @@ const books = [
 const DESKTOP = { width: 1440, height: 900, mobile: false }
 const MOBILE = { width: 390, height: 844, mobile: true }
 const LIST_SELECTOR = '[data-booksample-list="true"]'
-const AA_SELECTOR = '[data-booksample-aa="true"]'
-const PURE_SELECTOR = '#site-ux-panel [data-name="view"][data-value="pure"]'
-const STUDY_SELECTOR = '#site-ux-panel [data-name="view"][data-value="study"]'
+// 「經文｜研讀」分頁在章節頁頂端（site-ux 的 pureMode.ts 建立），value 是 "text"（經文）或 "study"（研讀）。
+// 舊版是 Aa 面板裡的「閱讀模式」純經文／研讀選項，後來搬到這裡，所以這支檢查改成點分頁。
+const TAB_SELECTOR = (value) => `.bwz-tabs [data-tab="${value}"]`
 const GO_SELECTOR = ".bwz-vr-go"
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -178,7 +178,11 @@ const SECTION_SNAPSHOT_EXPRESSION = `(() => {
     ).replace(/\\s+/g, " ").trim().slice(0, 100)
   );
   const regions = matches.map((node) => node.closest(".bwz-ux-hide"));
-  const classed = [...document.querySelectorAll(".bwz-ux-hide")];
+  // .bwz-rl-meta 是「本章整理」出處用的隱藏資料節點（HTML hidden 屬性，永遠不顯示），建置時也被標上 bwz-ux-hide。
+  // 它不是要被看見或藏起來的內容，所以不列入「有沒有藏好」的計算（否則研讀分頁也會被誤判成有一個區塊被藏）。
+  const classed = [...document.querySelectorAll(".bwz-ux-hide")].filter(
+    (node) => !node.classList.contains("bwz-rl-meta")
+  );
   const hiddenClassed = classed.filter(
     (node) => getComputedStyle(node).display === "none"
   );
@@ -235,67 +239,8 @@ const PURE_LAYOUT_EXPRESSION = `(() => {
   };
 })()`
 
-async function openAppearancePanel(s) {
-  try {
-    const alreadyOpen = await s.ev(`(() => {
-      const panel = document.querySelector("#site-ux-panel");
-      if (!panel) return false;
-      const style = getComputedStyle(panel);
-      return style.display !== "none" &&
-        style.visibility !== "hidden" &&
-        panel.getBoundingClientRect().width > 0 &&
-        panel.getBoundingClientRect().height > 0;
-    })()`)
-    if (alreadyOpen) return true
-
-    const tagged = await s.ev(`(() => {
-      const visible = (node) => {
-        const style = getComputedStyle(node);
-        const rect = node.getBoundingClientRect();
-        return style.display !== "none" &&
-          style.visibility !== "hidden" &&
-          rect.width > 0 &&
-          rect.height > 0;
-      };
-      // 桌機與手機各有一顆 Aa 按鈕（另一顆被版面藏起來），點看得到的那顆
-      const trigger = [...document.querySelectorAll(".site-ux-btn")].find(visible);
-      if (!trigger) return false;
-      trigger.setAttribute("data-booksample-aa", "true");
-      return true;
-    })()`)
-
-    if (!tagged) return false
-
-    const clicked = await clickSelector(s, AA_SELECTOR)
-    if (!clicked.ok) return false
-
-    return waitForCondition(
-      s,
-      async () =>
-        Boolean(
-          await s.ev(`(() => {
-            const panel = document.querySelector("#site-ux-panel");
-            if (!panel) return false;
-            const style = getComputedStyle(panel);
-            return style.display !== "none" &&
-              style.visibility !== "hidden" &&
-              panel.getBoundingClientRect().width > 0 &&
-              panel.getBoundingClientRect().height > 0;
-          })()`),
-        ),
-      5000,
-    )
-  } catch {
-    return false
-  }
-}
-
 async function chooseView(s, value) {
-  const opened = await openAppearancePanel(s)
-  if (!opened) return false
-
-  const selector = value === "pure" ? PURE_SELECTOR : STUDY_SELECTOR
-  const clicked = await clickSelector(s, selector)
+  const clicked = await clickSelector(s, TAB_SELECTOR(value))
   if (!clicked.ok) return false
 
   return waitForCondition(
@@ -344,34 +289,14 @@ async function reportListCheck(s, chapter, listState) {
 
 async function reportAppearanceChecks(s, chapter) {
   const label = chapterLabel(chapter)
-  const panelOpen = await openAppearancePanel(s)
-  const panelState = await s.ev(`(() => {
-    const panel = document.querySelector("#site-ux-panel");
-    if (!panel) return { found: false, visible: false, readingMode: false, pure: false, study: false };
-    const text = panel.innerText || panel.textContent || "";
-    const visible = getComputedStyle(panel).display !== "none" &&
-      getComputedStyle(panel).visibility !== "hidden";
-    return {
-      found: true,
-      visible,
-      readingMode: text.includes("閱讀模式"),
-      pure: Boolean(panel.querySelector('[data-name="view"][data-value="pure"]')),
-      study: Boolean(panel.querySelector('[data-name="view"][data-value="study"]')),
-      text: text.replace(/\\s+/g, " ").trim().slice(0, 240),
-    };
-  })()`)
-  const groupOk =
-    panelOpen &&
-    Boolean(panelState?.found) &&
-    Boolean(panelState?.visible) &&
-    Boolean(panelState?.readingMode) &&
-    Boolean(panelState?.pure) &&
-    Boolean(panelState?.study)
+  // 章節頁頂端有「經文｜研讀」分頁（經文、研讀各一顆）。這裡只確認分頁在，切換與區塊隱藏的檢查都靠它。
+  const tabs = await s.ev(`[...document.querySelectorAll(".bwz-tabs [role='tab'][data-tab]")].map((b) => b.dataset.tab + ":" + b.textContent.trim())`)
+  const tabsOk = Array.isArray(tabs) && tabs.includes("text:經文") && tabs.includes("study:研讀")
   await check(
     s,
-    `${label} Aa 面板：有「閱讀模式」與純經文／研讀選項`,
-    groupOk,
-    `panelOpen=${panelOpen} state=${JSON.stringify(panelState)}`,
+    `${label} 章節頁有「經文｜研讀」分頁（經文、研讀各一顆）`,
+    tabsOk,
+    `分頁=${JSON.stringify(tabs)}`,
   )
 
   const studyChosen = await chooseView(s, "study")
@@ -384,46 +309,47 @@ async function reportAppearanceChecks(s, chapter) {
     `選取成功=${studyChosen} view=${studyState?.view ?? "null"} 要藏區塊=${studyState?.targetCount ?? 0} display:none=${studyState?.hiddenClassCount ?? 0} 標題=${JSON.stringify(studyState?.labels ?? [])}`,
   )
 
-  const pureChosen = await chooseView(s, "pure")
-  const pureState = await getSectionState(s)
+  // 經文分頁（data-ux-view="text"）：研讀區全部藏起來，只剩經文與前後章導覽
+  const textChosen = await chooseView(s, "text")
+  const textState = await getSectionState(s)
   await check(
     s,
-    `${label} 純經文：html data-ux-view 為 pure`,
-    pureChosen && pureState?.view === "pure",
-    `選取成功=${pureChosen} view=${pureState?.view ?? "null"}`,
+    `${label} 經文分頁：html data-ux-view 為 text`,
+    textChosen && textState?.view === "text",
+    `選取成功=${textChosen} view=${textState?.view ?? "null"}`,
   )
 
   const expectedCount = studyState?.targetCount ?? 0
   const hiddenOk =
-    pureChosen &&
-    pureState?.view === "pure" &&
-    pureState?.targetCount === expectedCount &&
-    (pureState?.unmarked?.length ?? 0) === 0 &&
-    (pureState?.visibleTargets?.length ?? 0) === 0 &&
-    pureState?.allClassedHidden === true
+    textChosen &&
+    textState?.view === "text" &&
+    textState?.targetCount === expectedCount &&
+    (textState?.unmarked?.length ?? 0) === 0 &&
+    (textState?.visibleTargets?.length ?? 0) === 0 &&
+    textState?.allClassedHidden === true
   await check(
     s,
-    `${label} 純經文：要藏的 ${expectedCount} 個區塊都藏起來`,
+    `${label} 經文分頁：要藏的 ${expectedCount} 個區塊都藏起來`,
     hiddenOk,
-    `預期區塊=${expectedCount} 實際區塊=${pureState?.targetCount ?? 0} 未加 bwz-ux-hide=${JSON.stringify(pureState?.unmarked ?? [])} 仍可見=${JSON.stringify(pureState?.visibleTargets ?? [])} class 數=${pureState?.hideClassCount ?? 0} display:none 數=${pureState?.hiddenClassCount ?? 0} 標題=${JSON.stringify(pureState?.labels ?? [])}`,
+    `預期區塊=${expectedCount} 實際區塊=${textState?.targetCount ?? 0} 未加 bwz-ux-hide=${JSON.stringify(textState?.unmarked ?? [])} 仍可見=${JSON.stringify(textState?.visibleTargets ?? [])} class 數=${textState?.hideClassCount ?? 0} display:none 數=${textState?.hiddenClassCount ?? 0} 標題=${JSON.stringify(textState?.labels ?? [])}`,
   )
 
   const layout = await getPureLayout(s)
   await check(
     s,
-    `${label} 純經文：經文清單看得到`,
+    `${label} 經文分頁：經文清單看得到`,
     Boolean(layout?.listFound) && Boolean(layout?.listVisible),
     `listFound=${Boolean(layout?.listFound)} visible=${Boolean(layout?.listVisible)}`,
   )
   await check(
     s,
-    `${label} 純經文：前後章導覽表格看得到`,
+    `${label} 經文分頁：前後章導覽表格看得到`,
     Boolean(layout?.navCount) && layout.navVisibleCount === layout.navCount,
     `符合表格=${layout?.navCount ?? 0} 可見=${layout?.navVisibleCount ?? 0}`,
   )
   await check(
     s,
-    `${label} 純經文：沒有橫向捲動`,
+    `${label} 經文分頁：沒有橫向捲動`,
     layout?.noHorizontalScroll === true,
     `html.scrollWidth=${layout?.htmlWidth ?? "?"} body.scrollWidth=${layout?.bodyWidth ?? "?"} innerWidth=${layout?.innerWidth ?? "?"}`,
   )
@@ -442,15 +368,6 @@ async function reportAppearanceChecks(s, chapter) {
     `選取成功=${studyRestored} view=${restored?.view ?? "null"} 預期區塊=${expectedCount} 實際區塊=${restored?.targetCount ?? 0} display:none=${restored?.hiddenClassCount ?? 0}`,
   )
 
-  // 關掉 Aa 面板，免得它蓋住接下來要點的經文連結
-  for (const type of ["keyDown", "keyUp"]) {
-    await s.send("Input.dispatchKeyEvent", {
-      type,
-      key: "Escape",
-      code: "Escape",
-      windowsVirtualKeyCode: 27,
-    })
-  }
   await delay(300)
 
   return { listState: await getListState(s), targetCount: expectedCount }
@@ -781,7 +698,7 @@ async function main() {
       }
     }
 
-    // 手機另抽首尾章，檢查窄版純經文排版與回跳置中。
+    // 手機另抽首尾章，檢查窄版經文分頁排版與回跳置中。
     await runChapter(s, { book: books[0], number: 1 }, MOBILE, true)
     await runChapter(s, { book: books[5], number: books[5].chapters }, MOBILE, true)
   } finally {

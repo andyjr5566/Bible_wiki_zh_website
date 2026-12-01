@@ -172,7 +172,10 @@ await s.setViewport(1440, 900)
 // ---------- (2) SPA：章節頁 → 首頁 → 章節頁 ----------
 await open(root, HOME, "true")
 await ev(`(() => { localStorage.clear(); localStorage.setItem('theme', 'light') })()`)
-await open(root, CH2 + "?skip=1", `!!document.querySelector('h1.article-title')`)
+// 一定要等 SPA 路由器掛好（window.spaNavigate）才點：路由器還沒掛上時，點連結會變成整頁載入首頁（網址沒有 ?skip=1），
+// 首頁的「每天最多一次序幕」會把這位（localStorage 已清空的）新訪客導到 InTheBeginning.html，後面的量測就找不到首頁文章。
+// 那是網站正常的行為，只是這裡點太早；真實使用者看到的行為沒有不同。
+await open(root, CH2 + "?skip=1", `!!document.querySelector('h1.article-title') && typeof window.spaNavigate === 'function'`)
 check("章節頁：沒有刊頭，文章自己的 h1 可見、只有一個可見 h1", await ev(`!document.querySelector('.bwz-masthead') && !!document.querySelector('article .markdown-rendered > h1:first-child')?.checkVisibility() && [...document.querySelectorAll('h1')].filter((e) => e.checkVisibility()).length === 1`))
 await ev(`document.querySelector('.page-title a').click()`)
 await waitFor(`document.body.dataset.slug === 'index' && !!document.querySelector('.bwz-masthead')`, 10000)
@@ -208,7 +211,7 @@ await open(root, HOME, `!!document.querySelector('.toc-content a')`)
 await sleep(1000)
 const toc1 = await ev(TOC_CLICK)
 check("目錄第一項（整頁載入的首頁，1440）：捲到刊頭，刊頭標題在畫面內", !!toc1 && toc1.same && toc1.before >= Math.min(1000, toc1.maxScroll - 10) && toc1.after < 400 && toc1.vis && toc1.hash, JSON.stringify(toc1))
-await open(root, CH2 + "?skip=1", `!!document.querySelector('.page-title a')`)
+await open(root, CH2 + "?skip=1", `!!document.querySelector('.page-title a') && typeof window.spaNavigate === 'function'`)
 await ev(`document.querySelector('.page-title a').click()`)
 await waitFor(`document.body.dataset.slug === 'index' && !!document.querySelector('.bwz-masthead') && !!document.querySelector('.toc-content a')`, 10000)
 await sleep(1000)

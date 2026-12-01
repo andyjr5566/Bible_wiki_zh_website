@@ -86,6 +86,17 @@ $on-accent-dark: #16121f;
 
 /* ---------- 手機：選擇器搬進 ☰ 抽屜最上面 ---------- */
 @media (max-width: 800px) {
+  /* nav 事件初始化前，選擇器還在工具列 slot，會把手機畫面撐寬；
+     只有頁面確有可搬入的抽屜時才隱藏 slot，沒有抽屜的頁面仍保留可見的選擇器。
+     規則只套用 slot；搬進抽屜的 .bwz-picker 外觀與操作不受影響。 */
+  body:has(.explorer-content) .left.sidebar .bwz-picker-slot {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+
   /* 抽屜原本只放一份會自己捲動的探索清單；現在最上面多了選擇器，整個抽屜改成一起捲，
      否則展開 66 卷的格子後，下面的探索清單會被擠出畫面 */
   .explorer-content.bwz-pk-in-drawer {

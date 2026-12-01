@@ -1,11 +1,14 @@
 // 針對本輪修正的實際瀏覽器檢查（打字不遺失、節數對調、刪除焦點、空白筆記、說明視窗、匯出、前往該章、搜尋）。
 // 用法：node e2e/fixcheck.mjs <baseUrl> <profileDir> <downloadDir>
-//   環境變數 INCOG=1：無痕模式（無頭 Chrome 不允許無痕下載，改驗匯出時產生的下載連結）。
+//   環境變數 INCOG=1：無痕模式（無頭 Chrome 不允許無痕下載，匯出項目標為 SKIP 並驗匯出內容）。
+//   環境變數 E2E_DOWNLOADS_UNSUPPORTED=1：此環境無法落地下載檔時，跳過落地檢查、改驗匯出內容並標為 SKIP。
 import { readdirSync, readFileSync, unlinkSync } from "node:fs"
 import { startBrowser, ch1 } from "./lib.mjs"
 
 const [base, profile, dlDir] = process.argv.slice(2)
-const s = await startBrowser({ root: base, profile, incognito: !!process.env.INCOG })
+const incognito = !!process.env.INCOG
+const downloadsUnsupported = incognito || process.env.E2E_DOWNLOADS_UNSUPPORTED === "1"
+const s = await startBrowser({ root: base, profile, incognito })
 const { ev, check, go, send, errors, sleep, finish } = s
 
 const typeInto = (sel, value) => `(() => { const el = document.querySelector(${JSON.stringify(sel)}); el.value = ${JSON.stringify(value)}; el.dispatchEvent(new Event('input', { bubbles: true })) })()`
@@ -75,8 +78,7 @@ await ev(`document.querySelector('[data-modal=help] [data-h=close]')?.click()`)
 // 7. 我的筆記頁：匯出真的下載、頁面不跳走
 await go("/my-notes")
 // 先試一個最小的下載（data: 網址的純文字檔）：檔案真的寫進資料夾，才代表這台瀏覽器會下載。
-// 無頭 Chrome 在某些環境會取消所有下載（連這個最小的下載也一樣，見 log），這時不能要求檔案落地，改驗匯出的內容。
-// 無痕模式下無頭 Chrome 不允許下載，一律只驗內容。
+// 預設必須確認瀏覽器真的能下載；環境不支援時要明確 opt in，不能把失敗的試探當成通過。
 async function downloadsWork() {
   await ev(`(() => { const a = document.createElement('a'); a.href = 'data:text/plain,probe'; a.download = 'probe-download.txt'; document.body.append(a); a.click(); a.remove() })()`)
   await sleep(2500)
@@ -84,10 +86,10 @@ async function downloadsWork() {
   try { unlinkSync(`${dlDir}/probe-download.txt`) } catch {}
   return ok
 }
-const canDownload = process.env.INCOG ? false : await downloadsWork()
+const canDownload = downloadsUnsupported ? false : await downloadsWork()
 // 攔截匯出時產生的下載連結（檔名、data-router-ignore）：一般模式放行原本的點擊，讓真的下載發生；
 // 無痕模式不放行（無頭 Chrome 不允許無痕下載）。之後在頁面裡讀出 blob 的內容核對。
-await ev(`(() => { const orig = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.download) { window.__exported = { name: this.download, href: this.href, routerIgnore: 'routerIgnore' in this.dataset }; ${process.env.INCOG ? "return" : ""} } return orig.call(this) } })()`)
+await ev(`(() => { const orig = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.download) { window.__exported = { name: this.download, href: this.href, routerIgnore: 'routerIgnore' in this.dataset }; ${downloadsUnsupported ? "return" : ""} } return orig.call(this) } })()`)
 await ev(`document.querySelector('.bwz-settings-btn[data-shell="settings"]')?.click()`)
 await sleep(400)
 await ev(`[...document.querySelectorAll('button')].find(b => b.textContent.includes('匯出備份')).click()`)
@@ -96,12 +98,16 @@ const x = JSON.parse(await ev(`(async () => { const e = window.__exported; if (!
 const contentOk = !!x && x.records > 0 && x.routerIgnore === true && x.name.endsWith(".json")
 await sleep(2500)
 const path = await ev(`location.pathname`)
-const files = readdirSync(dlDir).filter((f) => f.endsWith(".json"))
+const files = downloadsUnsupported ? [] : readdirSync(dlDir).filter((f) => f.endsWith(".json"))
 let count = -1
 if (files.length) count = JSON.parse(readFileSync(`${dlDir}/${files[0]}`, "utf8")).records.length
 const pageOk = path.endsWith("my-notes")
-if (process.env.INCOG) check("匯出備份（無痕模式改驗下載連結）：檔名、內容正確，頁面留在我的筆記", contentOk && pageOk, JSON.stringify(x) + " " + path)
-else check(`匯出備份：下載 JSON 檔、頁面留在我的筆記${canDownload ? "" : "（此瀏覽器取消下載，改驗匯出內容）"}`, contentOk && pageOk && (!canDownload || (files.length === 1 && count > 0)), `${files.join(",") || "無檔案"} records=${count} path=${path} 內容=${JSON.stringify(x)} 可下載=${canDownload}`)
+if (downloadsUnsupported) {
+  console.log("SKIP  匯出備份：此環境不支援下載；已核對匯出內容與頁面位置")
+  check("匯出備份內容：檔名、資料與頁面位置", contentOk && pageOk, JSON.stringify(x) + " " + path)
+} else {
+  check("匯出備份：下載 JSON 檔、頁面留在我的筆記", contentOk && pageOk && canDownload && files.length === 1 && count > 0, `${files.join(",") || "無檔案"} records=${count} path=${path} 內容=${JSON.stringify(x)} 可下載=${canDownload}`)
+}
 
 // 8. 「前往該章編輯 →」會捲到筆記面板
 await ev(`[...document.querySelectorAll('.bwz-n-dialog button')].find(b => b.textContent === '完成')?.click()`)

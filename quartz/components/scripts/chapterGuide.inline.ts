@@ -6,9 +6,12 @@ import {
   activeVerseOutlineIndex,
   buildGuideSources,
   buildLegendItems,
-  computeScrollTargetTop,
+  computeStickyAwareScrollTop,
   extractTextOutline,
+  stuckObstructionBottom,
   type LegendFlags,
+  type StickyBarObstruction,
+  type StickyBarGeometry,
   type VerseOutlineItem,
 } from "../../util/chapterGuide"
 import { readChapterDom, verseElementByNumber, type ChapterDom } from "../../util/chapterDom"
@@ -76,25 +79,70 @@ function sectionHeadingLabel(el: Element): string {
   return (clone.textContent ?? "").replace(/\s+/g, " ").trim()
 }
 
-/** 目前可視區域頂端的黏頂障礙高度，避免捲動後標題被分頁列或快捷列蓋住。 */
-function topObstructionBottom(viewport: GuideViewport): number {
-  let bottom = 0
-  if (viewport === "mobile") {
-    const left = document.querySelector<HTMLElement>(".sidebar.left")
-    if (left && getComputedStyle(left).position === "sticky") {
-      bottom = Math.max(bottom, left.getBoundingClientRect().bottom)
-    }
-    const cqb = document.querySelector<HTMLElement>(".bwz-cqb.is-shown")
-    if (cqb) {
-      bottom = Math.max(bottom, cqb.getBoundingClientRect().bottom)
-    }
-  } else {
-    const tabs = document.querySelector<HTMLElement>(".bwz-tabs")
-    if (tabs && getComputedStyle(tabs).position === "sticky") {
-      bottom = Math.max(bottom, tabs.getBoundingClientRect().bottom)
-    }
+/** 高亮只需要吸頂後的遮擋高度；這條捲動熱路徑不改樣式、不讀 rect。 */
+function readStickyObstruction(el: HTMLElement | null): StickyBarObstruction | null {
+  if (!el) return null
+  const cs = getComputedStyle(el)
+  if (cs.position !== "sticky") return null
+  const stickyTop = Number.parseFloat(cs.top)
+  if (!Number.isFinite(stickyTop)) return null
+  return { stickyTop, height: el.offsetHeight }
+}
+
+/** 點擊跳轉才需要量黏頂元素尚未吸頂時的文件位置；同步暫改後立即還原。 */
+function readStickyBar(el: HTMLElement | null): StickyBarGeometry | null {
+  const obstruction = readStickyObstruction(el)
+  if (!el || !obstruction) return null
+  const prevValue = el.style.getPropertyValue("position")
+  const prevPriority = el.style.getPropertyPriority("position")
+  el.style.setProperty("position", "static", "important")
+  let naturalDocTop: number
+  try {
+    naturalDocTop = el.getBoundingClientRect().top + window.scrollY
+  } finally {
+    if (prevValue) el.style.setProperty("position", prevValue, prevPriority)
+    else el.style.removeProperty("position")
   }
-  return Math.max(0, Math.round(bottom))
+  return { naturalDocTop, ...obstruction }
+}
+
+/** 點擊跳轉時計算手機快捷列（.bwz-cqb）遮擋的底部；目標在分頁列下方，跳過去後快捷列會顯示。 */
+function quickBarBottom(toolbar: StickyBarGeometry | null): number {
+  const bar = document.querySelector<HTMLElement>(".bwz-cqb")
+  if (!bar) return 0
+  if (bar.classList.contains("is-shown")) return Math.max(0, Math.round(bar.getBoundingClientRect().bottom))
+  const toolbarBottom = toolbar ? toolbar.stickyTop + toolbar.height : 0
+  return Math.max(0, Math.round(toolbarBottom + bar.offsetHeight))
+}
+
+/** 捲動高亮只用快捷列的 CSS top 與高度，不讀取每幀可能觸發配置的 rect。 */
+function shownQuickBarBottom(): number {
+  const bar = document.querySelector<HTMLElement>(".bwz-cqb.is-shown")
+  if (!bar) return 0
+  const cs = getComputedStyle(bar)
+  if (cs.position !== "fixed") return 0
+  const top = Number.parseFloat(cs.top)
+  if (!Number.isFinite(top)) return 0
+  return Math.max(0, Math.round(top + bar.offsetHeight))
+}
+
+/** 點擊跳轉時計算黏頂與固定元素的位置；這裡才會量黏頂元素尚未吸頂時的自然位置。 */
+function jumpObstructionsFor(viewport: GuideViewport): { sticky: StickyBarGeometry | null; fixedBottom: number } {
+  if (viewport === "mobile") {
+    const toolbar = readStickyBar(document.querySelector<HTMLElement>(".sidebar.left"))
+    return { sticky: toolbar, fixedBottom: quickBarBottom(toolbar) }
+  }
+  return { sticky: readStickyBar(document.querySelector<HTMLElement>(".bwz-tabs")), fixedBottom: 0 }
+}
+
+/** 高亮位置用的遮擋底部：吸頂後的位置（不是當下的 rect，見 stuckObstructionBottom）。 */
+function topObstructionBottom(viewport: GuideViewport): number {
+  const sticky =
+    viewport === "mobile"
+      ? readStickyObstruction(document.querySelector<HTMLElement>(".sidebar.left"))
+      : readStickyObstruction(document.querySelector<HTMLElement>(".bwz-tabs"))
+  const fixedBottom = viewport === "mobile" ? shownQuickBarBottom() : 0
+  return stuckObstructionBottom(sticky, fixedBottom)
 }
 
 function syncLeftSidebarToggleUi(root: HTMLElement) {
@@ -135,7 +183,9 @@ function collectTextOutline(dom: ChapterDom): VerseOutlineItem[] {
 
   const outlineListItems: string[] = []
   const outlineTableRows: string[][] = []
-  const fallbackTableRows: string[][] = []
+  // 只收集「經文大綱」以外的第一張小節表格；純函式會整張判斷是否真是經節大綱。
+  let fallbackTableRows: string[][] = []
+  let fallbackTableSeen = false
   const subHeadings: { id: string; text: string }[] = []
 
   let inOutlineSub = false
@@ -173,13 +223,19 @@ function collectTextOutline(dom: ChapterDom): VerseOutlineItem[] {
       continue
     }
 
-    if (fallbackTableRows.length === 0 && (tag === "table" || el.classList.contains("table-container"))) {
+    if (!fallbackTableSeen && (tag === "table" || el.classList.contains("table-container"))) {
       const table = tag === "table" ? el : el.querySelector("table")
       if (table) {
+        fallbackTableSeen = true
         for (const tr of Array.from(table.querySelectorAll("tr"))) {
-          const cells = Array.from(tr.querySelectorAll("th, td")).map(
-            (td) => td.textContent?.trim() ?? "",
+          const cellElements = Array.from(tr.children).filter(
+            (cell) => cell.tagName.toLowerCase() === "th" || cell.tagName.toLowerCase() === "td",
           )
+          // Markdown 表頭以 th 標記；排除表頭後，表身的每列都必須通過純函式的範圍規則。
+          if (cellElements.length === 0 || cellElements.every((cell) => cell.tagName.toLowerCase() === "th")) {
+            continue
+          }
+          const cells = cellElements.map((cell) => cell.textContent?.trim() ?? "")
           if (cells.length > 0) fallbackTableRows.push(cells)
         }
       }
@@ -188,7 +244,8 @@ function collectTextOutline(dom: ChapterDom): VerseOutlineItem[] {
 
   return extractTextOutline({
     outlineListItems,
-    tableRows: outlineTableRows.length > 0 ? outlineTableRows : fallbackTableRows,
+    tableRows: outlineTableRows,
+    fallbackTableRows,
     subHeadings,
   })
 }
@@ -646,14 +703,10 @@ function setupChapterGuide() {
   }
 
   function scrollSingleTo(target: Element) {
-    const obstruction = topObstructionBottom(viewport)
-    const rect = target.getBoundingClientRect()
-    const top = computeScrollTargetTop({
-      elementTop: rect.top,
-      scrollY: window.scrollY,
-      obstructionBottom: obstruction,
-      margin: 14,
-    })
+    // 目標的文件座標要在捲動前量；遮擋高度與捲動量交給純函式（見 computeStickyAwareScrollTop）
+    const elementDocTop = target.getBoundingClientRect().top + window.scrollY
+    const { sticky, fixedBottom } = jumpObstructionsFor(viewport)
+    const top = computeStickyAwareScrollTop({ elementDocTop, margin: 14, sticky, fixedBottom })
     window.scrollTo({ top, behavior: "instant" as ScrollBehavior })
   }
 

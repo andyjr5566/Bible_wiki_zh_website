@@ -126,7 +126,7 @@ export function parseVerseOutlineLine(rawText: string): Omit<VerseOutlineItem, "
   return { label, startVerse, endVerse }
 }
 
-/** 從純經節範圍儲存格（如「1-5節」、「3」）拆出起迄節數。 */
+/** 從表格儲存格（如「1-5節」、「3」）拆出起迄節數。 */
 function parseTableRangeCell(rawCell: string): { start: number; end: number; label: string } | null {
   const cleaned = rawCell.normalize("NFKC").replace(/\s+/g, "").trim()
   const m = TABLE_RANGE_CELL_RE.exec(cleaned)
@@ -138,6 +138,15 @@ function parseTableRangeCell(rawCell: string): { start: number; end: number; lab
   }
   const label = end === start ? `${start}節` : `${start}-${end}節`
   return { start, end, label }
+}
+
+/** 備援大綱的單格必須明確標示經節，或是 a-b 範圍；只有數字常是人數、次數或編號。 */
+function parseExplicitTableRangeCell(rawCell: string): { start: number; end: number; label: string } | null {
+  const cleaned = rawCell.normalize("NFKC").replace(/\s+/g, "").trim()
+  const hasRange = /^\d+[-–—~～]\d+節?$/u.test(cleaned)
+  const hasUnit = /^(?:[vV]\d+(?:[-–—~～]\d+)?節?|第\d+(?:[-–—~～]\d+)?節|\d+節)$/u.test(cleaned)
+  if (!hasRange && !hasUnit) return null
+  return parseTableRangeCell(cleaned)
 }
 
 /** 從表格列（每個 row 為儲存格文字陣列）嘗試擷取經文大綱段落。 */
@@ -185,19 +194,48 @@ export function parseOutlineFromTableRows(rows: readonly (readonly string[])[]):
   return items
 }
 
+/**
+ * 「經文大綱」以外只檢查本章整理的第一張小節表格，而且所有資料列都要有明確經節範圍、起始節不遞減，至少兩列。
+ * 「1-2節｜起初的空虛混沌」符合；民數記 8 章「第一次（v10）」不是範圍，創世記 18 章的人數「50、45……」
+ * 是純數字，兩者都不是大綱；遇到這類註解表就整張不用，改用 ### 小節標題，避免把註解內容誤認成章節導覽。
+ * 傳入的 rows 是資料列；inline 收集時已略過真正的表頭列。不得略過表身中的非範圍列，也不得再找後面的表格。
+ */
+export function pickRangeLedFallbackOutline(
+  rows: readonly (readonly string[])[],
+): VerseOutlineItem[] {
+  const items: VerseOutlineItem[] = []
+  let previousStart = 0
+  for (const cells of rows) {
+    if (cells.length < 2) return []
+    const range = parseExplicitTableRangeCell(cells[0] ?? "")
+    const desc = (cells[1] ?? "").replace(/\s+/g, " ").trim()
+    if (!range || !desc || range.start < previousStart) return []
+    previousStart = range.start
+    items.push({
+      id: `text-outline-${items.length + 1}`,
+      label: `${desc}（${range.label}）`,
+      startVerse: range.start,
+      endVerse: range.end,
+    })
+  }
+  return items.length >= 2 ? items : []
+}
+
 export interface TextOutlineSourceInput {
   /** 「經文大綱」標題下的清單項目純文字 */
   readonly outlineListItems: readonly string[]
-  /** 「經文大綱」標題下或第一個小節表格的列資料 */
+  /** 「經文大綱」標題下的表格列資料 */
   readonly tableRows: readonly (readonly string[])[]
+  /** 本章整理底下、不在「經文大綱」裡的第一張小節表格資料列；不合規就退回 ### 小節標題 */
+  readonly fallbackTableRows?: readonly (readonly string[])[]
   /** 本章整理底下的 ### 標題列表 */
   readonly subHeadings: readonly { id: string; text: string }[]
 }
 
 /**
  * 依規格產生「經文分頁」的大綱：
- *   ① 優先取「經文大綱」的清單或表格（若無則取第一個帶經節範圍的小節表格）；
- *   ② 沒有則改用 ### 小節標題裡的經節範圍。
+ *   ① 優先取「經文大綱」的清單或表格；若無，取第一張且每列皆為經節範圍的小節表格；
+ *   ② 都沒有則改用 ### 小節標題裡的經節範圍。
  */
 export function extractTextOutline(input: TextOutlineSourceInput): VerseOutlineItem[] {
   const fromList: VerseOutlineItem[] = []
@@ -211,6 +249,9 @@ export function extractTextOutline(input: TextOutlineSourceInput): VerseOutlineI
 
   const fromTable = parseOutlineFromTableRows(input.tableRows)
   if (fromTable.length > 0) return fromTable
+
+  const fromFallbackTable = pickRangeLedFallbackOutline(input.fallbackTableRows ?? [])
+  if (fromFallbackTable.length > 0) return fromFallbackTable
 
   const fromHeadings: VerseOutlineItem[] = []
   for (const h of input.subHeadings) {
@@ -314,4 +355,60 @@ export function activeVerseOutlineIndex(
 export function computeScrollTargetTop(input: ScrollTargetInput): number {
   const margin = input.margin ?? 12
   return Math.max(0, Math.round(input.elementTop + input.scrollY - input.obstructionBottom - margin))
+}
+
+/** 黏頂元素（position: sticky）的幾何數字。naturalDocTop 必須是「還沒吸頂時」的文件座標，
+ *  不能用吸頂後的 offsetTop 或 rect（吸頂後它們都會跟著移動）。 */
+export interface StickyBarGeometry {
+  readonly naturalDocTop: number
+  /** CSS top：吸頂後貼在視窗的這個位置（像素） */
+  readonly stickyTop: number
+  /** 元素高度（像素） */
+  readonly height: number
+}
+
+export type StickyBarObstruction = Pick<StickyBarGeometry, "stickyTop" | "height">
+
+/**
+ * 吸頂後，黏頂元素與固定元素（手機快捷列）蓋住視窗頂端的底部座標（像素）。
+ * 一律用吸頂後的位置：stickyTop + height。
+ * 為什麼不用當下的 rect.bottom：分頁列還沒吸頂時，它在經文上方，rect.bottom 約 466px，
+ * 吸頂後只剩約 59px；拿 466 去算捲動量，目標就會被算低約 400px（點目錄第 2 項跑到 480px）。
+ */
+export function stuckObstructionBottom(sticky: StickyBarObstruction | null, fixedBottom: number): number {
+  const stuck = sticky ? sticky.stickyTop + sticky.height : 0
+  return Math.max(0, Math.round(Math.max(stuck, fixedBottom, 0)))
+}
+
+export interface StickyScrollInput {
+  /** 目標（經文或小節標題）在文件中的頂端（像素），即 getBoundingClientRect().top + scrollY */
+  readonly elementDocTop: number
+  /** 目標要離視窗頂端多遠（像素） */
+  readonly margin: number
+  /** 黏頂元素（分頁列，或手機的工具列）；沒有就 null */
+  readonly sticky: StickyBarGeometry | null
+  /** 不隨捲動移動的固定元素底部（視窗座標，像素）；沒有就 0 */
+  readonly fixedBottom: number
+}
+
+/**
+ * 單次捲動的目標 scrollY，讓目標落在黏頂元素下面；結果只跟目標位置有關，跟讀者從哪裡點過來無關。
+ *   1. 捲到目標時黏頂元素還沒吸頂（目標在它的自然位置附近或之上）：它還在經文上方，不蓋住目標，照一般方式放在頂端。
+ *   2. 捲到目標時黏頂元素已吸頂：目標放在吸頂後的下面（stuckObstructionBottom + margin）。
+ *   3. 兩者之間：捲到剛好還沒吸頂的前一刻停住，黏頂元素仍在經文上方，不蓋住目標。
+ * 門檻 threshold = 自然位置 − CSS top：scrollY 到這裡，黏頂元素才開始貼在視窗頂端。
+ */
+export function computeStickyAwareScrollTop(input: StickyScrollInput): number {
+  const fixedBottom = Math.max(0, input.fixedBottom)
+  const plain = input.elementDocTop - input.margin - fixedBottom
+  const sticky = input.sticky
+  if (!sticky) return Math.max(0, Math.round(plain))
+
+  const threshold = sticky.naturalDocTop - sticky.stickyTop
+  if (plain < threshold) return Math.max(0, Math.round(plain))
+
+  const pinned = input.elementDocTop - input.margin - stuckObstructionBottom(sticky, fixedBottom)
+  if (pinned >= threshold) return Math.max(0, Math.round(pinned))
+
+  return Math.max(0, Math.round(threshold - 1))
 }

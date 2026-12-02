@@ -1,0 +1,148 @@
+{
+  "kanahTrials": [
+    {
+      "id": "kanah-valley-01",
+      "p95M": 0,
+      "maxM": 33,
+      "longestSeparatedM": 0,
+      "separationThresholdM": 180,
+      "sustainedThresholdM": 400,
+      "possibleValleySwitch": false
+    },
+    {
+      "id": "kanah-valley-02",
+      "p95M": 0,
+      "maxM": 0,
+      "longestSeparatedM": 0,
+      "separationThresholdM": 180,
+      "sustainedThresholdM": 400,
+      "possibleValleySwitch": false
+    },
+    {
+      "id": "kanah-valley-03",
+      "p95M": 561,
+      "maxM": 594,
+      "longestSeparatedM": 1788.1,
+      "separationThresholdM": 180,
+      "sustainedThresholdM": 400,
+      "possibleValleySwitch": true
+    },
+    {
+      "id": "kanah-valley-04",
+      "p95M": 0,
+      "maxM": 93.3,
+      "longestSeparatedM": 0,
+      "separationThresholdM": 180,
+      "sustainedThresholdM": 400,
+      "possibleValleySwitch": false
+    }
+  ],
+  "unconquered": [
+    {
+      "id": "unconq-philistines",
+      "name": "非利士人的全境",
+      "ref": "書13:2"
+    },
+    {
+      "id": "unconq-geshur",
+      "name": "基述人的全地",
+      "ref": "書13:2"
+    },
+    {
+      "id": "unconq-sidonians",
+      "name": "西頓人之地",
+      "ref": "書13:4–6"
+    },
+    {
+      "id": "unconq-lebanon",
+      "name": "全利巴嫩",
+      "ref": "書13:5"
+    }
+  ],
+  "survey": [
+    [
+      34.78,
+      31.26
+    ],
+    [
+      34.62,
+      31.34
+    ],
+    [
+      34.94,
+      31.22
+    ],
+    [
+      34.88,
+      31.8
+    ],
+    [
+      35.02,
+      31.83
+    ],
+    [
+      35.19,
+      31.85
+    ],
+    [
+      35.35,
+      31.86
+    ],
+    [
+      35.44,
+      31.82
+    ],
+    [
+      35.34,
+      32.6
+    ],
+    [
+      35.46,
+      32.64
+    ],
+    [
+      35.24,
+      32.69
+    ],
+    [
+      35.16,
+      32.76
+    ],
+    [
+      35.32,
+      32.78
+    ],
+    [
+      35.42,
+      32.84
+    ],
+    [
+      35.16,
+      32.92
+    ],
+    [
+      35.35,
+      32.99
+    ],
+    [
+      35.5,
+      33.08
+    ],
+    [
+      35.22,
+      33.14
+    ],
+    [
+      35.36,
+      33.24
+    ],
+    [
+      35.52,
+      33.32
+    ],
+    [
+      35.32,
+      33.42
+    ]
+  ]
+}

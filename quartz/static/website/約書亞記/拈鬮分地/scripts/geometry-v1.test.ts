@@ -13,7 +13,8 @@ type Point = [number, number];
 const data = read('src/data/geometry-v1.json');
 const spec = read('spec/boundaries.yaml');
 const decisions = read('evidence/位置候選.json');
-const old = read('src/data/geometry-v0.json');
+const fixed = read('spec/geometry-v1-fixed-inputs.json');
+const samples = read('spec/samples.json');
 const cityLists = read('spec/lists/cities.yaml');
 const paths = new Map<string, Point[]>(boundaryPaths(data));
 const simplified = new Map([...paths].map(([id, coordinates]) =>
@@ -101,24 +102,28 @@ describe('geometry-v1 地圖閘門', () => {
     expect(lists.stdout).not.toContain('MISMATCH manasseh-jair-towns');
   });
 
-  it('未定位地點的座標為空，舊樣例不得另給位置', () => {
-    const examples = read('src/data/examples.json');
+  it('名冊點的座標為空，利未城與西緬城邑都用正式定位', () => {
     const coordinateFor = (id: string) => data.places[id]?.placed ? [data.places[id].lon, data.places[id].lat] : null;
     for (const [id, place] of Object.entries(data.places) as [string, {
       placed: boolean; lon: number | null; lat: number | null; placementStatus?: string;
     }][]) {
       if (place.placementStatus === 'roster') expect(place.placed, id).toBe(false);
-      if (!place.placed) expect([place.lon, place.lat], id).toEqual([null, null]);
+      if (place.placed) {
+        expect(Number.isFinite(place.lon) && Number.isFinite(place.lat), id).toBe(true);
+      } else {
+        expect([place.lon, place.lat], id).toEqual([null, null]);
+      }
     }
-    for (const [id, example] of Object.entries(examples.places) as [string, {lon: number | null; lat: number | null; coordinate: Point | null}][]) {
-      expect(example.coordinate, id).toEqual(coordinateFor(id));
-      expect([example.lon, example.lat], id).toEqual(coordinateFor(id) ?? [null, null]);
+    expect(data.levite).toHaveLength(samples.leviteCities.length);
+    for (const [index, row] of data.levite.entries()) {
+      const grant = samples.leviteCities[index];
+      expect(row.grantId).toBe(grant.id);
+      expect([row.lon, row.lat], grant.placeId).toEqual(coordinateFor(grant.placeId) ?? [null, null]);
     }
-    for (const group of examples.simeon.groups) {
-      for (const point of group.points) expect(point.coordinate, point.placeId).toEqual(coordinateFor(point.placeId));
-    }
-    expect(examples.simeon.groups[0].points.filter((point: {coordinate: Point | null}) => point.coordinate)).toHaveLength(9);
-    expect(examples.debir.position.coordinate).toEqual(coordinateFor(examples.debir.placeId));
+    const simeon = cityLists.groups.find((group: {id: string}) => group.id === 'simeon-13');
+    const located = simeon.cities.filter((city: {placeId: string}) => coordinateFor(city.placeId));
+    expect(located).toHaveLength(9);
+    for (const {placeId} of located) expect(data.tribes['allot-simeon'].cityIds, placeId).toContain(placeId);
   });
 
   it('虛線只連 15 公里內相鄰點，且不穿過其他支派有效填色', () => {
@@ -264,7 +269,10 @@ describe('geometry-v1 地圖閘門', () => {
       expect(place.placed, id).toBe(!!(row.ruling?.coordinate ?? row.proposal.coordinate) ||
         id === 'place-shihor' || !!place.placementRuling);
     }
-    expect(data.survey).toEqual(old.survey);
+    expect(data.survey).toEqual(fixed.survey);
+    expect(data.valleyTrials.kanah).toEqual(fixed.kanahTrials);
+    expect(data.unconquered.map(({id, name, ref}: {id: string; name: string; ref: string}) => ({id, name, ref})))
+      .toEqual(fixed.unconquered);
     expect(data.survey).toHaveLength(21);
     for (const point of data.survey) expect(onLand(point)).toBe(true);
     expect(data.natural.jordan.name).toBe('約但河');

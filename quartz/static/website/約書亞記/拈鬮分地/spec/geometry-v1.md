@@ -13,14 +13,14 @@
 - `tribes` 保留 v0 的 `name`、`kind`、`ring`、`points`、`label`，另附 `segmentIds`、`placeIds`、`cityIds`、`contextPlaceIds`。城邑取自 `spec/lists/cities.yaml` 中已定位的項目，並收已定位的陸地界點。河東瑪拿西以巴珊、基列和睚珥城邑的已定位地標示意。`label` 在各自的填色或光暈內部。`ring` 僅存最大外環供既有介面相容，完整上色用 `fills` 或 `halo`。
 - `kind: cluster` 的 `halo` 存 `centers`（各定位點）、`radiusM`、完整陸地與岸側裁切後的 `mask`，以及半徑四分之三內的 `coverage`。每點用 `max(0, 1 − 距離 / radiusM)²` 畫漸層，以最大值合併並套 `mask`。`coverage` 用於檢查 150 平方公里的最低可見面積與標籤位置。兩個遮罩的外環均只作裁切，城邑群的視覺邊緣維持漸淡。
 - `natural[naturalId]` 以 GeoJSON 地物存河、海岸、湖岸、谷與山，附 `label`、`name`、`aliases`、`biblical`、`refs` 與 `sourceIds`。`waterMask` 是封閉水面外環；大海、鹽海、基尼烈海用原水系遮罩。鹽海採約 −395 公尺的近似岸線，包含南側淺盆。舊 `rivers` 仍可讀出 `name`、`line`，正式水系用 `natural`。
-- `survey` 原樣沿用 v0。利未城從 `samples.json` 保留各次分城的 ID、名稱、宗族及逃城身分，有本版確定位置才附座標。`unconquered` 保留名稱與經節，有定位時提供標籤位置，`ring` 為空。
+- `survey` 自 [固定輸入](geometry-v1-fixed-inputs.json) 讀取 21 個勘地停駐點。利未城從 `samples.json` 保留各次分城的 ID、名稱、宗族及逃城身分，有本版確定位置才附座標。`unconquered` 自同一份固定輸入保留名稱與經節，有定位時提供標籤位置，`ring` 為空。
 
 ## 建置與驗證
 
 在本站 PowerShell 執行。兩組谷線試算與核對圖使用 P2A 快取高程，繪圖使用 Windows 微軟正黑體。
 
 ```powershell
-node scripts/build-geometry-v1.mjs
+npm run geometry
 python -B scripts/render-geometry-v1.py
 npm run verify
 ```

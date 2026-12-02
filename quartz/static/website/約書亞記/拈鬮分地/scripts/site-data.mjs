@@ -73,36 +73,9 @@ export function compactGeometry(data) {
   };
 }
 
-function compactExamples(data) {
-  return {
-    ...fields(data, 'version'),
-    sources: data.sources.map(row => fields(row, 'name attribution')),
-    places: map(data.places, row => {
-      const [lon, lat] = row.lon === null ? [null, null] : safePoint([row.lon, row.lat]);
-      return {...fields(row, 'name ref confidence'), lon, lat};
-    }),
-    kanah: {
-      ...fields(data.kanah, 'id placeId'),
-      segments: data.kanah.segments.map(row => fields(row, 'id from to drawing courseConfidence')),
-      river: {...fields(data.kanah.river, 'method'), reaches: data.kanah.river.reaches.map(row => ({
-        ...fields(row, 'id drawing'), line: compactLine(row.line),
-      }))},
-    },
-    simeon: {...fields(data.simeon, 'id owner within villageExtent'), groups: data.simeon.groups.map(row => ({
-      ...fields(row, 'id ref statedTotal'), points: row.points.map(point => ({placeId: point.placeId, coordinate: safePoint(point.coordinate)})),
-    }))},
-    debir: {
-      ...fields(data.debir, 'id placeId alternativeIds sourceUrl'),
-      position: {...data.debir.position, coordinate: safePoint(data.debir.position.coordinate)},
-      candidates: data.debir.candidates.map(row => ({...fields(row, 'id name'), coordinate: round(row.coordinate)})),
-    },
-  };
-}
-
 export function compactSiteData() {
   return {
     'geometry-v1.json': compactGeometry(read('src/data/geometry-v1.json')),
-    'examples.json': compactExamples(read('src/data/examples.json')),
     'content.json': map(read('src/data/content.json'), card => ({
       id: card.id, paragraphs: card.paragraphs.map(row => ({
         parts: row.parts.map(value => fields(value, 'text source ref subsource quote translation url')),

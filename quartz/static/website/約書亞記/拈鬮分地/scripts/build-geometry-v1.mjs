@@ -7,7 +7,6 @@ import { groupIdenticalSites } from './apply-city-rulings.mjs';
 import { applyNarrativeRulings } from './apply-narrative-rulings.mjs';
 import { normalizeGtQuotes } from './gt-quote-attribution.mjs';
 import { measureCityCoverage, MIN_CITY_COVERAGE } from './city-coverage.mjs';
-import { writeExamplePlaces } from './sync-example-places.mjs';
 import { read, hydro, features, lines, last, same, reverse, distance, snap, slice, shoreArc,
   lineEnd, lowerJordan, clipFill, surface, close, simpleRing, validArea, length, crossesInterior,
   MIN_DISPLAY_AREA_M2, MAX_APPROACH_M, onLand, clipCoverage, haloRing, interiorLabel } from './geometry-v1-spatial.mjs';
@@ -15,10 +14,9 @@ import { read, hydro, features, lines, last, same, reverse, distance, snap, slic
 const spec = read('spec/boundaries.yaml');
 const catalog = read('spec/places.yaml');
 const candidates = read('evidence/位置候選.json');
-const examples = read('src/data/examples.json');
+const fixed = read('spec/geometry-v1-fixed-inputs.json');
 const samples = read('spec/samples.json');
 const cityLists = read('spec/lists/cities.yaml');
-const old = read('src/data/geometry-v0.json');
 const out = path => fileURLToPath(new URL('../' + path, import.meta.url));
 const places = {};
 
@@ -89,7 +87,6 @@ const valleyRun = spawnSync('python', ['-B', out('scripts/geometry-v1-valleys.py
 });
 if (valleyRun.status !== 0) throw Error(valleyRun.error ?? valleyRun.stderr);
 const valleyTrials = JSON.parse(valleyRun.stdout);
-const kanahTrials = examples.kanah.river.reaches.map(({ id, robustness }) => ({id, ...robustness}));
 
 function acceptedValley(id, guide) {
   const trial = valleyTrials[id];
@@ -452,7 +449,7 @@ const levite = samples.leviteCities.map(grant => ({
   grantId: grant.id, name: grant.name, clan: grant.clan, refuge: grant.refuge,
   lon: pt(grant.placeId)?.[0] ?? null, lat: pt(grant.placeId)?.[1] ?? null,
 }));
-const unconquered = old.unconquered.map(({id, name, ref}) => {
+const unconquered = fixed.unconquered.map(({id, name, ref}) => {
   const labels = {'unconq-philistines': 'philistia', 'unconq-sidonians': 'sidon', 'unconq-lebanon': 'lebanon'};
   return { id, name, ref, ring: [], label: p(labels[id]) };
 });
@@ -462,13 +459,12 @@ const rivers = Object.values(natural).filter(row => ['river', 'valley'].includes
 const result = {
   version: spec.reconstruction.id, label: spec.reconstruction.label, date: spec.reconstruction.date,
   bbox: hydro.bbox, sources: {...hydro.sources, cuv: {name: '和合本'}, step: {name: 'STEP Bible / STEPBible-Data', license: 'CC BY 4.0'}},
-  tribes, unconquered, places, levite, rivers, survey: old.survey, segments, parts: byPart, segmentGeometry,
-  fills, natural, valleyTrials: { ...valleyTrials, kanah: kanahTrials },
+  tribes, unconquered, places, levite, rivers, survey: fixed.survey, segments, parts: byPart, segmentGeometry,
+  fills, natural, valleyTrials: { ...valleyTrials, kanah: fixed.kanahTrials },
   ...(candidates.cityReview ? {cityReview: candidates.cityReview} : {}),
 };
 normalizeGtQuotes(result);
 const line = JSON.stringify(result);
 mkdirSync(out('tools/out/P2B/'), {recursive: true});
 writeFileSync(out('src/data/geometry-v1.json'), line + '\n');
-writeExamplePlaces(places);
 console.log(`${Object.keys(segments).length} segments, ${Object.keys(byPart).length} drawable parts`);

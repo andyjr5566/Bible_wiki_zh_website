@@ -1,0 +1,21 @@
+## 階段 1（A）｜Codex Sol（gpt-6.2-sol）｜2026-12-01
+
+- **做了什麼**
+  - 建立 Vite、strict TypeScript、Vitest、singlefile 與佔位頁。開發和預覽埠分別為 3013、4213。
+  - 從和合本經文檔抽出指定的 495 節，共 54,437 bytes。vault 外沿用現有產物。
+  - 依 OpenBible 的經節欄位收錄 421 個古地名與 1,594 筆座標候選，包含 1 個沒有座標候選的古地名。`ob-candidates.json` 為 226,250 bytes。
+  - 用 Mapshaper 裁切、簡化 Natural Earth 向量，產出海岸 2 筆、湖泊 3 筆、河流 2 筆，合計 6,750 bytes。暫用暈渲取 zoom 9 的 54 張瓦片，產出 1,312 × 2,156 像素 PNG，共 2,527,073 bytes。
+  - 複製並調整 CDP 驅動，新增尺寸清單截圖工具。補 README、素材來源與三份來源紀錄。
+- **動到的檔案**
+  - 根目錄 `package.json`、`package-lock.json`、`vite.config.ts`、`tsconfig.json`、`.gitignore`、`index.html`、`README.md`、`素材來源.md`。
+  - `scripts/` 的經文、候選、底圖、暈渲、下載及 smoke test。`tools/` 的 CDP、截圖腳本與本機截圖。
+  - `src/main.ts`、`src/data/{verses,ob-candidates,basemap}.json`、`public/relief/relief-v0.{png,json}`、`collect/` 的來源快取與 `SOURCE.md`、`進度/階段1_Sol.md`。
+- **閘門與測試結果**
+  - PowerShell `npm ci` 成功。vault 內 `npm run build` 通過 16 項（Astra 15、smoke 1），失敗 0。vault 外乾淨安裝成功，最終程式通過 10 項、依規格略過 6 項、失敗 0，執行 `verses` 前後產物雜湊一致。
+  - 421 個古地名與指定 OpenBible 經節範圍逐筆核對，3,188 個經緯度分量符合十進位四捨五入，向量頂點越界 0。兩個服務埠均回應 HTTP 200。
+  - `dist/` 只有 `index.html`（376 bytes）。Chrome 離線開啟核對頁名，額外資源請求 0，主控台訊息 0。驗證 1440×900、390×844、844×390 三張截圖尺寸。UTF-8 文字掃描的問號亂碼及替代字元命中 0。
+- **不確定或需要總監決定的事**
+  - 依指定沿用民數記第 33 章的 Vite、Vitest 版本範圍及 Rollup override。`npm audit` 回報 6 筆開發相依性問題（2 critical、1 high、3 moderate），npm 建議跨主版升級 Vite、Vitest，請總監決定是否另立升級工作。
+  - 原始 OpenBible、Natural Earth 下載檔與瓦片為本機快取。版本、網址及適用署名見各來源紀錄。建置設定只輸出單檔，接入前端時暈渲須以內嵌資源引用。
+- **下一步**
+  - Neon 接手正式暈渲，Hydrogen 接手首頁和地圖資料，沿用同一 Web Mercator 圖框。Astra 依經節和 OpenBible 候選完成位置考證。

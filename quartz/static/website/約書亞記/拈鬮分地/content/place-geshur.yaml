@@ -1,0 +1,91 @@
+id: place-geshur
+paragraphs:
+- evidenceIds:
+  - jos-13-11
+  parts:
+  - text: 河東分地的段落提到基述人和瑪迦人的地界：
+  - source: 和合本
+    ref: 書13:11
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 11
+    quote: 又有基列地、基述人、瑪迦人的地界，並黑門全山、巴珊全地，直到撒迦；
+- evidenceIds:
+  - jos-13-13
+  parts:
+  - source: 和合本
+    ref: 書13:13
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 13
+    quote: 以色列人卻沒有趕逐基述人、瑪迦人；這些人仍住在以色列中，直到今日。
+- evidenceIds:
+  - jos-12-5
+  parts:
+  - text: 書12:5 也提到這兩族的境界：
+  - source: 和合本
+    ref: 書12:5
+    file: raw_scripture/約書亞記/第12章.txt
+    line: 5
+    quote: 他所管之地是黑門山、撒迦、巴珊全地，直到基述人和瑪迦人的境界，
+- evidenceIds:
+  - geshur-maacah-ct-border
+  parts:
+  - text: 基述的位置：
+  - source: CT
+    ref: 書13:11
+    file: raw_data/ccbiblestudy_CT_joshua_13.txt
+    line: 146
+    quote: 『基述人、瑪迦人的地界』指巴珊地的北面，加利利海東面的兩個小邦，基述在南，瑪迦在北，這兩個小邦直到大衛王的時代仍存在(參撒下三3；十6)。
+- evidenceIds:
+  - geshur-maacah-bh-border
+  parts:
+  - source: BH
+    ref: 書13:11
+    file: raw_data/biblehub_study_joshua_13.txt
+    line: 385
+    quote: Geshur and Maacah were small Aramean kingdoms near Israel’s northeastern frontier. Although their lands lay within the area assigned to Manasseh, Israel did not drive out their inhabitants, and they continued to dwell among the Israelites (Joshua 13:13).
+    translation: 基述和瑪迦是靠近以色列東北邊境的亞蘭小王國。雖然他們的地在分給瑪拿西的範圍之內，以色列人並沒有趕出他們的居民，他們繼續住在以色列人中間（約書亞記13:13）。
+- evidenceIds:
+  - geshur-maacah-kc-residents
+  parts:
+  - source: KC
+    ref: 書13:13
+    file: raw_data/kingcomments_joshua_13.txt
+    line: 39
+    quote: But just like in the land also in the wilderness side of the Jordan all enemies have not been driven out (verse 13).
+    translation: 但約但河靠曠野的這一邊，也和河西一樣，仍有仇敵沒有被趕出去（13節）。
+- evidenceIds:
+  - jos-13-2
+  parts:
+  - text: 書13:2 另有一處基述人的地，列在未得之地之中：
+  - source: 和合本
+    ref: 書13:2
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 2
+    quote: 就是非利士人的全境和基述人的全地。
+- evidenceIds:
+  - geshur-gt-distinct
+  parts:
+  - text: 各家對這處基述的說法：
+  - source: GT
+    subsource: 《串珠聖經注釋》
+    ref: 書13:2
+    file: raw_data/ccbiblestudy_GT_joshua_13.txt
+    line: 48
+    quote: 「基述」：與12：5及13：11，13的基述不同，這地方屬南部。
+- evidenceIds:
+  - geshur-bh-south
+  parts:
+  - source: BH
+    ref: 書13:2
+    file: raw_data/biblehub_study_joshua_13.txt
+    line: 62
+    quote: The Geshurites named here inhabited territory near the Philistine region and were among the peoples still remaining within the boundaries assigned to Israel. They are distinct from the northern kingdom of Geshur associated with David’s marriage to Maacah.
+    translation: 這裡所說的基述人住在靠近非利士地區的地方，是以色列境界內仍然存留的民族之一。他們不同於與大衛娶瑪迦有關的北方基述王國。
+- evidenceIds:
+  - geshur-ct-13-2
+  parts:
+  - source: CT
+    ref: 書13:2
+    file: raw_data/ccbiblestudy_CT_joshua_13.txt
+    line: 45
+    quote: 巴珊地的北面，加利利海東面的小邦，直到大衛王的時代仍存在(參撒下三3；十6)。

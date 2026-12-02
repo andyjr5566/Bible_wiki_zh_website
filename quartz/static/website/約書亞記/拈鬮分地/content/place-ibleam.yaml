@@ -1,0 +1,67 @@
+id: place-ibleam
+paragraphs:
+- evidenceIds:
+  - jos-17-11
+  parts:
+  - text: 這城是瑪拿西在以薩迦和亞設境內得的：
+  - source: 和合本
+    ref: 書17:11
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 11
+    quote: 以伯蓮和屬以伯蓮的鎮市，
+- evidenceIds:
+  - jos-17-12
+  - jos-17-13
+  parts:
+  - text: 但居民沒有趕出：
+  - source: 和合本
+    ref: 書17:12
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 12
+    quote: 只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。
+  - source: 和合本
+    ref: 書17:13
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 13
+    quote: 及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。
+- evidenceIds:
+  - jdg-1-27
+  parts:
+  - text: 士師記也記了：
+  - source: 和合本
+    ref: 士1:27
+    file: raw_scripture/士師記/第1章.txt
+    line: 27
+    quote: 以伯蓮和屬以伯蓮鄉村的居民，
+  - source: 和合本
+    ref: 士1:27
+    file: raw_scripture/士師記/第1章.txt
+    line: 27
+    quote: 迦南人卻執意住在那些地方。
+- evidenceIds:
+  - ibleam-ct-location
+  parts:
+  - text: 以伯蓮的位置：
+  - source: CT
+    ref: 書17:11
+    file: raw_data/ccbiblestudy_CT_joshua_17.txt
+    line: 112
+    quote: 『以伯蓮』位於伯善西南西約21公里，米吉多東南南方約18公里
+- evidenceIds:
+  - ibleam-gt-location
+  parts:
+  - source: GT
+    subsource: 華爾頓《約書亞記背景注釋》
+    ref: 書17:11
+    file: raw_data/ccbiblestudy_GT_joshua_17.txt
+    line: 131
+    quote: 納布盧斯附近的以伯蓮
+- evidenceIds:
+  - ibleam-bh-route
+  parts:
+  - source: BH
+    ref: 書17:11
+    file: raw_data/biblehub_study_joshua_17.txt
+    line: 327
+    quote: Ibleam lay along important routes through the Jezreel Valley and helped control movement between the coastal plain and the Jordan region.
+    translation: 以伯蓮位於穿過耶斯列谷的重要道路上，有助於控制沿海平原與約但地區之間的往來。

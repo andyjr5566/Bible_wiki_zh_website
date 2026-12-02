@@ -1,0 +1,47 @@
+id: problem-judah-on-jordan
+paragraphs:
+- evidenceIds:
+  - jos-19-34
+  parts:
+  - text: 書19:34 寫拿弗他利地業的邊界，最後一句提到約但河那裡的猶大：
+  - source: 和合本
+    ref: 書19:34
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 34
+    quote: 又轉向西到亞斯納他泊，從那裡通到戶割，南邊到西布倫，西邊到亞設，又向日出之地，達到約但河那裡的猶大。
+- evidenceIds:
+  - naphtali-ct-judah
+  parts:
+  - source: CT
+    ref: 書19:34
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 271
+    quote: 拿弗他利支派的地業並未與猶大相鄰，本句意指約但河向南流直到死海，猶大地就在死海的西面；另有聖經學者認為猶大是靠近約但河岸的一個城鎮名，但無跡可尋。
+- evidenceIds:
+  - judah-jordan-gt-jair
+  parts:
+  - source: GT
+    subsource: 約書亞記綜合解讀
+    ref: 書19:34
+    file: raw_data/ccbiblestudy_GT_joshua_19.txt
+    line: 459
+    quote: 「約旦河那裡的猶大」（35節），可能指河東瑪拿西半支派睚珥的二十三座城邑（代上二22）。睚珥的祖父是猶大人，祖母是瑪拿西人，所得的地業在約旦河東的基列地（十三30）
+- evidenceIds:
+  - judah-jordan-bh-far
+  parts:
+  - source: BH
+    ref: 書19:34
+    file: raw_data/biblehub_study_joshua_19.txt
+    line: 1058
+    quote: Judah’s principal inheritance lay far south of Naphtali, making this boundary reference difficult to identify geographically.
+    translation: 猶大主要的地業遠在拿弗他利以南，這處邊界的記載因此很難在地理上指認。
+- evidenceIds:
+  - judah-jordan-map
+  parts:
+  - text: 地圖上，拿弗他利的邊界走到這裡就斷開，沒有畫到某個確定的地方。
+- evidenceIds:
+  - naphtali-ct-judah
+  - judah-jordan-gt-jair
+  - judah-jordan-bh-far
+  parts:
+  - text: 各家的說法有三種。黃迦勒說這句話指約但河向南流到死海，猶大地就在死海西面；黃迦勒也提到另有學者認為猶大是約但河岸邊的一座城鎮，但沒有留下痕跡。拾穗的約書亞記綜合解讀說，這句話可能指河東瑪拿西半支派睚珥的二十三座城邑。BibleHub 只說猶大主要的地業遠在拿弗他利以南，這處邊界難以在地理上指認。

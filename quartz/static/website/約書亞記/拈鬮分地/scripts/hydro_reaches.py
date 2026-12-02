@@ -1,0 +1,83 @@
+"""Named extraction windows and the independently checked modern search anchors."""
+
+# Each window is (GeoTIFF, degrees west/south/east/north, metric cell size).
+WINDOWS = {
+    "jordan": ("jordan", (35.45, 31.754, 35.71, 33.15), 38),
+    "yarmouk": ("overview", (35.52, 32.45, 36.50, 33.00), 100),
+    "jabbok": ("jabbok", (35.481, 31.91, 36.20, 32.32), 42),
+    "arnon": ("arnon", (35.452, 31.28, 36.20, 31.62), 42),
+    "zered": ("overview", (35.34, 30.80, 36.18, 31.25), 100),
+    "kishon": ("overview", (34.93, 32.48, 35.42, 32.89), 95),
+    "yarkon": ("kanah", (34.731, 32.022, 35.273, 32.228), 38),
+    "sorek": ("overview", (34.64, 31.61, 35.30, 32.00), 95),
+    "besor": ("overview", (34.22, 30.77, 35.17, 31.56), 100),
+    "arish": ("overview", (33.65, 29.801, 34.48, 31.21), 125),
+    "hinnom": ("hinnom", (35.202, 31.751, 35.251, 31.796), 24),
+}
+
+# Start/target coordinates are search points. Only cell paths or verified source
+# geometry are exported as lines. The search radii are in metres and areas in km².
+RIVERS = (
+    {"id": "jordan-upper", "window": "jordan", "seed": (35.603, 33.073),
+     "target": (35.618, 32.894), "radius": 1800, "targetRadius": 1600, "minimumArea": 30,
+     "water": "galilee", "upstreamArea": None, "followToOutlet": True},
+    {"id": "jordan-lower", "window": "jordan", "seed": (35.5664, 32.7024),
+     "target": (35.55, 31.798), "radius": 1400, "targetRadius": 2200, "minimumArea": 0.6,
+     "water": "dead-sea", "upstreamArea": None},
+    {"id": "yarmouk", "window": "yarmouk", "seed": (35.706389, 32.713806),
+     "target": (35.667, 32.687), "radius": 1300, "targetRadius": 1700, "minimumArea": 200,
+     "upstreamArea": 350},
+    {"id": "yarmouk-lower", "window": "jordan", "seed": (35.698, 32.708),
+     "target": (35.5645, 32.6485), "radius": 1800, "targetRadius": 1500, "minimumArea": 7,
+     "upstreamArea": None},
+    {"id": "jabbok", "window": "jabbok", "seed": (35.543056, 32.115250),
+     "target": (35.539, 32.094), "radius": 4500, "targetRadius": 2000, "minimumArea": 25,
+     "upstreamArea": 150},
+    {"id": "arnon", "window": "arnon", "seed": (35.692322, 31.440868),
+     "target": (35.568, 31.467), "radius": 1300, "targetRadius": 1400, "minimumArea": 20,
+     "water": "dead-sea", "upstreamArea": 45, "followToOutlet": True},
+    {"id": "zered", "window": "zered", "seed": (35.485330, 31.027010),
+     "target": (35.435, 31.080), "radius": 2400, "targetRadius": 5500, "minimumArea": 40,
+     "water": "dead-sea", "upstreamArea": 150, "followToOutlet": True},
+    {"id": "kishon", "window": "kishon", "seed": (35.033333, 32.816667),
+     "target": (35.029, 32.815), "radius": 4500, "targetRadius": 2300, "minimumArea": 15,
+     "water": "mediterranean", "upstreamArea": 30},
+    {"id": "yarkon", "window": "yarkon", "seed": (34.9309, 32.1055),
+     "target": (34.774, 32.104), "radius": 1200, "targetRadius": 2500, "minimumArea": 0.5,
+     "water": "mediterranean", "upstreamArea": None, "followToOutlet": True},
+    {"id": "kanah", "window": "yarkon", "seed": (34.895400, 32.127000),
+     "target": (34.88, 32.123), "radius": 950, "targetRadius": 2500, "minimumArea": 5,
+     "upstreamArea": 6, "followToOutlet": True},
+    {"id": "sorek", "window": "sorek", "seed": (35.050000, 31.755833),
+     "target": (34.705, 31.935), "radius": 3500, "targetRadius": 3800, "minimumArea": 12,
+     "water": "mediterranean", "upstreamArea": 16, "followToOutlet": True},
+    {"id": "besor", "window": "besor", "seed": (34.375680, 31.464230),
+     "target": (34.356, 31.468), "radius": 3000, "targetRadius": 2600, "minimumArea": 20,
+     "water": "mediterranean", "upstreamArea": 150, "followToOutlet": True},
+    {"id": "arish", "window": "arish", "seed": (33.806490, 31.145708),
+     "target": (33.824, 31.151), "radius": 4500, "targetRadius": 2700, "minimumArea": 80,
+     "water": "mediterranean", "upstreamArea": 250, "followToOutlet": True},
+    {"id": "hinnom", "window": "hinnom", "seed": (35.228056, 31.769167),
+     "target": (35.235, 31.766), "radius": 430, "targetRadius": 650, "minimumArea": 0.10,
+     "upstreamArea": 0.1},
+)
+
+# id: English name, modern name, OpenBible ancient id, modern id is read from
+# the pinned dataset by matching the modern name.
+NAMES = {
+    "jordan": ("Jordan", "Jordan River", "ae686c9"),
+    "yarmouk": ("Yarmouk River", "Yarmouk River", None),
+    "jabbok": ("Jabbok", "Zarqa River", "aca7bd9"),
+    "arnon": ("Arnon", "Wadi Mujib", "a4cc324"),
+    "zered": ("Zered", "Wadi al Hasa", "ab5161f"),
+    "kishon": ("Kishon", "Kishon River", "a5a6458"),
+    "yarkon": ("Yarkon", "Yarkon River", None),
+    "kanah": ("Kanah", "Wadi Qana", "a373106"),
+    "sorek": ("Valley of Sorek", "Nahal Sorek", "a339971"),
+    "besor": ("Besor", "Nahal HaBesor", "a57df09"),
+    "arish": ("Brook of Egypt", "Wadi al Arish", "a7a59b4"),
+    "hinnom": ("Valley of Hinnom", "Hinnom Valley", "a37c8e6"),
+    "mediterranean": ("Great Sea", "Mediterranean Sea", "aa805fb"),
+    "galilee": ("Sea of Chinnereth", "Sea of Galilee", "a562fcc"),
+    "dead-sea": ("Salt Sea", "Dead Sea", "abed304"),
+}

@@ -1,0 +1,31 @@
+id: grant-gezer
+paragraphs:
+- evidenceIds:
+  - jos-21-20
+  - jos-21-21
+  parts:
+  - text: 書21 分給哥轄其餘子孫的城，有從以法蓮支派分出來的：
+  - source: 和合本
+    ref: 書21:20
+    file: raw_scripture/約書亞記/第21章.txt
+    line: 20
+    quote: 拈鬮所得的城有從以法蓮支派中分出來的
+  - source: 和合本
+    ref: 書21:21
+    file: raw_scripture/約書亞記/第21章.txt
+    line: 21
+    quote: 又給他們基色和屬城的郊野
+- evidenceIds:
+  - jos-16-10
+  - jos-21-21
+  parts:
+  - text: 同一座城，書16:10 說迦南人還住在那裡、在以法蓮人中間做苦工；書21:21 又把這城連同郊野給了哥轄子孫。
+- evidenceIds:
+  - gezer-levites
+  parts:
+  - source: BH
+    ref: 書21:21
+    file: raw_data/biblehub_study_joshua_21.txt
+    line: 599
+    quote: Its Levitical presence extended the spiritual ministry of the tribe throughout Israel.
+    translation: 利未人住在這裡，使這個支派的屬靈服事遍及以色列各地。

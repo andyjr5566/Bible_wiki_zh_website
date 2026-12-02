@@ -1,0 +1,20 @@
+id: scene-09
+paragraphs:
+- evidenceIds:
+  - ch18-before-god
+  parts:
+  - source: KC
+    ref: 書18:10
+    file: raw_data/kingcomments_joshua_18.txt
+    line: 39
+    quote: Joshua casts the lot, in dependence on God, before Him, and assigns the seven parts of the land to the seven tribes.
+    translation: 約書亞倚靠神，在神面前拈鬮，把土地的七份分給七個支派。
+- evidenceIds:
+  - ch18-assignment
+  parts:
+  - source: BH
+    ref: 書18:6–10
+    file: raw_data/biblehub_study_joshua_18.txt
+    line: 161
+    quote: The survey established the portions, but the lot determined which tribe would receive each portion.
+    translation: 勘查定出了各份地，而拈鬮決定哪個支派領受哪一份。

@@ -1,0 +1,79 @@
+id: allot-asher
+paragraphs:
+- evidenceIds:
+  - jos-19-24
+  parts:
+  - source: 和合本
+    ref: 書19:24
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 24
+    quote: 為亞設支派，按著宗族，拈出第五鬮。
+- evidenceIds:
+  - jos-19-25
+  - jos-19-26
+  parts:
+  - text: 境界先列出七處地名（書19:25–26），然後：
+  - source: 和合本
+    ref: 書19:26
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 26
+    quote: 往西達到迦密，又到希曷立納，
+- evidenceIds:
+  - jos-19-28
+  - jos-19-29
+  parts:
+  - text: 北邊到西頓和推羅，西邊直通到海：
+  - source: 和合本
+    ref: 書19:28
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 28
+    quote: 又到義伯崙、利合、哈們、加拿，直到西頓大城；
+  - source: 和合本
+    ref: 書19:29
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 29
+    quote: 轉到拉瑪和堅固城推羅；又轉到何薩，靠近亞革悉一帶地方，直通到海；
+- evidenceIds:
+  - jos-19-30
+  parts:
+  - source: 和合本
+    ref: 書19:30
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 30
+    quote: 又有烏瑪、亞弗、利合，共二十二座城，還有屬城的村莊。
+- evidenceIds:
+  - asher-ct-neighbors
+  parts:
+  - text: 鄰居在哪個方向：
+  - source: CT
+    ref: 書19:24
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 197
+    quote: 亞設支派的地業位於瑪拿西的北面，西布倫和拿弗他利的西面，其西界為地中海。
+- evidenceIds:
+  - asher-gt-coastal-strip
+  parts:
+  - source: GT
+    subsource: 《串珠聖經注釋》
+    ref: 書19:24–31
+    file: raw_data/ccbiblestudy_GT_joshua_19.txt
+    line: 291
+    quote: 亞設所得之地：範圍由迦密山至北面推羅、西頓沿地中海岸，是寬二十公里的地帶。
+- evidenceIds:
+  - asher-kc-coast
+  parts:
+  - source: KC
+    ref: 書19:24–31
+    file: raw_data/kingcomments_joshua_19.txt
+    line: 47
+    quote: The inheritance of Asher lies along the coast of the Mediterranean Sea.
+    translation: 亞設的產業沿著地中海岸。
+- evidenceIds:
+  - asher-bh-olive
+  parts:
+  - source: BH
+    ref: 書19:24
+    file: raw_data/biblehub_study_joshua_19.txt
+    line: 718
+    quote: Asher, descended from Jacob’s son by Zilpah, received fertile territory in the northern coastal region of Canaan. Its land included rich agricultural areas suited for olive production
+    translation: 亞設支派是雅各與悉帕所生之子的後裔，在迦南北部沿海地區得了肥沃的土地。他們的地包括適合出產橄欖的豐富農業區

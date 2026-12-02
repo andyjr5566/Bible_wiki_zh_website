@@ -307,9 +307,10 @@ if (Test-Path $websiteSource) {
     # It needs the Vite project, never the working material around it:
     #   tools/ lab/ review/ .vite/   dev scripts, scene lab, screenshots, cache
     #   collect/ scripts/blender/     source material and Blender scene scripts (large; not needed to build)
+    #   design/ 示意稿/              design screenshots and mockups (large; not needed to build)
     #   GOAL*/HANDOFF/SPEC/README/位置考證 .md   notes for whoever builds the app
     #   .opening/ (served from content/) and the top-level index.md (served from content/)
-    $devDirNames = @('tools', 'lab', 'review', '.vite', 'collect', 'scripts\blender')
+    $devDirNames = @('tools', 'lab', 'review', '.vite', 'collect', 'scripts\blender', 'design', '示意稿')
     $devFilePatterns = @('GOAL*.md', 'HANDOFF.md', 'SPEC.md', 'README.md', '位置考證.md')
     $skipDirs = @((Join-Path $websiteSource '.opening'))
     $skipFiles = @((Join-Path $websiteSource 'index.md'))

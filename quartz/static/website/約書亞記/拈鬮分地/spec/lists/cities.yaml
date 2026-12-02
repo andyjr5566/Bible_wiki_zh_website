@@ -1,0 +1,2676 @@
+{
+  "version": "1.0",
+  "source": "places.yaml 與 和合本逐節經文",
+  "groups": [
+    {
+      "id": "reuben-cities",
+      "name": "流便所得城邑",
+      "tribeId": "allot-reuben",
+      "ref": "書13:15–23",
+      "cities": [
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 1,
+          "placeId": "place-aroer-arnon",
+          "ref": "書13:16",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 2,
+          "placeId": "place-arnon-city",
+          "ref": "書13:16",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 3,
+          "placeId": "place-medeba",
+          "ref": "書13:16",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 4,
+          "placeId": "place-heshbon",
+          "ref": "書13:17",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 5,
+          "placeId": "place-dibon",
+          "ref": "書13:17",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 6,
+          "placeId": "place-bamoth-baal",
+          "ref": "書13:17",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 7,
+          "placeId": "place-baal-meon",
+          "ref": "書13:17",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 8,
+          "placeId": "place-jahaz",
+          "ref": "書13:18",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 9,
+          "placeId": "place-kedemoth",
+          "ref": "書13:18",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 10,
+          "placeId": "place-mephaath",
+          "ref": "書13:18",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 11,
+          "placeId": "place-kiriathaim",
+          "ref": "書13:19",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 12,
+          "placeId": "place-sibmah",
+          "ref": "書13:19",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 13,
+          "placeId": "place-zereth-shahar",
+          "ref": "書13:19",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 14,
+          "placeId": "place-beth-peor",
+          "ref": "書13:20",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-reuben",
+          "group": "reuben-cities",
+          "order": 15,
+          "placeId": "place-beth-jeshimoth",
+          "ref": "書13:20",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "gad-cities",
+      "name": "迦得所得城邑",
+      "tribeId": "allot-gad",
+      "ref": "書13:24–28",
+      "cities": [
+        {
+          "tribeId": "allot-gad",
+          "group": "gad-cities",
+          "order": 1,
+          "placeId": "place-jazer",
+          "ref": "書13:25",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-gad",
+          "group": "gad-cities",
+          "order": 2,
+          "placeId": "place-rabbah-ammon",
+          "ref": "書13:25",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-gad",
+          "group": "gad-cities",
+          "order": 3,
+          "placeId": "place-aroer-rabbah",
+          "ref": "書13:25",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-gad",
+          "group": "gad-cities",
+          "order": 4,
+          "placeId": "place-heshbon",
+          "ref": "書13:26",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-gad",
+          "group": "gad-cities",
+          "order": 5,
+          "placeId": "place-ramath-mizpeh",
+          "ref": "書13:26",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-gad",
+          "group": "gad-cities",
+          "order": 6,
+          "placeId": "place-betonim",
+          "ref": "書13:26",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-gad",
+          "group": "gad-cities",
+          "order": 7,
+          "placeId": "place-mahanaim",
+          "ref": "書13:26",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-gad",
+          "group": "gad-cities",
+          "order": 8,
+          "placeId": "place-debir-gad",
+          "ref": "書13:26",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-gad",
+          "group": "gad-cities",
+          "order": 9,
+          "placeId": "place-beth-haram",
+          "ref": "書13:27",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-gad",
+          "group": "gad-cities",
+          "order": 10,
+          "placeId": "place-beth-nimrah",
+          "ref": "書13:27",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-gad",
+          "group": "gad-cities",
+          "order": 11,
+          "placeId": "place-succoth",
+          "ref": "書13:27",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-gad",
+          "group": "gad-cities",
+          "order": 12,
+          "placeId": "place-zaphon",
+          "ref": "書13:27",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "manasseh-mahanaim",
+      "name": "瑪拿西河東城邑",
+      "tribeId": "allot-manasseh-east",
+      "ref": "書13:30",
+      "cities": [
+        {
+          "tribeId": "allot-manasseh-east",
+          "group": "manasseh-mahanaim",
+          "order": 1,
+          "placeId": "place-mahanaim",
+          "ref": "書13:30",
+          "kind": "landmark"
+        }
+      ]
+    },
+    {
+      "id": "manasseh-jair-towns",
+      "name": "睚珥的一切城邑",
+      "tribeId": "allot-manasseh-east",
+      "ref": "書13:30",
+      "countRef": "書13:30",
+      "statedCountText": "共六十個",
+      "statedCountValue": 60,
+      "countOnly": true,
+      "cities": [],
+      "aggregatePlaceId": "place-havvoth-jair"
+    },
+    {
+      "id": "manasseh-bashan-two",
+      "name": "巴珊王噩國的二城",
+      "tribeId": "allot-manasseh-east",
+      "ref": "書13:31",
+      "countRef": "書13:31",
+      "statedCountText": "二城",
+      "statedCountValue": 2,
+      "cities": [
+        {
+          "tribeId": "allot-manasseh-east",
+          "group": "manasseh-bashan-two",
+          "order": 1,
+          "placeId": "place-ashtaroth",
+          "ref": "書13:31",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-manasseh-east",
+          "group": "manasseh-bashan-two",
+          "order": 2,
+          "placeId": "place-edrei-bashan",
+          "ref": "書13:31",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "judah-south-29",
+      "name": "猶大南邊城邑",
+      "tribeId": "allot-judah",
+      "ref": "書15:21–32",
+      "countRef": "書15:32",
+      "statedCountText": "共二十九座城",
+      "statedCountValue": 29,
+      "cities": [
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 1,
+          "placeId": "place-kabzeel",
+          "ref": "書15:21",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 2,
+          "placeId": "place-eder",
+          "ref": "書15:21",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 3,
+          "placeId": "place-jagur",
+          "ref": "書15:21",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 4,
+          "placeId": "place-kinah",
+          "ref": "書15:22",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 5,
+          "placeId": "place-dimonah",
+          "ref": "書15:22",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 6,
+          "placeId": "place-adadah",
+          "ref": "書15:22",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 7,
+          "placeId": "place-kedesh-judah",
+          "ref": "書15:23",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 8,
+          "placeId": "place-hazor-negeb",
+          "ref": "書15:23",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 9,
+          "placeId": "place-ithnan",
+          "ref": "書15:23",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 10,
+          "placeId": "place-ziph-negeb",
+          "ref": "書15:24",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 11,
+          "placeId": "place-telem",
+          "ref": "書15:24",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 12,
+          "placeId": "place-bealoth",
+          "ref": "書15:24",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 13,
+          "placeId": "place-hazor-hadattah",
+          "ref": "書15:25",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 14,
+          "placeId": "place-kerioth-hezron",
+          "ref": "書15:25",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 15,
+          "placeId": "place-amam",
+          "ref": "書15:26",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 16,
+          "placeId": "place-shema",
+          "ref": "書15:26",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 17,
+          "placeId": "place-moladah",
+          "ref": "書15:26",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 18,
+          "placeId": "place-hazar-gaddah",
+          "ref": "書15:27",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 19,
+          "placeId": "place-heshmon",
+          "ref": "書15:27",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 20,
+          "placeId": "place-beth-pelet",
+          "ref": "書15:27",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 21,
+          "placeId": "place-hazar-shual",
+          "ref": "書15:28",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 22,
+          "placeId": "place-beersheba",
+          "ref": "書15:28",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 23,
+          "placeId": "place-biziothiah",
+          "ref": "書15:28",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 24,
+          "placeId": "place-baalah-negeb",
+          "ref": "書15:29",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 25,
+          "placeId": "place-iim",
+          "ref": "書15:29",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 26,
+          "placeId": "place-ezem",
+          "ref": "書15:29",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 27,
+          "placeId": "place-eltolad",
+          "ref": "書15:30",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 28,
+          "placeId": "place-chesil",
+          "ref": "書15:30",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 29,
+          "placeId": "place-hormah",
+          "ref": "書15:30",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 30,
+          "placeId": "place-ziklag",
+          "ref": "書15:31",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 31,
+          "placeId": "place-madmannah",
+          "ref": "書15:31",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 32,
+          "placeId": "place-sansannah",
+          "ref": "書15:31",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 33,
+          "placeId": "place-lebaoth",
+          "ref": "書15:32",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 34,
+          "placeId": "place-shilhim",
+          "ref": "書15:32",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 35,
+          "placeId": "place-ain",
+          "ref": "書15:32",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-south-29",
+          "order": 36,
+          "placeId": "place-rimmon-simeon",
+          "ref": "書15:32",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "judah-lowland-14",
+      "name": "猶大高原城邑",
+      "tribeId": "allot-judah",
+      "ref": "書15:33–36",
+      "countRef": "書15:36",
+      "statedCountText": "共十四座城",
+      "statedCountValue": 14,
+      "cities": [
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 1,
+          "placeId": "place-eshtaol",
+          "ref": "書15:33",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 2,
+          "placeId": "place-zorah",
+          "ref": "書15:33",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 3,
+          "placeId": "place-ashnah-zorah",
+          "ref": "書15:33",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 4,
+          "placeId": "place-zanoah-lowland",
+          "ref": "書15:34",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 5,
+          "placeId": "place-en-gannim-judah",
+          "ref": "書15:34",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 6,
+          "placeId": "place-tappuah-judah",
+          "ref": "書15:34",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 7,
+          "placeId": "place-enam",
+          "ref": "書15:34",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 8,
+          "placeId": "place-jarmuth-judah",
+          "ref": "書15:35",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 9,
+          "placeId": "place-adullam",
+          "ref": "書15:35",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 10,
+          "placeId": "place-socoh-lowland",
+          "ref": "書15:35",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 11,
+          "placeId": "place-azekah",
+          "ref": "書15:35",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 12,
+          "placeId": "place-shaaraim",
+          "ref": "書15:36",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 13,
+          "placeId": "place-adithaim",
+          "ref": "書15:36",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 14,
+          "placeId": "place-gederah",
+          "ref": "書15:36",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-lowland-14",
+          "order": 15,
+          "placeId": "place-gederothaim",
+          "ref": "書15:36",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "judah-16",
+      "name": "猶大城邑",
+      "tribeId": "allot-judah",
+      "ref": "書15:37–41",
+      "countRef": "書15:41",
+      "statedCountText": "共十六座城",
+      "statedCountValue": 16,
+      "cities": [
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 1,
+          "placeId": "place-zenan",
+          "ref": "書15:37",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 2,
+          "placeId": "place-hadashah",
+          "ref": "書15:37",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 3,
+          "placeId": "place-migdal-gad",
+          "ref": "書15:37",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 4,
+          "placeId": "place-dilean",
+          "ref": "書15:38",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 5,
+          "placeId": "place-mizpeh-judah",
+          "ref": "書15:38",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 6,
+          "placeId": "place-joktheel",
+          "ref": "書15:38",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 7,
+          "placeId": "place-lachish",
+          "ref": "書15:39",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 8,
+          "placeId": "place-bozkath",
+          "ref": "書15:39",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 9,
+          "placeId": "place-eglon",
+          "ref": "書15:39",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 10,
+          "placeId": "place-cabbon",
+          "ref": "書15:40",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 11,
+          "placeId": "place-lahmam",
+          "ref": "書15:40",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 12,
+          "placeId": "place-chitlish",
+          "ref": "書15:40",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 13,
+          "placeId": "place-gederoth",
+          "ref": "書15:41",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 14,
+          "placeId": "place-beth-dagon-judah",
+          "ref": "書15:41",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 15,
+          "placeId": "place-naamah",
+          "ref": "書15:41",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-16",
+          "order": 16,
+          "placeId": "place-makkedah",
+          "ref": "書15:41",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "judah-9a",
+      "name": "猶大城邑",
+      "tribeId": "allot-judah",
+      "ref": "書15:42–44",
+      "countRef": "書15:44",
+      "statedCountText": "共九座城",
+      "statedCountValue": 9,
+      "cities": [
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9a",
+          "order": 1,
+          "placeId": "place-libnah",
+          "ref": "書15:42",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9a",
+          "order": 2,
+          "placeId": "place-ether-judah",
+          "ref": "書15:42",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9a",
+          "order": 3,
+          "placeId": "place-ashan-judah",
+          "ref": "書15:42",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9a",
+          "order": 4,
+          "placeId": "place-iphtah",
+          "ref": "書15:43",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9a",
+          "order": 5,
+          "placeId": "place-ashnah-keilah",
+          "ref": "書15:43",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9a",
+          "order": 6,
+          "placeId": "place-nezib",
+          "ref": "書15:43",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9a",
+          "order": 7,
+          "placeId": "place-keilah",
+          "ref": "書15:44",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9a",
+          "order": 8,
+          "placeId": "place-achzib-judah",
+          "ref": "書15:44",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9a",
+          "order": 9,
+          "placeId": "place-mareshah",
+          "ref": "書15:44",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "judah-coastal",
+      "name": "猶大西南沿海城邑",
+      "tribeId": "allot-judah",
+      "ref": "書15:45–47",
+      "cities": [
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-coastal",
+          "order": 1,
+          "placeId": "place-ekron",
+          "ref": "書15:45",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-coastal",
+          "order": 2,
+          "placeId": "place-ashdod",
+          "ref": "書15:46",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-coastal",
+          "order": 3,
+          "placeId": "place-gaza",
+          "ref": "書15:47",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "judah-hill-11",
+      "name": "猶大山地城邑",
+      "tribeId": "allot-judah",
+      "ref": "書15:48–51",
+      "countRef": "書15:51",
+      "statedCountText": "共十一座城",
+      "statedCountValue": 11,
+      "cities": [
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-hill-11",
+          "order": 1,
+          "placeId": "place-shamir",
+          "ref": "書15:48",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-hill-11",
+          "order": 2,
+          "placeId": "place-jattir",
+          "ref": "書15:48",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-hill-11",
+          "order": 3,
+          "placeId": "place-socoh-hill-country",
+          "ref": "書15:48",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-hill-11",
+          "order": 4,
+          "placeId": "place-dannah",
+          "ref": "書15:49",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-hill-11",
+          "order": 5,
+          "placeId": "place-debir",
+          "ref": "書15:49",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-hill-11",
+          "order": 6,
+          "placeId": "place-anab",
+          "ref": "書15:50",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-hill-11",
+          "order": 7,
+          "placeId": "place-eshtemoa",
+          "ref": "書15:50",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-hill-11",
+          "order": 8,
+          "placeId": "place-anim",
+          "ref": "書15:50",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-hill-11",
+          "order": 9,
+          "placeId": "place-goshen",
+          "ref": "書15:51",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-hill-11",
+          "order": 10,
+          "placeId": "place-holon",
+          "ref": "書15:51",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-hill-11",
+          "order": 11,
+          "placeId": "place-giloh",
+          "ref": "書15:51",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "judah-9b",
+      "name": "猶大城邑",
+      "tribeId": "allot-judah",
+      "ref": "書15:52–54",
+      "countRef": "書15:54",
+      "statedCountText": "共九座城",
+      "statedCountValue": 9,
+      "cities": [
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9b",
+          "order": 1,
+          "placeId": "place-arab",
+          "ref": "書15:52",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9b",
+          "order": 2,
+          "placeId": "place-dumah",
+          "ref": "書15:52",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9b",
+          "order": 3,
+          "placeId": "place-eshan",
+          "ref": "書15:52",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9b",
+          "order": 4,
+          "placeId": "place-janim",
+          "ref": "書15:53",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9b",
+          "order": 5,
+          "placeId": "place-beth-tappuah",
+          "ref": "書15:53",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9b",
+          "order": 6,
+          "placeId": "place-aphekah",
+          "ref": "書15:53",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9b",
+          "order": 7,
+          "placeId": "place-humtah",
+          "ref": "書15:54",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9b",
+          "order": 8,
+          "placeId": "place-hebron",
+          "ref": "書15:54",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-9b",
+          "order": 9,
+          "placeId": "place-zior",
+          "ref": "書15:54",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "judah-10",
+      "name": "猶大城邑",
+      "tribeId": "allot-judah",
+      "ref": "書15:55–57",
+      "countRef": "書15:57",
+      "statedCountText": "共十座城",
+      "statedCountValue": 10,
+      "cities": [
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-10",
+          "order": 1,
+          "placeId": "place-maon",
+          "ref": "書15:55",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-10",
+          "order": 2,
+          "placeId": "place-carmel-judah",
+          "ref": "書15:55",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-10",
+          "order": 3,
+          "placeId": "place-ziph-hill-country",
+          "ref": "書15:55",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-10",
+          "order": 4,
+          "placeId": "place-juttah",
+          "ref": "書15:55",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-10",
+          "order": 5,
+          "placeId": "place-jezreel-judah",
+          "ref": "書15:56",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-10",
+          "order": 6,
+          "placeId": "place-jokdeam",
+          "ref": "書15:56",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-10",
+          "order": 7,
+          "placeId": "place-zanoah-hill-country",
+          "ref": "書15:56",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-10",
+          "order": 8,
+          "placeId": "place-kain",
+          "ref": "書15:57",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-10",
+          "order": 9,
+          "placeId": "place-gibeah-judah",
+          "ref": "書15:57",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-10",
+          "order": 10,
+          "placeId": "place-timnah-hill-country",
+          "ref": "書15:57",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "judah-6a",
+      "name": "猶大城邑",
+      "tribeId": "allot-judah",
+      "ref": "書15:58–59",
+      "countRef": "書15:59",
+      "statedCountText": "共六座城",
+      "statedCountValue": 6,
+      "cities": [
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-6a",
+          "order": 1,
+          "placeId": "place-halhul",
+          "ref": "書15:58",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-6a",
+          "order": 2,
+          "placeId": "place-beth-zur",
+          "ref": "書15:58",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-6a",
+          "order": 3,
+          "placeId": "place-gedor",
+          "ref": "書15:58",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-6a",
+          "order": 4,
+          "placeId": "place-maarath",
+          "ref": "書15:59",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-6a",
+          "order": 5,
+          "placeId": "place-beth-anoth",
+          "ref": "書15:59",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-6a",
+          "order": 6,
+          "placeId": "place-eltekon",
+          "ref": "書15:59",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "judah-2",
+      "name": "猶大城邑",
+      "tribeId": "allot-judah",
+      "ref": "書15:60",
+      "countRef": "書15:60",
+      "statedCountText": "共兩座城",
+      "statedCountValue": 2,
+      "cities": [
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-2",
+          "order": 1,
+          "placeId": "place-kiriath-jearim",
+          "ref": "書15:60",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-2",
+          "order": 2,
+          "placeId": "place-rabbah-judah",
+          "ref": "書15:60",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "judah-wilderness-6",
+      "name": "猶大曠野城邑",
+      "tribeId": "allot-judah",
+      "ref": "書15:61–62",
+      "countRef": "書15:62",
+      "statedCountText": "共六座城",
+      "statedCountValue": 6,
+      "cities": [
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-wilderness-6",
+          "order": 1,
+          "placeId": "place-beth-arabah",
+          "ref": "書15:61",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-wilderness-6",
+          "order": 2,
+          "placeId": "place-middin",
+          "ref": "書15:61",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-wilderness-6",
+          "order": 3,
+          "placeId": "place-secacah",
+          "ref": "書15:61",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-wilderness-6",
+          "order": 4,
+          "placeId": "place-nibshan",
+          "ref": "書15:62",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-wilderness-6",
+          "order": 5,
+          "placeId": "place-city-of-salt",
+          "ref": "書15:62",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-judah",
+          "group": "judah-wilderness-6",
+          "order": 6,
+          "placeId": "place-engedi",
+          "ref": "書15:62",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "ephraim-enclaves",
+      "name": "以法蓮分得的城邑",
+      "tribeId": "allot-ephraim",
+      "ref": "書16:9",
+      "outsideTribeRef": "書16:9",
+      "cities": []
+    },
+    {
+      "id": "manasseh-enclaves",
+      "name": "瑪拿西境內的城邑",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:11",
+      "outsideTribeRef": "書17:11",
+      "cities": [
+        {
+          "tribeId": "allot-manasseh-west",
+          "group": "manasseh-enclaves",
+          "order": 1,
+          "placeId": "place-beth-shean",
+          "ref": "書17:11",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-manasseh-west",
+          "group": "manasseh-enclaves",
+          "order": 2,
+          "placeId": "place-ibleam",
+          "ref": "書17:11",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-manasseh-west",
+          "group": "manasseh-enclaves",
+          "order": 3,
+          "placeId": "place-dor",
+          "ref": "書17:11",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-manasseh-west",
+          "group": "manasseh-enclaves",
+          "order": 4,
+          "placeId": "place-en-dor",
+          "ref": "書17:11",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-manasseh-west",
+          "group": "manasseh-enclaves",
+          "order": 5,
+          "placeId": "place-taanach",
+          "ref": "書17:11",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-manasseh-west",
+          "group": "manasseh-enclaves",
+          "order": 6,
+          "placeId": "place-megiddo",
+          "ref": "書17:11",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "benjamin-12",
+      "name": "便雅憫第一組城邑",
+      "tribeId": "allot-benjamin",
+      "ref": "書18:21–24",
+      "countRef": "書18:24",
+      "statedCountText": "共十二座城",
+      "statedCountValue": 12,
+      "cities": [
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-12",
+          "order": 1,
+          "placeId": "place-jericho",
+          "ref": "書18:21",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-12",
+          "order": 2,
+          "placeId": "place-beth-hoglah",
+          "ref": "書18:21",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-12",
+          "order": 3,
+          "placeId": "place-emek-keziz",
+          "ref": "書18:21",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-12",
+          "order": 4,
+          "placeId": "place-beth-arabah",
+          "ref": "書18:22",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-12",
+          "order": 5,
+          "placeId": "place-zemaraim",
+          "ref": "書18:22",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-12",
+          "order": 6,
+          "placeId": "place-bethel",
+          "ref": "書18:22",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-12",
+          "order": 7,
+          "placeId": "place-avvim",
+          "ref": "書18:23",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-12",
+          "order": 8,
+          "placeId": "place-parah",
+          "ref": "書18:23",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-12",
+          "order": 9,
+          "placeId": "place-ophrah",
+          "ref": "書18:23",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-12",
+          "order": 10,
+          "placeId": "place-chephar-ammoni",
+          "ref": "書18:24",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-12",
+          "order": 11,
+          "placeId": "place-ophni",
+          "ref": "書18:24",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-12",
+          "order": 12,
+          "placeId": "place-geba",
+          "ref": "書18:24",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "benjamin-14",
+      "name": "便雅憫第二組城邑",
+      "tribeId": "allot-benjamin",
+      "ref": "書18:25–28",
+      "countRef": "書18:28",
+      "statedCountText": "共十四座城",
+      "statedCountValue": 14,
+      "cities": [
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 1,
+          "placeId": "place-gibeon",
+          "ref": "書18:25",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 2,
+          "placeId": "place-ramah-benjamin",
+          "ref": "書18:25",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 3,
+          "placeId": "place-beeroth",
+          "ref": "書18:25",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 4,
+          "placeId": "place-mizpeh-benjamin",
+          "ref": "書18:26",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 5,
+          "placeId": "place-chephirah",
+          "ref": "書18:26",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 6,
+          "placeId": "place-mozah",
+          "ref": "書18:26",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 7,
+          "placeId": "place-rekem",
+          "ref": "書18:27",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 8,
+          "placeId": "place-irpeel",
+          "ref": "書18:27",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 9,
+          "placeId": "place-taralah",
+          "ref": "書18:27",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 10,
+          "placeId": "place-zela",
+          "ref": "書18:28",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 11,
+          "placeId": "place-haeleph",
+          "ref": "書18:28",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 12,
+          "placeId": "place-jerusalem",
+          "ref": "書18:28",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 13,
+          "placeId": "place-gibeah-benjamin",
+          "ref": "書18:28",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-benjamin",
+          "group": "benjamin-14",
+          "order": 14,
+          "placeId": "place-kiriath-benjamin",
+          "ref": "書18:28",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "simeon-13",
+      "name": "西緬第一組城邑",
+      "tribeId": "allot-simeon",
+      "ref": "書19:2–6",
+      "countRef": "書19:6",
+      "statedCountText": "共十三座城",
+      "statedCountValue": 13,
+      "cities": [
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 1,
+          "placeId": "place-beersheba",
+          "ref": "書19:2",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 2,
+          "placeId": "place-moladah",
+          "ref": "書19:2",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 3,
+          "placeId": "place-hazar-shual",
+          "ref": "書19:3",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 4,
+          "placeId": "place-balah",
+          "ref": "書19:3",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 5,
+          "placeId": "place-ezem",
+          "ref": "書19:3",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 6,
+          "placeId": "place-eltolad",
+          "ref": "書19:4",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 7,
+          "placeId": "place-bethul",
+          "ref": "書19:4",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 8,
+          "placeId": "place-hormah",
+          "ref": "書19:4",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 9,
+          "placeId": "place-ziklag",
+          "ref": "書19:5",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 10,
+          "placeId": "place-beth-marcaboth",
+          "ref": "書19:5",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 11,
+          "placeId": "place-hazar-susah",
+          "ref": "書19:5",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 12,
+          "placeId": "place-beth-lebaoth",
+          "ref": "書19:6",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-13",
+          "order": 13,
+          "placeId": "place-sharuhen",
+          "ref": "書19:6",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "simeon-4",
+      "name": "西緬第二組城邑",
+      "tribeId": "allot-simeon",
+      "ref": "書19:7",
+      "countRef": "書19:7",
+      "statedCountText": "共四座城",
+      "statedCountValue": 4,
+      "cities": [
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-4",
+          "order": 1,
+          "placeId": "place-ain",
+          "ref": "書19:7",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-4",
+          "order": 2,
+          "placeId": "place-rimmon-simeon",
+          "ref": "書19:7",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-4",
+          "order": 3,
+          "placeId": "place-ether",
+          "ref": "書19:7",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-simeon",
+          "group": "simeon-4",
+          "order": 4,
+          "placeId": "place-ashan",
+          "ref": "書19:7",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "zebulun-12",
+      "name": "西布倫城邑",
+      "tribeId": "allot-zebulun",
+      "ref": "書19:10–16",
+      "countRef": "書19:15",
+      "statedCountText": "共十二座城",
+      "statedCountValue": 12,
+      "cities": [
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 1,
+          "placeId": "place-sarid",
+          "ref": "書19:10",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 2,
+          "placeId": "place-mareal",
+          "ref": "書19:11",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 3,
+          "placeId": "place-dabbesheth",
+          "ref": "書19:11",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 4,
+          "placeId": "place-jokneam",
+          "ref": "書19:11",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 5,
+          "placeId": "place-chisloth-tabor",
+          "ref": "書19:12",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 6,
+          "placeId": "place-daberath",
+          "ref": "書19:12",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 7,
+          "placeId": "place-japhia",
+          "ref": "書19:12",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 8,
+          "placeId": "place-gath-hepher",
+          "ref": "書19:13",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 9,
+          "placeId": "place-eth-kazin",
+          "ref": "書19:13",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 10,
+          "placeId": "place-rimmon-zebulun",
+          "ref": "書19:13",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 11,
+          "placeId": "place-neah",
+          "ref": "書19:13",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 12,
+          "placeId": "place-hannathon",
+          "ref": "書19:14",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 13,
+          "placeId": "place-kattath",
+          "ref": "書19:15",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 14,
+          "placeId": "place-nahalal",
+          "ref": "書19:15",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 15,
+          "placeId": "place-shimron",
+          "ref": "書19:15",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 16,
+          "placeId": "place-idalah",
+          "ref": "書19:15",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-zebulun",
+          "group": "zebulun-12",
+          "order": 17,
+          "placeId": "place-bethlehem-zebulun",
+          "ref": "書19:15",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "issachar-16",
+      "name": "以薩迦城邑",
+      "tribeId": "allot-issachar",
+      "ref": "書19:17–23",
+      "countRef": "書19:22",
+      "statedCountText": "共十六座城",
+      "statedCountValue": 16,
+      "cities": [
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 1,
+          "placeId": "place-jezreel-issachar",
+          "ref": "書19:18",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 2,
+          "placeId": "place-chesulloth",
+          "ref": "書19:18",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 3,
+          "placeId": "place-shunem",
+          "ref": "書19:18",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 4,
+          "placeId": "place-hapharaim",
+          "ref": "書19:19",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 5,
+          "placeId": "place-shion",
+          "ref": "書19:19",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 6,
+          "placeId": "place-anaharath",
+          "ref": "書19:19",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 7,
+          "placeId": "place-rabbith",
+          "ref": "書19:20",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 8,
+          "placeId": "place-kishion",
+          "ref": "書19:20",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 9,
+          "placeId": "place-ebez",
+          "ref": "書19:20",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 10,
+          "placeId": "place-remeth",
+          "ref": "書19:21",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 11,
+          "placeId": "place-en-gannim",
+          "ref": "書19:21",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 12,
+          "placeId": "place-en-haddah",
+          "ref": "書19:21",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 13,
+          "placeId": "place-beth-pazzez",
+          "ref": "書19:21",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 14,
+          "placeId": "place-mount-tabor",
+          "ref": "書19:22",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 15,
+          "placeId": "place-shahazumah",
+          "ref": "書19:22",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-issachar",
+          "group": "issachar-16",
+          "order": 16,
+          "placeId": "place-beth-shemesh-issachar",
+          "ref": "書19:22",
+          "kind": "landmark"
+        }
+      ]
+    },
+    {
+      "id": "asher-22",
+      "name": "亞設城邑",
+      "tribeId": "allot-asher",
+      "ref": "書19:24–31",
+      "countRef": "書19:30",
+      "statedCountText": "共二十二座城",
+      "statedCountValue": 22,
+      "cities": [
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 1,
+          "placeId": "place-helkath",
+          "ref": "書19:25",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 2,
+          "placeId": "place-hali",
+          "ref": "書19:25",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 3,
+          "placeId": "place-beten",
+          "ref": "書19:25",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 4,
+          "placeId": "place-achshaph",
+          "ref": "書19:25",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 5,
+          "placeId": "place-allammelech",
+          "ref": "書19:26",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 6,
+          "placeId": "place-amad",
+          "ref": "書19:26",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 7,
+          "placeId": "place-mishal",
+          "ref": "書19:26",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 8,
+          "placeId": "place-beth-dagon-asher",
+          "ref": "書19:27",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 9,
+          "placeId": "place-beth-emek",
+          "ref": "書19:27",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 10,
+          "placeId": "place-neiel",
+          "ref": "書19:27",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 11,
+          "placeId": "place-cabul",
+          "ref": "書19:27",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 12,
+          "placeId": "place-ebron",
+          "ref": "書19:28",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 13,
+          "placeId": "place-rehob-ebron",
+          "ref": "書19:28",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 14,
+          "placeId": "place-hammon",
+          "ref": "書19:28",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 15,
+          "placeId": "place-kanah-asher",
+          "ref": "書19:28",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 16,
+          "placeId": "place-sidon",
+          "ref": "書19:28",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 17,
+          "placeId": "place-ramah-asher",
+          "ref": "書19:29",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 18,
+          "placeId": "place-tyre",
+          "ref": "書19:29",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 19,
+          "placeId": "place-hosah",
+          "ref": "書19:29",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 20,
+          "placeId": "place-achzib-asher",
+          "ref": "書19:29",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 21,
+          "placeId": "place-ummah",
+          "ref": "書19:30",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 22,
+          "placeId": "place-aphek-asher",
+          "ref": "書19:30",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-asher",
+          "group": "asher-22",
+          "order": 23,
+          "placeId": "place-rehob",
+          "ref": "書19:30",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "naphtali-19",
+      "name": "拿弗他利城邑",
+      "tribeId": "allot-naphtali",
+      "ref": "書19:32–39",
+      "countRef": "書19:38",
+      "statedCountText": "共十九座城",
+      "statedCountValue": 19,
+      "cities": [
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 1,
+          "placeId": "place-heleph",
+          "ref": "書19:33",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 2,
+          "placeId": "place-zaanannim",
+          "ref": "書19:33",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 3,
+          "placeId": "place-adami-nekeb",
+          "ref": "書19:33",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 4,
+          "placeId": "place-jabneel-naphtali",
+          "ref": "書19:33",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 5,
+          "placeId": "place-lakkum",
+          "ref": "書19:33",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 6,
+          "placeId": "place-aznoth-tabor",
+          "ref": "書19:34",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 7,
+          "placeId": "place-hukkok",
+          "ref": "書19:34",
+          "kind": "landmark"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 8,
+          "placeId": "place-ziddim",
+          "ref": "書19:35",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 9,
+          "placeId": "place-zer",
+          "ref": "書19:35",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 10,
+          "placeId": "place-hammath",
+          "ref": "書19:35",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 11,
+          "placeId": "place-rakkath",
+          "ref": "書19:35",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 12,
+          "placeId": "place-chinnereth",
+          "ref": "書19:35",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 13,
+          "placeId": "place-adamah",
+          "ref": "書19:36",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 14,
+          "placeId": "place-ramah-naphtali",
+          "ref": "書19:36",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 15,
+          "placeId": "place-hazor-naphtali",
+          "ref": "書19:36",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 16,
+          "placeId": "place-kedesh-naphtali",
+          "ref": "書19:37",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 17,
+          "placeId": "place-edrei-naphtali",
+          "ref": "書19:37",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 18,
+          "placeId": "place-en-hazor",
+          "ref": "書19:37",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 19,
+          "placeId": "place-yiron",
+          "ref": "書19:38",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 20,
+          "placeId": "place-migdal-el",
+          "ref": "書19:38",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 21,
+          "placeId": "place-horem",
+          "ref": "書19:38",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 22,
+          "placeId": "place-beth-anath",
+          "ref": "書19:38",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-naphtali",
+          "group": "naphtali-19",
+          "order": 23,
+          "placeId": "place-beth-shemesh-naphtali",
+          "ref": "書19:38",
+          "kind": "city"
+        }
+      ]
+    },
+    {
+      "id": "dan-cities",
+      "name": "但所得城邑",
+      "tribeId": "allot-dan",
+      "ref": "書19:40–46",
+      "cities": [
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 1,
+          "placeId": "place-zorah",
+          "ref": "書19:41",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 2,
+          "placeId": "place-eshtaol",
+          "ref": "書19:41",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 3,
+          "placeId": "place-ir-shemesh",
+          "ref": "書19:41",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 4,
+          "placeId": "place-shaalbim",
+          "ref": "書19:42",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 5,
+          "placeId": "place-aijalon",
+          "ref": "書19:42",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 6,
+          "placeId": "place-ithlah",
+          "ref": "書19:42",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 7,
+          "placeId": "place-elon",
+          "ref": "書19:43",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 8,
+          "placeId": "place-timnah-border",
+          "ref": "書19:43",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 9,
+          "placeId": "place-ekron",
+          "ref": "書19:43",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 10,
+          "placeId": "place-eltekeh",
+          "ref": "書19:44",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 11,
+          "placeId": "place-gibbethon",
+          "ref": "書19:44",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 12,
+          "placeId": "place-baalath-dan",
+          "ref": "書19:44",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 13,
+          "placeId": "place-jehud",
+          "ref": "書19:45",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 14,
+          "placeId": "place-bene-berak",
+          "ref": "書19:45",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 15,
+          "placeId": "place-gath-rimmon-dan",
+          "ref": "書19:45",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 16,
+          "placeId": "place-me-jarkon",
+          "ref": "書19:46",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 17,
+          "placeId": "place-rakkon",
+          "ref": "書19:46",
+          "kind": "city"
+        },
+        {
+          "tribeId": "allot-dan",
+          "group": "dan-cities",
+          "order": 18,
+          "placeId": "place-joppa",
+          "ref": "書19:46",
+          "kind": "landmark"
+        }
+      ]
+    }
+  ]
+}

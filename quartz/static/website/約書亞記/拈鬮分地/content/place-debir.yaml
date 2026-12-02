@@ -1,0 +1,59 @@
+id: place-debir
+paragraphs:
+- evidenceIds:
+  - jos-15-15
+  - jos-15-49
+  parts:
+  - text: 底璧是俄陀聶奪取的城。經文說：
+  - source: 和合本
+    ref: 書15:15
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 15
+    quote: 這底璧從前名叫基列西弗
+  - text: 猶大城邑的名單裡另有一個名字：
+  - source: 和合本
+    ref: 書15:49
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 49
+    quote: 基列薩拿就是底璧
+- evidenceIds:
+  - jos-15-16
+  - jos-15-17
+  parts:
+  - text: 迦勒說，誰能攻下基列西弗，就把女兒押撒給他為妻（書15:16）。迦勒兄弟基納斯的兒子俄陀聶奪取了那城，迦勒就把押撒給他（書15:17）。
+- evidenceIds:
+  - debir-distinction
+  parts:
+  - source: CT
+    ref: 書15:15
+    file: raw_data/ccbiblestudy_CT_joshua_15.txt
+    line: 146
+    quote: 『底璧』不同於第七節的「底璧」，而是書十38的「底璧」，位於希伯崙西南方15公里，別是巴東北方約26公里
+- evidenceIds:
+  - debir-rabud
+  parts:
+  - source: GT
+    subsource: 華爾頓《約書亞記背景注釋》
+    ref: 書15:15
+    file: raw_data/ccbiblestudy_GT_joshua_15.txt
+    line: 228
+    quote: 聖經記述顯示這城位於希伯侖西南，猶大山地的南部。近代的挖掘顯示拉布德廢墟可能是其遺址。
+- evidenceIds:
+  - debir-alternatives
+  parts:
+  - source: GT
+    subsource: 約書亞記研經資料(蔡哲民等)
+    ref: 書10:38
+    file: raw_data/ccbiblestudy_GT_joshua_10.txt
+    line: 469
+    quote: 有考古學家認為是Tell Beit Mirsim，在希伯侖西南21公里，拉吉南11公里。但後來最新考古資料則傾向認為底璧是現代的拉布德廢墟(Khirbet Ra~bud)
+- evidenceIds:
+  - jos-21-15
+  parts:
+  - text: 底璧連同郊野，也列在書21:15 給亞倫子孫的城裡。
+- evidenceIds:
+  - debir-rabud
+  - debir-alternatives
+  - debir-distinction
+  parts:
+  - text: 上面各家給的方位與距離並不一致，這裡照原話並列。

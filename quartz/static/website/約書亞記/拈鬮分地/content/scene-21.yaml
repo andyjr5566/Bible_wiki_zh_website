@@ -1,0 +1,22 @@
+id: scene-21
+paragraphs:
+- evidenceIds:
+  - jos-21-43
+  - scene-21-kc-gift
+  parts:
+  - source: KC
+    ref: 書21:43–45
+    file: raw_data/kingcomments_joshua_21.txt
+    line: 9
+    quote: He gives the land, He gives rest and He gives their enemies in their hands.
+    translation: 他賜下地，他賜下平安，他把仇敵交在他們手中。
+- evidenceIds:
+  - jos-21-43
+  - scene-21-bh-settlement
+  parts:
+  - source: BH
+    ref: 書21:43
+    file: raw_data/biblehub_study_joshua_21.txt
+    line: 1280
+    quote: The tribes moved from wilderness wandering into established homes, fields, cities, and allotted territories.
+    translation: 各支派從曠野漂流，進入安定的家園、田地、城邑和分定的地界。

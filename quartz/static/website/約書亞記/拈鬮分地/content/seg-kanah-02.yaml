@@ -1,0 +1,51 @@
+id: seg-kanah-02
+paragraphs:
+- evidenceIds:
+  - jos-16-9
+  parts:
+  - text: 以法蓮除了自己的地，還在瑪拿西的地業中得了城邑：
+  - source: 和合本
+    ref: 書16:9
+    file: raw_scripture/約書亞記/第16章.txt
+    line: 9
+    quote: 另外在瑪拿西人地業中得了些城邑和屬城的村莊。這都是分給以法蓮子孫的。
+- evidenceIds:
+  - jos-17-9
+  parts:
+  - text: 這些城在加拿河的南邊：
+  - source: 和合本
+    ref: 書17:9
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 9
+    quote: 其界下到加拿河的南邊。在瑪拿西城邑中的這些城邑都歸以法蓮。
+- evidenceIds:
+  - kanah-02-ct-sides
+  parts:
+  - source: CT
+    ref: 書17:9
+    file: raw_data/ccbiblestudy_CT_joshua_17.txt
+    line: 96
+    quote: 即指加拿河的北邊歸瑪拿西，南邊歸以法蓮(參10節)。
+- evidenceIds:
+  - kanah-sides
+  parts:
+  - source: BH
+    ref: 書16:8 註，引書17:9
+    file: raw_data/biblehub_study_joshua_16.txt
+    line: 260
+    quote: Joshua 17:9 places Ephraimite cities south of the brook and Manassite territory to its north, preserving order between neighboring tribes.
+    translation: 約書亞記17:9 把以法蓮的城邑放在河的南邊，把瑪拿西的地界放在河的北邊，維持了相鄰兩支派之間的次序。
+- evidenceIds:
+  - jos-17-10
+  parts:
+  - text: 南北各歸哪一支派：
+  - source: 和合本
+    ref: 書17:10
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 10
+    quote: 南歸以法蓮，北歸瑪拿西，以海為界；
+- evidenceIds:
+  - jos-16-9
+  - jos-17-9
+  parts:
+  - text: 經文沒有逐一寫出這些城的名字，也沒有寫它們離河多遠。

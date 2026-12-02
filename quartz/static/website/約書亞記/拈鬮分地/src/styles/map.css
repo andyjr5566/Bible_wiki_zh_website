@@ -1,0 +1,677 @@
+.jld-map-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--jld-radius-lg);
+  border: 1px solid var(--jld-border);
+  background: #d8d1be;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+@media (max-width: 1023px) {
+  .jld-map-frame {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+}
+
+.jld-map-frame.is-interactive {
+  touch-action: none;
+  cursor: grab;
+}
+
+.jld-map-frame.is-interactive.is-panning {
+  cursor: grabbing;
+}
+
+.jld-map-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 逆縮放群組：內部元素維持固定螢幕 CSS 像素 */
+.jld-marker-anchor {
+  cursor: pointer;
+}
+
+.jld-marker-anchor.is-static {
+  cursor: default;
+}
+
+.jld-marker-scale {
+  transform: scale(var(--jld-inv-zoom, 1));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.jld-marker-group {
+  transform: scale(var(--jld-inv-zoom, 1));
+}
+
+.jld-marker-hitbox {
+  fill: transparent;
+  stroke: none;
+}
+
+.jld-marker-hover-ring {
+  fill: none;
+  stroke: var(--jld-ink);
+  stroke-width: 2px;
+  stroke-dasharray: 3 2.5;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.jld-marker-anchor:hover .jld-marker-hover-ring,
+.jld-marker-anchor:focus-visible .jld-marker-hover-ring {
+  opacity: 1;
+}
+
+.jld-marker-anchor:hover .jld-marker-body {
+  transform: scale(1.15);
+}
+
+.jld-marker-anchor:focus-visible {
+  outline: none;
+}
+
+.jld-marker-focus-outer,
+.jld-marker-focus-inner {
+  fill: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.jld-marker-focus-inner {
+  stroke: var(--jld-halo);
+  stroke-width: 2px;
+}
+
+.jld-marker-focus-outer {
+  stroke: var(--jld-accent);
+  stroke-width: 3px;
+}
+
+.jld-marker-anchor:focus-visible .jld-marker-focus-outer,
+.jld-marker-anchor:focus-visible .jld-marker-focus-inner {
+  opacity: 1;
+}
+
+/* 界段三級線型與互動 */
+.jld-seg-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.jld-seg-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 20px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
+.jld-seg-group:hover .jld-seg-line {
+  stroke-width: 3.6px !important;
+  stroke-opacity: 1 !important;
+}
+
+.jld-seg-group:focus-visible {
+  outline: none;
+}
+
+.jld-seg-focus {
+  fill: none;
+  stroke: var(--jld-accent);
+  stroke-width: 8px;
+  stroke-opacity: 0;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.jld-seg-group:focus-visible .jld-seg-focus {
+  stroke-opacity: 0.45;
+}
+
+.jld-seg-halo-sel {
+  fill: none;
+  stroke: var(--jld-halo);
+  stroke-width: 9px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* 文字標籤（6 級優先序碰撞退讓後） */
+.jld-map-label {
+  font-family: var(--jld-font-sans);
+  font-weight: 700;
+  fill: var(--jld-ink);
+  paint-order: stroke;
+  stroke: var(--jld-halo);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  user-select: none;
+}
+
+.jld-map-label--city {
+  font-size: 14px;
+}
+
+.jld-label-city-mentioned {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--jld-ink);
+  stroke: var(--jld-mention-halo);
+  stroke-width: 4.5px;
+}
+
+.jld-map-label--selected {
+  font-size: 15px;
+  stroke: var(--jld-mention-halo);
+  stroke-width: 4.5px;
+}
+
+.jld-map-label--tribe {
+  font-size: 16px;
+  stroke-width: 4.5px;
+}
+
+.jld-map-label--unconq {
+  font-size: 14px;
+  fill: var(--jld-unconq);
+  stroke-width: 4px;
+}
+
+.jld-map-label--water {
+  font-size: 13px;
+  font-weight: 500;
+  font-style: italic;
+  fill: var(--jld-water-ink);
+  stroke-width: 3.5px;
+}
+
+.jld-map-label--water-major {
+  font-family: var(--jld-font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  fill: var(--jld-water-ink);
+  stroke-width: 4px;
+}
+
+.jld-map-label--vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.jld-map-label--river-path {
+  font-family: var(--jld-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--jld-water-ink);
+  paint-order: stroke;
+  stroke: var(--jld-halo);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  user-select: none;
+}
+
+.jld-map-label--valley {
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--jld-valley-ink);
+  stroke-width: 3.5px;
+}
+
+.jld-map-label--mtn {
+  font-size: 12.5px;
+  font-weight: 500;
+  fill: var(--jld-mtn-ink);
+  stroke-width: 3.5px;
+}
+
+.jld-map-label--region {
+  font-family: var(--jld-font-serif);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  fill: var(--jld-region-ink);
+  opacity: 0.78;
+  stroke-width: 3.5px;
+}
+
+:root[data-theme='dark'] .jld-map-label--region {
+  opacity: 0.94;
+}
+
+.jld-map-label--alt {
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--jld-ink-3);
+  stroke-width: 3.5px;
+}
+
+/* 10.1 無框溫和亮起（柔光帶 + 底線）與 10.5 牽引線 */
+.jld-water-silent {
+  fill: none;
+  stroke: var(--jld-water-silent);
+  stroke-width: 1.1px;
+  stroke-opacity: 0.42;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.jld-river-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.jld-mention-river-glow {
+  fill: none;
+  stroke: var(--jld-mention-water-glow);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.jld-mention-underline {
+  fill: none;
+  stroke: var(--jld-mention-underline);
+  stroke-width: 1.6px;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.jld-mention-underline--city {
+  stroke: var(--jld-mention-accent);
+  stroke-width: 1.8px;
+}
+
+.jld-mention-label--region {
+  fill: var(--jld-mtn-ink);
+  stroke: var(--jld-mention-halo);
+  stroke-width: 4px;
+}
+
+.jld-mention-ring {
+  fill: none;
+  stroke: var(--jld-mention-accent);
+  stroke-width: 2px;
+  pointer-events: none;
+}
+
+.jld-leader-line {
+  fill: none;
+  stroke: var(--jld-leader-stroke);
+  stroke-width: 1.2px;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.jld-leader-line--mention {
+  stroke: var(--jld-leader-mention);
+}
+
+/* 10.3 經文↔地圖互動漣漪（單次擴散，不循環閃爍） */
+@keyframes jld-ripple-once {
+  0% {
+    r: 10;
+    stroke-opacity: 0.78;
+    stroke-width: 2.2;
+  }
+  100% {
+    r: 32;
+    stroke-opacity: 0;
+    stroke-width: 1.2;
+  }
+}
+
+.jld-ripple-ring {
+  fill: none;
+  stroke: var(--jld-link-ripple);
+  stroke-width: 2px;
+  animation: jld-ripple-once 760ms ease-out forwards;
+  pointer-events: none;
+}
+
+:root[data-motion='off'] .jld-ripple-ring {
+  animation: none;
+  stroke-opacity: 0.82;
+}
+
+/* 畫面外目標邊緣指向膠囊與滾輪提示 */
+.jld-edge-pill {
+  position: absolute;
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border: 1.5px solid var(--jld-edge-pill-border);
+  border-radius: 999px;
+  background: var(--jld-edge-pill-bg);
+  color: var(--jld-edge-pill-ink);
+  font-family: var(--jld-font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  box-shadow: 0 3px 10px rgba(24, 27, 32, 0.16);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.jld-edge-pill:hover {
+  border-color: var(--jld-accent);
+}
+
+.jld-map-toast {
+  position: absolute;
+  left: 50%;
+  top: 44px;
+  transform: translateX(-50%);
+  z-index: 17;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--jld-border-strong);
+  background: rgba(34, 37, 42, 0.88);
+  color: #f4f3ef;
+  font-family: var(--jld-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  transition: opacity 260ms ease;
+}
+
+.jld-map-toast[hidden] {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .jld-map-label--city {
+    font-size: 15px;
+  }
+  .jld-map-label--selected {
+    font-size: 16px;
+  }
+}
+
+.jld-lot-pill-bg {
+  fill: var(--jld-ink);
+  stroke: var(--jld-halo);
+  stroke-width: 2px;
+}
+
+.jld-lot-pill-txt {
+  font-family: var(--jld-font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--jld-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 浮層按鈕 */
+.jld-map-version-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--jld-border-strong);
+  border-radius: 999px;
+  background: rgba(251, 250, 247, 0.94);
+  color: var(--jld-ink);
+  font-family: var(--jld-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+}
+
+.jld-map-version-short {
+  display: none;
+}
+
+.jld-map-version-btn:hover {
+  border-color: var(--jld-ink-2);
+  background: var(--jld-surface);
+}
+
+.jld-map-zoom-stack {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.jld-zoom-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--jld-border-strong);
+  border-radius: var(--jld-radius-sm);
+  background: rgba(251, 250, 247, 0.95);
+  color: var(--jld-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.jld-zoom-btn:hover {
+  background: var(--jld-surface);
+  border-color: var(--jld-ink);
+}
+
+@media (max-width: 1023px), (max-height: 460px) {
+  .jld-zoom-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+  .jld-map-version-btn {
+    top: 6px;
+    left: 6px;
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+  .jld-map-version-full {
+    display: none;
+  }
+  .jld-map-version-short {
+    display: inline;
+  }
+  .jld-map-zoom-stack {
+    top: 6px;
+    right: 6px;
+  }
+}
+
+/* 圖例浮層（桌機與手機皆可收合，並自動避讓地圖重點） */
+.jld-map-legend {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 15;
+  max-width: min(336px, calc(100% - 20px));
+  background: rgba(251, 250, 247, 0.96);
+  border: 1px solid var(--jld-border-strong);
+  border-radius: var(--jld-radius-md);
+  padding: 7px 11px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--jld-ink-2);
+  box-shadow: var(--jld-shadow);
+}
+
+.jld-map-legend.is-right {
+  left: auto;
+  right: 12px;
+}
+
+.jld-map-legend.is-collapsed {
+  padding: 0;
+  border-radius: 999px;
+}
+
+.jld-map-legend.is-collapsed .jld-map-legend-body {
+  display: none;
+}
+
+.jld-map-legend-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  border: none;
+  background: transparent;
+  color: var(--jld-ink);
+  font-family: var(--jld-font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jld-map-legend.is-collapsed .jld-map-legend-toggle {
+  padding: 5px 12px;
+}
+
+.jld-map-legend:not(.is-collapsed) .jld-map-legend-body {
+  margin-top: 4px;
+}
+
+.jld-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.jld-legend-row:first-child {
+  margin-top: 0;
+}
+
+.jld-legend-swatch {
+  width: 14px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  border: 1px solid rgba(34, 37, 42, 0.25);
+}
+
+.jld-legend-swatch--unconq {
+  background: repeating-linear-gradient(45deg, rgba(120, 60, 42, 0.15), rgba(120, 60, 42, 0.15) 3px, rgba(120, 60, 42, 0.55) 3px, rgba(120, 60, 42, 0.55) 5px);
+  border-color: var(--jld-unconq);
+}
+
+:root[data-theme='dark'] .jld-legend-swatch--unconq {
+  background: repeating-linear-gradient(45deg, rgba(242, 155, 142, 0.18), rgba(242, 155, 142, 0.18) 3px, rgba(242, 155, 142, 0.62) 3px, rgba(242, 155, 142, 0.62) 5px);
+  border-color: var(--jld-unconq);
+}
+
+.jld-legend-note {
+  margin: 6px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--jld-border);
+  font-size: 12px;
+  color: var(--jld-ink-3);
+}
+
+.jld-legend-certainty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid var(--jld-border);
+  font-size: 11.5px;
+  color: var(--jld-ink-2);
+}
+
+@media (max-width: 1023px) {
+  .jld-map-legend {
+    left: 6px;
+    bottom: 6px;
+    max-width: calc(100% - 12px);
+  }
+  .jld-map-legend.is-right {
+    left: auto;
+    right: 6px;
+  }
+}
+
+/* 動態關閉：所有 SVG / CSS 過渡歸零 */
+:root[data-motion='off'] * {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+
+/* 深色模式地圖覆寫 */
+:root[data-theme='dark'] .jld-map-frame {
+  background: #1e242b;
+}
+
+:root[data-theme='dark'] .jld-water-poly {
+  fill: #264859;
+  fill-opacity: 0.34;
+}
+
+:root[data-theme='dark'] .jld-map-version-btn,
+:root[data-theme='dark'] .jld-zoom-btn {
+  background: rgba(32, 35, 40, 0.94);
+  color: var(--jld-ink);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+}
+
+:root[data-theme='dark'] .jld-map-version-btn:hover,
+:root[data-theme='dark'] .jld-zoom-btn:hover {
+  background: var(--jld-surface-2);
+}
+
+:root[data-theme='dark'] .jld-map-legend {
+  background: rgba(32, 35, 40, 0.95);
+  color: var(--jld-ink-2);
+}
+
+:root[data-theme='dark'] .jld-legend-swatch {
+  border-color: rgba(240, 238, 232, 0.28);
+}
+
+:root[data-theme='dark'] .jld-map-toast {
+  background: rgba(24, 27, 32, 0.94);
+  color: #f0eee8;
+}
+
+svg [tabindex]:focus-visible {
+  outline: 3px solid var(--jld-accent);
+  outline-offset: 2px;
+}

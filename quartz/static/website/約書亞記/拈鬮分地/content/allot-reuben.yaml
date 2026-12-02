@@ -1,0 +1,74 @@
+id: allot-reuben
+paragraphs:
+- evidenceIds:
+  - jos-13-8
+  - jos-13-15
+  - jos-13-16
+  parts:
+  - text: 流便的地在約但河東，是摩西分給他們的（書13:8、書13:15）。經文寫他們的境界從南邊的亞嫩谷起：
+  - source: 和合本
+    ref: 書13:16
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 16
+    quote: 他們的境界是亞嫩谷邊的亞羅珥和谷中的城，靠近米底巴的全平原；
+- evidenceIds:
+  - jos-13-23
+  parts:
+  - text: 西邊以約但河為界：
+  - source: 和合本
+    ref: 書13:23
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 23
+    quote: 流便人的境界就是約但河與靠近約但河的地。
+- evidenceIds:
+  - jos-13-17
+  - jos-13-18
+  - jos-13-19
+  - jos-13-20
+  - jos-13-23
+  parts:
+  - text: 經文接著列出流便的城邑，從希實本起，到伯耶西末為止（書13:17–20）。這些城和屬城的村莊，就是流便人按著宗族所得的（書13:23）。
+- evidenceIds:
+  - jos-13-21
+  - reuben-ct-sihon
+  parts:
+  - text: 這片地原是亞摩利王西宏的國，西宏曾在希實本作王（書13:21）。西宏的全境怎麼分：
+  - source: CT
+    ref: 書13:21
+    file: raw_data/ccbiblestudy_CT_joshua_13.txt
+    line: 226
+    quote: 亞摩利王西宏所管轄過的全境並未全部劃歸流便支派，而由流便和迦得兩個支派瓜分。
+- evidenceIds:
+  - reuben-gt-boundary
+  parts:
+  - source: GT
+    subsource: 《串珠聖經注釋》
+    ref: 書13:15–23
+    file: raw_data/ccbiblestudy_GT_joshua_13.txt
+    line: 255
+    quote: 流便支派所得之地在約但河東之南部：這裡所列的城市大概沿亞羅珥至希實本一帶。
+- evidenceIds:
+  - reuben-bh-medeba
+  parts:
+  - source: BH
+    ref: 書13:16
+    file: raw_data/biblehub_study_joshua_13.txt
+    line: 550
+    quote: The fertile tableland around Medeba formed part of the broad eastern plains allotted to Reuben. This region had formerly been ruled from Heshbon by Sihon and was well suited for agriculture and livestock.
+    translation: 米底巴周圍肥沃的高原，是分給流便的東邊廣闊平原的一部分。這一帶從前由西宏在希實本統治，很適合農耕和畜牧。
+- evidenceIds:
+  - jos-13-22
+  - reuben-kc-balaam
+  parts:
+  - text: 流便這片地上，以色列人還殺了比珥的兒子術士巴蘭（書13:22）。
+  - source: KC
+    ref: 書13:22
+    file: raw_data/kingcomments_joshua_13.txt
+    line: 55
+    quote: In conquering the part that Reuben received as inheritance, the Israelites killed Balaam. It seems this was Moses’ last act of war before his death (Num 31:1-2,8).
+    translation: 以色列人在征服流便所得為業的那一部分時，殺了巴蘭。這似乎是摩西去世前最後一次戰爭行動（民數記31:1-2,8）。
+- evidenceIds:
+  - jos-13-23
+  - jos-13-27
+  parts:
+  - text: 流便和迦得在約但河邊怎麼相接，經文沒有寫（書13:23、書13:27）。《串珠聖經注釋》講流便的城市，也只說大概在亞羅珥到希實本一帶。

@@ -1,0 +1,41 @@
+## 階段 1（B）｜Claude Sonnet｜2026-12-01
+
+- **做了什麼**：依證據包寫完 17 張卡，放在 `content/`：
+  - 開場 `scene-06` 至 `scene-17`（第 6 至 17 幕）。
+  - 基色：`place-gezer`（城卡）、`grant-gezer`（給利未人的分配紀錄）。
+  - 三個重建實例：加拿河 `seg-kanah-03`（兩支派相接的河段）、西緬城群 `allot-simeon`、底璧 `place-debir`。
+- **各卡用的證據**
+  - scene-06：jos-18-1、2、3、5、7
+  - scene-07：jos-18-2、4、8、ch18-surveyor-count、ch18-map、ch18-itinerary
+  - scene-08：jos-18-9、ch18-scroll（CT）、ch18-record（BH）
+  - scene-09：jos-18-9、10、ch18-before-god（KC）、ch18-assignment（BH）
+  - scene-10：jos-18-11、12、20、21、22、24、25、28、ch18-lots（GT 華爾頓）
+  - scene-11：jos-19-1、2、6、7、8、9、simeon-border（CT）
+  - scene-12：jos-19-10、11、12、14、15
+  - scene-13：jos-19-17、18、22
+  - scene-14：jos-19-24、26、28、29、30
+  - scene-15：jos-19-32、33、34、35、38
+  - scene-16：jos-19-40、41、46、47
+  - scene-17：七鬮各鬮首節、jos-19-9、jos-19-47
+  - place-gezer：jos-16-3、jos-16-10、jdg-1-29、gezer-position（CT）、gezer-site（GT 蔡哲民等）、gezer-strategy（BH）、gezer-labor（KC）、jos-21-21
+  - grant-gezer：jos-21-20、jos-21-21、jos-16-10、gezer-levites（BH）
+  - seg-kanah-03：jos-16-8、jos-17-8、jos-17-9、kanah-sides（BH）、kanah-wadi（BH）、kanah-confluence（CT）、tappuah-region（CT）、tappuah-site（GT，無署名）
+  - allot-simeon：jos-19-1、2、6、7、8、9、simeon-border（CT）、simeon-negev（GT 串珠）、simeon-judah（KC）、simeon-towns（BH）、simeon-fhl（FHL，附原圖外連）
+  - place-debir：jos-15-15、16、17、49、jos-21-15、debir-distinction（CT）、debir-rabud（GT 華爾頓）、debir-alternatives（GT 蔡哲民等）
+- **自己核對的結果**
+  - 全部 37 個 `quote` 片段，逐一用程式回到 `raw_scripture/` 或 `raw_data/` 該檔該行比對，都是該行的連續原字串（0 個不符）；每個證據編號都存在於證據包；`text` 裡沒有「」，沒有 `???`。
+  - GT 署名逐一回到原檔段末確認：第 18 章第 72 行《聖經精讀本──約書亞記註解》（該句已不採用）、第 84 行華爾頓《約書亞記背景注釋》、第 16 章第 60 行與第 10 章第 469–470 行約書亞記研經資料(蔡哲民等)、第 19 章第 12 行《串珠聖經注釋》、第 15 章第 228 行華爾頓《約書亞記背景注釋》。第 18 章第 70 行與第 16 章第 97 行該段沒有署名，填 `null`。
+  - KC、BH 的中譯另行對照英文原句，沒有放進「」。
+- **證據不夠、沒有寫的地方，以及取捨**
+  - 書18:4–9 查不到各組路線與和七分的配對，第 7 幕只寫經文沒交代。
+  - 第 10 至 16 幕（便雅憫以外），證據包只有經文，沒有註釋，所以只寫經文事實（鬮次、方位、城數）與經節。
+  - 但的城名與猶大名單重複（瑣拉、以實陶），證據包沒有書15:33，第 16 幕沒寫。
+  - 加拿河：河岸距離、河從合流處到海的走法，證據包都沒有，卡片只寫經文給的南北側與註釋給的河道說法；北邊瑪拿西與南邊以法蓮的對照以外沒有補述。
+  - 西緬：證據包的 KC、BH、FHL 句子都放進卡片；FHL 只引解說原句附原圖連結。
+  - 底璧：兩說的位置（拉布德廢墟、Tell Beit Mirsim）各家給的距離不同，卡片照原話並列，沒有裁決。
+  - 證據包有、但沒用的條目：ch18-delegates（與第 7 幕的二十一人算式重複）、ch18-seven、ch18-survey（與 GT 說明繪製地圖重複）、kanah-neighbors（沒有談河）、debir-othniel、debir-fortifications。
+- **需要總監決定**
+  - 加拿河卡的 id 用 `seg-kanah-03`（共界河段）；其餘三段（01、02、04）未另寫卡。
+  - 西緬城群卡的 id 用 `allot-simeon`（規格檔只給 `example-simeon`，沒有分配紀錄 id 對照）。
+  - 第 9 幕的 GT 華爾頓說明放在第 10 幕；若不合適可移動。
+  - `content/` 的 YAML 由暫存腳本產生（引句取自證據包，並回原檔核對）；腳本不放本站。

@@ -1,0 +1,78 @@
+id: place-taanach
+paragraphs:
+- evidenceIds:
+  - jos-17-11
+  parts:
+  - text: 這城是瑪拿西在以薩迦和亞設境內得的：
+  - source: 和合本
+    ref: 書17:11
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 11
+    quote: 他納的居民和屬他納的鎮市，
+- evidenceIds:
+  - jos-17-12
+  - jos-17-13
+  parts:
+  - text: 但居民沒有趕出：
+  - source: 和合本
+    ref: 書17:12
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 12
+    quote: 只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。
+  - source: 和合本
+    ref: 書17:13
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 13
+    quote: 及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。
+- evidenceIds:
+  - jdg-1-27
+  parts:
+  - text: 士師記也記了：
+  - source: 和合本
+    ref: 士1:27
+    file: raw_scripture/士師記/第1章.txt
+    line: 27
+    quote: 他納和屬他納鄉村的居民，
+  - source: 和合本
+    ref: 士1:27
+    file: raw_scripture/士師記/第1章.txt
+    line: 27
+    quote: 迦南人卻執意住在那些地方。
+- evidenceIds:
+  - jos-12-21
+  parts:
+  - text: 他納王也列在戰果之中：
+  - source: 和合本
+    ref: 書12:21
+    file: raw_scripture/約書亞記/第12章.txt
+    line: 21
+    quote: 一個是他納王，一個是米吉多王，
+- evidenceIds:
+  - jos-21-25
+  - taanach-ct-location
+  parts:
+  - text: 兩處註釋寫的方位相反。一處說：
+  - source: CT
+    ref: 書17:11
+    file: raw_data/ccbiblestudy_CT_joshua_17.txt
+    line: 116
+    quote: 『他納』位於米吉多東南方約8公里，以伯蓮西北方約11公里
+- evidenceIds:
+  - taanach-gt-location
+  parts:
+  - text: 另一處說：
+  - source: GT
+    subsource: 華爾頓《約書亞記背景注釋》
+    ref: 書17:11
+    file: raw_data/ccbiblestudy_GT_joshua_17.txt
+    line: 131
+    quote: 他納（米吉多西北四哩的蒂因尼克遺址）
+- evidenceIds:
+  - taanach-bh-route
+  parts:
+  - source: BH
+    ref: 書17:11
+    file: raw_data/biblehub_study_joshua_17.txt
+    line: 348
+    quote: Taanach guarded a strategic approach through the Jezreel Valley.
+    translation: 他納守著穿過耶斯列谷的一條戰略通道。

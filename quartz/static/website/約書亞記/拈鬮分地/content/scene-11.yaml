@@ -1,0 +1,17 @@
+id: scene-11
+paragraphs:
+- evidenceIds:
+  - jos-19-2
+  - jos-19-6
+  - jos-19-7
+  - jos-19-8
+  parts:
+  - text: 經文列了兩組城：第一組共十三座城（書19:2–6），第二組共四座城（書19:7）。這些城邑四圍的村莊，一直到巴拉比珥，就是南地的拉瑪（書19:8）。
+- evidenceIds:
+  - simeon-border
+  parts:
+  - source: CT
+    ref: 書19:8
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 85
+    quote: 西緬支派的地業沒有明確的界線。

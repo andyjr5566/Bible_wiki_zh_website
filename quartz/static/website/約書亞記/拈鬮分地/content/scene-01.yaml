@@ -1,0 +1,24 @@
+id: scene-01
+paragraphs:
+- evidenceIds:
+  - jos-13-7
+  parts:
+  - text: 現在要分的，是給九個支派和瑪拿西半個支派（書13:7）。
+- evidenceIds:
+  - scene-01-kc-campaign
+  parts:
+  - source: KC
+    ref: 書13:1–7
+    file: raw_data/kingcomments_joshua_13.txt
+    line: 7
+    quote: The enemy’s main power is broken. Joshua has taken the whole the land (Jos 11:23). From Joshua 13 onward, the tribes, starting with the two and a half tribes on the other side of the Jordan, are each apportioned their own inheritance. They have to take possession of it themselves.
+    translation: 敵人的主力已經被擊破。約書亞已經取得全地（書11:23）。從約書亞記13章起，各支派各自分到自己的產業，先從約但河另一邊的兩個半支派開始。他們得自己去佔領。
+- evidenceIds:
+  - jos-13-6
+  - scene-01-ct-allotment
+  parts:
+  - source: CT
+    ref: 書13:6
+    file: raw_data/ccbiblestudy_CT_joshua_13.txt
+    line: 91
+    quote: 意指以上2~6節所列述的這些地，雖尚未實際佔領，但可視同領地給予拈鬮分配。

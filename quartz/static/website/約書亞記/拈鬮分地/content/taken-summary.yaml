@@ -1,0 +1,72 @@
+id: taken-summary
+paragraphs:
+- evidenceIds:
+  - jos-13-1
+  - jos-13-2
+  - jos-13-3
+  - jos-13-4
+  - jos-13-5
+  - jos-13-6
+  parts:
+  - text: 書13章開頭，耶和華對年老的約書亞說，還有許多地方沒有得著，並列出非利士人的地、迦南人的地、西頓人的地和利巴嫩一帶（書13:1–5）。耶和華說他必趕出那裡的居民，又吩咐約書亞把這地拈鬮分給以色列人（書13:6）。
+- evidenceIds:
+  - jos-21-43
+  - jos-21-44
+  - jos-21-45
+  parts:
+  - text: 書21章末了寫道，耶和華將向列祖起誓所應許的全地賜給以色列人，他們就得了為業，住在其中（書21:43）。仇敵中沒有一人站立得住（書21:44），應許的話一句也沒有落空（書21:45）。
+- evidenceIds:
+  - taken-kc-two-things
+  - jos-13-1
+  - jos-13-7
+  parts:
+  - source: KC
+    ref: 書13:1–7
+    file: raw_data/kingcomments_joshua_13.txt
+    line: 15
+    quote: What must be taken possession of is determined by lot. Taking possession and dividing are two things.
+    translation: 必須去取得的地，是由拈鬮決定的。取得與分配是兩件事。
+- evidenceIds:
+  - taken-ct-gradual
+  parts:
+  - source: CT
+    ref: 書21:43
+    file: raw_data/ccbiblestudy_CT_joshua_21.txt
+    line: 319
+    quote: 以色列人當時雖尚未完全征服迦南全地，但神已經事先明告，他們將逐漸佔據(參申七22)，直到以色列人人口增多，向著神全然順從，才能得到完全的應驗。
+- evidenceIds:
+  - taken-gt-gradual
+  parts:
+  - source: GT
+    subsource: 《約書亞記雷氏研讀本》
+    ref: 書21:43–45
+    file: raw_data/ccbiblestudy_GT_joshua_21.txt
+    line: 256
+    quote: 以色列人確實仍未完全征服迦南地，但神已經告訴他們，他們將要逐漸佔據全地。
+- evidenceIds:
+  - taken-gt-rights
+  parts:
+  - source: GT
+    subsource: 約書亞記綜合解讀
+    ref: 書21:43–45
+    file: raw_data/ccbiblestudy_GT_joshua_21.txt
+    line: 254
+    quote: 雖然迦南人還佔領著「未得之地」(十三1)，但這土地的使用權已經屬於以色列人了。
+- evidenceIds:
+  - taken-bh-assignment
+  parts:
+  - source: BH
+    ref: 書13:6
+    file: raw_data/biblehub_study_joshua_13.txt
+    line: 216
+    quote: Land not yet fully occupied was nevertheless assigned as Israel’s inheritance because God’s promise was certain.
+    translation: 尚未完全佔領的地，仍然分給以色列作產業，因為神的應許是確定的。
+- evidenceIds:
+  - taken-bh-rest
+  parts:
+  - source: BH
+    ref: 書21:44
+    file: raw_data/biblehub_study_joshua_21.txt
+    line: 1309
+    quote: Later failures to drive out remaining inhabitants resulted from Israel’s disobedience, not from any inability in God to fulfill His promise.
+    translation: 後來沒有趕出剩下的居民，是因為以色列人不順服，並不是神沒有能力成就祂的應許。

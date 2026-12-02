@@ -1,0 +1,24 @@
+id: scene-19
+paragraphs:
+- evidenceIds:
+  - jos-20-2
+  - jos-20-3
+  parts:
+  - text: 耶和華吩咐約書亞，叫以色列人設立逃城，使無心而誤殺人的，可以逃到那裡，躲避報血仇的人（書20:2–3）。
+- evidenceIds:
+  - jos-20-4
+  - jos-20-5
+  - jos-20-6
+  parts:
+  - text: 誤殺人的逃到城中，要站在城門口，把事情說給城內的長老聽，長老就把他收進城裡，給他地方住（書20:4）。報血仇的追來，長老不可把他交出去，因為他素無仇恨，是無心殺了人（書20:5）。他要站在會眾面前聽審判，等到那時的大祭司死了，才可以回到本城本家（書20:6）。
+- evidenceIds:
+  - jos-20-4
+  - jos-20-6
+  - scene-19-kc-gate
+  parts:
+  - source: KC
+    ref: 書20:4–6
+    file: raw_data/kingcomments_joshua_20.txt
+    line: 23
+    quote: The escape from the avenger of blood by entering the city of refuge begins with an honest confession in the city gate, the place where the administration of the city speaks justice (Rth 4:1,11). The congregation of Israel (verse 6) must determine whether it happened accidentally.
+    translation: 藉著進入逃城，躲避報血仇的人，是從城門口誠實的供述開始的，城門是城中治理的人宣示公義的地方（得4:1,11）。以色列會眾（第6節）要判定這事是不是出於意外。

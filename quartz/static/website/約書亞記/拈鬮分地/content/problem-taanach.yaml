@@ -1,0 +1,63 @@
+id: problem-taanach
+paragraphs:
+- evidenceIds:
+  - jos-17-11
+  - jos-12-21
+  - jos-21-25
+  - jdg-1-27
+  parts:
+  - text: 他納出現在好幾處經文：瑪拿西在以薩迦、亞設境內得到的城（書17:11）、列在戰敗的王之中的城（書12:21）、給利未人的城（書21:25），還有士師記裡沒有趕出居民的城（士1:27）。註釋寫它在米吉多的哪一邊，方向不一樣。
+- evidenceIds:
+  - taanach-ct-location
+  parts:
+  - source: CT
+    ref: 書17:11
+    file: raw_data/ccbiblestudy_CT_joshua_17.txt
+    line: 116
+    quote: 『他納』位於米吉多東南方約8公里，以伯蓮西北方約11公里
+- evidenceIds:
+  - taanach-gt-judges
+  parts:
+  - source: GT
+    subsource: null
+    ref: 士1:27
+    file: raw_data/ccbiblestudy_GT_judges_1.txt
+    line: 495
+    quote: 「他納」：位於米吉多東南8公里處。
+- evidenceIds:
+  - taanach-gt-other-view
+  - taanach-gt-nw-km
+  parts:
+  - source: GT
+    subsource: null
+    ref: 書12:21
+    file: raw_data/ccbiblestudy_GT_joshua_12.txt
+    line: 290
+    quote: 另有學者認為他納是位於米吉多東南方。
+  - source: GT
+    subsource: null
+    ref: 書12:21
+    file: raw_data/ccbiblestudy_GT_joshua_12.txt
+    line: 289
+    quote: 創建於米吉多西北約六公里，俯瞰耶斯列谷之山頂上，今名蒂因尼克遺址
+- evidenceIds:
+  - taanach-gt-location
+  parts:
+  - source: GT
+    subsource: 華爾頓《約書亞記背景注釋》
+    ref: 書17:11
+    file: raw_data/ccbiblestudy_GT_joshua_17.txt
+    line: 131
+    quote: 他納（米吉多西北四哩的蒂因尼克遺址）
+- evidenceIds:
+  - taanach-map
+  parts:
+  - text: 地圖上，他納畫在米吉多的東南邊。
+- evidenceIds:
+  - taanach-ct-location
+  - taanach-gt-judges
+  - taanach-gt-other-view
+  - taanach-gt-nw-km
+  - taanach-gt-location
+  parts:
+  - text: 黃迦勒和拾穗士師記1章的註解寫他納在米吉多東南約八公里。拾穗書12章的註解提到另有學者認為它在米吉多東南方，同一段另一句寫的是米吉多西北約六公里。華爾頓《約書亞記背景注釋》寫的是米吉多西北四哩。

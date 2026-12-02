@@ -1,0 +1,50 @@
+id: episode-joseph-complaint
+paragraphs:
+- evidenceIds:
+  - jos-17-14
+  - jos-17-15
+  parts:
+  - text: 約瑟的子孫對約書亞說，耶和華既然賜福給他們，他們又族大人多，為什麼只分給他們一鬮一段之地（書17:14）。約書亞說，若嫌以法蓮山地窄小，可以上比利洗人、利乏音人之地，在樹林中砍伐樹木（書17:15）。
+- evidenceIds:
+  - jos-17-16
+  - jos-17-17
+  - jos-17-18
+  parts:
+  - text: 約瑟的子孫回答，山地容不下他們，而且住平原的迦南人，就是住伯善和耶斯列平原的人，都有鐵車（書17:16）。約書亞說，山地也要歸他們，雖是樹林也可以砍伐；迦南人雖有鐵車，雖然強盛，也能趕出去（書17:17–18）。
+- evidenceIds:
+  - joseph-ct-clearing
+  parts:
+  - source: CT
+    ref: 書17:18
+    file: raw_data/ccbiblestudy_CT_joshua_17.txt
+    line: 169
+    quote: 約書亞提供兩個解決的辦法，其一是：開墾林地。
+- evidenceIds:
+  - joseph-kc-more-land
+  parts:
+  - source: KC
+    ref: 書17:14–18
+    file: raw_data/kingcomments_joshua_17.txt
+    line: 47
+    quote: So they don’t get more land, but they can make the land they have been given habitable by removing obstacles.
+    translation: 所以他們得不到更多的地，卻可以清除障礙，使分給他們的地適合居住。
+- evidenceIds:
+  - joseph-bh-highlands
+  parts:
+  - source: BH
+    ref: 書17:15
+    file: raw_data/biblehub_study_joshua_17.txt
+    line: 472
+    quote: The central highlands provided Ephraim with an important homeland, but the tribe sought additional settled land. Joshua did not deny their need; he challenged them to possess territory that remained undeveloped and contested.
+    translation: 中部山地給了以法蓮一片重要的家園，但這個支派還想要更多可以定居的地。約書亞沒有否認他們的需要；他要他們去取得那些尚未開發、仍有爭奪的地。
+- evidenceIds:
+  - jos-17-16
+  - joseph-gt-chariots
+  parts:
+  - text: 約瑟的子孫提到鐵車（書17:16）。
+  - source: GT
+    subsource: 《啟導本聖經約書亞記註釋》
+    ref: 書17:16
+    file: raw_data/ccbiblestudy_GT_joshua_17.txt
+    line: 238
+    quote: 戰車中須承受重大摩擦的部分，例如車軸與車輪的邊，可能用鐵來替代或包邊，故稱“鐵車”。

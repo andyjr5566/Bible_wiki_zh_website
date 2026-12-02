@@ -149,7 +149,9 @@ def _chapter_html_entries(
             # 跨卷網站放在「不是書卷」的資料夾（例如 摩西五經/律法地圖），
             # 它自己的 key 對不到任何章節；util/book_paths.py 對未知書名會丟錯，
             # 所以只產生 appendix-chapters.json 列出的章節。
-            if _is_book_folder(book):
+            # 放在書卷資料夾、但資料夾名不是「第N章」的網站（例如 約書亞記/拈鬮分地）
+            # 也一樣：自己的 key 不是章節，只掛 appendix-chapters.json 列出的章節。
+            if _is_book_folder(book) and re.fullmatch(r"第\d+章", chapter):
                 _append_entry(entries, key, built_index)
             # 一個網站涵蓋好幾章時，在專案根目錄放 appendix-chapters.json，
             # 例如 ["第12章", "第13章"]，其他章的附錄也會列出同一個入口。
@@ -394,7 +396,12 @@ def _chapter_links(chapter_keys: list[str]) -> str:
         if book in BOOK_ORDER:
             # 書卷資料夾是「NN 書名」，順序與 _config/bible_books.json 相同
             folder = f"{BOOK_ORDER[book] + 1:02d} {book}"
-            links.append(f"[[{folder}/第{numbers[0]}章|{label}]]")
+            # 只連到已經有主檔的章；那一卷還沒有任何主檔時只寫文字，不留斷掉的連結
+            existing = [n for n in numbers if (REPOSITORY_ROOT / folder / f"第{n}章.md").is_file()]
+            if existing:
+                links.append(f"[[{folder}/第{existing[0]}章|{label}]]")
+            else:
+                links.append(label)
         else:
             links.append(label)
     return "、".join(links)

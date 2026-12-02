@@ -1,0 +1,58 @@
+id: allot-simeon
+paragraphs:
+- evidenceIds:
+  - jos-19-1
+  - jos-19-9
+  parts:
+  - text: 經文說西緬的地業在猶大人地業中間（書19:1），是從猶大人地業中得來的（書19:9）。
+- evidenceIds:
+  - jos-19-2
+  - jos-19-6
+  - jos-19-7
+  - jos-19-8
+  parts:
+  - text: 經文只列城名，沒有逐段寫出界線。城分兩組：第一組共十三座城（書19:2–6），第二組共四座城（書19:7）。村莊所及，一直到巴拉比珥，就是南地的拉瑪（書19:8）。
+- evidenceIds:
+  - simeon-border
+  parts:
+  - source: CT
+    ref: 書19:8
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 85
+    quote: 西緬支派的地業沒有明確的界線。
+- evidenceIds:
+  - simeon-negev
+  parts:
+  - source: GT
+    subsource: 《串珠聖經注釋》
+    ref: 書19:1–9
+    file: raw_data/ccbiblestudy_GT_joshua_19.txt
+    line: 12
+    quote: 西緬支派的邊界未有清楚列出；所占地是在猶大支派以南的南地。
+- evidenceIds:
+  - simeon-judah
+  parts:
+  - source: KC
+    ref: 書19:1–9
+    file: raw_data/kingcomments_joshua_19.txt
+    line: 13
+    quote: By lot, Simeon gets an inheritance in the midst of Judah’s inheritance.
+    translation: 西緬藉著拈鬮，在猶大的產業中間得了一份產業。
+- evidenceIds:
+  - simeon-towns
+  parts:
+  - source: BH
+    ref: 書19:9
+    file: raw_data/biblehub_study_joshua_19.txt
+    line: 225
+    quote: Simeon received no separate block of land alongside the other tribes but cities and surrounding pasturelands within Judah’s southern allotment.
+    translation: 西緬沒有和其他支派並列的一整塊地，所得的是猶大南部分地之內的城邑和周圍的牧地。
+- evidenceIds:
+  - simeon-fhl
+  parts:
+  - source: FHL
+    url: https://bible.fhl.net/LMAP/index.php?gid=036
+    ref: 書19:1–9
+    file: appendix/fhl_maps/texts/036_〈書圖九〉西緬和猶大支派的地業.txt
+    line: 7
+    quote: 只是兩支派間的界線並不清楚。本圖是按照西緬和猶大兩支派城邑之位置試繪，僅供參考。

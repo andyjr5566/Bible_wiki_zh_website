@@ -1,0 +1,18 @@
+# 格式範例，不併入發布清單。兩段分別示範經文與英文註釋。
+id: place-gezer
+paragraphs:
+  - evidenceIds: [jos-16-10]
+    parts:
+      - source: 和合本
+        ref: 書16:10
+        file: raw_scripture/約書亞記/第16章.txt
+        line: 10
+        quote: 他們沒有趕出住基色的迦南人
+  - evidenceIds: [gezer-strategy]
+    parts:
+      - source: BH
+        ref: 書16:10
+        file: raw_data/biblehub_study_joshua_16.txt
+        line: 318
+        quote: Gezer guarded an important route between the coastal plain and the hill country, making it a valuable military and commercial center within Ephraim’s allotted territory.
+        translation: 基色扼守沿海平原與山地之間的一條要道，因此在分給以法蓮的境內，是一座重要的軍事和商業中心。

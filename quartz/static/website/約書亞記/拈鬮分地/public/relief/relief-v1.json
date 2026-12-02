@@ -1,0 +1,26 @@
+{
+  "crs": "EPSG:3857",
+  "zoom": 10,
+  "N": 262144,
+  "origin_x": 155538,
+  "origin_y": 104012,
+  "width": 2623,
+  "height": 4311,
+  "bbox": [
+    33.6,
+    29.8,
+    37.2,
+    34.8
+  ],
+  "image_bbox": [
+    33.59893798828125,
+    29.798942848363453,
+    37.201080322265625,
+    34.80027235055681
+  ],
+  "files": {
+    "light": "relief-light.webp",
+    "dark": "relief-dark.webp"
+  },
+  "source": "AWS Terrain Tiles (Terrarium, zoom 10) + hydro.json shorelines (Natural Earth / ESA WorldCover / NASA Landsat 1972)"
+}

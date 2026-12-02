@@ -1,0 +1,82 @@
+id: place-ashdod
+paragraphs:
+- evidenceIds:
+  - jos-13-2
+  - jos-13-3
+  parts:
+  - text: 亞實突在非利士五個首領所管的地中：
+  - source: 和合本
+    ref: 書13:3
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 3
+    quote: 有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地
+- evidenceIds:
+  - jos-11-22
+  parts:
+  - text: 亞衲族人在這裡也有留下的：
+  - source: 和合本
+    ref: 書11:22
+    file: raw_scripture/約書亞記/第11章.txt
+    line: 22
+    quote: 在以色列人的地沒有留下一個亞衲族人，只在迦薩、迦特，和亞實突有留下的。
+- evidenceIds:
+  - jos-15-46
+  - jos-15-47
+  parts:
+  - text: 猶大的城邑名單裡有亞實突：
+  - source: 和合本
+    ref: 書15:46
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 46
+    quote: 從以革倫直到海，一切靠近亞實突之地，並屬其地的村莊。
+  - source: 和合本
+    ref: 書15:47
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 47
+    quote: 亞實突和屬亞實突的鎮市村莊；迦薩和屬迦薩的鎮市村莊；
+- evidenceIds:
+  - ashdod-gt-coast
+  parts:
+  - text: 亞實突的位置：
+  - source: GT
+    subsource: 約書亞記研經資料(蔡哲民等)
+    ref: 書11:22
+    file: raw_data/ccbiblestudy_GT_joshua_11.txt
+    line: 364
+    quote: 亞實突 Ashcold 是非利士人的一個主要城市，位於地中海沿岸，耶路撒冷西邊，即現在的 Esdud。
+- evidenceIds:
+  - ashdod-bh-allotted
+  parts:
+  - source: BH
+    ref: 書15:47
+    file: raw_data/biblehub_study_joshua_15.txt
+    line: 1498
+    quote: Though assigned within Judah’s inheritance, Ashdod remained a center of Philistine power for generations, showing that God’s promised boundaries required Israel’s continuing faith and obedience to possess.
+    translation: 亞實突雖然分在猶大的產業之內，卻世世代代都是非利士勢力的中心，顯示神所應許的疆界需要以色列繼續憑信心和順服去得著。
+- evidenceIds:
+  - philistine-ct-cities
+  parts:
+  - text: 非利士五城的排列：
+  - source: CT
+    ref: 書13:3
+    file: raw_data/ccbiblestudy_CT_joshua_13.txt
+    line: 58
+    quote: 這五個地區都在地中海沿岸，從南到北按序列名應為迦薩、亞實基倫、亞實突、迦特、以革倫，前面三地均在沿海，後面兩地稍偏向內陸。
+- evidenceIds:
+  - philistine-gt-control
+  parts:
+  - source: GT
+    subsource: 《啟導本聖經約書亞記註釋》
+    ref: 書11:22
+    file: raw_data/ccbiblestudy_GT_joshua_11.txt
+    line: 354
+    quote: 這裡所舉迦薩等城為當日非利士人所居。非利士人到大衛時代才被以色列人控制。
+- evidenceIds:
+  - philistine-bh-hold
+  parts:
+  - source: BH
+    ref: 書11:22
+    file: raw_data/biblehub_study_joshua_11.txt
+    line: 766
+    quote: These coastal cities remained in Philistine territory and lay beyond the areas secured during Joshua’s campaigns.
+    translation: 這些沿海城市仍屬非利士的地域，在約書亞戰役所確保的範圍之外。

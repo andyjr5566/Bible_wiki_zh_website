@@ -1,0 +1,94 @@
+id: place-gaza
+paragraphs:
+- evidenceIds:
+  - jos-13-1
+  - jos-13-2
+  - jos-13-3
+  parts:
+  - text: 迦薩是非利士人的城。書13章列出還有許多未得之地，其中有非利士人的全境：
+  - source: 和合本
+    ref: 書13:3
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 3
+    quote: 有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地
+- evidenceIds:
+  - jos-10-41
+  parts:
+  - text: 約書亞的攻擊曾到迦薩：
+  - source: 和合本
+    ref: 書10:41
+    file: raw_scripture/約書亞記/第10章.txt
+    line: 41
+    quote: 約書亞從加低斯巴尼亞攻擊到迦薩，又攻擊歌珊全地，直到基遍。
+- evidenceIds:
+  - jos-11-22
+  parts:
+  - text: 亞衲族人在這一帶還有留下的：
+  - source: 和合本
+    ref: 書11:22
+    file: raw_scripture/約書亞記/第11章.txt
+    line: 22
+    quote: 在以色列人的地沒有留下一個亞衲族人，只在迦薩、迦特，和亞實突有留下的。
+- evidenceIds:
+  - jos-15-47
+  parts:
+  - text: 猶大的城邑名單裡有迦薩：
+  - source: 和合本
+    ref: 書15:47
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 47
+    quote: 亞實突和屬亞實突的鎮市村莊；迦薩和屬迦薩的鎮市村莊；直到埃及小河，並大海和靠近大海之地。
+- evidenceIds:
+  - jdg-1-18
+  parts:
+  - text: 士師記另有記載：
+  - source: 和合本
+    ref: 士1:18
+    file: raw_scripture/士師記/第1章.txt
+    line: 18
+    quote: 猶大又取了迦薩和迦薩的四境，亞實基倫和亞實基倫的四境，以革倫和以革倫的四境。
+- evidenceIds:
+  - philistine-ct-cities
+  parts:
+  - text: 非利士五城的位置：
+  - source: CT
+    ref: 書13:3
+    file: raw_data/ccbiblestudy_CT_joshua_13.txt
+    line: 58
+    quote: 這五個地區都在地中海沿岸，從南到北按序列名應為迦薩、亞實基倫、亞實突、迦特、以革倫，前面三地均在沿海，後面兩地稍偏向內陸。
+- evidenceIds:
+  - gaza-bh-route
+  parts:
+  - source: BH
+    ref: 書15:47
+    file: raw_data/biblehub_study_joshua_15.txt
+    line: 1507
+    quote: Gaza controlled an important southern coastal region and lay on the major route between Egypt and Canaan. Its fortifications and influence made it a persistent Philistine stronghold.
+    translation: 迦薩控制著南部沿海的一個重要地區，位於埃及與迦南之間的主要道路上。它的防禦工事和影響力使它成為非利士人長期據守的要塞。
+- evidenceIds:
+  - philistine-gt-control
+  parts:
+  - source: GT
+    subsource: 《啟導本聖經約書亞記註釋》
+    ref: 書11:22
+    file: raw_data/ccbiblestudy_GT_joshua_11.txt
+    line: 354
+    quote: 這裡所舉迦薩等城為當日非利士人所居。非利士人到大衛時代才被以色列人控制。
+- evidenceIds:
+  - philistine-bh-hold
+  parts:
+  - source: BH
+    ref: 書11:22
+    file: raw_data/biblehub_study_joshua_11.txt
+    line: 766
+    quote: These coastal cities remained in Philistine territory and lay beyond the areas secured during Joshua’s campaigns.
+    translation: 這些沿海城市仍屬非利士的地域，在約書亞戰役所確保的範圍之外。
+- evidenceIds:
+  - philistine-kc-remaining
+  parts:
+  - source: KC
+    ref: 書13:1–7
+    file: raw_data/kingcomments_joshua_13.txt
+    line: 31
+    quote: The enemies that still are present include the Philistines.
+    translation: 當時仍然存在的仇敵包括非利士人。

@@ -1,0 +1,57 @@
+id: place-en-dor
+paragraphs:
+- evidenceIds:
+  - jos-17-11
+  parts:
+  - text: 隱多珥是瑪拿西在以薩迦和亞設境內得的三處山岡之一：
+  - source: 和合本
+    ref: 書17:11
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 11
+    quote: 又有三處山岡，就是隱多珥和屬隱多珥的鎮市；
+- evidenceIds:
+  - jos-17-12
+  - jos-17-13
+  parts:
+  - text: 但居民沒有趕出：
+  - source: 和合本
+    ref: 書17:12
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 12
+    quote: 只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。
+  - source: 和合本
+    ref: 書17:13
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 13
+    quote: 及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。
+- evidenceIds:
+  - jdg-1-27
+  parts:
+  - text: 士師記1:27 列出的是伯善、他納、多珥、以伯蓮、米吉多這五處，沒有隱多珥。
+- evidenceIds:
+  - en-dor-ct-location
+  parts:
+  - text: 三處山岡指哪三處，隱多珥在哪裡：
+  - source: CT
+    ref: 書17:11
+    file: raw_data/ccbiblestudy_CT_joshua_17.txt
+    line: 114
+    quote: 『三處山岡』指隱多珥、他納、米吉多等三個城邑，它們都坐落在山崗上；『隱多珥』位於伯善西北方約20公里，摩利山的北麓。
+- evidenceIds:
+  - en-dor-gt-location
+  parts:
+  - source: GT
+    subsource: 《串珠聖經注釋》
+    ref: 書17:11
+    file: raw_data/ccbiblestudy_GT_joshua_17.txt
+    line: 159
+    quote: 「隱多珥」：在他泊山以南六公里（四英里）。
+- evidenceIds:
+  - en-dor-bh-location
+  parts:
+  - source: BH
+    ref: 書17:11
+    file: raw_data/biblehub_study_joshua_17.txt
+    line: 341
+    quote: Endor lay near Mount Tabor and became notorious as the place where Saul sought a medium on the eve of his death.
+    translation: 隱多珥靠近他泊山，因掃羅在臨死前夕到那裡尋找靈媒而惡名昭彰。

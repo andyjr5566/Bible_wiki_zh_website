@@ -1,0 +1,76 @@
+id: place-dor
+paragraphs:
+- evidenceIds:
+  - jos-17-11
+  parts:
+  - text: 這城是瑪拿西在以薩迦和亞設境內得的：
+  - source: 和合本
+    ref: 書17:11
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 11
+    quote: 多珥的居民和屬多珥的鎮市；
+- evidenceIds:
+  - jos-17-12
+  - jos-17-13
+  parts:
+  - text: 但居民沒有趕出：
+  - source: 和合本
+    ref: 書17:12
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 12
+    quote: 只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。
+  - source: 和合本
+    ref: 書17:13
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 13
+    quote: 及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。
+- evidenceIds:
+  - jdg-1-27
+  parts:
+  - text: 士師記也記了：
+  - source: 和合本
+    ref: 士1:27
+    file: raw_scripture/士師記/第1章.txt
+    line: 27
+    quote: 多珥和屬多珥鄉村的居民，
+  - source: 和合本
+    ref: 士1:27
+    file: raw_scripture/士師記/第1章.txt
+    line: 27
+    quote: 迦南人卻執意住在那些地方。
+- evidenceIds:
+  - jos-12-23
+  parts:
+  - text: 多珥王曾列在戰果之中：
+  - source: 和合本
+    ref: 書12:23
+    file: raw_scripture/約書亞記/第12章.txt
+    line: 23
+    quote: 一個是多珥山岡的多珥王，一個是吉甲的戈印王，
+- evidenceIds:
+  - dor-ct-location
+  parts:
+  - text: 多珥的位置：
+  - source: CT
+    ref: 書17:11
+    file: raw_data/ccbiblestudy_CT_joshua_17.txt
+    line: 112
+    quote: 『多珥』位於米吉多西方約25公里，迦密山西麓的海邊。
+- evidenceIds:
+  - dor-gt-location
+  parts:
+  - source: GT
+    subsource: 華爾頓《約書亞記背景注釋》
+    ref: 書17:11
+    file: raw_data/ccbiblestudy_GT_joshua_17.txt
+    line: 131
+    quote: 在其他支派境內分配給瑪拿西的城市，除多珥以外，全在以斯德倫平原（Plain of Esdraelon；耶斯列平原東部不包括耶斯列穀的地區；見：書十二21）之上。這些城市計有伯善（胡斯恩遺址〔Tell el~Husn〕）、米吉多（穆特瑟林遺址〔Tell el~Mutesellim〕），納布盧斯附近的以伯蓮，迦密山南面沿海的多珥
+- evidenceIds:
+  - dor-bh-harbor
+  parts:
+  - source: BH
+    ref: 書17:11
+    file: raw_data/biblehub_study_joshua_17.txt
+    line: 334
+    quote: Dor was a prominent coastal city whose harbor supported trade and foreign influence. Naphath appears to identify the surrounding district connected with Dor, extending Manasseh’s assigned influence toward the Mediterranean coast.
+    translation: 多珥是一座著名的沿海城市，它的港口支持貿易和外來影響。Naphath 似乎指與多珥相連的周圍地區，使瑪拿西所分得的影響範圍向地中海沿岸延伸。

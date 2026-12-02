@@ -1,0 +1,87 @@
+id: place-leshem
+paragraphs:
+- evidenceIds:
+  - jos-19-47
+  parts:
+  - text: 但人攻取利善，住在那裡，把城改名為但：
+  - source: 和合本
+    ref: 書19:47
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 47
+    quote: 但人的地界越過原得的地界；因為但人上去攻取利善，用刀擊殺城中的人，得了那城，住在其中，以他們先祖但的名將利善改名為但。
+- evidenceIds:
+  - jdg-18-27
+  - jdg-18-29
+  parts:
+  - text: 士師記也記了這件事：
+  - source: 和合本
+    ref: 士18:27
+    file: raw_scripture/士師記/第18章.txt
+    line: 27
+    quote: 就用刀殺了那民，又放火燒了那城，
+  - source: 和合本
+    ref: 士18:29
+    file: raw_scripture/士師記/第18章.txt
+    line: 29
+    quote: 照著他們始祖以色列之子但的名字，給那城起名叫但；原先那城名叫拉億。
+- evidenceIds:
+  - jdg-1-34
+  - jdg-18-1
+  parts:
+  - text: 士師記記了亞摩利人在山地逼迫但人，以及但支派另尋居住的地方：
+  - source: 和合本
+    ref: 士1:34
+    file: raw_scripture/士師記/第1章.txt
+    line: 34
+    quote: 亞摩利人強逼但人住在山地，不容他們下到平原；
+  - source: 和合本
+    ref: 士18:1
+    file: raw_scripture/士師記/第18章.txt
+    line: 1
+    quote: 但支派的人仍是尋地居住；
+- evidenceIds:
+  - leshem-ct-distance
+  parts:
+  - text: 利善的位置：
+  - source: CT
+    ref: 書19:47
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 362
+    quote: 『越過原得的地界』指不在相鄰的地方擴充地業，而是到以色列人尚未征服的土地去取得；『利善』是但城的原名，位於加利利海北方約40公里，夏瑣北北東方約27公里。
+- evidenceIds:
+  - leshem-gt-laish
+  parts:
+  - source: GT
+    subsource: 《聖經精讀本──約書亞記註解》
+    ref: 書19:47
+    file: raw_data/ccbiblestudy_GT_joshua_19.txt
+    line: 601
+    quote: 利善: 亦被稱為“拉億”。為但支派所佔領後改為“但”。
+- evidenceIds:
+  - leshem-gt-migration
+  parts:
+  - text: 北遷的原因：
+  - source: GT
+    subsource: 《啟導本聖經約書亞記註釋》
+    ref: 書19:47
+    file: raw_data/ccbiblestudy_GT_joshua_19.txt
+    line: 597
+    quote: 但人分得的地原在地中海沿岸，因趕不出迦南人，迫居山地（士一34～35；十八1～2），才到北方覓地居住，於是佔據了利善。
+- evidenceIds:
+  - leshem-kc-expansion
+  parts:
+  - source: KC
+    ref: 書19:47
+    file: raw_data/kingcomments_joshua_19.txt
+    line: 57
+    quote: Later Dan went looking for more territory (Jdg 18:1), after they first lost some of their territory (Jdg 1:34) to brothers and enemies. The territory has become too small by their own fault. Instead of humbling themselves about this, they set off self-willed to seek more territory.
+    translation: 後來但出去尋找更多領土（士師記18:1），在這之前他們先把一部分領土（士師記1:34）失給了弟兄和仇敵。這塊領土因他們自己的過失變得太小。他們沒有為此謙卑，反而自行其是地出發去尋找更多領土。
+- evidenceIds:
+  - leshem-bh-headwaters
+  parts:
+  - source: BH
+    ref: 書19:47
+    file: raw_data/biblehub_study_joshua_19.txt
+    line: 1473
+    quote: Leshem, also called Laish, stood far north near the headwaters of the Jordan.
+    translation: 利善，又稱拉億，位於遙遠的北方，靠近約但河的發源處。

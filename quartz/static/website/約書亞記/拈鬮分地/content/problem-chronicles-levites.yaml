@@ -1,0 +1,61 @@
+id: problem-chronicles-levites
+paragraphs:
+- evidenceIds:
+  - jos-21-34
+  - jos-21-35
+  - chr-6-77
+  parts:
+  - text: 書21 寫西布倫給米拉利族的城是四座：
+  - source: 和合本
+    ref: 書21:34
+    file: raw_scripture/約書亞記/第21章.txt
+    line: 34
+    quote: 就是約念和屬城的郊野，加珥他和屬城的郊野，
+  - source: 和合本
+    ref: 書21:35
+    file: raw_scripture/約書亞記/第21章.txt
+    line: 35
+    quote: 丁拿和屬城的郊野，拿哈拉和屬城的郊野，共四座城；
+  - text: 代上6 寫同一組城，只有兩座，名字也不一樣：
+  - source: 和合本
+    ref: 代上6:77
+    file: raw_scripture/歷代志上/第6章.txt
+    line: 77
+    quote: 還有米拉利族的人在西布倫支派的地中得了臨摩挪與其郊野，他泊與其郊野；
+- evidenceIds:
+  - parallel-C598
+  parts:
+  - source: CT
+    ref: 代上6:77
+    file: raw_data/ccbiblestudy_CT_1_chronicles_6.txt
+    line: 598
+    quote: 『臨摩挪』又名「約念」(書二十一34)；『他泊』又名「加珥他」(書二十一34)，可能是因為古代地名的變化、或一地多名。
+  - source: CT
+    ref: 代上6:77
+    file: raw_data/ccbiblestudy_CT_1_chronicles_6.txt
+    line: 598
+    quote: 事實上僅列了十座城，而沒有提到西布倫支派地業中的「丁拿」和「拿哈拉」(書二十一35)
+- evidenceIds:
+  - chr-gt-names
+  parts:
+  - source: GT
+    subsource: 歷代志上聖經綜合解讀
+    ref: 代上6:77
+    file: raw_data/ccbiblestudy_GT_1_chronicles_6.txt
+    line: 802
+    quote: 但「約念」(書二十一34)被寫為「臨摩挪」(77節)，「加珥他」(書二十一34)被寫為「他泊」(77節)，「雅雜」(書二十一36)被寫為「雅哈撒」(78節)，可能是因為古代地名的變化、或一地多名；並且沒有提到西布倫支派地業中的「丁拿」和「拿哈拉」(書二十一35)。
+- evidenceIds:
+  - parallel-J218
+  parts:
+  - source: GT
+    subsource: 《串珠聖經注釋》
+    ref: 書21:35
+    file: raw_data/ccbiblestudy_GT_joshua_21.txt
+    line: 218
+    quote: 「丁拿」：或許是臨摩挪(參代上6：77)。
+- evidenceIds:
+  - parallel-C598
+  - chr-gt-names
+  - parallel-J218
+  parts:
+  - text: 西布倫這一組，黃迦勒把臨摩挪對到約念、把他泊對到加珥他，並說代上6 沒有提到丁拿和拿哈拉。《串珠聖經注釋》說丁拿或許是臨摩挪。拾穗的歷代志上聖經綜合解讀說名字不同可能是古代地名的變化，或一地多名，也說代上6 沒有提到丁拿和拿哈拉。

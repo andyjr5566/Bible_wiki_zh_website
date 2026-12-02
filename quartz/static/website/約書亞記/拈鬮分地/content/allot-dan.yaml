@@ -1,0 +1,87 @@
+id: allot-dan
+paragraphs:
+- evidenceIds:
+  - jos-19-40
+  parts:
+  - source: 和合本
+    ref: 書19:40
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 40
+    quote: 為但支派，按著宗族，拈出第七鬮。
+- evidenceIds:
+  - jos-19-41
+  - jos-19-42
+  - jos-19-43
+  - jos-19-44
+  - jos-19-45
+  - jos-19-46
+  parts:
+  - text: 境界從瑣拉、以實陶、伊珥示麥起，一路列到拉昆（書19:41–46），最後是：
+  - source: 和合本
+    ref: 書19:46
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 46
+    quote: 並約帕對面的地界。
+- evidenceIds:
+  - jos-15-33
+  parts:
+  - text: 瑣拉和以實陶也出現在猶大的城邑名單裡：
+  - source: 和合本
+    ref: 書15:33
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 33
+    quote: 在高原有以實陶、瑣拉、亞實拿、
+- evidenceIds:
+  - jdg-1-34
+  parts:
+  - text: 士師記記了但人被擠在山地：
+  - source: 和合本
+    ref: 士1:34
+    file: raw_scripture/士師記/第1章.txt
+    line: 34
+    quote: 亞摩利人強逼但人住在山地，不容他們下到平原；
+- evidenceIds:
+  - jos-19-47
+  parts:
+  - text: 但人後來越過原得的地界：
+  - source: 和合本
+    ref: 書19:47
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 47
+    quote: 但人的地界越過原得的地界；因為但人上去攻取利善，用刀擊殺城中的人，得了那城，住在其中，以他們先祖但的名將利善改名為但。
+- evidenceIds:
+  - dan-ct-neighbors
+  parts:
+  - text: 鄰居在哪個方向：
+  - source: CT
+    ref: 書19:40
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 313
+    quote: 但支派的地業位於便雅憫的西面直到地中海，南北夾在猶大和以法蓮之間，相較於其他支派，顯得很小。
+- evidenceIds:
+  - dan-gt-original
+  parts:
+  - source: GT
+    subsource: 《聖經精讀本──約書亞記註解》
+    ref: 書19:40–48
+    file: raw_data/ccbiblestudy_GT_joshua_19.txt
+    line: 517
+    quote: 其產業位於南邊的猶大與北邊的以法蓮之間,東有便雅憫的領土,西臨地中海。在屬於他們領土的城邑中,有許多亞摩利人(士1:34)與非利士人所佔據的地方。
+- evidenceIds:
+  - dan-kc-borders
+  parts:
+  - source: KC
+    ref: 書19:40–48
+    file: raw_data/kingcomments_joshua_19.txt
+    line: 55
+    quote: The tribe of Dan has the most unclear borders. As a large tribe they are only assigned a small territory.
+    translation: 但支派的邊界最不清楚。作為一個大支派，他們只被分配到一小塊地。
+- evidenceIds:
+  - dan-bh-coast
+  parts:
+  - source: BH
+    ref: 書19:46
+    file: raw_data/biblehub_study_joshua_19.txt
+    line: 1446
+    quote: Rakkon belonged to Dan’s coastal inheritance, though its precise site is no longer known.
+    translation: 拉昆屬於但沿海的產業，不過它確切的位置現在已經不知道了。

@@ -1,0 +1,3503 @@
+import reliefUrl from '../../public/relief/relief-light.webp?inline';
+import reliefDarkUrl from '../../public/relief/relief-dark.webp?inline';
+import { feature as topoFeature } from 'topojson-client';
+import { el, svgEl } from '../ui/dom';
+import {
+  CLAN_META,
+  GEOM,
+  HYDRO,
+  LOT_TRIBE_ORDER,
+  NATURAL_BY_PLACE_ID,
+  NATURAL_HIGHLIGHT_BY_PLACE_ID,
+  RELIEF_META,
+  SAMPLES,
+  TAKEN_RECORDS,
+  TRIBE_STYLES,
+  getPlaceCertainty,
+  getPlaceCoord,
+  getPlaceName,
+  getSameSiteIds,
+  getCanonicalSiteKey,
+  getTribeCityGroups,
+  isRegionLabelPlace,
+  type GeoNatural,
+  type TakenRecord,
+} from '../ui/data';
+import { store, type AppState } from '../ui/store';
+import { bboxToViewBox, clampViewBox, pointsToPath, project, type ViewBoxRect } from './projection';
+import {
+  createAltCandidateMarker,
+  createCityMarker,
+  createLeviteMarker,
+  createMountainMarker,
+  createShilohTentMarker,
+  createSurveyorMarker,
+  createTakenMarker,
+  type MarkerOptions,
+} from './symbols';
+import {
+  boxesOverlap,
+  layoutLabels,
+  type LabelCandidate,
+  type LabelLayoutBounds,
+  type ScreenBox,
+} from './labels';
+
+export interface StoryRenderState {
+  scene: number;
+  progress: number;
+  camera: readonly [number, number, number, number];
+  mentionedPlaceIds?: readonly string[];
+}
+
+export interface MapViewCallbacks {
+  onSelectPlace?: (placeId: string, name: string) => void;
+  onSelectTribe?: (tribeId: string, name: string) => void;
+  onSelectSegment?: (segmentId: string, name: string) => void;
+  onClearSelection?: () => void;
+  onOpenVersion?: () => void;
+}
+
+const DEFAULT_WORKBENCH_BBOX: readonly [number, number, number, number] = [30.72, 33.65, 34.02, 36.52];
+
+const STAGE_BBOX: Record<AppState['stepperStage'], readonly [number, number, number, number]> = {
+  east: [31.18, 34.62, 33.58, 36.64],
+  gilgal: [30.72, 33.7, 32.92, 35.9],
+  shiloh: [30.72, 33.65, 34.02, 36.52],
+  timnath: [31.68, 34.58, 32.45, 35.62],
+  refuge: [31.08, 34.05, 33.62, 36.35],
+  levite: [30.88, 33.85, 33.72, 36.35],
+};
+
+interface BoundaryPartFeature {
+  id: string;
+  drawing: 'solid' | 'dashed';
+  hydroId: string | null;
+  coords: [number, number][];
+}
+
+const BOUNDARY_FC = topoFeature(
+  GEOM.segmentGeometry,
+  GEOM.segmentGeometry.objects.boundaryParts,
+);
+
+const PARTS_BY_TRIBE = new Map<string, BoundaryPartFeature[]>();
+for (const feat of BOUNDARY_FC.features) {
+  const id = String(feat.id ?? '');
+  const partMeta = GEOM.parts[id];
+  if (!partMeta || !feat.geometry || feat.geometry.type !== 'LineString') continue;
+  const coords = feat.geometry.coordinates as [number, number][];
+  const item: BoundaryPartFeature = {
+    id,
+    drawing: partMeta.drawing,
+    hydroId: partMeta.hydroId,
+    coords,
+  };
+  for (const ownerId of Object.keys(partMeta.ownerSides ?? {})) {
+    const arr = PARTS_BY_TRIBE.get(ownerId) ?? [];
+    arr.push(item);
+    PARTS_BY_TRIBE.set(ownerId, arr);
+  }
+}
+
+const MAJOR_NATURAL_IDS = new Set([
+  'jordan',
+  'mediterranean',
+  'galilee',
+  'dead-sea',
+  'arnon',
+  'jabbok',
+  'arish',
+  'place-mount-hermon',
+  'place-mount-carmel',
+  'place-mount-tabor',
+]);
+
+const REGIONAL_NATURAL_IDS = new Set([
+  ...MAJOR_NATURAL_IDS,
+  'kanah',
+  'kishon',
+  'zered',
+  'sorek',
+  'besor',
+  'place-mount-baalah',
+  'place-mount-heres',
+  'place-rephaim-valley',
+]);
+
+const PRIORITY_PLACE_IDS = new Set([
+  'place-shiloh',
+  'place-gilgal',
+  'place-hebron',
+  'place-jerusalem',
+  'place-shechem',
+  'place-bethel',
+  'place-gezer',
+  'place-debir',
+  'place-beersheba',
+  'place-heshbon',
+  'place-aroer-arnon',
+  'place-gaza',
+  'place-ekron',
+  'place-ashdod',
+  'place-beth-shean',
+  'place-megiddo',
+  'place-timnath-serah',
+]);
+
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function clamp01(v: number): number {
+  return Math.max(0, Math.min(1, v));
+}
+
+function lerp(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
+
+function naturalGeometryToPaths(nat: GeoNatural): [number, number][][] {
+  const g = nat.geometry;
+  if (!g) return [];
+  if (g.type === 'LineString') return [g.coordinates as [number, number][]];
+  if (g.type === 'MultiLineString') return g.coordinates as [number, number][][];
+  return [];
+}
+
+function ringListToPath(rings: readonly [number, number][][]): string {
+  return rings.map((r) => pointsToPath(r, true)).join(' ');
+}
+
+function multiPolygonToPath(polys: readonly [number, number][][][]): string {
+  return polys.map((poly) => ringListToPath(poly)).join(' ');
+}
+
+const EAST_BANK_TRIBES = new Set(['allot-reuben', 'allot-gad', 'allot-manasseh-east']);
+
+function splitLakeEastWest(ring: [number, number][]): { west: [number, number][]; east: [number, number][] } {
+  let top = 0;
+  let bot = 0;
+  for (let i = 0; i < ring.length; i++) {
+    if (ring[i][1] > ring[top][1]) top = i;
+    if (ring[i][1] < ring[bot][1]) bot = i;
+  }
+  const sliceA = top < bot ? ring.slice(top, bot + 1) : [...ring.slice(top), ...ring.slice(0, bot + 1)];
+  const sliceB = bot < top ? ring.slice(bot, top + 1) : [...ring.slice(bot), ...ring.slice(0, top + 1)];
+  const avgA = sliceA.reduce((s, p) => s + p[0], 0) / Math.max(1, sliceA.length);
+  const avgB = sliceB.reduce((s, p) => s + p[0], 0) / Math.max(1, sliceB.length);
+  if (avgA <= avgB) {
+    return { west: sliceA, east: [...sliceB].reverse() };
+  }
+  return { west: [...sliceB].reverse(), east: sliceA };
+}
+
+function formatMergedSiteName(placeIds: readonly string[]): string {
+  const names: string[] = [];
+  for (const pid of placeIds) {
+    const n = getPlaceName(pid);
+    if (n && !names.includes(n)) names.push(n);
+  }
+  return names.join('／');
+}
+
+function buildBankClipRings(): { eastRing: [number, number][]; westRing: [number, number][] } | null {
+  const jordanF = HYDRO.features.find((f) => f.id === 'jordan');
+  const galF = HYDRO.features.find((f) => f.id === 'galilee');
+  const dsF = HYDRO.features.find((f) => f.id === 'dead-sea');
+  if (!jordanF || !galF || !dsF) return null;
+
+  const jLines = jordanF.geometry.type === 'LineString'
+    ? [jordanF.geometry.coordinates as [number, number][]]
+    : (jordanF.geometry.coordinates as [number, number][][]);
+  if (jLines.length < 3 || !jLines[0]?.length || !jLines[1]?.length || !jLines[2]?.length) return null;
+
+  const seg0 = jLines[0];
+  const seg1 = jLines[1];
+  const seg2 = jLines[2];
+
+  const galSplit = splitLakeEastWest(galF.geometry.coordinates as [number, number][]);
+  const dsSplit = splitLakeEastWest(dsF.geometry.coordinates as [number, number][]);
+  if (!galSplit.west.length || !galSplit.east.length || !dsSplit.west.length || !dsSplit.east.length) return null;
+
+  const [minLat, minLon, maxLat, maxLon] = RELIEF_META.image_bbox;
+  const northStart: [number, number] = [seg0[0][0], maxLat];
+  const southEnd: [number, number] = [dsSplit.west[dsSplit.west.length - 1][0], minLat];
+
+  const eastAxis: [number, number][] = [northStart, ...seg0, ...galSplit.east, ...seg1, ...seg2, ...dsSplit.east, southEnd];
+  const westAxis: [number, number][] = [northStart, ...seg0, ...galSplit.west, ...seg1, ...seg2, ...dsSplit.west, southEnd];
+
+  return {
+    eastRing: [...eastAxis, [maxLon, minLat], [maxLon, maxLat]],
+    westRing: [...westAxis, [minLon, minLat], [minLon, maxLat]],
+  };
+}
+
+function pickLakeCenterPoint(waterMask: [number, number][], vb: ViewBoxRect, scale: number): [number, number] | null {
+  const padX = 16 / Math.max(0.1, scale);
+  const padY = 24 / Math.max(0.1, scale);
+  const pts = waterMask
+    .map(([lo, la]) => project(lo, la))
+    .filter(([x, y]) => x >= vb.x + padX && x <= vb.x + vb.w - padX && y >= vb.y + padY && y <= vb.y + vb.h - padY);
+  if (pts.length < 4) return null;
+
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (const [, y] of pts) {
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  if ((maxY - minY) * scale < 28) return null;
+
+  const targetY = (minY + maxY) / 2;
+  const bandHalf = Math.max(14, (maxY - minY) * 0.16);
+  const bandPts = pts.filter(([, y]) => Math.abs(y - targetY) <= bandHalf);
+  const sample = bandPts.length >= 2 ? bandPts : pts;
+
+  let minX = Infinity;
+  let maxX = -Infinity;
+  for (const [x] of sample) {
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+  }
+  return [(minX + maxX) / 2, targetY];
+}
+
+function pickSeaLabelPoint(waterMask: [number, number][], vb: ViewBoxRect, scale: number): [number, number] | null {
+  const seaWestLon = Math.min(...waterMask.map((p) => p[0]));
+  const [seaMinX] = project(seaWestLon, waterMask[0][1]);
+  const coastPts = waterMask
+    .filter(([lo]) => lo > seaWestLon + 0.05)
+    .map(([lo, la]) => project(lo, la));
+
+  const visMinY = vb.y + 42 / Math.max(0.1, scale);
+  const visMaxY = vb.y + vb.h - 42 / Math.max(0.1, scale);
+  const visCoast = coastPts.filter(([, y]) => y >= visMinY && y <= visMaxY);
+  if (!visCoast.length) return null;
+
+  const targetY = (Math.max(visMinY, vb.y + vb.h * 0.35) + Math.min(visMaxY, vb.y + vb.h * 0.65)) / 2;
+  const band = visCoast.filter(([, y]) => Math.abs(y - targetY) <= 120 / Math.max(0.1, scale));
+  const ref = band.length ? band : visCoast;
+  const coastX = ref.reduce((s, [x]) => s + x, 0) / ref.length;
+  const leftWaterX = Math.max(vb.x, seaMinX);
+  const openWidthPx = (coastX - leftWaterX) * scale;
+  if (openWidthPx < 82) return null;
+  return [(leftWaterX + coastX) / 2, targetY];
+}
+
+function metersToSvgRadius(lon: number, lat: number, radiusM: number): number {
+  const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
+  const dLon = radiusM / (111320 * cosLat);
+  const [x0] = project(lon, lat);
+  const [x1] = project(lon + dLon, lat);
+  return Math.abs(x1 - x0);
+}
+
+function pickVisibleLinePoint(
+  lines: [number, number][][],
+  vb: ViewBoxRect,
+  fallbackLonLat: [number, number],
+  preferVerticalMid = false,
+): [number, number] | null {
+  const padX = vb.w * 0.12;
+  const padY = vb.h * 0.18;
+  const minX = vb.x + padX;
+  const maxX = vb.x + vb.w - padX;
+  const minY = vb.y + padY;
+  const maxY = vb.y + vb.h - padY;
+  const targetX = vb.x + vb.w * 0.5;
+  const targetY = vb.y + vb.h * (preferVerticalMid ? 0.48 : 0.5);
+
+  if (!preferVerticalMid) {
+    const visPts: [number, number][] = [];
+    for (const line of lines) {
+      for (const [lon, lat] of line) {
+        const [px, py] = project(lon, lat);
+        if (px >= minX && px <= maxX && py >= minY && py <= maxY) {
+          visPts.push([px, py]);
+        }
+      }
+    }
+    if (visPts.length > 0) {
+      return visPts[Math.floor(visPts.length / 2)];
+    }
+  }
+
+  let best: [number, number] | null = null;
+  let bestDist = Infinity;
+
+  for (const line of lines) {
+    for (const [lon, lat] of line) {
+      const [px, py] = project(lon, lat);
+      if (px < minX || px > maxX || py < minY || py > maxY) continue;
+      const d = preferVerticalMid ? Math.abs(py - targetY) : Math.hypot(px - targetX, py - targetY);
+      if (d < bestDist) {
+        bestDist = d;
+        best = [px, py];
+      }
+    }
+  }
+
+  if (best) return best;
+  const [fx, fy] = project(fallbackLonLat[0], fallbackLonLat[1]);
+  if (fx >= vb.x + 12 && fx <= vb.x + vb.w - 12 && fy >= vb.y + 12 && fy <= vb.y + vb.h - 12) {
+    return [fx, fy];
+  }
+  return null;
+}
+
+function selectCappedMentions(
+  candidates: readonly string[] | undefined,
+  vb: ViewBoxRect,
+  scaleCssPerSvg: number,
+  maxCap: number,
+): string[] {
+  if (!candidates || !candidates.length) return [];
+  const unique = [...new Set(candidates)];
+  const scored: Array<{ id: string; score: number; cx: number; cy: number; isRegion: boolean }> = [];
+
+  for (const pid of unique) {
+    const coord = getPlaceCoord(pid);
+    if (!coord) continue;
+    const [px, py] = project(coord[0], coord[1]);
+    if (px < vb.x + 8 || px > vb.x + vb.w - 8 || py < vb.y + 8 || py > vb.y + vb.h - 8) continue;
+
+    const isReg = isRegionLabelPlace(pid);
+    const nat = NATURAL_BY_PLACE_ID.get(pid);
+    let score = 1;
+    if (nat) score += 10;
+    if (PRIORITY_PLACE_IDS.has(pid)) score += 6;
+    if (pid === 'place-shiloh') score += 6;
+    const gp = GEOM.places[pid];
+    const cat = gp?.category;
+    if (cat === '地區' || cat === '曠野' || cat === '山' || cat === '谷' || cat === '河') score += 4;
+    if (gp?.labelOnly) score += 6;
+
+    scored.push({ id: pid, score, cx: px * scaleCssPerSvg, cy: py * scaleCssPerSvg, isRegion: isReg });
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+  const picked: typeof scored = [];
+  for (const item of scored) {
+    if (picked.length >= maxCap) break;
+    // 純地區文字與點位記號分開計算 42px 排他半徑，避免鄰近山地名稱擠掉示羅會幕記號（反之亦然）
+    if (picked.some((o) => o.isRegion === item.isRegion && Math.hypot(o.cx - item.cx, o.cy - item.cy) < 42)) continue;
+    picked.push(item);
+  }
+  return picked.map((p) => p.id);
+}
+
+interface BoxedClusterItem {
+  lon: number;
+  lat: number;
+  priority: number;
+  halfW: number;
+  halfH: number;
+}
+
+function clusterByScreenDist<T extends BoxedClusterItem>(
+  items: T[],
+  scaleSvgToCss: number,
+  minBaseGapCss: number,
+): Array<{ anchor: T; hiddenItems: T[] }> {
+  const ordered = [...items].sort((a, b) => a.priority - b.priority);
+  const clusters: Array<{ anchor: T; box: ScreenBox; cx: number; cy: number; hiddenItems: T[] }> = [];
+
+  for (const item of ordered) {
+    const [sx, sy] = project(item.lon, item.lat);
+    const cx = sx * scaleSvgToCss;
+    const cy = sy * scaleSvgToCss;
+    const candBox: ScreenBox = {
+      left: cx - item.halfW,
+      top: cy - item.halfH,
+      right: cx + item.halfW,
+      bottom: cy + item.halfH,
+    };
+    const hit = clusters.find(
+      (cl) => Math.hypot(cl.cx - cx, cl.cy - cy) < minBaseGapCss || boxesOverlap(cl.box, candBox, 3),
+    );
+    if (hit && item.priority > 1) {
+      hit.hiddenItems.push(item);
+    } else {
+      clusters.push({ anchor: item, box: candBox, cx, cy, hiddenItems: [] });
+    }
+  }
+  return clusters.map(({ anchor, hiddenItems }) => ({ anchor, hiddenItems }));
+}
+
+function pickClusterBadgeOffset(
+  cx: number,
+  cy: number,
+  occupiedBoxes: ScreenBox[],
+  uiBlocks: ScreenBox[],
+  frameBounds: LabelLayoutBounds | null,
+): { dx: number; dy: number; box: ScreenBox } | null {
+  const candidates: Array<[number, number]> = [
+    [16, -15],
+    [-16, -15],
+    [16, 15],
+    [-16, 15],
+    [22, 0],
+    [-22, 0],
+    [0, -21],
+    [0, 21],
+  ];
+  const r = 11;
+  for (const [dx, dy] of candidates) {
+    const box: ScreenBox = {
+      left: cx + dx - r,
+      top: cy + dy - r,
+      right: cx + dx + r,
+      bottom: cy + dy + r,
+    };
+    if (frameBounds) {
+      if (
+        box.left < frameBounds.minX + 6 ||
+        box.right > frameBounds.maxX - 6 ||
+        box.top < frameBounds.minY + 6 ||
+        box.bottom > frameBounds.maxY - 6
+      ) {
+        continue;
+      }
+    }
+    if (uiBlocks.some((u) => boxesOverlap(box, u, 3))) continue;
+    if (occupiedBoxes.some((b) => boxesOverlap(box, b, 2))) continue;
+    return { dx, dy, box };
+  }
+  return null;
+}
+
+function buildClusterBadge(
+  x: number,
+  y: number,
+  dx: number,
+  dy: number,
+  extraCount: number,
+  onClick: () => void,
+): SVGGElement {
+  const anchor = svgEl('g', {
+    transform: `translate(${x.toFixed(2)}, ${y.toFixed(2)})`,
+    style: 'cursor: pointer;',
+    role: 'button',
+    tabindex: '0',
+    'aria-label': `展開此處另外 ${extraCount} 個地點`,
+  });
+  const scaled = svgEl('g', {
+    class: 'jld-marker-group',
+    style: 'transform: scale(var(--jld-inv-zoom, 1)); transform-origin: 0 0; transform-box: view-box;',
+  });
+  scaled.append(
+    svgEl('circle', { cx: dx, cy: dy, r: 9.5, fill: '#22252a', stroke: '#fbfaf7', 'stroke-width': '2' }),
+    svgEl('text', {
+      x: dx,
+      y: dy + 3.5,
+      'text-anchor': 'middle',
+      fill: '#ffffff',
+      'font-size': '11',
+      'font-weight': '700',
+      'font-family': 'var(--jld-font-sans)',
+    }, `+${extraCount}`),
+  );
+  anchor.append(scaled);
+  anchor.addEventListener('click', (e) => {
+    e.stopPropagation();
+    onClick();
+  });
+  anchor.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      e.stopPropagation();
+      onClick();
+    }
+  });
+  return anchor;
+}
+
+function arrowForAngle(deg: number): string {
+  const norm = ((deg + 360 + 22.5) % 360);
+  const idx = Math.floor(norm / 45);
+  return ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'][idx] ?? '→';
+}
+
+export class MapView {
+  readonly root: HTMLElement;
+  private frame: HTMLElement;
+  private svg: SVGSVGElement;
+  private reliefImg!: SVGImageElement;
+  private dynamicLayer: SVGGElement;
+  private gInteractive!: SVGGElement;
+  private versionBtn: HTMLButtonElement;
+  private zoomStack: HTMLElement;
+  private legendBox: HTMLElement;
+  private legendToggle: HTMLButtonElement;
+  private legendBody: HTMLElement;
+  private edgePillBtn: HTMLButtonElement;
+  private mapToastEl: HTMLElement;
+
+  private mode: 'story' | 'workbench';
+  private callbacks: MapViewCallbacks;
+  private viewBox: ViewBoxRect = { x: 0, y: 0, w: RELIEF_META.width, h: RELIEF_META.height };
+  private targetViewBox: ViewBoxRect | null = null;
+  private rafId: number | null = null;
+  private lastTick = 0;
+  private lastStoryState: StoryRenderState | null = null;
+  private lastAppState: AppState | null = null;
+  private manualZoomed = false;
+  private userLegendCollapsed: boolean | null = null;
+  private linkedPlaceId: string | null = null;
+  private edgeTargetCoord: [number, number] | null = null;
+  private toastTimer: number | null = null;
+  private hasBankClips = false;
+
+  constructor(mode: 'story' | 'workbench', callbacks: MapViewCallbacks = {}) {
+    this.mode = mode;
+    this.callbacks = callbacks;
+
+    this.svg = svgEl('svg', {
+      class: 'jld-map-svg',
+      viewBox: `0 0 ${RELIEF_META.width} ${RELIEF_META.height}`,
+      preserveAspectRatio: 'xMidYMid meet',
+      role: mode === 'story' ? 'img' : 'region',
+      'aria-label': mode === 'story' ? '約書亞記分地敘事地圖' : '約書亞記分地互動地圖',
+    });
+
+    this.buildDefsAndBase();
+    this.dynamicLayer = svgEl('g', { class: 'jld-map-dynamic' });
+    this.svg.append(this.dynamicLayer);
+
+    this.versionBtn = el(
+      'button',
+      {
+        type: 'button',
+        className: 'jld-map-version-btn',
+        'aria-label': '查看地圖重建版本與資料來源',
+      },
+      el('span', { className: 'jld-map-version-full' }, '本站經文重建圖・第1版（2026）'),
+      el('span', { className: 'jld-map-version-short' }, '經文重建圖・第1版'),
+      el('span', { 'aria-hidden': 'true' }, 'ⓘ'),
+    );
+    this.versionBtn.addEventListener('click', () => this.callbacks.onOpenVersion?.());
+
+    const zoomInBtn = el('button', { type: 'button', className: 'jld-zoom-btn', 'aria-label': '放大地圖' }, '＋');
+    const zoomOutBtn = el('button', { type: 'button', className: 'jld-zoom-btn', 'aria-label': '縮小地圖' }, '－');
+    const resetBtn = el('button', { type: 'button', className: 'jld-zoom-btn', 'aria-label': '重置全圖' }, '↺');
+
+    zoomInBtn.addEventListener('click', () => this.zoomBy(0.72));
+    zoomOutBtn.addEventListener('click', () => this.zoomBy(1.38));
+    resetBtn.addEventListener('click', () => this.resetView());
+
+    this.zoomStack = el('div', { className: 'jld-map-zoom-stack' }, zoomInBtn, zoomOutBtn, resetBtn);
+
+    this.legendToggle = el('button', { type: 'button', className: 'jld-map-legend-toggle', 'aria-expanded': 'true' }, '圖例 ▴');
+    this.legendBody = el('div', { className: 'jld-map-legend-body' });
+    this.legendBox = el('div', { className: 'jld-map-legend' }, this.legendToggle, this.legendBody);
+
+    this.legendToggle.addEventListener('click', () => {
+      const collapsed = this.legendBox.classList.toggle('is-collapsed');
+      this.userLegendCollapsed = collapsed;
+      this.syncLegendToggleLabel();
+    });
+
+    this.edgePillBtn = el('button', { type: 'button', className: 'jld-edge-pill', hidden: true });
+    this.edgePillBtn.addEventListener('click', () => {
+      const pid = this.linkedPlaceId;
+      const coord = this.edgeTargetCoord;
+      if (!coord) return;
+      this.edgePillBtn.hidden = true;
+      const panBox = bboxToViewBox(
+        [coord[1] - 0.35, coord[0] - 0.45, coord[1] + 0.35, coord[0] + 0.45],
+        this.getAspect(),
+      );
+      this.animateTo(
+        clampViewBox({ x: panBox.x, y: panBox.y, w: Math.min(this.viewBox.w, panBox.w), h: Math.min(this.viewBox.h, panBox.h) }, this.getAspect()),
+        false,
+        () => {
+          if (pid) this.renderInteractiveHighlight(pid);
+        },
+      );
+    });
+
+    this.mapToastEl = el('div', { className: 'jld-map-toast', hidden: true, role: 'status' });
+
+    this.frame = el(
+      'div',
+      { className: `jld-map-frame${mode === 'workbench' ? ' is-interactive' : ''}` },
+      this.svg,
+      this.versionBtn,
+      this.zoomStack,
+      this.legendBox,
+      this.edgePillBtn,
+      this.mapToastEl,
+    );
+    this.root = this.frame;
+
+    this.bindInteractions();
+    const ro = new ResizeObserver(() => this.onResize());
+    ro.observe(this.frame);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && this.rafId !== null) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+    });
+    let prevTheme = store.get().theme;
+    store.subscribe(() => {
+      const s = store.get();
+      if (s.theme !== prevTheme) {
+        prevTheme = s.theme;
+        this.reliefImg.setAttribute('href', s.theme === 'dark' ? reliefDarkUrl : reliefUrl);
+      }
+    });
+  }
+
+  private showToast(msg: string) {
+    this.mapToastEl.textContent = msg;
+    this.mapToastEl.hidden = false;
+    if (this.toastTimer !== null) window.clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => {
+      this.mapToastEl.hidden = true;
+      this.toastTimer = null;
+    }, 1900);
+  }
+
+  private syncLegendToggleLabel() {
+    const collapsed = this.legendBox.classList.contains('is-collapsed');
+    this.legendToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    this.legendToggle.textContent = collapsed ? '圖例 ▾' : '圖例 ▴';
+  }
+
+  private buildDefsAndBase() {
+    const defs = svgEl('defs');
+
+    const hatch = svgEl('pattern', {
+      id: `jld-hatch-${this.mode}`,
+      width: 8,
+      height: 8,
+      patternUnits: 'userSpaceOnUse',
+      patternTransform: 'rotate(45)',
+    });
+    hatch.append(
+      svgEl('rect', { width: 8, height: 8, fill: 'var(--jld-unconq, #783c2a)', 'fill-opacity': '0.10' }),
+      svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: 'var(--jld-unconq, #783c2a)', 'stroke-width': '2', 'stroke-opacity': '0.68' }),
+    );
+    defs.append(hatch);
+
+    const unconqGrad = svgEl('radialGradient', { id: `jld-unconq-glow-${this.mode}` });
+    unconqGrad.append(
+      svgEl('stop', { offset: '0%', 'stop-color': 'var(--jld-unconq, #783c2a)', 'stop-opacity': '0.26' }),
+      svgEl('stop', { offset: '65%', 'stop-color': 'var(--jld-unconq, #783c2a)', 'stop-opacity': '0.09' }),
+      svgEl('stop', { offset: '100%', 'stop-color': 'var(--jld-unconq, #783c2a)', 'stop-opacity': '0' }),
+    );
+    defs.append(unconqGrad);
+
+    const interGrad = svgEl('radialGradient', { id: `jld-inter-aura-${this.mode}` });
+    interGrad.append(
+      svgEl('stop', { offset: '0%', 'stop-color': '#e8a848', 'stop-opacity': '0.45' }),
+      svgEl('stop', { offset: '55%', 'stop-color': '#e8a848', 'stop-opacity': '0.18' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#e8a848', 'stop-opacity': '0' }),
+    );
+    defs.append(interGrad);
+
+    // 聚落光暈 radialGradient：配合父層 <g opacity="0.26" style="isolation:isolate"> 避免疊加失真
+    const buildRadial = (key: string, color: string) => {
+      const grad = svgEl('radialGradient', { id: `jld-halo-${this.mode}-${key}` });
+      grad.append(
+        svgEl('stop', { offset: '0%', 'stop-color': color, 'stop-opacity': '0.92' }),
+        svgEl('stop', { offset: '55%', 'stop-color': color, 'stop-opacity': '0.52' }),
+        svgEl('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': '0' }),
+      );
+      defs.append(grad);
+    };
+    buildRadial('neutral', '#6e7787');
+    for (const [id, st] of Object.entries(TRIBE_STYLES)) {
+      buildRadial(id, st.fill);
+    }
+
+    const bankRings = buildBankClipRings();
+    this.hasBankClips = Boolean(bankRings);
+    if (bankRings) {
+      for (const [bankKey, ring] of [['east', bankRings.eastRing], ['west', bankRings.westRing]] as const) {
+        const bankClip = svgEl('clipPath', { id: `jld-bank-clip-${this.mode}-${bankKey}` });
+        bankClip.append(svgEl('path', { d: pointsToPath(ring, true) }));
+        defs.append(bankClip);
+      }
+    }
+
+    for (const [id, tribe] of Object.entries(GEOM.tribes)) {
+      if (tribe.kind !== 'cluster' || !tribe.halo?.mask?.length) continue;
+      const clip = svgEl('clipPath', { id: `jld-halo-clip-${this.mode}-${id}` });
+      clip.append(
+        svgEl('path', {
+          d: multiPolygonToPath(tribe.halo.mask),
+          'clip-rule': 'evenodd',
+        }),
+      );
+      defs.append(clip);
+    }
+
+    for (const [id, fillData] of Object.entries(GEOM.fills)) {
+      if (!fillData.coordinates?.length) continue;
+      const mask = svgEl('mask', {
+        id: `jld-fill-mask-${this.mode}-${id}`,
+        maskUnits: 'userSpaceOnUse',
+        x: 0,
+        y: 0,
+        width: RELIEF_META.width,
+        height: RELIEF_META.height,
+      });
+      mask.append(
+        svgEl('rect', {
+          x: 0,
+          y: 0,
+          width: RELIEF_META.width,
+          height: RELIEF_META.height,
+          fill: 'white',
+        }),
+      );
+      for (const br of fillData.bridges ?? []) {
+        if (!br.bridged || br.coordinates.length < 2) continue;
+        const midLat = br.coordinates[0][1];
+        const fadePx = Math.max(8, Math.min(84, metersToSvgRadius(br.coordinates[0][0], midLat, br.fadeM || 1500)));
+        const brPath = pointsToPath(br.coordinates, false);
+        const tiers: Array<[number, number]> = [
+          [fadePx * 1.4, 0.18],
+          [fadePx * 0.9, 0.28],
+          [fadePx * 0.48, 0.42],
+          [Math.max(4, fadePx * 0.2), 0.72],
+        ];
+        for (const [sw, op] of tiers) {
+          mask.append(
+            svgEl('path', {
+              d: brPath,
+              fill: 'none',
+              stroke: '#000000',
+              'stroke-width': sw.toFixed(1),
+              'stroke-opacity': String(op),
+              'stroke-linecap': 'round',
+              'stroke-linejoin': 'round',
+            }),
+          );
+        }
+      }
+      defs.append(mask);
+    }
+
+    this.svg.append(defs);
+
+    const base = svgEl('g', { id: `layer-relief-${this.mode}`, class: 'jld-map-base', 'aria-hidden': 'true' });
+    this.reliefImg = svgEl('image', {
+      href: store.get().theme === 'dark' ? reliefDarkUrl : reliefUrl,
+      x: 0,
+      y: 0,
+      width: RELIEF_META.width,
+      height: RELIEF_META.height,
+      preserveAspectRatio: 'none',
+    });
+    base.append(this.reliefImg);
+
+    for (const id of ['mediterranean', 'galilee', 'dead-sea']) {
+      const nat = GEOM.natural[id];
+      if (!nat?.waterMask?.length) continue;
+      base.append(
+        svgEl('path', {
+          class: 'jld-water-poly',
+          d: pointsToPath(nat.waterMask, true),
+          fill: '#b7cfd9',
+          'fill-opacity': id === 'mediterranean' ? '0.16' : '0.26',
+          stroke: 'var(--jld-water, #5d879c)',
+          'stroke-width': '1.2',
+          'stroke-opacity': '0.68',
+          'vector-effect': 'non-scaling-stroke',
+        }),
+      );
+    }
+
+    this.svg.append(base);
+  }
+
+  private getAspect(): number {
+    const r = this.frame.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 ? r.width / r.height : 1;
+  }
+
+  private getFrameBoundsCss(): LabelLayoutBounds {
+    const r = this.frame.getBoundingClientRect();
+    const w = r.width > 0 ? r.width : 600;
+    const h = r.height > 0 ? r.height : 500;
+    const scale = this.getScaleCssPerSvg();
+    const drawW = this.viewBox.w * scale;
+    const drawH = this.viewBox.h * scale;
+    const offsetX = (w - drawW) / 2;
+    const offsetY = (h - drawH) / 2;
+    return {
+      minX: this.viewBox.x * scale + Math.max(0, -offsetX),
+      minY: this.viewBox.y * scale + Math.max(0, -offsetY),
+      maxX: this.viewBox.x * scale + Math.min(drawW, w - offsetX),
+      maxY: this.viewBox.y * scale + Math.min(drawH, h - offsetY),
+    };
+  }
+
+  private getScaleCssPerSvg(): number {
+    const r = this.frame.getBoundingClientRect();
+    const w = r.width > 0 ? r.width : 600;
+    const h = r.height > 0 ? r.height : 500;
+    return Math.min(w / this.viewBox.w, h / this.viewBox.h);
+  }
+
+  private domRectToLayoutCss(domR: DOMRect, frameR: DOMRect, scale: number): ScreenBox | null {
+    if (domR.width <= 0 || domR.height <= 0 || frameR.width <= 0 || frameR.height <= 0) return null;
+    const drawW = this.viewBox.w * scale;
+    const drawH = this.viewBox.h * scale;
+    const offsetX = (frameR.width - drawW) / 2;
+    const offsetY = (frameR.height - drawH) / 2;
+    const ox = this.viewBox.x * scale - offsetX;
+    const oy = this.viewBox.y * scale - offsetY;
+    const il = Math.max(domR.left, frameR.left);
+    const it = Math.max(domR.top, frameR.top);
+    const ir = Math.min(domR.right, frameR.right);
+    const ib = Math.min(domR.bottom, frameR.bottom);
+    if (ir <= il || ib <= it) return null;
+    return {
+      left: ox + (il - frameR.left),
+      top: oy + (it - frameR.top),
+      right: ox + (ir - frameR.left),
+      bottom: oy + (ib - frameR.top),
+    };
+  }
+
+  private getUiBlockBoxesCss(includeLegend: boolean): ScreenBox[] {
+    const fR = this.frame.getBoundingClientRect();
+    if (fR.width <= 0 || fR.height <= 0) return [];
+    const scale = this.getScaleCssPerSvg();
+    const blocks: ScreenBox[] = [];
+    const targets: Array<Element | null> = [
+      this.versionBtn,
+      this.zoomStack,
+      includeLegend ? this.legendBox : null,
+      document.querySelector('.jld-coach:not([hidden])'),
+      document.querySelector('.jld-peek:not([hidden])'),
+    ];
+    for (const elNode of targets) {
+      if (!elNode) continue;
+      const box = this.domRectToLayoutCss(elNode.getBoundingClientRect(), fR, scale);
+      if (box) blocks.push(box);
+    }
+    if (!includeLegend) {
+      // 保留左下角圖例收合鈕區域，避免符號／叢集點畫在「圖例 ▴」位置下
+      const drawW = this.viewBox.w * scale;
+      const drawH = this.viewBox.h * scale;
+      const offsetX = (fR.width - drawW) / 2;
+      const offsetY = (fR.height - drawH) / 2;
+      const ox = this.viewBox.x * scale - offsetX;
+      const oy = this.viewBox.y * scale - offsetY;
+      const isMobile = window.innerWidth < 1024;
+      const m = isMobile ? 6 : 10;
+      const colW = 92;
+      const colH = 34;
+      blocks.push({
+        left: ox + m,
+        top: oy + fR.height - m - colH,
+        right: ox + m + colW,
+        bottom: oy + fR.height - m,
+      });
+    }
+    return blocks;
+  }
+
+  private applyViewBox(vb: ViewBoxRect) {
+    this.viewBox = vb;
+    this.svg.setAttribute('viewBox', `${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`);
+    const scale = this.getScaleCssPerSvg();
+    const inv = scale > 0 ? 1 / scale : 1;
+    this.svg.style.setProperty('--jld-inv-zoom', inv.toFixed(5));
+  }
+
+  private animateTo(target: ViewBoxRect, immediate = false, onDone?: () => void) {
+    const motionOff = document.documentElement.dataset.motion === 'off';
+    if (immediate || motionOff) {
+      this.targetViewBox = null;
+      if (this.rafId !== null) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+      this.applyViewBox(target);
+      this.rerenderCurrent();
+      onDone?.();
+      return;
+    }
+
+    this.targetViewBox = target;
+    if (this.rafId !== null) return;
+    this.lastTick = performance.now();
+
+    const step = (now: number) => {
+      if (document.hidden || !this.targetViewBox) {
+        this.rafId = null;
+        return;
+      }
+      const rawDt = (now - this.lastTick) / 1000;
+      this.lastTick = now;
+      const dt = Math.min(Math.max(rawDt, 0), 0.25);
+      const alpha = 1 - Math.exp(-9 * dt);
+      const t = this.targetViewBox;
+      const next: ViewBoxRect = {
+        x: lerp(this.viewBox.x, t.x, alpha),
+        y: lerp(this.viewBox.y, t.y, alpha),
+        w: lerp(this.viewBox.w, t.w, alpha),
+        h: lerp(this.viewBox.h, t.h, alpha),
+      };
+      const tol = Math.max(1.2, 0.8 / Math.max(0.1, this.getScaleCssPerSvg()));
+      const done =
+        Math.abs(next.x - t.x) < tol &&
+        Math.abs(next.y - t.y) < tol &&
+        Math.abs(next.w - t.w) < tol;
+      if (done) {
+        this.applyViewBox(t);
+        this.targetViewBox = null;
+        this.rafId = null;
+        this.rerenderCurrent();
+        onDone?.();
+      } else {
+        this.applyViewBox(next);
+        this.rerenderCurrent();
+        this.rafId = requestAnimationFrame(step);
+      }
+    };
+    this.rafId = requestAnimationFrame(step);
+  }
+
+  private zoomAroundSvgPoint(svgX: number, svgY: number, factor: number) {
+    this.manualZoomed = true;
+    const oldVb = this.viewBox;
+    const safeAspect = Math.max(0.35, Math.min(2.8, this.getAspect() || 1));
+    const maxW = RELIEF_META.width * 1.45;
+    const nw = Math.max(90, Math.min(maxW, oldVb.w * factor));
+    const nh = nw / safeAspect;
+    const rx = (svgX - oldVb.x) / oldVb.w;
+    const ry = (svgY - oldVb.y) / oldVb.h;
+    const nx = svgX - rx * nw;
+    const ny = svgY - ry * nh;
+    // 只在真正超出安全底圖範圍時夾限，正常縮放保持游標錨定零位移
+    const minX = -nw * 0.35;
+    const maxX = RELIEF_META.width - nw * 0.65;
+    const minY = -nh * 0.35;
+    const maxY = RELIEF_META.height - nh * 0.65;
+    const clampedX = Math.max(minX, Math.min(maxX, nx));
+    const clampedY = Math.max(minY, Math.min(maxY, ny));
+    this.animateTo({ x: clampedX, y: clampedY, w: nw, h: nh }, true);
+  }
+
+  private zoomBy(factor: number) {
+    const cx = this.viewBox.x + this.viewBox.w / 2;
+    const cy = this.viewBox.y + this.viewBox.h / 2;
+    this.zoomAroundSvgPoint(cx, cy, factor);
+  }
+
+  resetView() {
+    this.manualZoomed = false;
+    const bbox =
+      this.mode === 'story' && this.lastStoryState
+        ? this.lastStoryState.camera
+        : this.lastAppState?.tab === 'split'
+          ? STAGE_BBOX[this.lastAppState.stepperStage]
+          : DEFAULT_WORKBENCH_BBOX;
+    this.animateTo(bboxToViewBox(bbox, this.getAspect()), false);
+  }
+
+  focusBbox(bbox: readonly [number, number, number, number], immediate = false) {
+    this.manualZoomed = false;
+    this.animateTo(bboxToViewBox(bbox, this.getAspect()), immediate);
+  }
+
+  focusPointIfOutOfView(lon: number, lat: number) {
+    const [px, py] = project(lon, lat);
+    const padX = this.viewBox.w * 0.14;
+    const padY = this.viewBox.h * 0.16;
+    const inside =
+      px >= this.viewBox.x + padX &&
+      px <= this.viewBox.x + this.viewBox.w - padX &&
+      py >= this.viewBox.y + padY &&
+      py <= this.viewBox.y + this.viewBox.h - padY;
+    if (!inside) {
+      const target = clampViewBox(
+        {
+          x: px - this.viewBox.w / 2,
+          y: py - this.viewBox.h / 2,
+          w: this.viewBox.w,
+          h: this.viewBox.h,
+        },
+        this.getAspect(),
+      );
+      this.animateTo(target, false);
+    }
+  }
+
+  /** 10.3 經文↔地圖互動連動：滑過或點選地名時亮起或提示畫面外位置（絕不捲頁） */
+  highlightPlace(placeId: string | null) {
+    if (!placeId) {
+      this.clearHighlight();
+      return;
+    }
+    this.linkedPlaceId = placeId;
+    this.edgePillBtn.hidden = true;
+    this.edgeTargetCoord = null;
+    if (this.gInteractive) this.gInteractive.replaceChildren();
+
+    const coord = getPlaceCoord(placeId);
+    if (!coord) {
+      this.showToast('位置還不確定，名冊裡有考證說明');
+      return;
+    }
+    this.renderInteractiveHighlight(placeId);
+  }
+
+  clearHighlight() {
+    this.linkedPlaceId = null;
+    this.edgeTargetCoord = null;
+    this.edgePillBtn.hidden = true;
+    if (this.gInteractive) this.gInteractive.replaceChildren();
+  }
+
+  private renderInteractiveHighlight(placeId: string) {
+    if (!this.gInteractive) return;
+    this.gInteractive.replaceChildren();
+    const coord = getPlaceCoord(placeId);
+    if (!coord) return;
+
+    const frameR = this.frame.getBoundingClientRect();
+    const fW = frameR.width > 0 ? frameR.width : 600;
+    const fH = frameR.height > 0 ? frameR.height : 500;
+    const [px, py] = project(coord[0], coord[1]);
+    const scr = this.svgToScreen(px, py);
+    const margin = 16;
+    const inView = scr.x >= margin && scr.x <= fW - margin && scr.y >= margin && scr.y <= fH - margin;
+
+    if (!inView) {
+      this.edgeTargetCoord = coord;
+      const cx = fW / 2;
+      const cy = fH / 2;
+      const vx = scr.x - cx;
+      const vy = scr.y - cy;
+      const deg = (Math.atan2(vy, vx) * 180) / Math.PI;
+      const arrow = arrowForAngle(deg);
+      const pillPad = 14;
+      const halfW = fW / 2 - 48;
+      const halfH = fH / 2 - 22;
+      const tx = Math.abs(vx) > 1e-4 ? halfW / Math.abs(vx) : Infinity;
+      const ty = Math.abs(vy) > 1e-4 ? halfH / Math.abs(vy) : Infinity;
+      const t = Math.min(tx, ty);
+      let ex = cx + vx * t;
+      let ey = cy + vy * t;
+
+      // 閃避右上縮放／左上版本／下方圖例
+      ex = Math.max(pillPad + 44, Math.min(fW - pillPad - 44, ex));
+      ey = Math.max(46, Math.min(fH - 46, ey));
+
+      this.edgePillBtn.textContent = `${arrow} ${getPlaceName(placeId)}`;
+      this.edgePillBtn.style.left = `${ex.toFixed(0)}px`;
+      this.edgePillBtn.style.top = `${ey.toFixed(0)}px`;
+      this.edgePillBtn.style.transform = 'translate(-50%, -50%)';
+      this.edgePillBtn.hidden = false;
+      return;
+    }
+
+    this.edgePillBtn.hidden = true;
+    const nat = NATURAL_HIGHLIGHT_BY_PLACE_ID.get(placeId);
+    if (nat && (nat.kind === 'river' || nat.kind === 'valley')) {
+      for (const line of naturalGeometryToPaths(nat)) {
+        const d = pointsToPath(line, false);
+        this.gInteractive.append(
+          svgEl('path', {
+            d,
+            class: 'jld-mention-river-glow',
+            'stroke-width': '9',
+          }),
+          svgEl('path', {
+            d,
+            class: 'jld-river-line',
+            stroke: 'var(--jld-mention-accent, #9e540f)',
+            'stroke-width': '2.4',
+          }),
+        );
+      }
+    }
+
+    const motionOff = document.documentElement.dataset.motion === 'off';
+    const anchor = svgEl('g', { transform: `translate(${px.toFixed(2)}, ${py.toFixed(2)})` });
+    const scaled = svgEl('g', {
+      class: 'jld-marker-group',
+      style: 'transform: scale(var(--jld-inv-zoom, 1)); transform-origin: 0 0; transform-box: view-box;',
+    });
+
+    scaled.append(
+      svgEl('circle', { r: '26', fill: `url(#jld-inter-aura-${this.mode})` }),
+      svgEl('circle', { r: motionOff ? '18' : '10', class: 'jld-ripple-ring' }),
+    );
+    if (!nat || nat.kind === 'mountain') {
+      scaled.append(
+        svgEl('circle', {
+          r: '7.5',
+          fill: 'var(--jld-mention-accent, #9e540f)',
+          stroke: 'var(--jld-mention-halo, #fff5db)',
+          'stroke-width': '3',
+        }),
+      );
+    }
+
+    const lblText = getPlaceName(placeId);
+    const placeLeft = scr.x > fW * 0.72;
+    const lx = placeLeft ? -14 : 14;
+    const ly = 5;
+    const lw = Math.max(24, lblText.length * 14.5 + 4);
+    const ux1 = placeLeft ? lx - lw : lx;
+    scaled.append(
+      svgEl('line', {
+        x1: ux1.toFixed(1),
+        y1: (ly + 3.8).toFixed(1),
+        x2: (ux1 + lw).toFixed(1),
+        y2: (ly + 3.8).toFixed(1),
+        class: 'jld-mention-underline jld-mention-underline--city',
+      }),
+      svgEl(
+        'text',
+        {
+          x: lx.toFixed(1),
+          y: ly.toFixed(1),
+          'text-anchor': placeLeft ? 'end' : 'start',
+          class: 'jld-map-label jld-map-label--city jld-label-city-mentioned',
+        },
+        lblText,
+      ),
+    );
+
+    anchor.append(scaled);
+    this.gInteractive.append(anchor);
+  }
+
+  private bindInteractions() {
+    if (this.mode !== 'workbench') return;
+
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let startVb: ViewBoxRect | null = null;
+    const pointers = new Map<number, { x: number; y: number }>();
+    let lastPinchDist = 0;
+
+    this.frame.addEventListener('pointerdown', (e) => {
+      if ((e.target as HTMLElement).closest('button, .jld-map-legend, .jld-marker-anchor, .jld-seg-group')) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      this.frame.setPointerCapture(e.pointerId);
+      if (pointers.size === 1) {
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startVb = { ...this.viewBox };
+        this.frame.classList.add('is-panning');
+      } else if (pointers.size === 2) {
+        dragging = false;
+        const pts = [...pointers.values()];
+        lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
+    });
+
+    this.frame.addEventListener('pointermove', (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2) {
+        const pts = [...pointers.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (lastPinchDist > 10 && dist > 10) {
+          const factor = Math.max(0.85, Math.min(1.18, lastPinchDist / dist));
+          lastPinchDist = dist;
+          const midX = (pts[0].x + pts[1].x) / 2;
+          const midY = (pts[0].y + pts[1].y) / 2;
+          const ctm = this.svg.getScreenCTM();
+          if (ctm) {
+            const pt = this.svg.createSVGPoint();
+            pt.x = midX;
+            pt.y = midY;
+            const sp = pt.matrixTransform(ctm.inverse());
+            this.zoomAroundSvgPoint(sp.x, sp.y, factor);
+          } else {
+            this.zoomBy(factor);
+          }
+        }
+        return;
+      }
+      if (!dragging || !startVb) return;
+      const scale = this.getScaleCssPerSvg();
+      const dx = (e.clientX - startX) / scale;
+      const dy = (e.clientY - startY) / scale;
+      this.manualZoomed = true;
+      this.applyViewBox(clampViewBox({ ...startVb, x: startVb.x - dx, y: startVb.y - dy }, this.getAspect()));
+    });
+
+    const endPtr = (e: PointerEvent) => {
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) lastPinchDist = 0;
+      if (pointers.size === 0) {
+        dragging = false;
+        startVb = null;
+        this.frame.classList.remove('is-panning');
+      }
+    };
+    this.frame.addEventListener('pointerup', endPtr);
+    this.frame.addEventListener('pointercancel', endPtr);
+
+    // P2D #7：一般滾輪讓頁面自然捲動並柔和提示；唯有 Ctrl / Cmd+滾輪或雙指捏合才以游標為錨點縮放
+    this.frame.addEventListener(
+      'wheel',
+      (e) => {
+        if (!(e.ctrlKey || e.metaKey)) {
+          this.showToast('按住 Ctrl 再滾動可以放大縮小');
+          return;
+        }
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 1.14 : 0.88;
+        const ctm = this.svg.getScreenCTM();
+        if (ctm) {
+          const pt = this.svg.createSVGPoint();
+          pt.x = e.clientX;
+          pt.y = e.clientY;
+          const sp = pt.matrixTransform(ctm.inverse());
+          this.zoomAroundSvgPoint(sp.x, sp.y, factor);
+        } else {
+          this.zoomBy(factor);
+        }
+      },
+      { passive: false },
+    );
+  }
+
+  private onResize() {
+    if (!this.manualZoomed) {
+      if (this.mode === 'story' && this.lastStoryState) {
+        this.applyViewBox(bboxToViewBox(this.lastStoryState.camera, this.getAspect()));
+      } else if (this.mode === 'workbench' && this.lastAppState && !this.lastAppState.selectedPlaceId) {
+        const bbox =
+          this.lastAppState.tab === 'split' ? STAGE_BBOX[this.lastAppState.stepperStage] : DEFAULT_WORKBENCH_BBOX;
+        this.applyViewBox(bboxToViewBox(bbox, this.getAspect()));
+      } else {
+        this.applyViewBox(clampViewBox(this.viewBox, this.getAspect()));
+      }
+    } else {
+      this.applyViewBox(clampViewBox(this.viewBox, this.getAspect()));
+    }
+    this.rerenderCurrent();
+  }
+
+  private rerenderCurrent() {
+    if (this.mode === 'story' && this.lastStoryState) {
+      this.renderStory(this.lastStoryState, true);
+    } else if (this.mode === 'workbench' && this.lastAppState) {
+      this.renderWorkbench(this.lastAppState);
+    }
+    if (this.linkedPlaceId) {
+      this.renderInteractiveHighlight(this.linkedPlaceId);
+    }
+  }
+
+  /** 自動避讓：絕不讓圖例蓋住任何已繪製符號、勘地人或選中地點（含直式與橫式手機）。 */
+  private avoidLegendOverlap(occupiedBoxesCss: ScreenBox[]) {
+    const isMobile = window.innerWidth < 1024;
+    if (this.userLegendCollapsed !== null) {
+      this.legendBox.classList.toggle('is-collapsed', this.userLegendCollapsed);
+      this.syncLegendToggleLabel();
+      return;
+    }
+
+    const frameR = this.frame.getBoundingClientRect();
+    if (frameR.width <= 0 || frameR.height <= 0) {
+      this.syncLegendToggleLabel();
+      return;
+    }
+    const scale = this.getScaleCssPerSvg();
+    const drawW = this.viewBox.w * scale;
+    const drawH = this.viewBox.h * scale;
+    const offsetX = (frameR.width - drawW) / 2;
+    const offsetY = (frameR.height - drawH) / 2;
+    const ox = this.viewBox.x * scale - offsetX;
+    const oy = this.viewBox.y * scale - offsetY;
+    const margin = isMobile ? 6 : 10;
+
+    const tryMode = (collapsed: boolean): boolean => {
+      this.legendBox.classList.toggle('is-collapsed', collapsed);
+      this.legendBox.classList.remove('is-right');
+      const lr = this.legendBox.getBoundingClientRect();
+      const boxLeft = margin;
+      const boxTop = frameR.height - margin - lr.height;
+      const cand: ScreenBox = {
+        left: ox + boxLeft,
+        top: oy + boxTop,
+        right: ox + boxLeft + lr.width,
+        bottom: oy + boxTop + lr.height,
+      };
+      return !occupiedBoxesCss.some((b) => boxesOverlap(cand, b, 5));
+    };
+
+    const order: boolean[] = isMobile ? [true, false] : [false, true];
+    for (const col of order) {
+      if (tryMode(col)) {
+        this.syncLegendToggleLabel();
+        return;
+      }
+    }
+
+    // 皆有接觸時保留緊湊收合鈕於左下角（永不跳右側）
+    this.legendBox.classList.add('is-collapsed');
+    this.legendBox.classList.remove('is-right');
+    this.syncLegendToggleLabel();
+  }
+
+  private svgToScreen(px: number, py: number): { x: number; y: number } {
+    const frameR = this.frame.getBoundingClientRect();
+    const scale = this.getScaleCssPerSvg();
+    const drawW = this.viewBox.w * scale;
+    const drawH = this.viewBox.h * scale;
+    const offsetX = (frameR.width - drawW) / 2;
+    const offsetY = (frameR.height - drawH) / 2;
+    return {
+      x: offsetX + (px - this.viewBox.x) * scale,
+      y: offsetY + (py - this.viewBox.y) * scale,
+    };
+  }
+
+  private makeSymbolBox(px: number, py: number, scale: number, leftExt: number, topExt: number, rightExt: number, bottomExt: number): ScreenBox {
+    const cx = px * scale;
+    const cy = py * scale;
+    return { left: cx - leftExt, top: cy - topExt, right: cx + rightExt, bottom: cy + bottomExt };
+  }
+
+  /**
+   * 10.1 自然水系、地形、山地與區域標籤層（全站 21 幕與三分頁樣式 100% 一致；提及地以底線與柔光標示）。
+   */
+  private renderNaturalLayer(opts: {
+    gHydro: SVGGElement;
+    gMarkers: SVGGElement;
+    labels: LabelCandidate[];
+    symbolBoxesCss: ScreenBox[];
+    uiBlocksCss: ScreenBox[];
+    scale: number;
+    isMobile: boolean;
+    mentionedNatIds: Set<string>;
+    mentionedPlaceIds: Set<string>;
+    selectedPlaceId: string | null;
+    interactive: boolean;
+    dimWater?: boolean;
+  }) {
+    const {
+      gHydro,
+      gMarkers,
+      labels,
+      symbolBoxesCss,
+      uiBlocksCss,
+      scale,
+      isMobile,
+      mentionedNatIds,
+      mentionedPlaceIds,
+      selectedPlaceId,
+      interactive,
+      dimWater,
+    } = opts;
+    const vb = this.targetViewBox ?? this.viewBox;
+    const lodTier: 'overview' | 'regional' | 'zoomed' =
+      vb.w > 220 ? 'overview' : vb.w >= 95 ? 'regional' : 'zoomed';
+    const waterAlpha = dimWater ? 0.72 : 1;
+
+    // 1. 河流與谷地線條 + 標籤（線寬全站不變，提及僅在底下襯柔和琥珀光帶）
+    for (const [id, nat] of Object.entries(GEOM.natural)) {
+      if (nat.kind !== 'river' && nat.kind !== 'valley') continue;
+      if (nat.geometry.type === 'Point') {
+        const pt = nat.geometry.coordinates as [number, number];
+        const [px, py] = project(pt[0], pt[1]);
+        const isSel = nat.placeIds.includes(selectedPlaceId ?? '');
+        const isMentioned = mentionedNatIds.has(id) || isSel;
+        const showThis = isMentioned || lodTier === 'zoomed' || (lodTier === 'regional' && REGIONAL_NATURAL_IDS.has(id));
+        if (showThis) {
+          labels.push({
+            id: `nat-lbl-${id}`,
+            text: nat.name,
+            x: px,
+            y: py,
+            priority: isSel ? 1 : isMentioned ? 3 : 5,
+            variant: 'valley',
+            centerAnchor: true,
+            mentioned: isMentioned,
+            opacity: isMentioned ? 1 : 0.85,
+          });
+        }
+        continue;
+      }
+
+      const lines = naturalGeometryToPaths(nat);
+      if (!lines.length) continue;
+
+      if (!nat.biblical) {
+        for (const line of lines) {
+          gHydro.append(svgEl('path', { d: pointsToPath(line, false), class: 'jld-water-silent' }));
+        }
+        continue;
+      }
+
+      const isMentioned = mentionedNatIds.has(id) || nat.placeIds.includes(selectedPlaceId ?? '');
+      const isMajor = id === 'jordan' || id === 'arnon' || id === 'arish';
+      const isValley = nat.kind === 'valley';
+      const strokeColor = isValley
+        ? 'var(--jld-valley-line, #527687)'
+        : isMajor
+          ? 'var(--jld-river-major, #2f6b8a)'
+          : 'var(--jld-river-minor, #3d738f)';
+      const strokeWNum = isMajor ? 1.8 : isValley ? 1.3 : 1.4;
+      const strokeOp = isMentioned ? '0.96' : (0.82 * waterAlpha).toFixed(2);
+
+      for (const line of lines) {
+        const d = pointsToPath(line, false);
+        if (isMentioned) {
+          gHydro.append(
+            svgEl('path', {
+              d,
+              class: 'jld-mention-river-glow',
+              'stroke-width': String(strokeWNum + 5),
+            }),
+          );
+        }
+        gHydro.append(
+          svgEl('path', {
+            d,
+            class: 'jld-river-line',
+            stroke: strokeColor,
+            'stroke-width': String(strokeWNum),
+            'stroke-opacity': strokeOp,
+            'stroke-dasharray': isValley ? '5 4' : null,
+          }),
+        );
+      }
+
+      const showLabel =
+        isMentioned ||
+        MAJOR_NATURAL_IDS.has(id) ||
+        (lodTier === 'regional' && REGIONAL_NATURAL_IDS.has(id)) ||
+        lodTier === 'zoomed';
+      if (!showLabel) continue;
+
+      const anchorPt = pickVisibleLinePoint(lines, vb, nat.label, id === 'jordan');
+      if (!anchorPt) continue;
+
+      labels.push({
+        id: `nat-lbl-${id}`,
+        text: nat.name,
+        x: anchorPt[0],
+        y: anchorPt[1],
+        priority: 3,
+        variant: id === 'jordan' ? 'water-major' : isValley ? 'valley' : 'water',
+        centerAnchor: true,
+        vertical: id === 'jordan',
+        staysInPlace: id === 'arnon' || id === 'jabbok' || id === 'zered' || id === 'kanah',
+        mentioned: isMentioned,
+        opacity: isMentioned ? 1 : 0.9 * waterAlpha,
+      });
+    }
+
+    // 2. 海與湖名稱
+    for (const id of ['mediterranean', 'galilee', 'dead-sea']) {
+      const nat = GEOM.natural[id];
+      if (!nat?.waterMask?.length) continue;
+      const isMentioned = mentionedNatIds.has(id) || nat.placeIds.includes(selectedPlaceId ?? '');
+
+      const pt = id === 'mediterranean'
+        ? pickSeaLabelPoint(nat.waterMask, vb, scale)
+        : pickLakeCenterPoint(nat.waterMask, vb, scale);
+      if (!pt) continue;
+
+      labels.push({
+        id: `nat-sea-${id}`,
+        text: nat.name,
+        x: pt[0],
+        y: pt[1],
+        priority: 3,
+        variant: 'water-major',
+        centerAnchor: true,
+        vertical: id === 'dead-sea',
+        mentioned: isMentioned,
+        opacity: isMentioned ? 1 : 0.92 * waterAlpha,
+        staysInPlace: true,
+      });
+    }
+
+    // 3. 山脈／山地符號與標籤
+    for (const [id, nat] of Object.entries(GEOM.natural)) {
+      const placeId = nat.placeIds[0] ?? id;
+      if (nat.kind !== 'mountain' || isRegionLabelPlace(placeId)) continue;
+      const isMentioned = mentionedNatIds.has(id) || nat.placeIds.includes(selectedPlaceId ?? '');
+      const isSel = selectedPlaceId === placeId;
+      const showThis = isMentioned || isSel || MAJOR_NATURAL_IDS.has(id) || lodTier !== 'overview';
+      if (!showThis) continue;
+
+      const [px, py] = project(nat.label[0], nat.label[1]);
+      if (px < vb.x + 10 || px > vb.x + vb.w - 10 || py < vb.y + 10 || py > vb.y + vb.h - 10) continue;
+
+      const rHalf = isSel || isMentioned ? 15.5 : 8;
+      const symBox = this.makeSymbolBox(px, py, scale, rHalf, rHalf, rHalf, rHalf);
+      const markerEl = createMountainMarker({
+        x: px,
+        y: py,
+        major: MAJOR_NATURAL_IDS.has(id),
+        selected: isSel,
+        mentioned: isMentioned,
+        isMobile,
+        clickable: interactive,
+        ariaLabel: nat.name,
+        onClick: interactive ? () => this.callbacks.onSelectPlace?.(placeId, nat.name) : undefined,
+      });
+
+      if (isSel || isMentioned) {
+        if (!uiBlocksCss.some((u) => boxesOverlap(symBox, u, 3)) && !symbolBoxesCss.some((b) => boxesOverlap(symBox, b, 2))) {
+          gMarkers.append(markerEl);
+          symbolBoxesCss.push(symBox);
+          labels.push({
+            id: `nat-mtn-${id}`,
+            text: nat.name,
+            x: px,
+            y: py,
+            priority: isSel ? 1 : 3,
+            variant: 'mtn',
+            mentioned: isMentioned,
+            symbolRadiusCss: 14,
+          });
+        }
+      } else {
+        labels.push({
+          id: `nat-mtn-${id}`,
+          text: nat.name,
+          x: px,
+          y: py,
+          priority: 5,
+          variant: 'mtn',
+          symbolRadiusCss: 8.5,
+          attachedSymbol: { el: markerEl, rCss: 9.5 },
+        });
+      }
+    }
+
+    // 4. 地區／曠野／平原純文字標籤
+    for (const [pid, gp] of Object.entries(GEOM.places)) {
+      if (!gp.placed || gp.lon === null || gp.lat === null) continue;
+      if (!isRegionLabelPlace(pid)) continue;
+      const isMentioned = mentionedPlaceIds.has(pid) || selectedPlaceId === pid;
+      if (!isMentioned && lodTier === 'overview' && !['place-bashan', 'place-gilead', 'place-negeb', 'place-philistia', 'place-moab-land'].includes(pid)) {
+        continue;
+      }
+      const [px, py] = project(gp.lon, gp.lat);
+      if (px < vb.x + 18 || px > vb.x + vb.w - 18 || py < vb.y + 18 || py > vb.y + vb.h - 18) continue;
+
+      labels.push({
+        id: `nat-reg-${pid}`,
+        text: gp.name,
+        x: px,
+        y: py,
+        priority: selectedPlaceId === pid ? 1 : isMentioned ? 4 : 5,
+        variant: 'region',
+        centerAnchor: true,
+        mentioned: isMentioned,
+        opacity: isMentioned ? 0.94 : 0.72 * waterAlpha,
+      });
+    }
+  }
+
+  /**
+   * 繪製支派填色／光暈＋界段；聚落小點延後到標籤放置完成後才繪製，確保零重疊。
+   */
+  private drawTribeTerritory(opts: {
+    id: string;
+    gFillsHalos: SVGGElement;
+    gBoundaries: SVGGElement;
+    labels: LabelCandidate[];
+    pendingDots: Array<{ px: number; py: number; fill: string; opacity: string; onClick?: () => void }>;
+    fillOpacity: number;
+    strokeOpacity: number;
+    showName: boolean;
+    lotNum?: number | null;
+    forceNeutral?: boolean;
+    labelPriority?: 1 | 2 | 3 | 4 | 5 | 6;
+    labelShiftLat?: number;
+    scale: number;
+    interactive?: boolean;
+    isSelectedTribe?: boolean;
+    suppressLineIds?: Set<string>;
+  }) {
+    const {
+      id,
+      gFillsHalos,
+      gBoundaries,
+      labels,
+      pendingDots,
+      fillOpacity,
+      strokeOpacity,
+      showName,
+      lotNum = null,
+      forceNeutral = false,
+      labelPriority,
+      labelShiftLat = 0,
+      scale,
+      interactive = false,
+      isSelectedTribe = false,
+      suppressLineIds,
+    } = opts;
+
+    const t = GEOM.tribes[id];
+    const st = TRIBE_STYLES[id];
+    if (!t || !st) return;
+
+    const fill = forceNeutral ? '#6e7787' : st.fill;
+    const stroke = forceNeutral ? '#fbfaf7' : isSelectedTribe ? '#b53426' : st.stroke;
+    const fillData = GEOM.fills[id];
+
+    const bankKey = EAST_BANK_TRIBES.has(id) ? 'east' : 'west';
+    const bankClipAttr = this.hasBankClips ? `url(#jld-bank-clip-${this.mode}-${bankKey})` : undefined;
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    const haloCap = isDark ? 0.22 : 0.26;
+
+    if (fillData && fillData.coordinates?.length > 0 && t.kind === 'polygon') {
+      const fillWrap = svgEl('g', { 'clip-path': bankClipAttr });
+      const polyEl = svgEl('path', {
+        d: multiPolygonToPath(fillData.coordinates),
+        fill,
+        'fill-opacity': Math.min(0.44, fillOpacity).toFixed(2),
+        'fill-rule': 'evenodd',
+        stroke: 'none',
+        mask: `url(#jld-fill-mask-${this.mode}-${id})`,
+        style: interactive ? 'cursor: pointer;' : undefined,
+      });
+      if (interactive) {
+        polyEl.addEventListener('click', () => this.callbacks.onSelectTribe?.(id, st.name));
+      }
+      fillWrap.append(polyEl);
+      gFillsHalos.append(fillWrap);
+    } else if (t.kind === 'cluster' && t.halo?.centers?.length) {
+      // 10.4 城點光暈裝於支派容器內，固定 <= 0.26（暗色 0.22），絕不蓋住河線與界線
+      const gradKey = forceNeutral ? 'neutral' : id;
+      const bankWrap = svgEl('g', { 'clip-path': bankClipAttr });
+      const groupOp = Math.max(0.08, Math.min(haloCap, fillOpacity * 1.1));
+      const haloGroup = svgEl('g', {
+        opacity: groupOp.toFixed(2),
+        'clip-path': t.halo.mask?.length ? `url(#jld-halo-clip-${this.mode}-${id})` : undefined,
+        style: `isolation: isolate;${interactive ? ' cursor: pointer;' : ''}`,
+      });
+      if (interactive) {
+        haloGroup.addEventListener('click', () => this.callbacks.onSelectTribe?.(id, st.name));
+      }
+      for (const [lon, lat] of t.halo.centers) {
+        const [px, py] = project(lon, lat);
+        const rSvg = metersToSvgRadius(lon, lat, t.halo.radiusM || 13000);
+        haloGroup.append(
+          svgEl('circle', {
+            cx: px.toFixed(2),
+            cy: py.toFixed(2),
+            r: rSvg.toFixed(2),
+            fill: `url(#jld-halo-${this.mode}-${gradKey})`,
+          }),
+        );
+      }
+      bankWrap.append(haloGroup);
+      gFillsHalos.append(bankWrap);
+
+      const dotPts: [number, number][] = [];
+      for (const cid of [...(t.cityIds ?? []), ...(t.placeIds ?? [])]) {
+        const c = getPlaceCoord(cid);
+        if (c) dotPts.push(c);
+      }
+      if (!dotPts.length) dotPts.push(...t.points);
+
+      const dotOp = Math.max(0.25, Math.min(0.95, strokeOpacity)).toFixed(2);
+      const localSeen: Array<{ x: number; y: number }> = [];
+      for (const pt of dotPts) {
+        const [px, py] = project(pt[0], pt[1]);
+        const cx = px * scale;
+        const cy = py * scale;
+        if (localSeen.some((o) => Math.hypot(o.x - cx, o.y - cy) < 16)) continue;
+        localSeen.push({ x: cx, y: cy });
+        pendingDots.push({
+          px,
+          py,
+          fill,
+          opacity: dotOp,
+          onClick: interactive ? () => this.callbacks.onSelectTribe?.(id, st.name) : undefined,
+        });
+      }
+    }
+
+    const parts = PARTS_BY_TRIBE.get(id) ?? [];
+    for (const part of parts) {
+      if (suppressLineIds?.has(part.id)) continue;
+      const isDashed = part.drawing === 'dashed';
+      const segLine = svgEl('path', {
+        d: pointsToPath(part.coords, false),
+        fill: 'none',
+        stroke,
+        'stroke-width': isSelectedTribe ? '3.0' : forceNeutral ? '1.8' : '2.2',
+        'stroke-opacity': strokeOpacity.toFixed(2),
+        'stroke-dasharray': isDashed ? '7 5' : null,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        'vector-effect': 'non-scaling-stroke',
+        style: interactive ? 'cursor: pointer;' : 'pointer-events: none;',
+      });
+      if (interactive) {
+        segLine.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.callbacks.onSelectTribe?.(id, st.name);
+        });
+      }
+      gBoundaries.append(segLine);
+    }
+
+    if (showName && t.label) {
+      const [lx, ly] = project(t.label[0], t.label[1] + labelShiftLat);
+      labels.push({
+        id: `lbl-${id}`,
+        text: st.name.replace(/（.+）/, ''),
+        subBadge: lotNum ? `第${['一', '二', '三', '四', '五', '六', '七'][lotNum - 1]}鬮` : undefined,
+        x: lx,
+        y: ly,
+        priority: labelPriority ?? 2,
+        variant: 'tribe',
+        centerAnchor: true,
+        allowLeader: Boolean(lotNum),
+        opacity: Math.max(0.7, Math.min(1, fillOpacity * 2.6)),
+      });
+    }
+  }
+
+  /** 將所有聚落背景點在最後繪入 #layer-markers，避開符號、勘地人、標籤與 UI 浮層。 */
+  private flushClusterDots(
+    pendingDots: Array<{ px: number; py: number; fill: string; opacity: string; onClick?: () => void }>,
+    gMarkers: SVGGElement,
+    allOccupiedCss: ScreenBox[],
+    uiBlocksCss: ScreenBox[],
+    scale: number,
+    isMobile: boolean,
+  ) {
+    const vb = this.viewBox;
+    const dotR = isMobile ? 5.2 : 4.5;
+    const dotBoxHalf = dotR + 4.5;
+    const drawnBoxes: ScreenBox[] = [];
+
+    for (const d of pendingDots) {
+      if (d.px < vb.x + 4 || d.px > vb.x + vb.w - 4 || d.py < vb.y + 4 || d.py > vb.y + vb.h - 4) continue;
+      const cx = d.px * scale;
+      const cy = d.py * scale;
+      const box: ScreenBox = {
+        left: cx - dotBoxHalf,
+        top: cy - dotBoxHalf,
+        right: cx + dotBoxHalf,
+        bottom: cy + dotBoxHalf,
+      };
+      if (uiBlocksCss.some((u) => boxesOverlap(box, u, 5))) continue;
+      if (allOccupiedCss.some((b) => boxesOverlap(box, b, 5))) continue;
+      if (drawnBoxes.some((b) => boxesOverlap(box, b, 4))) continue;
+
+      drawnBoxes.push(box);
+      const dotAnchor = svgEl('g', {
+        transform: `translate(${d.px.toFixed(2)}, ${d.py.toFixed(2)})`,
+        opacity: d.opacity,
+        style: d.onClick ? 'cursor: pointer;' : undefined,
+      });
+      const dotScaled = svgEl('g', {
+        class: 'jld-marker-group',
+        style: 'transform: scale(var(--jld-inv-zoom, 1)); transform-origin: 0 0; transform-box: view-box;',
+      });
+      dotScaled.append(
+        svgEl('circle', {
+          r: dotR,
+          fill: d.fill,
+          stroke: 'var(--jld-halo, #fbfaf7)',
+          'stroke-width': '1.8',
+        }),
+      );
+      dotAnchor.append(dotScaled);
+      if (d.onClick) {
+        const handler = d.onClick;
+        dotAnchor.addEventListener('click', (e) => {
+          e.stopPropagation();
+          handler();
+        });
+      }
+      gMarkers.append(dotAnchor);
+    }
+  }
+
+  /** 將勘地人配置在最近且不互撞、不蓋住符號或邊角按鈕的安全位置 */
+  private placeSurveyorNonOverlapping(
+    targetPx: number,
+    targetPy: number,
+    scale: number,
+    occupiedBoxesCss: ScreenBox[],
+    uiBlocksCss: ScreenBox[],
+    frameBoundsCss: LabelLayoutBounds,
+  ): { px: number; py: number; box: ScreenBox } | null {
+    const cx0 = targetPx * scale;
+    const cy0 = targetPy * scale;
+    const halfW = 5.5;
+    const halfH = 7.5;
+
+    const testAt = (cx: number, cy: number): ScreenBox | null => {
+      const box: ScreenBox = { left: cx - halfW, top: cy - halfH, right: cx + halfW, bottom: cy + halfH };
+      if (
+        box.left < frameBoundsCss.minX + 10 ||
+        box.right > frameBoundsCss.maxX - 10 ||
+        box.top < frameBoundsCss.minY + 10 ||
+        box.bottom > frameBoundsCss.maxY - 10
+      ) {
+        return null;
+      }
+      if (uiBlocksCss.some((u) => boxesOverlap(box, u, 4))) return null;
+      if (occupiedBoxesCss.some((b) => boxesOverlap(box, b, 2))) return null;
+      return box;
+    };
+
+    const direct = testAt(cx0, cy0);
+    if (direct) return { px: targetPx, py: targetPy, box: direct };
+
+    const inv = 1 / Math.max(0.05, scale);
+    for (let ring = 14; ring <= 140; ring += 12) {
+      for (let deg = 0; deg < 360; deg += 30) {
+        const rad = (deg * Math.PI) / 180;
+        const cx = cx0 + Math.cos(rad) * ring;
+        const cy = cy0 + Math.sin(rad) * ring;
+        const b = testAt(cx, cy);
+        if (b) return { px: cx * inv, py: cy * inv, box: b };
+      }
+    }
+    return null;
+  }
+
+  renderStory(state: StoryRenderState, skipCamera = false) {
+    const prevScene = this.lastStoryState?.scene;
+    this.lastStoryState = state;
+    if (!skipCamera && prevScene !== state.scene && !this.manualZoomed) {
+      this.animateTo(bboxToViewBox(state.camera, this.getAspect()), false);
+    } else if (this.viewBox.w === RELIEF_META.width && prevScene === undefined) {
+      this.applyViewBox(bboxToViewBox(state.camera, this.getAspect()));
+    }
+
+    const motionOff = document.documentElement.dataset.motion === 'off';
+    const p = motionOff ? 1 : clamp01(state.progress);
+    const s = state.scene;
+    const isMobile = window.innerWidth < 1024;
+    const scale = this.getScaleCssPerSvg();
+    const frameBounds = this.getFrameBoundsCss();
+
+    this.dynamicLayer.replaceChildren();
+    this.edgePillBtn.hidden = true;
+
+    const gFillsHalos = svgEl('g', { id: `layer-fills-halos-${this.mode}` });
+    const gHydro = svgEl('g', { id: `layer-hydro-${this.mode}` });
+    const gBoundaries = svgEl('g', { id: `layer-boundaries-${this.mode}` });
+    const gMarkers = svgEl('g', { id: `layer-markers-${this.mode}` });
+    const gInteractive = svgEl('g', { id: `layer-interactive-${this.mode}` });
+    this.gInteractive = gInteractive;
+
+    const labels: LabelCandidate[] = [];
+    const symbolBoxesCss: ScreenBox[] = [];
+    const uiBaseCss = this.getUiBlockBoxesCss(false);
+    const plottedPlaceIds = new Set<string>();
+    const pendingDots: Array<{ px: number; py: number; fill: string; opacity: string }> = [];
+
+    const canPlaceSymbol = (box: ScreenBox, allowCornerSkip = true): boolean => {
+      if (
+        box.left < frameBounds.minX + 4 ||
+        box.right > frameBounds.maxX - 4 ||
+        box.top < frameBounds.minY + 4 ||
+        box.bottom > frameBounds.maxY - 4
+      ) {
+        return false;
+      }
+      if (allowCornerSkip && uiBaseCss.some((u) => boxesOverlap(box, u, 5))) return false;
+      return !symbolBoxesCss.some((b) => boxesOverlap(box, b, 3));
+    };
+
+    // 提及地點與自然地標（第 17 幕七鬮總覽與第 21 幕結語不隨機亮起城名）
+    const activeMentions = s === 17 || s === 21
+      ? []
+      : selectCappedMentions(state.mentionedPlaceIds, this.viewBox, scale, isMobile ? 6 : 9);
+    if (s === 16 && !activeMentions.includes('place-leshem') && getPlaceCoord('place-leshem')) {
+      activeMentions.push('place-leshem');
+    }
+    const mentionedPlaceSet = new Set(activeMentions);
+    const mentionedNatIds = new Set<string>();
+    for (const pid of activeMentions) {
+      const nat = NATURAL_BY_PLACE_ID.get(pid);
+      if (nat) mentionedNatIds.add(nat.id);
+    }
+
+    this.renderNaturalLayer({
+      gHydro,
+      gMarkers,
+      labels,
+      symbolBoxesCss,
+      uiBlocksCss: uiBaseCss,
+      scale,
+      isMobile,
+      mentionedNatIds,
+      mentionedPlaceIds: mentionedPlaceSet,
+      selectedPlaceId: null,
+      interactive: false,
+    });
+
+    if (s === 1) {
+      for (const u of GEOM.unconquered) {
+        const isNorth = u.id === 'unconq-sidonians' || u.id === 'unconq-lebanon';
+        if (u.ring && u.ring.length > 0) {
+          gFillsHalos.append(
+            svgEl('path', {
+              d: pointsToPath(u.ring, true),
+              fill: `url(#jld-hatch-${this.mode})`,
+              stroke: 'var(--jld-unconq, #783c2a)',
+              'stroke-width': '1.8',
+              'stroke-dasharray': '6 5',
+              'stroke-opacity': isNorth ? '0.65' : '0.85',
+              'vector-effect': 'non-scaling-stroke',
+            }),
+          );
+        } else if (u.label) {
+          const [ux, uy] = project(u.label[0], u.label[1]);
+          gFillsHalos.append(
+            svgEl('circle', {
+              cx: ux.toFixed(1),
+              cy: uy.toFixed(1),
+              r: '120',
+              fill: `url(#jld-unconq-glow-${this.mode})`,
+            }),
+          );
+        }
+        if (u.label) {
+          const [lx, ly] = project(u.label[0], u.label[1]);
+          labels.push({
+            id: u.id,
+            text: u.name,
+            x: lx,
+            y: ly,
+            priority: 2,
+            variant: 'unconq',
+            centerAnchor: true,
+          });
+        }
+      }
+      const hamathCoord = getPlaceCoord('place-lebo-hamath');
+      if (hamathCoord) {
+        const [hx, hy] = project(hamathCoord[0], hamathCoord[1]);
+        labels.push({
+          id: 'hamath-dir',
+          text: '哈馬口',
+          x: hx,
+          y: hy,
+          priority: 2,
+          variant: 'unconq',
+          centerAnchor: true,
+        });
+      }
+    }
+
+    const drawStoryTribe = (
+      id: string,
+      fillOpacity: number,
+      strokeOpacity: number,
+      showName: boolean,
+      lotNum: number | null = null,
+      forceNeutral = false,
+      labelShiftLat = 0,
+      labelPriority?: 1 | 2 | 3 | 4 | 5 | 6,
+    ) => {
+      this.drawTribeTerritory({
+        id,
+        gFillsHalos,
+        gBoundaries,
+        labels,
+        pendingDots,
+        fillOpacity,
+        strokeOpacity,
+        showName,
+        lotNum,
+        forceNeutral,
+        labelPriority,
+        labelShiftLat,
+        scale,
+      });
+    };
+
+    if (s === 2) {
+      if (p >= 0.05) drawStoryTribe('allot-reuben', 0.36 * clamp01((p - 0.05) / 0.25), 0.9, true);
+      if (p >= 0.33) drawStoryTribe('allot-gad', 0.36 * clamp01((p - 0.33) / 0.25), 0.9, true);
+      if (p >= 0.62) drawStoryTribe('allot-manasseh-east', 0.34 * clamp01((p - 0.62) / 0.25), 0.9, true);
+    }
+
+    if (s === 3) {
+      for (const id of ['allot-reuben', 'allot-gad', 'allot-manasseh-east']) drawStoryTribe(id, 0.22, 0.6, false);
+      const heb = getPlaceCoord('place-hebron');
+      if (heb) {
+        plottedPlaceIds.add('place-hebron');
+        const [hx, hy] = project(heb[0], heb[1]);
+        const box = this.makeSymbolBox(hx, hy, scale, 18, 18, 18, 18);
+        if (canPlaceSymbol(box, false)) {
+          gMarkers.append(createCityMarker({ x: hx, y: hy, isMobile, selected: true, certainty: getPlaceCertainty('place-hebron'), clickable: false }));
+          symbolBoxesCss.push(box);
+          labels.push({ id: 'hebron', text: '希伯崙', x: hx, y: hy, priority: 1, variant: 'selected', symbolRadiusCss: 18 });
+        }
+      }
+      const gil = getPlaceCoord('place-gilgal');
+      if (gil) {
+        plottedPlaceIds.add('place-gilgal');
+        const [gx, gy] = project(gil[0], gil[1]);
+        const isMent = mentionedPlaceSet.has('place-gilgal');
+        const r = isMent ? 12 : 9.5;
+        const box = this.makeSymbolBox(gx, gy, scale, r, r, r, r);
+        if (canPlaceSymbol(box, false)) {
+          gMarkers.append(createCityMarker({ x: gx, y: gy, isMobile, clickable: false, mentioned: isMent, certainty: getPlaceCertainty('place-gilgal') }));
+          symbolBoxesCss.push(box);
+          labels.push({ id: 'gilgal', text: '吉甲', x: gx, y: gy, priority: 2, variant: 'city', mentioned: isMent, symbolRadiusCss: r });
+        }
+      }
+    }
+
+    if (s === 4) {
+      for (const id of ['allot-reuben', 'allot-gad', 'allot-manasseh-east']) drawStoryTribe(id, 0.2, 0.55, false);
+      drawStoryTribe('allot-judah', 0.36, 0.95, true);
+      for (const pid of ['place-jerusalem', 'place-hebron', 'place-debir', 'place-beersheba']) {
+        const coord = getPlaceCoord(pid);
+        if (!coord) continue;
+        plottedPlaceIds.add(pid);
+        const [px, py] = project(coord[0], coord[1]);
+        const isMent = mentionedPlaceSet.has(pid);
+        const certainty = getPlaceCertainty(pid);
+        const r = isMent ? 12 : certainty === 'multi' ? 11 : 9;
+        const box = this.makeSymbolBox(px, py, scale, r, r, r, r);
+        if (!canPlaceSymbol(box)) continue;
+        gMarkers.append(createCityMarker({ x: px, y: py, isMobile, clickable: false, mentioned: isMent, certainty }));
+        symbolBoxesCss.push(box);
+        labels.push({
+          id: pid,
+          text: getPlaceName(pid),
+          x: px,
+          y: py,
+          priority: 4,
+          variant: 'city',
+          mentioned: isMent,
+          symbolRadiusCss: r,
+        });
+      }
+    }
+
+    if (s === 5) {
+      for (const id of ['allot-reuben', 'allot-gad', 'allot-manasseh-east']) drawStoryTribe(id, 0.18, 0.5, false);
+      drawStoryTribe('allot-judah', 0.2, 0.55, true);
+      drawStoryTribe('allot-ephraim', 0.36, 0.95, true);
+      drawStoryTribe('allot-manasseh-west', 0.36, 0.95, true);
+    }
+
+    if (s >= 6 && s <= 9) {
+      for (const id of ['allot-reuben', 'allot-gad', 'allot-manasseh-east', 'allot-judah', 'allot-ephraim', 'allot-manasseh-west']) {
+        drawStoryTribe(id, 0.24, 0.85, true, null, false, s === 8 && id === 'allot-judah' ? 0.18 : 0);
+      }
+
+      const partitioned = s >= 8;
+      const northUnclaimed = ['allot-zebulun', 'allot-issachar', 'allot-asher', 'allot-naphtali'];
+      if (!partitioned) {
+        for (const id of [...northUnclaimed, 'allot-benjamin']) {
+          drawStoryTribe(id, 0.14, 0.38, false, null, true);
+        }
+      } else {
+        for (const id of [...northUnclaimed, 'allot-benjamin', 'allot-simeon', 'allot-dan']) {
+          drawStoryTribe(id, 0.32, 0.9, false, null, true);
+        }
+      }
+
+      const shilohCoord = getPlaceCoord('place-shiloh');
+      if (shilohCoord) {
+        plottedPlaceIds.add('place-shiloh');
+        const [sx, sy] = project(shilohCoord[0], shilohCoord[1]);
+        const returnGlow = s === 9 && p >= 0.85;
+        const r = returnGlow ? 21 : 15;
+        const box = this.makeSymbolBox(sx, sy, scale, r, r, r, r);
+        if (canPlaceSymbol(box, false)) {
+          gMarkers.append(createShilohTentMarker({ x: sx, y: sy, isMobile, clickable: false, glow: returnGlow }));
+          symbolBoxesCss.push(box);
+          labels.push({ id: 'shiloh', text: '示羅', x: sx, y: sy, priority: 1, variant: 'city', symbolRadiusCss: 15 });
+        }
+      }
+
+      if (shilohCoord && (s === 7 || s === 8 || s === 9)) {
+        const originCoord = shilohCoord;
+        const [sx, sy] = project(originCoord[0], originCoord[1]);
+        const spots = GEOM.survey;
+        const inv = 1 / Math.max(0.05, scale);
+
+        for (let i = 0; i < spots.length; i++) {
+          const [tx, ty] = project(spots[i][0], spots[i][1]);
+          const col = i % 3;
+          const row = Math.floor(i / 3);
+          const formDxCss = 28 + col * 15;
+          const formDyCss = (row - 3) * 19;
+          const gatherX = sx + formDxCss * inv;
+          const gatherY = sy + formDyCss * inv;
+
+          let targetX = tx;
+          let targetY = ty;
+          let op = 1;
+          const haloW = s === 8 ? 2.2 : 3.2;
+
+          if (s === 7) {
+            if (p <= 0.12) {
+              targetX = gatherX;
+              targetY = gatherY;
+            } else {
+              const stagger = (i % 7) * 0.017;
+              const localP = clamp01((p - 0.12 - stagger) / (0.76 - stagger));
+              const e = easeInOutCubic(localP);
+              targetX = lerp(gatherX, tx, e);
+              targetY = lerp(gatherY, ty, e);
+            }
+          } else if (s === 8) {
+            op = 0.34;
+          } else if (s === 9) {
+            const stagger = (i % 7) * 0.015;
+            const localP = clamp01((p - stagger) / (0.85 - stagger));
+            const e = easeInOutCubic(localP);
+            targetX = lerp(tx, gatherX, e);
+            targetY = lerp(ty, gatherY, e);
+            op = p >= 0.88 ? lerp(1, 0.72, clamp01((p - 0.88) / 0.12)) : 1;
+          }
+
+          const placedSurv = this.placeSurveyorNonOverlapping(targetX, targetY, scale, symbolBoxesCss, uiBaseCss, frameBounds);
+          if (!placedSurv) continue;
+          symbolBoxesCss.push(placedSurv.box);
+          gMarkers.append(createSurveyorMarker(placedSurv.px, placedSurv.py, isMobile, op, haloW));
+        }
+      }
+    }
+
+    if (s >= 10 && s <= 17) {
+      const revealedCount = s === 17 ? 7 : s - 9;
+      for (const id of ['allot-reuben', 'allot-gad', 'allot-manasseh-east', 'allot-judah', 'allot-ephraim', 'allot-manasseh-west']) {
+        const isJudahForSimeon = s === 11 && id === 'allot-judah';
+        drawStoryTribe(id, isJudahForSimeon ? 0.24 : 0.17, isJudahForSimeon ? 0.85 : 0.45, false);
+      }
+
+      if (s < 17) {
+        const shilohCoord = getPlaceCoord('place-shiloh');
+        if (shilohCoord) {
+          plottedPlaceIds.add('place-shiloh');
+          const [sx, sy] = project(shilohCoord[0], shilohCoord[1]);
+          const box = this.makeSymbolBox(sx, sy, scale, 15, 15, 15, 15);
+          if (canPlaceSymbol(box)) {
+            gMarkers.append(createShilohTentMarker({ x: sx, y: sy, isMobile, clickable: false }));
+            symbolBoxesCss.push(box);
+            labels.push({ id: 'shiloh', text: '示羅', x: sx, y: sy, priority: 4, variant: 'city', symbolRadiusCss: 15 });
+          }
+        }
+      }
+
+      for (let i = 0; i < LOT_TRIBE_ORDER.length; i++) {
+        const id = LOT_TRIBE_ORDER[i];
+        const lotNum = i + 1;
+        const isRevealed = lotNum < revealedCount || s === 17 || (lotNum === revealedCount && p >= 0.15);
+        const isCurrent = s < 17 && lotNum === revealedCount;
+
+        if (!isRevealed) {
+          drawStoryTribe(id, 0.30, 0.86, false, null, true);
+        } else {
+          const fadeIn = isCurrent ? clamp01((p - 0.15) / 0.4) : 1;
+          const fillOp = lerp(0.28, id === 'allot-benjamin' ? 0.38 : 0.32, fadeIn);
+          drawStoryTribe(id, fillOp, 0.95, true, lotNum, false, 0, s === 17 ? 1 : undefined);
+        }
+      }
+    }
+
+    if (s === 18) {
+      for (const id of Object.keys(GEOM.tribes)) {
+        drawStoryTribe(id, 0.14, 0.45, false);
+      }
+      const tsCoord = getPlaceCoord('place-timnath-serah');
+      if (tsCoord) {
+        plottedPlaceIds.add('place-timnath-serah');
+        const [tx, ty] = project(tsCoord[0], tsCoord[1]);
+        const box = this.makeSymbolBox(tx, ty, scale, 18, 18, 18, 18);
+        if (canPlaceSymbol(box, false)) {
+          gMarkers.append(createCityMarker({ x: tx, y: ty, isMobile, selected: true, certainty: getPlaceCertainty('place-timnath-serah'), clickable: false }));
+          symbolBoxesCss.push(box);
+          labels.push({ id: 'timnath', text: '亭拿西拉', x: tx, y: ty, priority: 1, variant: 'selected', symbolRadiusCss: 18 });
+        }
+      }
+      const shilohCoord = getPlaceCoord('place-shiloh');
+      if (shilohCoord) {
+        plottedPlaceIds.add('place-shiloh');
+        const [sx, sy] = project(shilohCoord[0], shilohCoord[1]);
+        const box = this.makeSymbolBox(sx, sy, scale, 15, 15, 15, 15);
+        if (canPlaceSymbol(box, false)) {
+          gMarkers.append(createShilohTentMarker({ x: sx, y: sy, isMobile, clickable: false }));
+          symbolBoxesCss.push(box);
+          labels.push({ id: 'shiloh', text: '示羅', x: sx, y: sy, priority: 2, variant: 'city', symbolRadiusCss: 15 });
+        }
+      }
+    }
+
+    if (s === 19) {
+      for (const id of Object.keys(GEOM.tribes)) {
+        drawStoryTribe(id, 0.16, 0.45, false);
+      }
+      for (const refCity of SAMPLES.refuges) {
+        const lev = SAMPLES.leviteCities.find((c) => c.placeId === refCity.placeId);
+        const coord = getPlaceCoord(refCity.placeId);
+        if (!lev || !coord) continue;
+        plottedPlaceIds.add(refCity.placeId);
+        const [rx, ry] = project(coord[0], coord[1]);
+        const box = this.makeSymbolBox(rx, ry, scale, 15, 15, 15, 15);
+        if (!canPlaceSymbol(box, false)) continue;
+        gMarkers.append(createLeviteMarker({ x: rx, y: ry, clan: lev.clan, refuge: true, certainty: getPlaceCertainty(refCity.placeId), isMobile, clickable: false }));
+        symbolBoxesCss.push(box);
+        labels.push({ id: refCity.placeId, text: getPlaceName(refCity.placeId), x: rx, y: ry, priority: 1, variant: 'city', symbolRadiusCss: 15 });
+      }
+    }
+
+    if (s === 20) {
+      for (const id of Object.keys(GEOM.tribes)) {
+        drawStoryTribe(id, 0.10, 0.35, false);
+      }
+      const clanOrder = ['亞倫子孫', '哥轄其餘的子孫', '革順', '米拉利'];
+      const visibleGroups = Math.min(4, Math.floor(p * 4) + 1);
+      const seenSiteKeys = new Set<string>();
+      const levItems20 = GEOM.levite
+        .map((l) => {
+          const pid = l.grantId.replace('grant-', 'place-');
+          const coord = l.lon !== null && l.lat !== null ? [l.lon, l.lat] as [number, number] : getPlaceCoord(pid);
+          if (!coord) return null;
+          const siteKey = getCanonicalSiteKey(pid);
+          if (seenSiteKeys.has(siteKey)) return null;
+          seenSiteKeys.add(siteKey);
+          const faded = clanOrder.indexOf(l.clan) >= visibleGroups;
+          const r = l.refuge ? 12.5 : 8;
+          return {
+            l,
+            pid,
+            faded,
+            lon: coord[0],
+            lat: coord[1],
+            halfW: r,
+            halfH: r,
+            priority: l.refuge ? 2 : 3,
+          };
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null);
+
+      const grouped20 = clusterByScreenDist(levItems20, scale, isMobile ? 18 : 17);
+      for (const { anchor: item, hiddenItems } of grouped20) {
+        const [lx, ly] = project(item.lon, item.lat);
+        const box = this.makeSymbolBox(lx, ly, scale, item.halfW, item.halfH, item.halfW, item.halfH);
+        if (!canPlaceSymbol(box, item.l.refuge)) continue;
+        plottedPlaceIds.add(item.pid);
+        for (const sid of getSameSiteIds(item.pid)) plottedPlaceIds.add(sid);
+        gMarkers.append(createLeviteMarker({ x: lx, y: ly, clan: item.l.clan, refuge: item.l.refuge, faded: item.faded, certainty: getPlaceCertainty(item.pid), isMobile, clickable: false }));
+        symbolBoxesCss.push(box);
+        if (hiddenItems.length > 0) {
+          const badgeSlot = pickClusterBadgeOffset(lx * scale, ly * scale, symbolBoxesCss, uiBaseCss, frameBounds);
+          if (badgeSlot) {
+            symbolBoxesCss.push(badgeSlot.box);
+            gMarkers.append(buildClusterBadge(lx, ly, badgeSlot.dx, badgeSlot.dy, hiddenItems.length, () => {}));
+          }
+        }
+        if (item.l.refuge) {
+          labels.push({ id: item.l.grantId, text: item.l.name, x: lx, y: ly, priority: 2, variant: 'city', symbolRadiusCss: item.halfW });
+        }
+      }
+    }
+
+    if (s === 21) {
+      for (const id of Object.keys(GEOM.tribes)) {
+        drawStoryTribe(id, 0.26, 0.78, true);
+      }
+    }
+
+    // 其餘當幕提及已定位城點（無框琥珀外環＋底線；示羅固定用會幕記號）
+    for (const pid of activeMentions) {
+      if (plottedPlaceIds.has(pid)) continue;
+      if (NATURAL_BY_PLACE_ID.has(pid) || isRegionLabelPlace(pid)) continue;
+      const coord = getPlaceCoord(pid);
+      if (!coord) continue;
+      const [px, py] = project(coord[0], coord[1]);
+      const certainty = getPlaceCertainty(pid);
+      const isShiloh = pid === 'place-shiloh' || getSameSiteIds(pid).includes('place-shiloh');
+      const r = isShiloh ? 15 : certainty === 'multi' ? 14 : 11.5;
+      const isLeshem16 = s === 16 && pid === 'place-leshem';
+      const box = this.makeSymbolBox(px, py, scale, r, r, r, r);
+      if (!canPlaceSymbol(box, !isLeshem16 || isShiloh)) continue;
+      gMarkers.append(
+        this.createStandardPlaceMarker({
+          x: px,
+          y: py,
+          isMobile,
+          clickable: false,
+          mentioned: true,
+          certainty,
+          isShiloh,
+        }),
+      );
+      symbolBoxesCss.push(box);
+      labels.push({
+        id: isShiloh ? 'shiloh' : `mention-${pid}`,
+        text: getPlaceName(pid),
+        x: px,
+        y: py,
+        priority: isShiloh || isLeshem16 ? 2 : 4,
+        variant: 'city',
+        mentioned: true,
+        symbolRadiusCss: r,
+      });
+    }
+
+    // 先依符號避讓圖例位置，再讀取包含圖例在內的全部浮層矩形
+    this.updateStoryLegend(s);
+    this.avoidLegendOverlap(symbolBoxesCss);
+    const uiAllCss = this.getUiBlockBoxesCss(true);
+
+    const lblRes = layoutLabels(labels, scale, symbolBoxesCss, frameBounds, uiAllCss, isMobile);
+    for (const symEl of lblRes.attachedSymbols) {
+      gMarkers.append(symEl);
+    }
+
+    const allOccAfterLabels = [...symbolBoxesCss, ...lblRes.placedBoxesCss];
+    this.flushClusterDots(pendingDots, gMarkers, allOccAfterLabels, uiAllCss, scale, isMobile);
+
+    this.dynamicLayer.append(
+      gFillsHalos,
+      gHydro,
+      gBoundaries,
+      gMarkers,
+      lblRes.el,
+      gInteractive,
+    );
+  }
+
+  private createStandardPlaceMarker(
+    opts: MarkerOptions & { fill?: string; glow?: boolean; isShiloh?: boolean },
+  ): SVGGElement {
+    const isShiloh = Boolean(
+      opts.isShiloh ||
+      opts.placeId === 'place-shiloh' ||
+      (opts.placeId && getSameSiteIds(opts.placeId).includes('place-shiloh')),
+    );
+    if (isShiloh) {
+      return createShilohTentMarker(opts);
+    }
+    return createCityMarker(opts);
+  }
+
+  private mkShilohLegendIcon(): SVGSVGElement {
+    const icon = svgEl('svg', {
+      width: 16,
+      height: 14,
+      viewBox: '-17 -11 34 21',
+      'aria-hidden': 'true',
+      style: 'flex-shrink:0;',
+    });
+    const canopy = 'M-2.8,-8.5 L2.8,-8.5 Q6.4,-1.8 10.8,6.5 L-10.8,6.5 Q-6.4,-1.8 -2.8,-8.5 Z';
+    icon.append(
+      svgEl('path', {
+        d: canopy,
+        fill: 'var(--jld-halo, #fbfaf7)',
+        stroke: 'var(--jld-ink, #22252a)',
+        'stroke-width': '2.3',
+        'stroke-linejoin': 'round',
+      }),
+      svgEl('line', {
+        x1: -3.8,
+        y1: -8.5,
+        x2: 3.8,
+        y2: -8.5,
+        stroke: 'var(--jld-ink, #22252a)',
+        'stroke-width': '2.6',
+        'stroke-linecap': 'round',
+      }),
+      svgEl('path', {
+        d: 'M-9.6,4.2 L-14.6,6.5 M-14.6,4.8 L-14.6,7.8 M9.6,4.2 L14.6,6.5 M14.6,4.8 L14.6,7.8 M-12.5,6.5 L12.5,6.5',
+        fill: 'none',
+        stroke: 'var(--jld-ink, #22252a)',
+        'stroke-width': '1.8',
+        'stroke-linecap': 'round',
+      }),
+      svgEl('path', {
+        d: 'M-3.4,6.5 L-2.4,-0.5 Q0,-3.2 2.4,-0.5 L3.4,6.5 Z',
+        fill: 'var(--jld-ink, #22252a)',
+      }),
+    );
+    return icon;
+  }
+
+  private appendCertaintyLegend(items: HTMLElement[]) {
+    const mkDot = (kind: 'exact' | 'area' | 'multi') => {
+      const icon = svgEl('svg', { width: 12, height: 12, viewBox: '-7 -7 14 14', 'aria-hidden': 'true', style: 'flex-shrink:0;' });
+      if (kind === 'exact') {
+        icon.append(svgEl('circle', { r: 4.5, fill: 'var(--jld-city-solid, #2d3440)' }));
+      } else if (kind === 'area') {
+        icon.append(svgEl('circle', { r: 4.2, fill: 'var(--jld-bg, #f4f3ef)', stroke: 'var(--jld-city-approx-stroke, #464e5a)', 'stroke-width': '1.8' }));
+      } else {
+        icon.append(
+          svgEl('circle', { r: 5.5, fill: 'none', stroke: 'var(--jld-city-alt-ring, #575b63)', 'stroke-width': '1.3', 'stroke-dasharray': '2.2 1.8' }),
+          svgEl('circle', { r: 3.1, fill: 'var(--jld-city-solid, #2d3440)' }),
+        );
+      }
+      return icon;
+    };
+    const mkItem = (kind: 'exact' | 'area' | 'multi', label: string) =>
+      el('span', { style: 'display:inline-flex;align-items:center;gap:4px;' }, mkDot(kind), label);
+    items.push(
+      el('div', { className: 'jld-legend-certainty' },
+        mkItem('exact', '位置較確定'),
+        mkItem('area', '大概在這一帶'),
+        mkItem('multi', this.mode === 'workbench' ? '可能有好幾說（點開看另一說）' : '可能有好幾說'),
+      ),
+    );
+  }
+
+  private updateStoryLegend(scene: number) {
+    const items: HTMLElement[] = [];
+    if (scene === 1) {
+      items.push(
+        el('div', { className: 'jld-legend-row' },
+          el('span', { className: 'jld-legend-swatch jld-legend-swatch--unconq' }),
+          el('span', null, '還有許多未得之地（書13:2–6）'),
+        ),
+      );
+    } else if (scene >= 6 && scene <= 9) {
+      items.push(
+        el('div', { className: 'jld-legend-row' },
+          this.mkShilohLegendIcon(),
+          el('span', null, '示羅（會幕）'),
+        ),
+        el('div', { className: 'jld-legend-row' },
+          el('span', { className: 'jld-legend-swatch', style: 'background: rgba(110, 119, 135, 0.36); border-color: #6e7787;' }),
+          el('span', null, scene >= 8 ? '按城邑分作七分（尚未拈鬮）' : '還沒分給七個支派的地'),
+        ),
+        el('div', { className: 'jld-legend-row' },
+          el('span', { className: 'jld-legend-swatch', style: 'background: rgba(156, 68, 56, 0.28); border-color: #752f26;' }),
+          el('span', null, '已經分出的地（河東、猶大、約瑟家）'),
+        ),
+      );
+      if (scene === 7) {
+        items.push(el('p', { className: 'jld-legend-note' }, '人停在哪裡只是示意，經文沒有寫路線'));
+      }
+    } else if (scene >= 10 && scene <= 17) {
+      items.push(
+        el('div', { className: 'jld-legend-row' },
+          el('span', { className: 'jld-legend-swatch', style: 'background: rgba(76, 59, 122, 0.42); border-color: #352759;' }),
+          el('span', null, scene === 17 ? '七鬮全部揭曉' : '已揭曉的支派分地'),
+        ),
+      );
+      if (scene < 17) {
+        items.push(
+          el('div', { className: 'jld-legend-row' },
+            el('span', { className: 'jld-legend-swatch', style: 'background: rgba(110, 119, 135, 0.36); border-color: #6e7787;' }),
+            el('span', null, '還沒揭曉的分地'),
+          ),
+          el('div', { className: 'jld-legend-row' },
+            this.mkShilohLegendIcon(),
+            el('span', null, '示羅（會幕）'),
+          ),
+        );
+      } else {
+        items.push(el('p', { className: 'jld-legend-note' }, '上了顏色表示經文記的分地，不代表當時已經完全取得'));
+        this.appendCertaintyLegend(items);
+      }
+    } else if (scene === 19 || scene === 20) {
+      for (const [clan, meta] of Object.entries(CLAN_META)) {
+        items.push(
+          el('div', { className: 'jld-legend-row' },
+            el('span', { style: `color: ${meta.color}; font-weight: 700; width: 16px; text-align: center;` }, meta.symbolChar),
+            el('span', null, `${clan}（${meta.count} 座）`),
+          ),
+        );
+      }
+      this.appendCertaintyLegend(items);
+    } else {
+      items.push(
+        el('div', { className: 'jld-legend-row' },
+          el('span', { className: 'jld-legend-swatch', style: 'background: rgba(121, 150, 61, 0.36); border-color: #4d6320;' }),
+          el('span', null, '各支派的地業（實線順著地形，虛線是經文寫的大致走向，光暈是城的分布）'),
+        ),
+      );
+      this.appendCertaintyLegend(items);
+    }
+    this.legendBody.replaceChildren(...items);
+  }
+
+  renderWorkbench(state: AppState, focusStage = false) {
+    const prevTab = this.lastAppState?.tab;
+    const prevStage = this.lastAppState?.stepperStage;
+    this.lastAppState = state;
+
+    if (focusStage || (prevTab !== state.tab && !state.selectedPlaceId && !this.manualZoomed) || (state.tab === 'split' && prevStage !== state.stepperStage)) {
+      const bbox = state.tab === 'split' ? STAGE_BBOX[state.stepperStage] : DEFAULT_WORKBENCH_BBOX;
+      this.animateTo(bboxToViewBox(bbox, this.getAspect()), false);
+    } else if (this.viewBox.w === RELIEF_META.width && !prevTab) {
+      this.applyViewBox(bboxToViewBox(DEFAULT_WORKBENCH_BBOX, this.getAspect()));
+    }
+
+    const isMobile = window.innerWidth < 1024;
+    const scale = this.getScaleCssPerSvg();
+    const isOverview = this.viewBox.w > 220;
+    const frameBounds = this.getFrameBoundsCss();
+
+    const activeInSvg = document.activeElement instanceof SVGElement && this.svg.contains(document.activeElement)
+      ? document.activeElement
+      : null;
+    const activeRestoreSelector = activeInSvg?.getAttribute('data-place-id')
+      ? `[data-place-id="${activeInSvg.getAttribute('data-place-id')}"]`
+      : activeInSvg?.getAttribute('data-segment-id')
+        ? `[data-segment-id="${activeInSvg.getAttribute('data-segment-id')}"]`
+        : null;
+
+    this.dynamicLayer.replaceChildren();
+    this.edgePillBtn.hidden = true;
+
+    const gFillsHalos = svgEl('g', { id: `layer-fills-halos-${this.mode}` });
+    const gHydro = svgEl('g', { id: `layer-hydro-${this.mode}` });
+    const gBoundaries = svgEl('g', { id: `layer-boundaries-${this.mode}` });
+    const gMarkers = svgEl('g', { id: `layer-markers-${this.mode}` });
+    const gInteractive = svgEl('g', { id: `layer-interactive-${this.mode}` });
+    this.gInteractive = gInteractive;
+
+    const labels: LabelCandidate[] = [];
+    const symbolBoxesCss: ScreenBox[] = [];
+    const uiBaseCss = this.getUiBlockBoxesCss(false);
+    const pendingDots: Array<{ px: number; py: number; fill: string; opacity: string; onClick?: () => void }> = [];
+
+    const canPlaceSymbol = (box: ScreenBox, isSelected = false): boolean => {
+      if (
+        box.left < frameBounds.minX + 4 ||
+        box.right > frameBounds.maxX - 4 ||
+        box.top < frameBounds.minY + 4 ||
+        box.bottom > frameBounds.maxY - 4
+      ) {
+        return false;
+      }
+      if (!isSelected && uiBaseCss.some((u) => boxesOverlap(box, u, 5))) return false;
+      return !symbolBoxesCss.some((b) => boxesOverlap(box, b, 3));
+    };
+
+    const isTaken = state.tab === 'taken';
+    const isLive = state.tab === 'live';
+    const showKanah = state.tab === 'split';
+    const tribeFillOp = isTaken ? 0.05 : isLive ? (state.showTribes && state.showLevite ? 0.10 : state.showTribes ? 0.28 : 0.03) : 0.34;
+    const tribeStrokeOp = isTaken ? 0.34 : isLive && !state.showTribes ? 0.20 : 0.85;
+
+    const wbMentionNat = new Set<string>();
+    const wbMentionPlaces = new Set<string>();
+    if (state.selectedSegmentId?.startsWith('seg-kanah')) wbMentionNat.add('kanah');
+    if (state.selectedTribeId && GEOM.tribes[state.selectedTribeId]) {
+      for (const pid of GEOM.tribes[state.selectedTribeId].placeIds ?? []) {
+        if (isRegionLabelPlace(pid)) wbMentionPlaces.add(pid);
+      }
+    }
+    if (state.selectedPlaceId) {
+      wbMentionPlaces.add(state.selectedPlaceId);
+      const nat = NATURAL_HIGHLIGHT_BY_PLACE_ID.get(state.selectedPlaceId);
+      if (nat) wbMentionNat.add(nat.id);
+    }
+
+    this.renderNaturalLayer({
+      gHydro,
+      gMarkers,
+      labels,
+      symbolBoxesCss,
+      uiBlocksCss: uiBaseCss,
+      scale,
+      isMobile,
+      mentionedNatIds: wbMentionNat,
+      mentionedPlaceIds: wbMentionPlaces,
+      selectedPlaceId: state.selectedPlaceId,
+      interactive: true,
+      dimWater: isTaken,
+    });
+
+    // 10.2 若選中地點為「大概在這一帶」且具 spanKm，在 Layer 2 畫出淡半透明範圍虛線圈
+    if (state.selectedPlaceId) {
+      const selGp = GEOM.places[state.selectedPlaceId];
+      const selCert = getPlaceCertainty(state.selectedPlaceId);
+      const selCoord = getPlaceCoord(state.selectedPlaceId);
+      if (selCert === 'area' && selGp?.spanKm && selGp.spanKm > 0 && selCoord) {
+        const [sx, sy] = project(selCoord[0], selCoord[1]);
+        const rSvg = metersToSvgRadius(selCoord[0], selCoord[1], selGp.spanKm * 1000);
+        gFillsHalos.append(
+          svgEl('circle', {
+            cx: sx.toFixed(2),
+            cy: sy.toFixed(2),
+            r: Math.max(8, rSvg).toFixed(2),
+            fill: 'var(--jld-ink-3, #575b63)',
+            'fill-opacity': '0.08',
+            stroke: 'var(--jld-city-approx-stroke, #464e5a)',
+            'stroke-width': '1.5',
+            'stroke-dasharray': '4 3',
+            'vector-effect': 'non-scaling-stroke',
+          }),
+        );
+      }
+    }
+
+    const donorTribeHighlight = new Set<string>();
+    if (isLive && state.selectedPlaceId) {
+      const lev = SAMPLES.leviteCities.find((c) => c.placeId === state.selectedPlaceId);
+      if (lev) lev.donors.forEach((d) => donorTribeHighlight.add(d));
+    }
+
+    const kanahFeatureList = BOUNDARY_FC.features
+      .filter((feat) => feat.geometry?.type === 'LineString' && String(feat.id ?? '').startsWith('seg-kanah-'))
+      .map((feat) => ({
+        id: String(feat.id),
+        coords: feat.geometry && feat.geometry.type === 'LineString' ? (feat.geometry.coordinates as [number, number][]) : [],
+        dashed: GEOM.parts[String(feat.id)]?.drawing === 'dashed',
+      }));
+    const suppressKanahParts = new Set<string>(
+      showKanah ? kanahFeatureList.map((k) => k.id) : [],
+    );
+
+    for (const [id] of Object.entries(GEOM.tribes)) {
+      const st = TRIBE_STYLES[id];
+      if (!st) continue;
+      const isSelectedTribe = state.selectedTribeId === id;
+      const isDonorHighlight = donorTribeHighlight.has(id);
+      const activeDim = state.tab === 'split' && state.stepperStage === 'east' && st.stage !== '河東';
+      const opFill = activeDim ? 0.12 : isSelectedTribe ? Math.max(tribeFillOp, 0.44) : isDonorHighlight ? 0.14 : tribeFillOp;
+      const opStroke = isDonorHighlight ? 0.72 : tribeStrokeOp;
+
+      this.drawTribeTerritory({
+        id,
+        gFillsHalos,
+        gBoundaries,
+        labels,
+        pendingDots,
+        fillOpacity: opFill,
+        strokeOpacity: opStroke,
+        showName: !isTaken && (isLive ? state.showTribes : true),
+        lotNum: isSelectedTribe && st.lot ? st.lot : null,
+        labelPriority: isLive && state.showRefuge ? 4 : 2,
+        scale,
+        interactive: true,
+        isSelectedTribe,
+        suppressLineIds: suppressKanahParts,
+      });
+    }
+
+    if (showKanah) {
+      const kanahDefs: Array<{
+        id: string;
+        label: string;
+        parts: Array<{ coords: [number, number][]; dashed: boolean }>;
+        disconnect?: boolean;
+      }> = [
+        {
+          id: 'seg-kanah-01',
+          label: '加拿河第一段',
+          parts: kanahFeatureList
+            .filter((k) => k.id.startsWith('seg-kanah-01/'))
+            .map((k) => ({ coords: k.coords, dashed: true })),
+          disconnect: true,
+        },
+        {
+          id: 'seg-kanah-03',
+          label: '加拿河第三段',
+          parts: kanahFeatureList
+            .filter((k) => k.id.startsWith('seg-kanah-03/'))
+            .map((k) => ({ coords: k.coords, dashed: k.dashed })),
+        },
+        {
+          id: 'seg-kanah-04',
+          label: '加拿河第四段',
+          parts: kanahFeatureList
+            .filter((k) => k.id.startsWith('seg-kanah-04/'))
+            .map((k) => ({ coords: k.coords, dashed: true })),
+          disconnect: true,
+        },
+      ];
+
+      // seg-kanah-02：書17:9「下到加拿河的南邊」為側向標示，沿資料河道南側畫側帶並標側別
+      const kanahNat = GEOM.natural['kanah'];
+      const kanahLines = kanahNat ? naturalGeometryToPaths(kanahNat) : [];
+      if (kanahLines.length > 0) {
+        const isSideSel = state.selectedSegmentId === 'seg-kanah-02';
+        const sideGroup = svgEl('g', {
+          class: 'jld-seg-group',
+          tabindex: '0',
+          role: 'button',
+          'data-segment-id': 'seg-kanah-02',
+          'aria-label': '界線：加拿河第二段（南歸以法蓮）',
+        });
+        const southOffsetSvg = 5.5 / Math.max(0.1, scale);
+        for (const line of kanahLines) {
+          const offsetPath = line
+            .map(([lo, la], idx) => {
+              const [sx, sy] = project(lo, la);
+              return `${idx === 0 ? 'M' : 'L'}${sx.toFixed(2)},${(sy + southOffsetSvg).toFixed(2)}`;
+            })
+            .join(' ');
+          if (isSideSel) {
+            sideGroup.append(svgEl('path', { d: offsetPath, class: 'jld-seg-halo-sel', 'stroke-dasharray': '4 4' }));
+          }
+          sideGroup.append(svgEl('path', { d: offsetPath, class: 'jld-seg-focus' }));
+          sideGroup.append(
+            svgEl('path', {
+              d: offsetPath,
+              class: 'jld-seg-line',
+              stroke: isSideSel ? '#b53426' : '#79963d',
+              'stroke-width': isSideSel ? '3.4' : '1.8',
+              'stroke-dasharray': '3 4',
+              'stroke-opacity': isSideSel ? '0.96' : '0.68',
+            }),
+          );
+          sideGroup.append(svgEl('path', { d: offsetPath, class: 'jld-seg-hit' }));
+        }
+        sideGroup.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.callbacks.onSelectSegment?.('seg-kanah-02', '加拿河第二段');
+        });
+        sideGroup.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            this.callbacks.onSelectSegment?.('seg-kanah-02', '加拿河第二段');
+          }
+        });
+        gBoundaries.append(sideGroup);
+
+        if (isSideSel || !isOverview) {
+          const anchorSvg = pickVisibleLinePoint(kanahLines, this.viewBox, kanahNat.label, false);
+          if (anchorSvg) {
+            labels.push({
+              id: 'kanah-side-south',
+              text: '南歸以法蓮',
+              x: anchorSvg[0],
+              y: anchorSvg[1] + 14 / Math.max(0.1, scale),
+              priority: isSideSel ? 1 : 5,
+              variant: 'region',
+              centerAnchor: true,
+              opacity: isSideSel ? 1 : 0.85,
+            });
+          }
+        }
+      }
+
+      for (const seg of kanahDefs) {
+        const isSel = state.selectedSegmentId === seg.id;
+        const segGroup = svgEl('g', {
+          class: 'jld-seg-group',
+          tabindex: '0',
+          role: 'button',
+          'data-segment-id': seg.id,
+          'aria-label': `界線：${seg.label}`,
+        });
+        for (const ptItem of seg.parts) {
+          const d = pointsToPath(ptItem.coords, false);
+          const dashAttr = seg.disconnect ? '2 6' : ptItem.dashed ? '7 5' : null;
+          if (isSel) {
+            segGroup.append(svgEl('path', { d, class: 'jld-seg-halo-sel', 'stroke-dasharray': dashAttr }));
+          }
+          segGroup.append(svgEl('path', { d, class: 'jld-seg-focus' }));
+          segGroup.append(
+            svgEl('path', {
+              d,
+              class: 'jld-seg-line',
+              stroke: isSel ? '#b53426' : '#2d5840',
+              'stroke-width': isSel ? '4.5' : seg.disconnect ? '1.8' : '2.4',
+              'stroke-dasharray': dashAttr,
+              'stroke-opacity': isSel ? '1' : '0.88',
+            }),
+          );
+          segGroup.append(svgEl('path', { d, class: 'jld-seg-hit' }));
+        }
+        segGroup.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.callbacks.onSelectSegment?.(seg.id, seg.label);
+        });
+        segGroup.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            this.callbacks.onSelectSegment?.(seg.id, seg.label);
+          }
+        });
+        gBoundaries.append(segGroup);
+      }
+    }
+
+    // 工具：群集後逐一寫入不重疊符號、以及放得下的 +N 徽章
+    const appendClusteredItems = <T extends BoxedClusterItem & { isSel: boolean; render: (px: number, py: number) => SVGGElement; badgeClick: () => void }>(
+      items: T[],
+      minGap: number,
+    ) => {
+      const grouped = clusterByScreenDist(items, scale, minGap);
+      for (const { anchor: item, hiddenItems } of grouped) {
+        const [px, py] = project(item.lon, item.lat);
+        const box = this.makeSymbolBox(px, py, scale, item.halfW, item.halfH, item.halfW, item.halfH);
+        if (!canPlaceSymbol(box, item.isSel)) continue;
+        gMarkers.append(item.render(px, py));
+        symbolBoxesCss.push(box);
+
+        if (hiddenItems.length > 0) {
+          const badgeSlot = pickClusterBadgeOffset(px * scale, py * scale, symbolBoxesCss, uiBaseCss, frameBounds);
+          if (badgeSlot) {
+            symbolBoxesCss.push(badgeSlot.box);
+            gMarkers.append(buildClusterBadge(px, py, badgeSlot.dx, badgeSlot.dy, hiddenItems.length, item.badgeClick));
+          }
+        }
+      }
+    };
+
+    // 分頁：土地怎麼分
+    if (state.tab === 'split') {
+      const candidateIds = new Set<string>([
+        'place-gezer',
+        'place-debir',
+        'place-shiloh',
+        'place-gilgal',
+        'place-hebron',
+        'place-timnath-serah',
+        'place-jerusalem',
+        'place-tappuah-ephraim',
+        'place-heshbon',
+        'place-aroer-arnon',
+      ]);
+      if (state.selectedTribeId && GEOM.tribes[state.selectedTribeId]) {
+        for (const cid of GEOM.tribes[state.selectedTribeId].cityIds ?? []) {
+          candidateIds.add(cid);
+        }
+        for (const grp of getTribeCityGroups(state.selectedTribeId)) {
+          for (const c of grp.cities) candidateIds.add(c.placeId);
+        }
+        if (state.selectedTribeId === 'allot-dan') {
+          candidateIds.add('place-leshem');
+        }
+      }
+      if (state.selectedPlaceId && !NATURAL_BY_PLACE_ID.has(state.selectedPlaceId)) {
+        candidateIds.add(state.selectedPlaceId);
+      }
+
+      const siteGroups = new Map<string, string[]>();
+      for (const pid of candidateIds) {
+        const gp = GEOM.places[pid];
+        if (isRegionLabelPlace(pid) || gp?.category === '山') continue;
+        if (!getPlaceCoord(pid)) continue;
+        const sk = getCanonicalSiteKey(pid);
+        const arr = siteGroups.get(sk) ?? [];
+        if (!arr.includes(pid)) arr.push(pid);
+        siteGroups.set(sk, arr);
+      }
+
+      const cityItems = [...siteGroups.values()]
+        .map((groupIds) => {
+          const pid = state.selectedPlaceId && groupIds.includes(state.selectedPlaceId) ? state.selectedPlaceId : groupIds[0];
+          const coord = getPlaceCoord(pid);
+          if (!coord) return null;
+          const isSel = Boolean(state.selectedPlaceId && groupIds.includes(state.selectedPlaceId));
+          const isShiloh = groupIds.includes('place-shiloh');
+          const certainty = getPlaceCertainty(pid);
+          const half = isSel ? 18 : isShiloh ? 15 : certainty === 'multi' ? 12 : 9.5;
+          const name = groupIds.length > 1 ? formatMergedSiteName(groupIds) : getPlaceName(pid);
+          const isDanLeshem = state.selectedTribeId === 'allot-dan' && groupIds.includes('place-leshem');
+          return {
+            pid,
+            groupIds,
+            name,
+            lon: coord[0],
+            lat: coord[1],
+            isSel,
+            certainty,
+            halfW: half,
+            halfH: half,
+            priority: (isSel ? 1 : isDanLeshem ? 3 : pid === 'place-gezer' || pid === 'place-debir' || pid === 'place-shiloh' ? 4 : 6) as 1 | 3 | 4 | 6,
+            render: (px: number, py: number) =>
+              this.createStandardPlaceMarker({
+                x: px,
+                y: py,
+                placeId: pid,
+                selected: isSel,
+                certainty,
+                isMobile,
+                ariaLabel: name,
+                isShiloh,
+                onClick: () => this.callbacks.onSelectPlace?.(pid, name),
+              }),
+            badgeClick: () => this.focusBbox([coord[1] - 0.22, coord[0] - 0.25, coord[1] + 0.22, coord[0] + 0.25], false),
+          };
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null);
+
+      const placedSplitIds = new Set<string>();
+      const grouped = clusterByScreenDist(cityItems, scale, isMobile ? 24 : 20);
+      for (const { anchor: item, hiddenItems } of grouped) {
+        const [px, py] = project(item.lon, item.lat);
+        const box = this.makeSymbolBox(px, py, scale, item.halfW, item.halfH, item.halfW, item.halfH);
+        if (!canPlaceSymbol(box, item.isSel)) continue;
+        gMarkers.append(item.render(px, py));
+        symbolBoxesCss.push(box);
+        for (const gid of item.groupIds) placedSplitIds.add(gid);
+
+        if (hiddenItems.length > 0) {
+          const badgeSlot = pickClusterBadgeOffset(px * scale, py * scale, symbolBoxesCss, uiBaseCss, frameBounds);
+          if (badgeSlot) {
+            symbolBoxesCss.push(badgeSlot.box);
+            gMarkers.append(buildClusterBadge(px, py, badgeSlot.dx, badgeSlot.dy, hiddenItems.length, item.badgeClick));
+          }
+        }
+        if (item.isSel || item.priority <= 4 || !isOverview) {
+          labels.push({
+            id: item.pid,
+            text: item.name,
+            x: px,
+            y: py,
+            priority: item.isSel ? 1 : item.priority,
+            variant: item.isSel ? 'selected' : 'city',
+            symbolRadiusCss: item.halfW,
+          });
+        }
+      }
+      void placedSplitIds;
+    }
+
+    // 分頁：人怎麼住
+    if (state.tab === 'live') {
+      const levBySite = new Map<string, Array<{
+        meta: (typeof SAMPLES.leviteCities)[number];
+        coord: [number, number];
+        faded: boolean;
+        isSel: boolean;
+      }>>();
+      for (const meta of SAMPLES.leviteCities) {
+        const gl = GEOM.levite.find((x) => x.grantId === meta.id);
+        const coord = gl && gl.lon !== null && gl.lat !== null
+          ? ([gl.lon, gl.lat] as [number, number])
+          : getPlaceCoord(meta.placeId);
+        if (!coord) continue;
+        if (!(state.showLevite || (state.showRefuge && meta.refuge))) continue;
+        const faded = Boolean(state.leviteClan && state.leviteClan !== meta.clan);
+        const siteIds = getSameSiteIds(meta.placeId);
+        const isSel = Boolean(state.selectedPlaceId && siteIds.includes(state.selectedPlaceId));
+        const sk = getCanonicalSiteKey(meta.placeId);
+        const arr = levBySite.get(sk) ?? [];
+        arr.push({ meta, coord, faded, isSel });
+        levBySite.set(sk, arr);
+      }
+
+      const levItems = [...levBySite.values()].map((group) => {
+        const primary = group.find((g) => g.isSel) ?? group.find((g) => !g.faded) ?? group[0];
+        const meta = primary.meta;
+        const coord = primary.coord;
+        const isSel = group.some((g) => g.isSel);
+        const faded = group.every((g) => g.faded);
+        const isRefuge = group.some((g) => g.meta.refuge);
+        const certainty = getPlaceCertainty(meta.placeId);
+        const half = isSel ? 17 : isRefuge ? 13 : 8.5;
+        const placeIds = [...new Set(group.map((g) => g.meta.placeId))];
+        const labelText = placeIds.length > 1 ? formatMergedSiteName(placeIds) : meta.name;
+        const activePriority = isSel ? 1 : !faded ? (isRefuge ? 2 : 3) : isRefuge ? 5 : 6;
+        return {
+          grantId: meta.id,
+          name: labelText,
+          clan: meta.clan,
+          refuge: isRefuge,
+          lon: coord[0],
+          lat: coord[1],
+          placeId: meta.placeId,
+          siteIds: getSameSiteIds(meta.placeId),
+          isSel,
+          faded,
+          certainty,
+          halfW: half,
+          halfH: half,
+          priority: activePriority,
+          render: (px: number, py: number) =>
+            createLeviteMarker({
+              x: px,
+              y: py,
+              placeId: meta.placeId,
+              clan: meta.clan,
+              refuge: state.showRefuge && isRefuge,
+              selected: isSel,
+              faded,
+              certainty,
+              isMobile,
+              ariaLabel: `${labelText}（${meta.clan}${isRefuge ? '，逃城' : ''}）`,
+              onClick: () => this.callbacks.onSelectPlace?.(meta.placeId, labelText),
+            }),
+          badgeClick: () => this.focusBbox([coord[1] - 0.22, coord[0] - 0.25, coord[1] + 0.22, coord[0] + 0.25], false),
+        };
+      });
+
+      const renderedSiteKeys = new Set(levItems.map((x) => getCanonicalSiteKey(x.placeId)));
+      const activeLevItems = state.leviteClan ? levItems.filter((x) => !x.faded) : levItems;
+      const fadedLevItems = state.leviteClan ? levItems.filter((x) => x.faded) : [];
+
+      const groupedActive = clusterByScreenDist(activeLevItems, scale, isMobile ? 21 : 18);
+      for (const { anchor: l, hiddenItems } of groupedActive) {
+        const [px, py] = project(l.lon, l.lat);
+        const box = this.makeSymbolBox(px, py, scale, l.halfW, l.halfH, l.halfW, l.halfH);
+        if (!canPlaceSymbol(box, l.isSel || l.refuge)) continue;
+        gMarkers.append(l.render(px, py));
+        symbolBoxesCss.push(box);
+
+        if (hiddenItems.length > 0 && !l.faded) {
+          const badgeSlot = pickClusterBadgeOffset(px * scale, py * scale, symbolBoxesCss, uiBaseCss, frameBounds);
+          if (badgeSlot) {
+            symbolBoxesCss.push(badgeSlot.box);
+            gMarkers.append(buildClusterBadge(px, py, badgeSlot.dx, badgeSlot.dy, hiddenItems.length, l.badgeClick));
+          }
+        }
+        const showLabel = l.isSel || l.refuge || Boolean(state.leviteClan && !l.faded) || !isOverview;
+        if (showLabel) {
+          labels.push({
+            id: l.grantId,
+            text: l.name,
+            x: px,
+            y: py,
+            priority: l.isSel ? 1 : l.refuge ? 2 : state.leviteClan && !l.faded ? 3 : 6,
+            variant: l.isSel ? 'selected' : 'city',
+            opacity: l.faded ? 0.28 : 1,
+            symbolRadiusCss: l.halfW,
+          });
+        }
+      }
+
+      // 篩選單一組別時，其餘半透明點只在空隙繪出，絕不吞併或遮住亮起組別的城
+      for (const l of fadedLevItems) {
+        const [px, py] = project(l.lon, l.lat);
+        const box = this.makeSymbolBox(px, py, scale, l.halfW, l.halfH, l.halfW, l.halfH);
+        if (!canPlaceSymbol(box, false)) continue;
+        gMarkers.append(l.render(px, py));
+        symbolBoxesCss.push(box);
+        if (l.isSel || (l.refuge && state.showRefuge)) {
+          labels.push({
+            id: l.grantId,
+            text: l.name,
+            x: px,
+            y: py,
+            priority: l.isSel ? 1 : 5,
+            variant: l.isSel ? 'selected' : 'city',
+            opacity: 0.42,
+            symbolRadiusCss: l.halfW,
+          });
+        }
+      }
+
+      if (
+        state.selectedPlaceId &&
+        !renderedSiteKeys.has(getCanonicalSiteKey(state.selectedPlaceId)) &&
+        !NATURAL_BY_PLACE_ID.has(state.selectedPlaceId) &&
+        !isRegionLabelPlace(state.selectedPlaceId)
+      ) {
+        const coord = getPlaceCoord(state.selectedPlaceId);
+        if (coord) {
+          const [px, py] = project(coord[0], coord[1]);
+          const name = getPlaceName(state.selectedPlaceId);
+          const box = this.makeSymbolBox(px, py, scale, 18, 18, 18, 18);
+          if (canPlaceSymbol(box, true)) {
+            gMarkers.append(
+              this.createStandardPlaceMarker({
+                x: px,
+                y: py,
+                placeId: state.selectedPlaceId,
+                selected: true,
+                certainty: getPlaceCertainty(state.selectedPlaceId),
+                isMobile,
+                ariaLabel: name,
+                onClick: () => this.callbacks.onSelectPlace?.(state.selectedPlaceId!, name),
+              }),
+            );
+            symbolBoxesCss.push(box);
+            labels.push({ id: state.selectedPlaceId, text: name, x: px, y: py, priority: 1, variant: 'selected', symbolRadiusCss: 18 });
+          }
+        }
+      }
+    }
+
+    // 分頁：實際取得多少
+    if (state.tab === 'taken') {
+      for (const u of GEOM.unconquered) {
+        if (u.ring && u.ring.length > 0) {
+          gFillsHalos.append(
+            svgEl('path', {
+              d: pointsToPath(u.ring, true),
+              fill: `url(#jld-hatch-${this.mode})`,
+              stroke: 'var(--jld-unconq, #783c2a)',
+              'stroke-width': '1.8',
+              'stroke-dasharray': '6 5',
+              'stroke-opacity': '0.92',
+              'vector-effect': 'non-scaling-stroke',
+            }),
+          );
+        } else if (u.label) {
+          const [ux, uy] = project(u.label[0], u.label[1]);
+          gFillsHalos.append(
+            svgEl('circle', {
+              cx: ux.toFixed(1),
+              cy: uy.toFixed(1),
+              r: '110',
+              fill: `url(#jld-unconq-glow-${this.mode})`,
+            }),
+          );
+        }
+        if (u.label) {
+          const [lx, ly] = project(u.label[0], u.label[1]);
+          labels.push({ id: `taken-${u.id}`, text: u.name, x: lx, y: ly, priority: 2, variant: 'unconq', centerAnchor: true });
+        }
+      }
+
+      const bySite = new Map<string, { placeIds: string[]; jos?: TakenRecord; jdg?: TakenRecord; judgesRefOnly?: boolean }>();
+      for (const rec of TAKEN_RECORDS) {
+        if (rec.book === '士' && !state.showJudges1) continue;
+        const cat = GEOM.places[rec.placeId]?.category;
+        if (isRegionLabelPlace(rec.placeId) || cat === '山' || cat === '海' || cat === '河') continue;
+        const sk = getCanonicalSiteKey(rec.placeId);
+        const entry = bySite.get(sk) ?? { placeIds: [] };
+        if (!entry.placeIds.includes(rec.placeId)) entry.placeIds.push(rec.placeId);
+        if (rec.book === '書') entry.jos = rec;
+        else entry.jdg = rec;
+        bySite.set(sk, entry);
+      }
+
+      if (state.showJudges1) {
+        for (const extraPid of ['place-bezek', 'place-arad', 'place-city-of-palms']) {
+          const coord = getPlaceCoord(extraPid);
+          if (!coord) continue;
+          const sk = getCanonicalSiteKey(extraPid);
+          const entry = bySite.get(sk) ?? { placeIds: [], judgesRefOnly: true };
+          for (const sid of getSameSiteIds(extraPid)) {
+            if (!entry.placeIds.includes(sid)) entry.placeIds.push(sid);
+          }
+          entry.judgesRefOnly = !entry.jos && !entry.jdg;
+          bySite.set(sk, entry);
+        }
+      }
+
+      const KEY_TAKEN_IDS = new Set([
+        'place-gezer', 'place-jerusalem', 'place-leshem', 'place-megiddo', 'place-gaza',
+        'place-acco', 'place-ahlab', 'place-aphik', 'place-bezek', 'place-arad', 'place-city-of-palms', 'place-jericho',
+      ]);
+
+      const takenItems = [...bySite.values()]
+        .map((group) => {
+          const placeId = state.selectedPlaceId && group.placeIds.includes(state.selectedPlaceId)
+            ? state.selectedPlaceId
+            : group.jos?.placeId ?? group.jdg?.placeId ?? group.placeIds[0];
+          const coord = getPlaceCoord(placeId);
+          if (!coord) return null;
+
+          const primary = group.jos ?? group.jdg;
+          const secondaryAction = primary && primary.actions.length > 1 ? primary.actions[1].action : null;
+          const allSummary = primary
+            ? primary.actions.map((a) => (a.tribeLabel ? `${a.tribeLabel}・${a.actionLabel}` : a.actionLabel)).join('；')
+            : '約書亞死後的記載（士師記第1章）';
+          const isSel = Boolean(state.selectedPlaceId && group.placeIds.includes(state.selectedPlaceId));
+          const hasBadge = Boolean(group.jos && group.jdg) || Boolean(secondaryAction);
+          const certainty = getPlaceCertainty(placeId);
+          const halfW = isSel ? 17 : hasBadge ? 17 : 7.0;
+          const halfH = isSel ? 17 : hasBadge ? 17 : 7.0;
+          const displayName = group.placeIds.length > 1 ? formatMergedSiteName(group.placeIds) : getPlaceName(placeId);
+          const isKeyTaken = group.placeIds.some((id) => KEY_TAKEN_IDS.has(id));
+          return {
+            placeId,
+            groupIds: group.placeIds,
+            displayName,
+            hasJudgesOverlay: Boolean(group.jos && group.jdg),
+            lon: coord[0],
+            lat: coord[1],
+            isSel,
+            certainty,
+            halfW,
+            halfH,
+            priority: isSel ? 1 : isKeyTaken ? 2 : 3,
+            render: (px: number, py: number) =>
+              primary
+                ? createTakenMarker({
+                    x: px,
+                    y: py,
+                    placeId,
+                    action: primary.action,
+                    secondaryAction,
+                    judgesOnly: !group.jos && Boolean(group.jdg),
+                    judgesBadgeAction: group.jos && group.jdg ? group.jdg.action : null,
+                    selected: isSel,
+                    certainty,
+                    isMobile,
+                    ariaLabel: `${displayName}（${allSummary}）`,
+                    onClick: () => this.callbacks.onSelectPlace?.(placeId, displayName),
+                  })
+                : createCityMarker({
+                    x: px,
+                    y: py,
+                    placeId,
+                    selected: isSel,
+                    mentioned: true,
+                    fill: 'var(--jld-judges, #8c5616)',
+                    certainty,
+                    isMobile,
+                    ariaLabel: `${displayName}（${allSummary}）`,
+                    onClick: () => this.callbacks.onSelectPlace?.(placeId, displayName),
+                  }),
+            badgeClick: () => this.focusBbox([coord[1] - 0.22, coord[0] - 0.25, coord[1] + 0.22, coord[0] + 0.25], false),
+          };
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null);
+
+      const grouped = clusterByScreenDist(takenItems, scale, isMobile ? 19 : 16.5);
+      for (const { anchor: item, hiddenItems } of grouped) {
+        const [px, py] = project(item.lon, item.lat);
+        const cx = px * scale;
+        const cy = py * scale;
+        const topExt = item.hasJudgesOverlay ? 19 : item.halfH;
+        const rightExt = item.hasJudgesOverlay ? 19 : item.halfW;
+        const box: ScreenBox = { left: cx - item.halfW, top: cy - topExt, right: cx + rightExt, bottom: cy + item.halfH };
+        if (!canPlaceSymbol(box, item.isSel)) continue;
+        gMarkers.append(item.render(px, py));
+        symbolBoxesCss.push(box);
+
+        if (hiddenItems.length > 0) {
+          const badgeSlot = pickClusterBadgeOffset(cx, cy, symbolBoxesCss, uiBaseCss, frameBounds);
+          if (badgeSlot) {
+            symbolBoxesCss.push(badgeSlot.box);
+            gMarkers.append(buildClusterBadge(px, py, badgeSlot.dx, badgeSlot.dy, hiddenItems.length, item.badgeClick));
+          }
+        }
+        labels.push({
+          id: `taken-lbl-${item.placeId}`,
+          text: item.displayName,
+          x: px,
+          y: py,
+          priority: item.isSel ? 1 : item.priority === 2 ? 2 : 6,
+          variant: item.isSel ? 'selected' : 'city',
+          symbolRadiusCss: item.halfW,
+        });
+      }
+
+      for (const refPid of ['place-shiloh', 'place-bethel']) {
+        if (bySite.has(getCanonicalSiteKey(refPid))) continue;
+        const coord = getPlaceCoord(refPid);
+        if (!coord) continue;
+        const name = getPlaceName(refPid);
+        const [px, py] = project(coord[0], coord[1]);
+        const isSel = state.selectedPlaceId === refPid;
+        const isShiloh = refPid === 'place-shiloh';
+        const half = isSel ? 18 : isShiloh ? 15 : 10;
+        const box = this.makeSymbolBox(px, py, scale, half, half, half, half);
+        if (!canPlaceSymbol(box, isSel)) continue;
+        gMarkers.append(
+          this.createStandardPlaceMarker({
+            x: px,
+            y: py,
+            placeId: refPid,
+            selected: isSel,
+            certainty: getPlaceCertainty(refPid),
+            isMobile,
+            ariaLabel: name,
+            isShiloh,
+            onClick: () => this.callbacks.onSelectPlace?.(refPid, name),
+          }),
+        );
+        symbolBoxesCss.push(box);
+        labels.push({ id: `ref-${refPid}`, text: name, x: px, y: py, priority: isSel ? 1 : 6, variant: isSel ? 'selected' : 'city', symbolRadiusCss: half });
+      }
+
+      if (
+        state.selectedPlaceId &&
+        !bySite.has(getCanonicalSiteKey(state.selectedPlaceId)) &&
+        state.selectedPlaceId !== 'place-shiloh' &&
+        state.selectedPlaceId !== 'place-bethel' &&
+        !NATURAL_BY_PLACE_ID.has(state.selectedPlaceId) &&
+        !isRegionLabelPlace(state.selectedPlaceId)
+      ) {
+        const coord = getPlaceCoord(state.selectedPlaceId);
+        if (coord) {
+          const [px, py] = project(coord[0], coord[1]);
+          const name = getPlaceName(state.selectedPlaceId);
+          const box = this.makeSymbolBox(px, py, scale, 18, 18, 18, 18);
+          if (canPlaceSymbol(box, true)) {
+            gMarkers.append(
+              this.createStandardPlaceMarker({
+                x: px,
+                y: py,
+                placeId: state.selectedPlaceId,
+                selected: true,
+                certainty: getPlaceCertainty(state.selectedPlaceId),
+                isMobile,
+                ariaLabel: name,
+                onClick: () => this.callbacks.onSelectPlace?.(state.selectedPlaceId!, name),
+              }),
+            );
+            symbolBoxesCss.push(box);
+            labels.push({ id: `taken-sel-${state.selectedPlaceId}`, text: name, x: px, y: py, priority: 1, variant: 'selected', symbolRadiusCss: 18 });
+          }
+        }
+      }
+      void appendClusteredItems;
+    }
+
+    // 10.2 選中具候補說法的城（底璧或任何 alternatives.length > 0 之城）：揭開虛線候補點＋「另一說」
+    if (state.selectedPlaceId) {
+      const selId = state.selectedPlaceId;
+      const selGp = GEOM.places[selId];
+      const canPlaceAlt = (altBox: ScreenBox, mainPx: number, mainPy: number): boolean => {
+        if (
+          altBox.left < frameBounds.minX + 4 ||
+          altBox.right > frameBounds.maxX - 4 ||
+          altBox.top < frameBounds.minY + 4 ||
+          altBox.bottom > frameBounds.maxY - 4
+        ) {
+          return false;
+        }
+        if (uiBaseCss.some((u) => boxesOverlap(altBox, u, 3))) return false;
+        const innerCore: ScreenBox = {
+          left: mainPx * scale - 9,
+          top: mainPy * scale - 9,
+          right: mainPx * scale + 9,
+          bottom: mainPy * scale + 9,
+        };
+        if (boxesOverlap(altBox, innerCore, 2)) return false;
+        return !symbolBoxesCss.some((b) => {
+          const isMainSelBox =
+            Math.abs((b.left + b.right) * 0.5 - mainPx * scale) < 1.5 &&
+            Math.abs((b.top + b.bottom) * 0.5 - mainPy * scale) < 1.5;
+          return !isMainSelBox && boxesOverlap(altBox, b, 2);
+        });
+      };
+      if (selGp?.placed && (selGp.alternatives?.length ?? 0) > 0 && selGp.lon !== null && selGp.lat !== null) {
+        const mainCoord: [number, number] = [selGp.lon, selGp.lat];
+        const [mpx, mpy] = project(mainCoord[0], mainCoord[1]);
+        for (const alt of selGp.alternatives!.slice(0, 4)) {
+          if (!alt.coordinate) continue;
+          const [ax, ay] = project(alt.coordinate[0], alt.coordinate[1]);
+          const altBox = this.makeSymbolBox(ax, ay, scale, 7, 7, 7, 7);
+          if (!canPlaceAlt(altBox, mpx, mpy)) continue;
+          gBoundaries.append(
+            svgEl('path', {
+              d: pointsToPath([mainCoord, alt.coordinate], false),
+              fill: 'none',
+              stroke: 'var(--jld-city-approx-stroke, #575b63)',
+              'stroke-width': '1.4',
+              'stroke-dasharray': '2 5',
+              'stroke-opacity': '0.65',
+              'vector-effect': 'non-scaling-stroke',
+            }),
+          );
+          gMarkers.append(createAltCandidateMarker({ x: ax, y: ay, clickable: false, isMobile }));
+          symbolBoxesCss.push(altBox);
+          labels.push({
+            id: `alt-${alt.id}`,
+            text: alt.label ? `另一說：${alt.label}` : '另一說',
+            x: ax,
+            y: ay,
+            priority: 4,
+            variant: 'alt',
+            symbolRadiusCss: 8,
+          });
+        }
+      }
+    }
+
+    this.updateWorkbenchLegend(state);
+    this.avoidLegendOverlap(symbolBoxesCss);
+    const uiAllCss = this.getUiBlockBoxesCss(true);
+
+    const lblRes = layoutLabels(labels, scale, symbolBoxesCss, frameBounds, uiAllCss, isMobile);
+    for (const symEl of lblRes.attachedSymbols) {
+      gMarkers.append(symEl);
+    }
+
+    const allOccAfterLabels = [...symbolBoxesCss, ...lblRes.placedBoxesCss];
+    this.flushClusterDots(pendingDots, gMarkers, allOccAfterLabels, uiAllCss, scale, isMobile);
+
+    this.dynamicLayer.append(
+      gFillsHalos,
+      gHydro,
+      gBoundaries,
+      gMarkers,
+      lblRes.el,
+      gInteractive,
+    );
+    if (activeRestoreSelector) {
+      this.dynamicLayer.querySelector<SVGElement>(activeRestoreSelector)?.focus({ preventScroll: true });
+    }
+  }
+
+  private updateWorkbenchLegend(state: AppState) {
+    const items: HTMLElement[] = [];
+    if (state.tab === 'split') {
+      items.push(
+        el('p', { className: 'jld-legend-note', style: 'margin: 0 0 6px; padding: 0 0 6px; border-top: none; border-bottom: 1px solid var(--jld-border); font-weight: 700; color: var(--jld-ink);' },
+          '上了顏色表示經文記的分地，不代表當時已經完全取得'),
+        el('div', { className: 'jld-legend-row' },
+          el('span', { style: 'width: 24px; border-top: 2.4px solid #2d5840; display: inline-block;' }),
+          el('span', null, '實線：順著河谷、山嶺'),
+        ),
+        el('div', { className: 'jld-legend-row' },
+          el('span', { style: 'width: 24px; border-top: 2.2px dashed #4c3b7a; display: inline-block;' }),
+          el('span', null, '虛線：只知道從哪裡到哪裡'),
+        ),
+        el('div', { className: 'jld-legend-row' },
+          el('span', { style: 'width: 24px; border-top: 2px dotted #733864; display: inline-block;' }),
+          el('span', null, '斷開：中間的地方還找不到'),
+        ),
+        el('div', { className: 'jld-legend-row' },
+          el('span', { className: 'jld-legend-swatch', style: 'background: radial-gradient(circle, rgba(201,141,52,0.7), transparent); border: none;' }),
+          el('span', null, '光暈：經文只列城名，畫出城的分布'),
+        ),
+        el('div', { className: 'jld-legend-row' },
+          this.mkShilohLegendIcon(),
+          el('span', null, '示羅（會幕）'),
+        ),
+      );
+      this.appendCertaintyLegend(items);
+    } else if (state.tab === 'live') {
+      for (const [, meta] of Object.entries(CLAN_META)) {
+        items.push(
+          el('div', { className: 'jld-legend-row' },
+            el('span', { style: `color: ${meta.color}; font-weight: 700; width: 16px; text-align: center;` }, meta.symbolChar),
+            el('span', null, `${meta.label}（${meta.count} 座）`),
+          ),
+        );
+      }
+      items.push(el('p', { className: 'jld-legend-note' }, '雙層圓環：六座逃城（河西三座、河東三座）'));
+      this.appendCertaintyLegend(items);
+    } else {
+      items.push(
+        el('p', { className: 'jld-legend-note', style: 'margin: 0 0 6px; padding: 0 0 6px; border-top: none; border-bottom: 1px solid var(--jld-border); font-weight: 700; color: var(--jld-ink);' },
+          '上了顏色表示經文記的分地，不代表當時已經完全取得'),
+        el('div', { className: 'jld-legend-row' },
+          el('span', { className: 'jld-legend-swatch jld-legend-swatch--unconq' }),
+          el('span', null, '未得之地（書13:2–6）'),
+        ),
+        el('div', { className: 'jld-legend-row' },
+          el('span', { style: 'width: 16px; text-align: center; color: var(--jld-unconq); font-weight: 700;' }, '◓'),
+          el('span', null, '當地人仍住在當中'),
+        ),
+        el('div', { className: 'jld-legend-row' },
+          el('span', { style: 'width: 16px; text-align: center; color: var(--jld-unconq); font-weight: 700;' }, '■'),
+          el('span', null, '當地人做苦工（服苦）'),
+        ),
+        el('div', { className: 'jld-legend-row' },
+          el('span', { style: 'width: 16px; text-align: center; color: var(--jld-unconq); font-weight: 700;' }, '△'),
+          el('span', null, '還沒得到，或當地人留下的地方'),
+        ),
+        el('div', { className: 'jld-legend-row' },
+          el('span', { style: 'width: 16px; text-align: center; color: var(--jld-unconq); font-weight: 700;' }, '⚑'),
+          el('span', null, '打下來的城（攻取）'),
+        ),
+      );
+      if (state.showJudges1) {
+        items.push(
+          el('div', { className: 'jld-legend-row' },
+            el('span', { style: 'width: 16px; text-align: center; color: var(--jld-judges); font-weight: 700;' }, '●'),
+            el('span', null, '約書亞死後的記載（士師記第1章）'),
+          ),
+        );
+      }
+      this.appendCertaintyLegend(items);
+    }
+    this.legendBody.replaceChildren(...items);
+  }
+}

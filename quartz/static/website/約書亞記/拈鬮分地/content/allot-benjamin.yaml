@@ -1,0 +1,105 @@
+id: allot-benjamin
+paragraphs:
+- evidenceIds:
+  - jos-19-1
+  - jos-18-11
+  parts:
+  - text: 經文先記便雅憫的地業，下一個支派西緬才是第二鬮（書19:1）。便雅憫的位置：
+  - source: 和合本
+    ref: 書18:11
+    file: raw_scripture/約書亞記/第18章.txt
+    line: 11
+    quote: 便雅憫支派，按著宗族拈鬮所得之地，是在猶大、約瑟子孫中間。
+- evidenceIds:
+  - benjamin-ct-neighbors
+  parts:
+  - text: 約瑟子孫指哪一支：
+  - source: CT
+    ref: 書18:11
+    file: raw_data/ccbiblestudy_CT_joshua_18.txt
+    line: 108
+    quote: 『在猶大、約瑟子孫中間』即指猶大地的北方，以法蓮地的南方。
+- evidenceIds:
+  - jos-18-12
+  - jos-18-14
+  parts:
+  - text: 北界和西界：
+  - source: 和合本
+    ref: 書18:12
+    file: raw_scripture/約書亞記/第18章.txt
+    line: 12
+    quote: 他們的北界是從約但河起，往上貼近耶利哥的北邊；又往西通過山地，直到伯亞文的曠野；
+  - source: 和合本
+    ref: 書18:14
+    file: raw_scripture/約書亞記/第18章.txt
+    line: 14
+    quote: 從伯和崙南對面的山，直達到猶大人的城基列巴力（基列巴力就是基列耶琳）；這是西界。
+- evidenceIds:
+  - jos-18-19
+  - jos-18-20
+  parts:
+  - text: 南界和東界：
+  - source: 和合本
+    ref: 書18:19
+    file: raw_scripture/約書亞記/第18章.txt
+    line: 19
+    quote: 直通到鹽海的北汊，就是約但河的南頭；這是南界。
+  - source: 和合本
+    ref: 書18:20
+    file: raw_scripture/約書亞記/第18章.txt
+    line: 20
+    quote: 東界是約但河。
+- evidenceIds:
+  - jos-18-16
+  - jos-15-8
+  parts:
+  - text: 南界經過耶路撒冷的南邊（書18:16），猶大的北界也寫到同一處（書15:8）：
+  - source: 和合本
+    ref: 書18:16
+    file: raw_scripture/約書亞記/第18章.txt
+    line: 16
+    quote: 又下到欣嫩谷，貼近耶布斯的南邊；
+- evidenceIds:
+  - jos-18-21
+  - jos-18-22
+  - jos-18-23
+  - jos-18-24
+  - jos-18-25
+  - jos-18-26
+  - jos-18-27
+  - jos-18-28
+  parts:
+  - text: 城邑分兩組。第一組共十二座城（書18:21–24）；第二組共十四座城（書18:25–28），其中有耶布斯：
+  - source: 和合本
+    ref: 書18:28
+    file: raw_scripture/約書亞記/第18章.txt
+    line: 28
+    quote: 洗拉、以利弗、耶布斯（耶布斯就是耶路撒冷）、基比亞、基列，共十四座城，還有屬城的村莊。這是便雅憫人按著宗族所得的地業。
+- evidenceIds:
+  - benjamin-gt-strip
+  parts:
+  - text: 地形的樣子：
+  - source: GT
+    subsource: 《串珠聖經注釋》
+    ref: 書18:11–20
+    file: raw_data/ccbiblestudy_GT_joshua_18.txt
+    line: 130
+    quote: 便雅憫分得之地：便雅憫支派分得猶大與約瑟支派之間東西伸展，由約但河直到伯和侖的狹長地帶，西面則與但支派相連。
+- evidenceIds:
+  - benjamin-kc-border
+  parts:
+  - source: KC
+    ref: 書18:11–20
+    file: raw_data/kingcomments_joshua_18.txt
+    line: 63
+    quote: Benjamin borders in the south on Judah’s northern border and in the north on Ephraim. Benjamin, which itself is small, lies between two large territories.
+    translation: 便雅憫的南邊和猶大的北界相鄰，北邊和以法蓮相鄰。便雅憫本身很小，位在兩大片領土中間。
+- evidenceIds:
+  - benjamin-bh-routes
+  parts:
+  - source: BH
+    ref: 書18:20
+    file: raw_data/biblehub_study_joshua_18.txt
+    line: 668
+    quote: Benjamin received a compact but strategically significant territory between Judah to the south and Ephraim to the north. Its cities and routes lay near the center of Israel’s life, including the region surrounding Jerusalem, which stood near the boundary between Benjamin and Judah.
+    translation: 便雅憫得了一片小而緊湊、卻有重要戰略地位的土地，南邊是猶大，北邊是以法蓮。它的城邑和道路靠近以色列生活的中心，包括耶路撒冷周圍一帶，耶路撒冷就在便雅憫與猶大的交界附近。

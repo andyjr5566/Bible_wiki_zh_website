@@ -1,0 +1,67 @@
+id: place-beth-shean
+paragraphs:
+- evidenceIds:
+  - jos-17-11
+  parts:
+  - text: 這城是瑪拿西在以薩迦和亞設境內得的：
+  - source: 和合本
+    ref: 書17:11
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 11
+    quote: 瑪拿西在以薩迦和亞設境內，有伯善和屬伯善的鎮市，
+- evidenceIds:
+  - jos-17-12
+  - jos-17-13
+  parts:
+  - text: 但居民沒有趕出：
+  - source: 和合本
+    ref: 書17:12
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 12
+    quote: 只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。
+  - source: 和合本
+    ref: 書17:13
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 13
+    quote: 及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。
+- evidenceIds:
+  - jdg-1-27
+  parts:
+  - text: 士師記也記了：
+  - source: 和合本
+    ref: 士1:27
+    file: raw_scripture/士師記/第1章.txt
+    line: 27
+    quote: 瑪拿西沒有趕出伯善和屬伯善鄉村的居民，
+  - source: 和合本
+    ref: 士1:27
+    file: raw_scripture/士師記/第1章.txt
+    line: 27
+    quote: 迦南人卻執意住在那些地方。
+- evidenceIds:
+  - beth-shean-ct-location
+  parts:
+  - text: 伯善的位置：
+  - source: CT
+    ref: 書17:11
+    file: raw_data/ccbiblestudy_CT_joshua_17.txt
+    line: 110
+    quote: 『伯善』位於耶斯列東南方約17公里，他納東方約26公里。
+- evidenceIds:
+  - beth-shean-gt-control
+  parts:
+  - source: GT
+    subsource: 《啟導本聖經約書亞記註釋》
+    ref: 書17:11–12
+    file: raw_data/ccbiblestudy_GT_joshua_17.txt
+    line: 153
+    quote: 分給瑪拿西支派在以薩迦和亞設的不少鎮市，這時尚未取得，伯善便是其中一個。
+- evidenceIds:
+  - beth-shean-bh-routes
+  parts:
+  - source: BH
+    ref: 書17:11
+    file: raw_data/biblehub_study_joshua_17.txt
+    line: 320
+    quote: Beth-shean stood at the eastern end of the Jezreel Valley near the Jordan Valley, making it a vital military and commercial center.
+    translation: 伯善位於耶斯列谷東端，靠近約但谷，是重要的軍事和商業中心。

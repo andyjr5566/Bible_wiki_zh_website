@@ -1,0 +1,70 @@
+id: allot-zebulun
+paragraphs:
+- evidenceIds:
+  - jos-19-10
+  parts:
+  - text: 西布倫是第三鬮：
+  - source: 和合本
+    ref: 書19:10
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 10
+    quote: 為西布倫人，按著宗族，拈出第三鬮。他們地業的境界是到撒立；
+- evidenceIds:
+  - jos-19-11
+  - jos-19-12
+  - jos-19-13
+  - jos-19-14
+  parts:
+  - text: 從撒立往西上到瑪拉拉、大巴設，達到約念前的河（書19:11）；又從撒立往東，到吉斯綠他泊的境界、大比拉、雅非亞（書19:12）；再往東接連到迦特希弗、以特加汛、臨門、尼亞（書19:13），繞過尼亞的北邊，轉到哈拿頓，通到伊弗他伊勒谷（書19:14）。
+- evidenceIds:
+  - jos-19-15
+  parts:
+  - text: 城邑那一節只列出五個名字，卻寫共十二座城：
+  - source: 和合本
+    ref: 書19:15
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 15
+    quote: 還有加他、拿哈拉、伸崙、以大拉、伯利恆，共十二座城，還有屬城的村莊。
+- evidenceIds:
+  - zebulun-ct-cities
+  parts:
+  - source: CT
+    ref: 書19:15
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 134
+    quote: 『共有十二座城』這裡僅列五座城，可能是邊界城，且不一定屬於西布倫的地業。
+- evidenceIds:
+  - jos-19-10
+  - jos-19-11
+  - jos-19-12
+  - jos-19-13
+  - jos-19-14
+  parts:
+  - text: 西布倫臨不臨海，各家的說法不同。經文寫的界線（書19:10–14）沒有提到海。
+- evidenceIds:
+  - zebulun-kc-seas
+  parts:
+  - source: KC
+    ref: 書19:10–16
+    file: raw_data/kingcomments_joshua_19.txt
+    line: 27
+    quote: The inheritance of the tribe of Zebulun is bordered on the west side by the Mediterranean Sea and on the east side by the sea of Tiberias.
+    translation: 西布倫支派的產業，西邊以地中海為界，東邊以提比哩亞海為界。
+- evidenceIds:
+  - zebulun-gt-inland
+  parts:
+  - source: GT
+    subsource: 《聖經精讀本──約書亞記註解》
+    ref: 書19:10–16
+    file: raw_data/ccbiblestudy_GT_joshua_19.txt
+    line: 114
+    quote: 西布倫支派的境界相當於迦南北部的內陸地帶<14:1-5,12支派的地界>。這似乎不符合雅各的預言,西布倫將住在海口。(創49:13),但是,若能承認位於貿易要道的西布倫支派因經商而繁盛的事實,這一點就可以得到解決。
+- evidenceIds:
+  - zebulun-bh-lower-galilee
+  parts:
+  - source: BH
+    ref: 書19:16
+    file: raw_data/biblehub_study_joshua_19.txt
+    line: 468
+    quote: Zebulun received its allotted territory in the lower Galilee region, surrounded by the lands of several fellow tribes.
+    translation: 西布倫在下加利利地區得了分給他的地業，四周是幾個同胞支派的土地。

@@ -1,0 +1,61 @@
+id: episode-timnath-serah
+paragraphs:
+- evidenceIds:
+  - jos-19-49
+  - jos-19-50
+  parts:
+  - text: 地分完以後，以色列人把約書亞所求的城，就是以法蓮山地的亭拿西拉，給了他。他修那城，住在其中（書19:49–50）。
+- evidenceIds:
+  - jos-24-30
+  - jdg-2-9
+  parts:
+  - text: 約書亞死後，葬在他地業境內的亭拿西拉，在迦實山的北邊（書24:30）。士師記記載同一件事，地名寫成另一個樣子：
+  - source: 和合本
+    ref: 士2:9
+    file: raw_scripture/士師記/第2章.txt
+    line: 9
+    quote: 以色列人將他葬在他地業的境內，就是在以法蓮山地的亭拿希烈，在迦實山的北邊。
+- evidenceIds:
+  - timnath-ct-location
+  parts:
+  - source: CT
+    ref: 書19:50
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 395
+    quote: 『亭拿西拉』位於伯特利西北方約15公里，示羅西南方約19公里。
+- evidenceIds:
+  - timnath-gt-identification
+  parts:
+  - source: GT
+    subsource: 《聖經精讀本──約書亞記註解》
+    ref: 書19:49–50
+    file: raw_data/ccbiblestudy_GT_joshua_19.txt
+    line: 623
+    quote: 一般認為,“亭拿西拉”與位於示劍西南約11.2公里處的今日毗勒貝他那是同一個地方。
+- evidenceIds:
+  - timnath-gt-ruling
+  parts:
+  - source: GT
+    subsource: 約書亞記研經資料(蔡哲民等)
+    ref: 書19:50
+    file: raw_data/ccbiblestudy_GT_joshua_19.txt
+    line: 637
+    quote: 可能暗示耶和華神在約書亞作探子偵查迦南時已經答應將此地賜給他，就像將希伯崙賜給迦勒一樣（ 14:13 15:13 ）。
+- evidenceIds:
+  - timnath-kc-request
+  parts:
+  - source: KC
+    ref: 書19:50
+    file: raw_data/kingcomments_joshua_19.txt
+    line: 69
+    quote: Joshua asks for Timnath-serah, which means ‘abundant portion’.
+    translation: 約書亞求的是亭拿西拉，意思是『豐盛的份』。
+- evidenceIds:
+  - timnath-bh-name
+  parts:
+  - source: BH
+    ref: 書19:50
+    file: raw_data/biblehub_study_joshua_19.txt
+    line: 1560
+    quote: Timnath-serah, called Timnath-heres in Judges 2:9, became the home and later the burial place of Israel’s servant-leader.
+    translation: 亭拿西拉，在士師記2:9 稱為亭拿希烈，成了以色列這位僕人領袖的家，後來也成了他的安葬之地。

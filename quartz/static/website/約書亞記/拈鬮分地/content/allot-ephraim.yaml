@@ -1,0 +1,103 @@
+id: allot-ephraim
+paragraphs:
+- evidenceIds:
+  - jos-16-5
+  parts:
+  - text: 以法蓮在河西中部。經文先寫東界：
+  - source: 和合本
+    ref: 書16:5
+    file: raw_scripture/約書亞記/第16章.txt
+    line: 5
+    quote: 以法蓮子孫的境界，按著宗族所得的，記在下面：他們地業的東界是亞他綠亞達到上伯和崙；
+- evidenceIds:
+  - jos-16-6
+  - jos-16-7
+  parts:
+  - text: 東界接著經過北邊的密米他、他納示羅和雅挪哈（書16:6），再下到耶利哥，到約但河為止：
+  - source: 和合本
+    ref: 書16:7
+    file: raw_scripture/約書亞記/第16章.txt
+    line: 7
+    quote: 從雅挪哈下到亞他綠，又到拿拉，達到耶利哥，通到約但河為止；
+- evidenceIds:
+  - jos-16-8
+  parts:
+  - text: 另一段從他普亞起，往西到海：
+  - source: 和合本
+    ref: 書16:8
+    file: raw_scripture/約書亞記/第16章.txt
+    line: 8
+    quote: 從他普亞往西，到加拿河，直通到海為止。這就是以法蓮支派按著宗族所得的地業。
+- evidenceIds:
+  - jos-17-9
+  parts:
+  - text: 加拿河是以法蓮和瑪拿西之間的界：
+  - source: 和合本
+    ref: 書17:9
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 9
+    quote: 其界下到加拿河的南邊。在瑪拿西城邑中的這些城邑都歸以法蓮。瑪拿西的地界是在河北直通到海為止；
+- evidenceIds:
+  - jos-16-9
+  parts:
+  - text: 以法蓮另外還得了一些城邑：
+  - source: 和合本
+    ref: 書16:9
+    file: raw_scripture/約書亞記/第16章.txt
+    line: 9
+    quote: 另外在瑪拿西人地業中得了些城邑和屬城的村莊。這都是分給以法蓮子孫的。
+- evidenceIds:
+  - jos-16-10
+  parts:
+  - text: 基色的迦南人沒有趕出：
+  - source: 和合本
+    ref: 書16:10
+    file: raw_scripture/約書亞記/第16章.txt
+    line: 10
+    quote: 他們沒有趕出住基色的迦南人；迦南人卻住在以法蓮人中間，成為做苦工的僕人，直到今日。
+- evidenceIds:
+  - ephraim-ct-beth-horon
+  parts:
+  - source: CT
+    ref: 書16:5
+    file: raw_data/ccbiblestudy_CT_joshua_16.txt
+    line: 52
+    quote: 『上伯和崙』位於耶路撒冷西北方約16公里，伯特利西南方約12公里，海拔約600公尺。
+- evidenceIds:
+  - ephraim-bh-central
+  parts:
+  - text: 以法蓮在中部，鄰居是誰：
+  - source: BH
+    ref: 書16:5
+    file: raw_data/biblehub_study_joshua_16.txt
+    line: 159
+    quote: Ephraim’s territory occupied an important central section of the land, adjoining Benjamin and Manasseh.
+    translation: 以法蓮的地業佔了這片地中央的重要一段，與便雅憫和瑪拿西相鄰。
+- evidenceIds:
+  - ephraim-bh-jordan
+  parts:
+  - source: BH
+    ref: 書16:7
+    file: raw_data/biblehub_study_joshua_16.txt
+    line: 233
+    quote: The Jordan formed Ephraim’s eastern border and recalled Israel’s miraculous crossing into the Promised Land.
+    translation: 約但河是以法蓮的東界，也讓人想起以色列人神蹟般地渡河進入應許之地。
+- evidenceIds:
+  - ephraim-gt-allocation
+  parts:
+  - text: 瑪拿西地業裡為什麼有以法蓮的城：
+  - source: GT
+    subsource: 《聖經精讀本──約書亞記註解》
+    ref: 書16:5–9
+    file: raw_data/ccbiblestudy_GT_joshua_16.txt
+    line: 64
+    quote: 因根據均衡的原則，瑪拿西支派的產業中也包括了分給以法蓮支派的城邑(9節；17：9)。
+- evidenceIds:
+  - ephraim-kc-city-list
+  parts:
+  - source: KC
+    ref: 書16:4–9
+    file: raw_data/kingcomments_joshua_16.txt
+    line: 25
+    quote: In the description of Joseph’s inheritance only a few towns and villages are mentioned.
+    translation: 在約瑟產業的描述中，只提到少數幾座城鎮和村莊。

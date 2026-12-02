@@ -1,0 +1,64 @@
+id: place-gezer
+paragraphs:
+- evidenceIds:
+  - jos-16-3
+  parts:
+  - text: 基色在約瑟子孫的界線上：往西下到押利提人的境界、下伯和崙的境界，直到基色，通到海為止（書16:3）。
+- evidenceIds:
+  - jos-16-10
+  parts:
+  - text: 以法蓮得了這一帶，但基色的居民還在：
+  - source: 和合本
+    ref: 書16:10
+    file: raw_scripture/約書亞記/第16章.txt
+    line: 10
+    quote: 他們沒有趕出住基色的迦南人；迦南人卻住在以法蓮人中間，成為做苦工的僕人，直到今日。
+- evidenceIds:
+  - jdg-1-29
+  parts:
+  - text: 士師記也記了這件事：
+  - source: 和合本
+    ref: 士1:29
+    file: raw_scripture/士師記/第1章.txt
+    line: 29
+    quote: 以法蓮沒有趕出住基色的迦南人。於是迦南人仍住在基色，在以法蓮中間。
+  - text: 士師記這一節沒有提到做苦工。
+- evidenceIds:
+  - gezer-position
+  parts:
+  - source: CT
+    ref: 書16:3
+    file: raw_data/ccbiblestudy_CT_joshua_16.txt
+    line: 36
+    quote: 『基色』位於耶路撒冷西北西方約31公里，約帕東南方約27公里
+- evidenceIds:
+  - gezer-site
+  parts:
+  - source: GT
+    subsource: 約書亞記研經資料(蔡哲民等)
+    ref: 書16:3
+    file: raw_data/ccbiblestudy_GT_joshua_16.txt
+    line: 60
+    quote: 遺址為Tell el Jezer(耶塞廢邱)，位於西方往耶路撒冷的要道(距離約30公里)
+- evidenceIds:
+  - gezer-strategy
+  parts:
+  - source: BH
+    ref: 書16:10
+    file: raw_data/biblehub_study_joshua_16.txt
+    line: 318
+    quote: Gezer guarded an important route between the coastal plain and the hill country, making it a valuable military and commercial center within Ephraim’s allotted territory.
+    translation: 基色扼守沿海平原與山地之間的一條要道，因此在分給以法蓮的境內，是一座重要的軍事和商業中心。
+- evidenceIds:
+  - gezer-labor
+  parts:
+  - source: KC
+    ref: 書16:10
+    file: raw_data/kingcomments_joshua_16.txt
+    line: 33
+    quote: Perhaps the Ephraimites have seen gains in using the Canaanites as forced laborers.
+    translation: 也許以法蓮人看出，把迦南人當作苦工使用有好處。
+- evidenceIds:
+  - jos-21-21
+  parts:
+  - text: 基色也列在書21:21 給哥轄子孫的城裡。

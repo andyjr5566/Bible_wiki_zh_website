@@ -1,0 +1,72 @@
+id: allot-gad
+paragraphs:
+- evidenceIds:
+  - jos-13-24
+  - jos-13-25
+  parts:
+  - text: 迦得的地也在約但河東，是摩西分給他們的（書13:24）。經文寫他們的境界：
+  - source: 和合本
+    ref: 書13:25
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 25
+    quote: 他們的境界是雅謝和基列的各城，並亞捫人的一半地，直到拉巴前的亞羅珥；
+- evidenceIds:
+  - jos-13-26
+  parts:
+  - source: 和合本
+    ref: 書13:26
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 26
+    quote: 從希實本到拉抹米斯巴和比多寧，又從瑪哈念到底璧的境界，
+- evidenceIds:
+  - jos-13-27
+  parts:
+  - text: 約但河是迦得的邊界，往北一直到基尼烈海的極邊：
+  - source: 和合本
+    ref: 書13:27
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 27
+    quote: 並谷中的伯亞蘭、伯寧拉、疏割、撒分，就是希實本王西宏國中的餘地，以及約但河與靠近約但河的地，直到基尼烈海的極邊，都在約但河東。
+- evidenceIds:
+  - gad-gt-jordan-valley
+  parts:
+  - text: 迦得在流便的哪一邊：
+  - source: GT
+    subsource: 約書亞記綜合解讀
+    ref: 書13:24–28
+    file: raw_data/ccbiblestudy_GT_joshua_13.txt
+    line: 356
+    quote: 他們位於流便支派的北部，包括「希實本王西宏國中的餘地」(27節），以及向北一直到加利利海的約旦河穀狹長地帶。具體位置和範圍參見地圖。
+- evidenceIds:
+  - gad-ct-gilead
+  parts:
+  - text: 經文說的『基列』有多大：
+  - source: CT
+    ref: 書13:25
+    file: raw_data/ccbiblestudy_CT_joshua_13.txt
+    line: 258
+    quote: 『基列』廣義泛指約但河東以色列人所佔領之地(參申三十四1)，狹義僅指雅博河以北包括巴珊地區在內，此處應指狹義的基列，但並非全部的基列地都劃歸迦得支派，乃是與瑪拿西半個支派瓜分(參31節)
+- evidenceIds:
+  - gad-bh-gilead
+  parts:
+  - source: BH
+    ref: 書13:25
+    file: raw_data/biblehub_study_joshua_13.txt
+    line: 823
+    quote: Gad received much of central Gilead, while other portions belonged to Reuben and the half-tribe of Manasseh. The land’s balm, forests, and pastures made it valuable, but its position east of the Jordan also exposed it to repeated conflict.
+    translation: 迦得得了基列中部的大部分，其他部分屬於流便和瑪拿西半支派。這片地的香膏、樹林和牧場使它很有價值，但它在約但河以東的位置，使這一帶容易反覆受到戰事波及。
+- evidenceIds:
+  - jos-13-31
+  - gad-kc-ramoth
+  parts:
+  - source: KC
+    ref: 書13:24–28
+    file: raw_data/kingcomments_joshua_13.txt
+    line: 59
+    quote: Ramoth, in the inheritance of Gad, seems to have been the first city to fall back into the hands of the enemies of God’s people (1Kgs 22:3).
+    translation: 迦得產業中的拉末，似乎是第一座重新落入神子民仇敵手中的城（列王紀上22:3）。
+- evidenceIds:
+  - jos-13-25
+  - jos-13-31
+  parts:
+  - text: 書13:25 寫迦得的境界有基列的各城，書13:31 寫瑪拿西半支派得基列的一半。經文沒有寫各自分到基列的哪一塊。

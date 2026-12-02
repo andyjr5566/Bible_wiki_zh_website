@@ -1,0 +1,31 @@
+id: scene-20
+paragraphs:
+- evidenceIds:
+  - jos-21-1
+  - jos-21-2
+  - jos-21-3
+  parts:
+  - text: 利未人的族長在示羅來見以利亞撒、約書亞和各支派的族長，說耶和華從前藉摩西吩咐，要給他們城邑居住，並城邑的郊野牧養牲畜（書21:1–2）。以色列人就從自己的地業中，把城邑和郊野給了利未人（書21:3）。
+- evidenceIds:
+  - jos-21-4
+  - jos-21-5
+  - jos-21-6
+  - jos-21-7
+  - jos-21-13
+  - jos-21-21
+  - jos-21-27
+  - jos-21-32
+  - jos-21-36
+  - jos-21-38
+  parts:
+  - text: 這些城分給四組利未人：亞倫的子孫十三座（書21:4）、哥轄其餘的子孫十座（書21:5）、革順的子孫十三座（書21:6）、米拉利的子孫十二座（書21:7）。六座逃城也都列在這些城裡：希伯崙（書21:13）、示劍（書21:21）、哥蘭（書21:27）、基低斯（書21:32）、比悉（書21:36）、拉末（書21:38）。
+- evidenceIds:
+  - jos-21-41
+  - scene-20-kc-instruction
+  parts:
+  - source: KC
+    ref: 書21:1–42
+    file: raw_data/kingcomments_joshua_21.txt
+    line: 7
+    quote: The forty-eight Levite cities are scattered throughout the land. The Levites have the task of teaching the law in Israel. Because each tribe gives a few cities to the Levites, all Israelites can benefit from the service of the Levites.
+    translation: 四十八座利未人的城分散在全地。利未人的任務是在以色列中教導律法。因為每個支派都拿出幾座城給利未人，所有的以色列人都能從利未人的服事得益。

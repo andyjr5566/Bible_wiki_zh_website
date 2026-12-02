@@ -1,0 +1,4318 @@
+{
+  "version": "1.0",
+  "naturalCategories": [
+    "河",
+    "海",
+    "谷",
+    "溪",
+    "山",
+    "泉",
+    "曠野"
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "id": "scene-01",
+      "ref": "書13:1–7",
+      "places": [
+        {
+          "placeId": "place-philistia",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:2"
+        },
+        {
+          "placeId": "place-geshur-south",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:2"
+        },
+        {
+          "placeId": "place-egypt",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:3"
+        },
+        {
+          "placeId": "place-shihor",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書13:3"
+        },
+        {
+          "placeId": "place-ekron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:3"
+        },
+        {
+          "placeId": "place-canaan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:3"
+        },
+        {
+          "placeId": "place-gaza",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:3"
+        },
+        {
+          "placeId": "place-ashdod",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:3"
+        },
+        {
+          "placeId": "place-ashkelon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:3"
+        },
+        {
+          "placeId": "place-gath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:3"
+        },
+        {
+          "placeId": "place-avvite-land",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:3"
+        },
+        {
+          "placeId": "place-sidon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:4"
+        },
+        {
+          "placeId": "place-mearah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:4"
+        },
+        {
+          "placeId": "place-aphek-north",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:4"
+        },
+        {
+          "placeId": "place-amorite-border",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:4"
+        },
+        {
+          "placeId": "place-gebal",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:5"
+        },
+        {
+          "placeId": "place-lebanon",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:5"
+        },
+        {
+          "placeId": "place-mount-hermon",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書13:5"
+        },
+        {
+          "placeId": "place-baal-gad",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:5"
+        },
+        {
+          "placeId": "place-lebo-hamath",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書13:5"
+        },
+        {
+          "placeId": "place-misrephoth-maim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:6"
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "id": "scene-02",
+      "ref": "書13:8–33",
+      "places": [
+        {
+          "placeId": "place-jordan",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書13:8"
+        },
+        {
+          "placeId": "place-transjordan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:8"
+        },
+        {
+          "placeId": "place-arnon",
+          "category": "谷",
+          "natural": true,
+          "firstRef": "書13:9"
+        },
+        {
+          "placeId": "place-aroer-arnon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:9"
+        },
+        {
+          "placeId": "place-arnon-city",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:9"
+        },
+        {
+          "placeId": "place-medeba",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:9"
+        },
+        {
+          "placeId": "place-reuben-mishor",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:9"
+        },
+        {
+          "placeId": "place-dibon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:9"
+        },
+        {
+          "placeId": "place-heshbon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:10"
+        },
+        {
+          "placeId": "place-ammon",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:10"
+        },
+        {
+          "placeId": "place-gilead",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:11"
+        },
+        {
+          "placeId": "place-geshur",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:11"
+        },
+        {
+          "placeId": "place-maacah",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:11"
+        },
+        {
+          "placeId": "place-bashan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:11"
+        },
+        {
+          "placeId": "place-salecah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:11"
+        },
+        {
+          "placeId": "place-ashtaroth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:12"
+        },
+        {
+          "placeId": "place-edrei-bashan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:12"
+        },
+        {
+          "placeId": "place-bamoth-baal",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:17"
+        },
+        {
+          "placeId": "place-baal-meon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:17"
+        },
+        {
+          "placeId": "place-jahaz",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:18"
+        },
+        {
+          "placeId": "place-kedemoth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:18"
+        },
+        {
+          "placeId": "place-mephaath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:18"
+        },
+        {
+          "placeId": "place-kiriathaim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:19"
+        },
+        {
+          "placeId": "place-sibmah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:19"
+        },
+        {
+          "placeId": "place-reuben-valley-hill",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書13:19"
+        },
+        {
+          "placeId": "place-zereth-shahar",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:19"
+        },
+        {
+          "placeId": "place-beth-peor",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:20"
+        },
+        {
+          "placeId": "place-pisgah",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書13:20"
+        },
+        {
+          "placeId": "place-beth-jeshimoth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:20"
+        },
+        {
+          "placeId": "place-midian",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:21"
+        },
+        {
+          "placeId": "place-jazer",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:25"
+        },
+        {
+          "placeId": "place-rabbah-ammon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:25"
+        },
+        {
+          "placeId": "place-aroer-rabbah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:25"
+        },
+        {
+          "placeId": "place-ramath-mizpeh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:26"
+        },
+        {
+          "placeId": "place-betonim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:26"
+        },
+        {
+          "placeId": "place-mahanaim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:26"
+        },
+        {
+          "placeId": "place-debir-gad",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:26"
+        },
+        {
+          "placeId": "place-gad-valley",
+          "category": "谷",
+          "natural": true,
+          "firstRef": "書13:27"
+        },
+        {
+          "placeId": "place-beth-haram",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:27"
+        },
+        {
+          "placeId": "place-beth-nimrah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:27"
+        },
+        {
+          "placeId": "place-succoth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:27"
+        },
+        {
+          "placeId": "place-zaphon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:27"
+        },
+        {
+          "placeId": "place-chinnereth-sea",
+          "category": "海",
+          "natural": true,
+          "firstRef": "書13:27"
+        },
+        {
+          "placeId": "place-havvoth-jair",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:30"
+        },
+        {
+          "placeId": "place-jericho",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書13:32"
+        },
+        {
+          "placeId": "place-moab-land",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:32"
+        },
+        {
+          "placeId": "place-plains-of-moab",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書13:32"
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "id": "scene-03",
+      "ref": "書14:1–15",
+      "places": [
+        {
+          "placeId": "place-canaan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書14:1"
+        },
+        {
+          "placeId": "place-jordan",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書14:3"
+        },
+        {
+          "placeId": "place-transjordan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書14:3"
+        },
+        {
+          "placeId": "place-gilgal",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書14:6"
+        },
+        {
+          "placeId": "place-kadesh-barnea",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書14:6"
+        },
+        {
+          "placeId": "place-hebron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書14:13"
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "id": "scene-04",
+      "ref": "書15:1–63",
+      "places": [
+        {
+          "placeId": "place-edom",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書15:1"
+        },
+        {
+          "placeId": "place-wilderness-of-zin",
+          "category": "曠野",
+          "natural": true,
+          "firstRef": "書15:1"
+        },
+        {
+          "placeId": "place-salt-sea",
+          "category": "海",
+          "natural": true,
+          "firstRef": "書15:2"
+        },
+        {
+          "placeId": "place-salt-south-bay",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書15:2"
+        },
+        {
+          "placeId": "place-akrabbim",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書15:3"
+        },
+        {
+          "placeId": "place-kadesh-barnea",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:3"
+        },
+        {
+          "placeId": "place-hezron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:3"
+        },
+        {
+          "placeId": "place-addar",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:3"
+        },
+        {
+          "placeId": "place-karka",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:3"
+        },
+        {
+          "placeId": "place-azmon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:4"
+        },
+        {
+          "placeId": "place-brook-of-egypt",
+          "category": "溪",
+          "natural": true,
+          "firstRef": "書15:4"
+        },
+        {
+          "placeId": "place-jordan",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書15:5"
+        },
+        {
+          "placeId": "place-jordan-mouth",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書15:5"
+        },
+        {
+          "placeId": "place-salt-north-bay",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書15:5"
+        },
+        {
+          "placeId": "place-beth-hoglah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:6"
+        },
+        {
+          "placeId": "place-beth-arabah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:6"
+        },
+        {
+          "placeId": "place-bohan-stone",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書15:6"
+        },
+        {
+          "placeId": "place-achor",
+          "category": "谷",
+          "natural": true,
+          "firstRef": "書15:7"
+        },
+        {
+          "placeId": "place-debir-judah-border",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:7"
+        },
+        {
+          "placeId": "place-adummim-wadi",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書15:7"
+        },
+        {
+          "placeId": "place-adummim",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書15:7"
+        },
+        {
+          "placeId": "place-gilgal-adummim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:7"
+        },
+        {
+          "placeId": "place-en-shemesh",
+          "category": "泉",
+          "natural": true,
+          "firstRef": "書15:7"
+        },
+        {
+          "placeId": "place-en-rogel",
+          "category": "泉",
+          "natural": true,
+          "firstRef": "書15:7"
+        },
+        {
+          "placeId": "place-hinnom",
+          "category": "谷",
+          "natural": true,
+          "firstRef": "書15:8"
+        },
+        {
+          "placeId": "place-jerusalem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:8"
+        },
+        {
+          "placeId": "place-hinnom-summit",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書15:8"
+        },
+        {
+          "placeId": "place-rephaim-valley",
+          "category": "谷",
+          "natural": true,
+          "firstRef": "書15:8"
+        },
+        {
+          "placeId": "place-nephtoah",
+          "category": "泉",
+          "natural": true,
+          "firstRef": "書15:9"
+        },
+        {
+          "placeId": "place-mount-ephron",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書15:9"
+        },
+        {
+          "placeId": "place-kiriath-jearim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:9"
+        },
+        {
+          "placeId": "place-mount-seir",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書15:10"
+        },
+        {
+          "placeId": "place-chesalon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:10"
+        },
+        {
+          "placeId": "place-mount-jearim",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書15:10"
+        },
+        {
+          "placeId": "place-beth-shemesh-aaron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:10"
+        },
+        {
+          "placeId": "place-timnah-border",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:10"
+        },
+        {
+          "placeId": "place-ekron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:11"
+        },
+        {
+          "placeId": "place-shikkeron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:11"
+        },
+        {
+          "placeId": "place-mount-baalah",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書15:11"
+        },
+        {
+          "placeId": "place-jabneel-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:11"
+        },
+        {
+          "placeId": "place-sea-west",
+          "category": "海",
+          "natural": true,
+          "firstRef": "書15:12"
+        },
+        {
+          "placeId": "place-hebron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:13"
+        },
+        {
+          "placeId": "place-debir",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:15"
+        },
+        {
+          "placeId": "place-negeb",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書15:19"
+        },
+        {
+          "placeId": "place-gulloth-mayim",
+          "category": "泉",
+          "natural": true,
+          "firstRef": "書15:19"
+        },
+        {
+          "placeId": "place-upper-gulloth",
+          "category": "泉",
+          "natural": true,
+          "firstRef": "書15:19"
+        },
+        {
+          "placeId": "place-lower-gulloth",
+          "category": "泉",
+          "natural": true,
+          "firstRef": "書15:19"
+        },
+        {
+          "placeId": "place-kabzeel",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:21"
+        },
+        {
+          "placeId": "place-eder",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:21"
+        },
+        {
+          "placeId": "place-jagur",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:21"
+        },
+        {
+          "placeId": "place-kinah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:22"
+        },
+        {
+          "placeId": "place-dimonah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:22"
+        },
+        {
+          "placeId": "place-adadah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:22"
+        },
+        {
+          "placeId": "place-kedesh-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:23"
+        },
+        {
+          "placeId": "place-hazor-negeb",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:23"
+        },
+        {
+          "placeId": "place-ithnan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:23"
+        },
+        {
+          "placeId": "place-ziph-negeb",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:24"
+        },
+        {
+          "placeId": "place-telem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:24"
+        },
+        {
+          "placeId": "place-bealoth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:24"
+        },
+        {
+          "placeId": "place-hazor-hadattah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:25"
+        },
+        {
+          "placeId": "place-kerioth-hezron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:25"
+        },
+        {
+          "placeId": "place-amam",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:26"
+        },
+        {
+          "placeId": "place-shema",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:26"
+        },
+        {
+          "placeId": "place-moladah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:26"
+        },
+        {
+          "placeId": "place-hazar-gaddah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:27"
+        },
+        {
+          "placeId": "place-heshmon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:27"
+        },
+        {
+          "placeId": "place-beth-pelet",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:27"
+        },
+        {
+          "placeId": "place-hazar-shual",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:28"
+        },
+        {
+          "placeId": "place-beersheba",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:28"
+        },
+        {
+          "placeId": "place-biziothiah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:28"
+        },
+        {
+          "placeId": "place-baalah-negeb",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:29"
+        },
+        {
+          "placeId": "place-iim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:29"
+        },
+        {
+          "placeId": "place-ezem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:29"
+        },
+        {
+          "placeId": "place-chesil",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:30"
+        },
+        {
+          "placeId": "place-hormah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:30"
+        },
+        {
+          "placeId": "place-ziklag",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:31"
+        },
+        {
+          "placeId": "place-madmannah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:31"
+        },
+        {
+          "placeId": "place-sansannah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:31"
+        },
+        {
+          "placeId": "place-lebaoth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:32"
+        },
+        {
+          "placeId": "place-shilhim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:32"
+        },
+        {
+          "placeId": "place-ain",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:32"
+        },
+        {
+          "placeId": "place-shephelah",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書15:33"
+        },
+        {
+          "placeId": "place-eshtaol",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:33"
+        },
+        {
+          "placeId": "place-zorah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:33"
+        },
+        {
+          "placeId": "place-ashnah-zorah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:33"
+        },
+        {
+          "placeId": "place-zanoah-lowland",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:34"
+        },
+        {
+          "placeId": "place-en-gannim-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:34"
+        },
+        {
+          "placeId": "place-tappuah-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:34"
+        },
+        {
+          "placeId": "place-enam",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:34"
+        },
+        {
+          "placeId": "place-jarmuth-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:35"
+        },
+        {
+          "placeId": "place-adullam",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:35"
+        },
+        {
+          "placeId": "place-socoh-lowland",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:35"
+        },
+        {
+          "placeId": "place-azekah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:35"
+        },
+        {
+          "placeId": "place-shaaraim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:36"
+        },
+        {
+          "placeId": "place-adithaim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:36"
+        },
+        {
+          "placeId": "place-gederah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:36"
+        },
+        {
+          "placeId": "place-gederothaim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:36"
+        },
+        {
+          "placeId": "place-zenan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:37"
+        },
+        {
+          "placeId": "place-hadashah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:37"
+        },
+        {
+          "placeId": "place-migdal-gad",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:37"
+        },
+        {
+          "placeId": "place-dilean",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:38"
+        },
+        {
+          "placeId": "place-mizpeh-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:38"
+        },
+        {
+          "placeId": "place-joktheel",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:38"
+        },
+        {
+          "placeId": "place-lachish",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:39"
+        },
+        {
+          "placeId": "place-bozkath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:39"
+        },
+        {
+          "placeId": "place-eglon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:39"
+        },
+        {
+          "placeId": "place-cabbon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:40"
+        },
+        {
+          "placeId": "place-lahmam",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:40"
+        },
+        {
+          "placeId": "place-chitlish",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:40"
+        },
+        {
+          "placeId": "place-gederoth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:41"
+        },
+        {
+          "placeId": "place-beth-dagon-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:41"
+        },
+        {
+          "placeId": "place-naamah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:41"
+        },
+        {
+          "placeId": "place-makkedah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:41"
+        },
+        {
+          "placeId": "place-libnah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:42"
+        },
+        {
+          "placeId": "place-ether-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:42"
+        },
+        {
+          "placeId": "place-ashan-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:42"
+        },
+        {
+          "placeId": "place-iphtah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:43"
+        },
+        {
+          "placeId": "place-ashnah-keilah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:43"
+        },
+        {
+          "placeId": "place-nezib",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:43"
+        },
+        {
+          "placeId": "place-keilah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:44"
+        },
+        {
+          "placeId": "place-achzib-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:44"
+        },
+        {
+          "placeId": "place-mareshah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:44"
+        },
+        {
+          "placeId": "place-ashdod",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:46"
+        },
+        {
+          "placeId": "place-gaza",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:47"
+        },
+        {
+          "placeId": "place-shamir",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:48"
+        },
+        {
+          "placeId": "place-jattir",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:48"
+        },
+        {
+          "placeId": "place-socoh-hill-country",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:48"
+        },
+        {
+          "placeId": "place-dannah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:49"
+        },
+        {
+          "placeId": "place-anab",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:50"
+        },
+        {
+          "placeId": "place-eshtemoa",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:50"
+        },
+        {
+          "placeId": "place-anim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:50"
+        },
+        {
+          "placeId": "place-goshen",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:51"
+        },
+        {
+          "placeId": "place-giloh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:51"
+        },
+        {
+          "placeId": "place-arab",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:52"
+        },
+        {
+          "placeId": "place-dumah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:52"
+        },
+        {
+          "placeId": "place-eshan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:52"
+        },
+        {
+          "placeId": "place-janim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:53"
+        },
+        {
+          "placeId": "place-beth-tappuah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:53"
+        },
+        {
+          "placeId": "place-aphekah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:53"
+        },
+        {
+          "placeId": "place-humtah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:54"
+        },
+        {
+          "placeId": "place-zior",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:54"
+        },
+        {
+          "placeId": "place-maon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:55"
+        },
+        {
+          "placeId": "place-carmel-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:55"
+        },
+        {
+          "placeId": "place-ziph-hill-country",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:55"
+        },
+        {
+          "placeId": "place-juttah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:55"
+        },
+        {
+          "placeId": "place-jezreel-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:56"
+        },
+        {
+          "placeId": "place-jokdeam",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:56"
+        },
+        {
+          "placeId": "place-zanoah-hill-country",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:56"
+        },
+        {
+          "placeId": "place-kain",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:57"
+        },
+        {
+          "placeId": "place-gibeah-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:57"
+        },
+        {
+          "placeId": "place-timnah-hill-country",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:57"
+        },
+        {
+          "placeId": "place-halhul",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:58"
+        },
+        {
+          "placeId": "place-beth-zur",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:58"
+        },
+        {
+          "placeId": "place-gedor",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:58"
+        },
+        {
+          "placeId": "place-maarath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:59"
+        },
+        {
+          "placeId": "place-beth-anoth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:59"
+        },
+        {
+          "placeId": "place-eltekon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:59"
+        },
+        {
+          "placeId": "place-rabbah-judah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:60"
+        },
+        {
+          "placeId": "place-middin",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:61"
+        },
+        {
+          "placeId": "place-secacah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:61"
+        },
+        {
+          "placeId": "place-nibshan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:62"
+        },
+        {
+          "placeId": "place-city-of-salt",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:62"
+        },
+        {
+          "placeId": "place-engedi",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書15:62"
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "id": "scene-05",
+      "ref": "書16:1–17:18",
+      "places": [
+        {
+          "placeId": "place-jericho",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書16:1"
+        },
+        {
+          "placeId": "place-jordan",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書16:1"
+        },
+        {
+          "placeId": "place-waters-of-jericho",
+          "category": "泉",
+          "natural": true,
+          "firstRef": "書16:1"
+        },
+        {
+          "placeId": "place-jericho-wilderness",
+          "category": "曠野",
+          "natural": true,
+          "firstRef": "書16:1"
+        },
+        {
+          "placeId": "place-bethel",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書16:1"
+        },
+        {
+          "placeId": "place-archite-border",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書16:2"
+        },
+        {
+          "placeId": "place-ataroth-archites",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書16:2"
+        },
+        {
+          "placeId": "place-japhletite-border",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書16:3"
+        },
+        {
+          "placeId": "place-lower-beth-horon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書16:3"
+        },
+        {
+          "placeId": "place-gezer",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書16:3"
+        },
+        {
+          "placeId": "place-ataroth-addar",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書16:5"
+        },
+        {
+          "placeId": "place-upper-beth-horon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書16:5"
+        },
+        {
+          "placeId": "place-michmethath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書16:6"
+        },
+        {
+          "placeId": "place-taanath-shiloh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書16:6"
+        },
+        {
+          "placeId": "place-janoah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書16:6"
+        },
+        {
+          "placeId": "place-ataroth-east",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書16:7"
+        },
+        {
+          "placeId": "place-naarah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書16:7"
+        },
+        {
+          "placeId": "place-kanah",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書16:8"
+        },
+        {
+          "placeId": "place-gilead",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書17:1"
+        },
+        {
+          "placeId": "place-bashan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書17:1"
+        },
+        {
+          "placeId": "place-transjordan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書17:5"
+        },
+        {
+          "placeId": "place-asher-start",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書17:7"
+        },
+        {
+          "placeId": "place-shechem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書17:7"
+        },
+        {
+          "placeId": "place-en-tappuah",
+          "category": "泉",
+          "natural": true,
+          "firstRef": "書17:7"
+        },
+        {
+          "placeId": "place-tappuah-land",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書17:8"
+        },
+        {
+          "placeId": "place-tappuah-ephraim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書17:8"
+        },
+        {
+          "placeId": "place-asher-territory",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書17:10"
+        },
+        {
+          "placeId": "place-issachar-territory",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書17:10"
+        },
+        {
+          "placeId": "place-beth-shean",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書17:11"
+        },
+        {
+          "placeId": "place-ibleam",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書17:11"
+        },
+        {
+          "placeId": "place-dor",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書17:11"
+        },
+        {
+          "placeId": "place-naphoth-dor",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書17:11"
+        },
+        {
+          "placeId": "place-en-dor",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書17:11"
+        },
+        {
+          "placeId": "place-taanach",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書17:11"
+        },
+        {
+          "placeId": "place-megiddo",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書17:11"
+        },
+        {
+          "placeId": "place-ephraim-hills",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書17:15"
+        },
+        {
+          "placeId": "place-perizzite-rephaim",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書17:15"
+        },
+        {
+          "placeId": "place-valley-of-jezreel",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書17:16"
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "id": "scene-06",
+      "ref": "書18:1–3",
+      "places": [
+        {
+          "placeId": "place-shiloh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:1"
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "id": "scene-07",
+      "ref": "書18:4–9",
+      "places": [
+        {
+          "placeId": "place-jordan",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書18:7"
+        },
+        {
+          "placeId": "place-transjordan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書18:7"
+        },
+        {
+          "placeId": "place-shiloh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:8"
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "id": "scene-08",
+      "ref": "書18:9",
+      "places": [
+        {
+          "placeId": "place-shiloh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:9"
+        }
+      ]
+    },
+    {
+      "scene": 9,
+      "id": "scene-09",
+      "ref": "書18:9–10",
+      "places": [
+        {
+          "placeId": "place-shiloh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:9"
+        }
+      ]
+    },
+    {
+      "scene": 10,
+      "id": "scene-10",
+      "ref": "書18:11–28",
+      "places": [
+        {
+          "placeId": "place-jordan",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書18:12"
+        },
+        {
+          "placeId": "place-jericho",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:12"
+        },
+        {
+          "placeId": "place-beth-aven",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:12"
+        },
+        {
+          "placeId": "place-beth-aven-wilderness",
+          "category": "曠野",
+          "natural": true,
+          "firstRef": "書18:12"
+        },
+        {
+          "placeId": "place-bethel",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:13"
+        },
+        {
+          "placeId": "place-ataroth-addar",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:13"
+        },
+        {
+          "placeId": "place-lower-beth-horon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:13"
+        },
+        {
+          "placeId": "place-beth-horon-hill",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書18:13"
+        },
+        {
+          "placeId": "place-beth-horon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:14"
+        },
+        {
+          "placeId": "place-kiriath-jearim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:14"
+        },
+        {
+          "placeId": "place-nephtoah",
+          "category": "泉",
+          "natural": true,
+          "firstRef": "書18:15"
+        },
+        {
+          "placeId": "place-hinnom",
+          "category": "谷",
+          "natural": true,
+          "firstRef": "書18:16"
+        },
+        {
+          "placeId": "place-rephaim-valley",
+          "category": "谷",
+          "natural": true,
+          "firstRef": "書18:16"
+        },
+        {
+          "placeId": "place-en-rogel",
+          "category": "泉",
+          "natural": true,
+          "firstRef": "書18:16"
+        },
+        {
+          "placeId": "place-adummim",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書18:17"
+        },
+        {
+          "placeId": "place-geliloth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:17"
+        },
+        {
+          "placeId": "place-bohan-stone",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書18:17"
+        },
+        {
+          "placeId": "place-arabah",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書18:18"
+        },
+        {
+          "placeId": "place-beth-hoglah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:19"
+        },
+        {
+          "placeId": "place-salt-sea",
+          "category": "海",
+          "natural": true,
+          "firstRef": "書18:19"
+        },
+        {
+          "placeId": "place-emek-keziz",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:21"
+        },
+        {
+          "placeId": "place-beth-arabah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:22"
+        },
+        {
+          "placeId": "place-zemaraim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:22"
+        },
+        {
+          "placeId": "place-avvim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:23"
+        },
+        {
+          "placeId": "place-parah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:23"
+        },
+        {
+          "placeId": "place-ophrah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:23"
+        },
+        {
+          "placeId": "place-chephar-ammoni",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:24"
+        },
+        {
+          "placeId": "place-ophni",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:24"
+        },
+        {
+          "placeId": "place-geba",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:24"
+        },
+        {
+          "placeId": "place-gibeon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:25"
+        },
+        {
+          "placeId": "place-ramah-benjamin",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:25"
+        },
+        {
+          "placeId": "place-beeroth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:25"
+        },
+        {
+          "placeId": "place-mizpeh-benjamin",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:26"
+        },
+        {
+          "placeId": "place-chephirah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:26"
+        },
+        {
+          "placeId": "place-mozah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:26"
+        },
+        {
+          "placeId": "place-rekem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:27"
+        },
+        {
+          "placeId": "place-irpeel",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:27"
+        },
+        {
+          "placeId": "place-taralah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:27"
+        },
+        {
+          "placeId": "place-zela",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:28"
+        },
+        {
+          "placeId": "place-haeleph",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:28"
+        },
+        {
+          "placeId": "place-jerusalem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:28"
+        },
+        {
+          "placeId": "place-gibeah-benjamin",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:28"
+        },
+        {
+          "placeId": "place-kiriath-benjamin",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:28"
+        }
+      ]
+    },
+    {
+      "scene": 11,
+      "id": "scene-11",
+      "ref": "書19:1–9",
+      "places": [
+        {
+          "placeId": "place-beersheba",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:2"
+        },
+        {
+          "placeId": "place-moladah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:2"
+        },
+        {
+          "placeId": "place-hazar-shual",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:3"
+        },
+        {
+          "placeId": "place-balah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:3"
+        },
+        {
+          "placeId": "place-ezem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:3"
+        },
+        {
+          "placeId": "place-eltolad",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:4"
+        },
+        {
+          "placeId": "place-bethul",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:4"
+        },
+        {
+          "placeId": "place-hormah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:4"
+        },
+        {
+          "placeId": "place-ziklag",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:5"
+        },
+        {
+          "placeId": "place-beth-marcaboth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:5"
+        },
+        {
+          "placeId": "place-hazar-susah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:5"
+        },
+        {
+          "placeId": "place-beth-lebaoth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:6"
+        },
+        {
+          "placeId": "place-sharuhen",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:6"
+        },
+        {
+          "placeId": "place-ain",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:7"
+        },
+        {
+          "placeId": "place-rimmon-simeon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:7"
+        },
+        {
+          "placeId": "place-ether",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:7"
+        },
+        {
+          "placeId": "place-ashan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:7"
+        },
+        {
+          "placeId": "place-baalath-beer",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:8"
+        },
+        {
+          "placeId": "place-negeb",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書19:8"
+        }
+      ]
+    },
+    {
+      "scene": 12,
+      "id": "scene-12",
+      "ref": "書19:10–16",
+      "places": [
+        {
+          "placeId": "place-sarid",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:10"
+        },
+        {
+          "placeId": "place-mareal",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:11"
+        },
+        {
+          "placeId": "place-dabbesheth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:11"
+        },
+        {
+          "placeId": "place-jokneam",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:11"
+        },
+        {
+          "placeId": "place-jokneam-stream",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書19:11"
+        },
+        {
+          "placeId": "place-chisloth-tabor",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:12"
+        },
+        {
+          "placeId": "place-daberath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:12"
+        },
+        {
+          "placeId": "place-japhia",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:12"
+        },
+        {
+          "placeId": "place-gath-hepher",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:13"
+        },
+        {
+          "placeId": "place-eth-kazin",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:13"
+        },
+        {
+          "placeId": "place-rimmon-zebulun",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:13"
+        },
+        {
+          "placeId": "place-neah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:13"
+        },
+        {
+          "placeId": "place-hannathon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:14"
+        },
+        {
+          "placeId": "place-valley-of-iphtahel",
+          "category": "谷",
+          "natural": true,
+          "firstRef": "書19:14"
+        },
+        {
+          "placeId": "place-kattath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:15"
+        },
+        {
+          "placeId": "place-nahalal",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:15"
+        },
+        {
+          "placeId": "place-shimron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:15"
+        },
+        {
+          "placeId": "place-idalah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:15"
+        },
+        {
+          "placeId": "place-bethlehem-zebulun",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:15"
+        }
+      ]
+    },
+    {
+      "scene": 13,
+      "id": "scene-13",
+      "ref": "書19:17–23",
+      "places": [
+        {
+          "placeId": "place-jezreel-issachar",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:18"
+        },
+        {
+          "placeId": "place-chesulloth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:18"
+        },
+        {
+          "placeId": "place-shunem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:18"
+        },
+        {
+          "placeId": "place-hapharaim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:19"
+        },
+        {
+          "placeId": "place-shion",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:19"
+        },
+        {
+          "placeId": "place-anaharath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:19"
+        },
+        {
+          "placeId": "place-rabbith",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:20"
+        },
+        {
+          "placeId": "place-kishion",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:20"
+        },
+        {
+          "placeId": "place-ebez",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:20"
+        },
+        {
+          "placeId": "place-remeth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:21"
+        },
+        {
+          "placeId": "place-en-gannim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:21"
+        },
+        {
+          "placeId": "place-en-haddah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:21"
+        },
+        {
+          "placeId": "place-beth-pazzez",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:21"
+        },
+        {
+          "placeId": "place-mount-tabor",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書19:22"
+        },
+        {
+          "placeId": "place-shahazumah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:22"
+        },
+        {
+          "placeId": "place-beth-shemesh-issachar",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:22"
+        },
+        {
+          "placeId": "place-jordan",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書19:22"
+        }
+      ]
+    },
+    {
+      "scene": 14,
+      "id": "scene-14",
+      "ref": "書19:24–31",
+      "places": [
+        {
+          "placeId": "place-helkath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:25"
+        },
+        {
+          "placeId": "place-hali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:25"
+        },
+        {
+          "placeId": "place-beten",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:25"
+        },
+        {
+          "placeId": "place-achshaph",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:25"
+        },
+        {
+          "placeId": "place-allammelech",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:26"
+        },
+        {
+          "placeId": "place-amad",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:26"
+        },
+        {
+          "placeId": "place-mishal",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:26"
+        },
+        {
+          "placeId": "place-mount-carmel",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書19:26"
+        },
+        {
+          "placeId": "place-shihor-libnath",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書19:26"
+        },
+        {
+          "placeId": "place-beth-dagon-asher",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:27"
+        },
+        {
+          "placeId": "place-zebulun-border",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書19:27"
+        },
+        {
+          "placeId": "place-valley-of-iphtahel",
+          "category": "谷",
+          "natural": true,
+          "firstRef": "書19:27"
+        },
+        {
+          "placeId": "place-beth-emek",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:27"
+        },
+        {
+          "placeId": "place-neiel",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:27"
+        },
+        {
+          "placeId": "place-cabul",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:27"
+        },
+        {
+          "placeId": "place-ebron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:28"
+        },
+        {
+          "placeId": "place-rehob-ebron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:28"
+        },
+        {
+          "placeId": "place-hammon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:28"
+        },
+        {
+          "placeId": "place-kanah-asher",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:28"
+        },
+        {
+          "placeId": "place-sidon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:28"
+        },
+        {
+          "placeId": "place-ramah-asher",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:29"
+        },
+        {
+          "placeId": "place-tyre",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:29"
+        },
+        {
+          "placeId": "place-hosah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:29"
+        },
+        {
+          "placeId": "place-achzib-asher",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:29"
+        },
+        {
+          "placeId": "place-ummah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:30"
+        },
+        {
+          "placeId": "place-aphek-asher",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:30"
+        },
+        {
+          "placeId": "place-rehob",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:30"
+        }
+      ]
+    },
+    {
+      "scene": 15,
+      "id": "scene-15",
+      "ref": "書19:32–39",
+      "places": [
+        {
+          "placeId": "place-heleph",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-allon",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-zaanannim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-adami-nekeb",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-jabneel-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-lakkum",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-jordan",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-aznoth-tabor",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:34"
+        },
+        {
+          "placeId": "place-hukkok",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:34"
+        },
+        {
+          "placeId": "place-zebulun-territory",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書19:34"
+        },
+        {
+          "placeId": "place-asher-territory",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書19:34"
+        },
+        {
+          "placeId": "place-judah-jordan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書19:34"
+        },
+        {
+          "placeId": "place-ziddim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:35"
+        },
+        {
+          "placeId": "place-zer",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:35"
+        },
+        {
+          "placeId": "place-hammath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:35"
+        },
+        {
+          "placeId": "place-rakkath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:35"
+        },
+        {
+          "placeId": "place-chinnereth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:35"
+        },
+        {
+          "placeId": "place-adamah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:36"
+        },
+        {
+          "placeId": "place-ramah-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:36"
+        },
+        {
+          "placeId": "place-hazor-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:36"
+        },
+        {
+          "placeId": "place-kedesh-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:37"
+        },
+        {
+          "placeId": "place-edrei-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:37"
+        },
+        {
+          "placeId": "place-en-hazor",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:37"
+        },
+        {
+          "placeId": "place-yiron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:38"
+        },
+        {
+          "placeId": "place-migdal-el",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:38"
+        },
+        {
+          "placeId": "place-horem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:38"
+        },
+        {
+          "placeId": "place-beth-anath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:38"
+        },
+        {
+          "placeId": "place-beth-shemesh-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:38"
+        }
+      ]
+    },
+    {
+      "scene": 16,
+      "id": "scene-16",
+      "ref": "書19:40–48",
+      "places": [
+        {
+          "placeId": "place-zorah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:41"
+        },
+        {
+          "placeId": "place-eshtaol",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:41"
+        },
+        {
+          "placeId": "place-ir-shemesh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:41"
+        },
+        {
+          "placeId": "place-shaalbim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:42"
+        },
+        {
+          "placeId": "place-aijalon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:42"
+        },
+        {
+          "placeId": "place-ithlah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:42"
+        },
+        {
+          "placeId": "place-elon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:43"
+        },
+        {
+          "placeId": "place-ekron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:43"
+        },
+        {
+          "placeId": "place-eltekeh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:44"
+        },
+        {
+          "placeId": "place-gibbethon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:44"
+        },
+        {
+          "placeId": "place-baalath-dan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:44"
+        },
+        {
+          "placeId": "place-jehud",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:45"
+        },
+        {
+          "placeId": "place-bene-berak",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:45"
+        },
+        {
+          "placeId": "place-gath-rimmon-dan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:45"
+        },
+        {
+          "placeId": "place-me-jarkon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:46"
+        },
+        {
+          "placeId": "place-rakkon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:46"
+        },
+        {
+          "placeId": "place-joppa",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:46"
+        },
+        {
+          "placeId": "place-leshem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:47"
+        }
+      ]
+    },
+    {
+      "scene": 17,
+      "id": "scene-17",
+      "ref": "書18:11–19:48",
+      "places": [
+        {
+          "placeId": "place-jordan",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書18:12"
+        },
+        {
+          "placeId": "place-jericho",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:12"
+        },
+        {
+          "placeId": "place-beth-aven",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:12"
+        },
+        {
+          "placeId": "place-beth-aven-wilderness",
+          "category": "曠野",
+          "natural": true,
+          "firstRef": "書18:12"
+        },
+        {
+          "placeId": "place-bethel",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:13"
+        },
+        {
+          "placeId": "place-ataroth-addar",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:13"
+        },
+        {
+          "placeId": "place-lower-beth-horon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:13"
+        },
+        {
+          "placeId": "place-beth-horon-hill",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書18:13"
+        },
+        {
+          "placeId": "place-beth-horon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:14"
+        },
+        {
+          "placeId": "place-kiriath-jearim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:14"
+        },
+        {
+          "placeId": "place-nephtoah",
+          "category": "泉",
+          "natural": true,
+          "firstRef": "書18:15"
+        },
+        {
+          "placeId": "place-hinnom",
+          "category": "谷",
+          "natural": true,
+          "firstRef": "書18:16"
+        },
+        {
+          "placeId": "place-rephaim-valley",
+          "category": "谷",
+          "natural": true,
+          "firstRef": "書18:16"
+        },
+        {
+          "placeId": "place-en-rogel",
+          "category": "泉",
+          "natural": true,
+          "firstRef": "書18:16"
+        },
+        {
+          "placeId": "place-adummim",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書18:17"
+        },
+        {
+          "placeId": "place-geliloth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:17"
+        },
+        {
+          "placeId": "place-bohan-stone",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書18:17"
+        },
+        {
+          "placeId": "place-arabah",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書18:18"
+        },
+        {
+          "placeId": "place-beth-hoglah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:19"
+        },
+        {
+          "placeId": "place-salt-sea",
+          "category": "海",
+          "natural": true,
+          "firstRef": "書18:19"
+        },
+        {
+          "placeId": "place-emek-keziz",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:21"
+        },
+        {
+          "placeId": "place-beth-arabah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:22"
+        },
+        {
+          "placeId": "place-zemaraim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:22"
+        },
+        {
+          "placeId": "place-avvim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:23"
+        },
+        {
+          "placeId": "place-parah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:23"
+        },
+        {
+          "placeId": "place-ophrah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:23"
+        },
+        {
+          "placeId": "place-chephar-ammoni",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:24"
+        },
+        {
+          "placeId": "place-ophni",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:24"
+        },
+        {
+          "placeId": "place-geba",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:24"
+        },
+        {
+          "placeId": "place-gibeon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:25"
+        },
+        {
+          "placeId": "place-ramah-benjamin",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:25"
+        },
+        {
+          "placeId": "place-beeroth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:25"
+        },
+        {
+          "placeId": "place-mizpeh-benjamin",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:26"
+        },
+        {
+          "placeId": "place-chephirah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:26"
+        },
+        {
+          "placeId": "place-mozah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:26"
+        },
+        {
+          "placeId": "place-rekem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:27"
+        },
+        {
+          "placeId": "place-irpeel",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:27"
+        },
+        {
+          "placeId": "place-taralah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:27"
+        },
+        {
+          "placeId": "place-zela",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:28"
+        },
+        {
+          "placeId": "place-haeleph",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:28"
+        },
+        {
+          "placeId": "place-jerusalem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:28"
+        },
+        {
+          "placeId": "place-gibeah-benjamin",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:28"
+        },
+        {
+          "placeId": "place-kiriath-benjamin",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書18:28"
+        },
+        {
+          "placeId": "place-beersheba",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:2"
+        },
+        {
+          "placeId": "place-moladah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:2"
+        },
+        {
+          "placeId": "place-hazar-shual",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:3"
+        },
+        {
+          "placeId": "place-balah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:3"
+        },
+        {
+          "placeId": "place-ezem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:3"
+        },
+        {
+          "placeId": "place-eltolad",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:4"
+        },
+        {
+          "placeId": "place-bethul",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:4"
+        },
+        {
+          "placeId": "place-hormah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:4"
+        },
+        {
+          "placeId": "place-ziklag",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:5"
+        },
+        {
+          "placeId": "place-beth-marcaboth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:5"
+        },
+        {
+          "placeId": "place-hazar-susah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:5"
+        },
+        {
+          "placeId": "place-beth-lebaoth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:6"
+        },
+        {
+          "placeId": "place-sharuhen",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:6"
+        },
+        {
+          "placeId": "place-ain",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:7"
+        },
+        {
+          "placeId": "place-rimmon-simeon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:7"
+        },
+        {
+          "placeId": "place-ether",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:7"
+        },
+        {
+          "placeId": "place-ashan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:7"
+        },
+        {
+          "placeId": "place-baalath-beer",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:8"
+        },
+        {
+          "placeId": "place-negeb",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書19:8"
+        },
+        {
+          "placeId": "place-sarid",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:10"
+        },
+        {
+          "placeId": "place-mareal",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:11"
+        },
+        {
+          "placeId": "place-dabbesheth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:11"
+        },
+        {
+          "placeId": "place-jokneam",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:11"
+        },
+        {
+          "placeId": "place-jokneam-stream",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書19:11"
+        },
+        {
+          "placeId": "place-chisloth-tabor",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:12"
+        },
+        {
+          "placeId": "place-daberath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:12"
+        },
+        {
+          "placeId": "place-japhia",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:12"
+        },
+        {
+          "placeId": "place-gath-hepher",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:13"
+        },
+        {
+          "placeId": "place-eth-kazin",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:13"
+        },
+        {
+          "placeId": "place-rimmon-zebulun",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:13"
+        },
+        {
+          "placeId": "place-neah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:13"
+        },
+        {
+          "placeId": "place-hannathon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:14"
+        },
+        {
+          "placeId": "place-valley-of-iphtahel",
+          "category": "谷",
+          "natural": true,
+          "firstRef": "書19:14"
+        },
+        {
+          "placeId": "place-kattath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:15"
+        },
+        {
+          "placeId": "place-nahalal",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:15"
+        },
+        {
+          "placeId": "place-shimron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:15"
+        },
+        {
+          "placeId": "place-idalah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:15"
+        },
+        {
+          "placeId": "place-bethlehem-zebulun",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:15"
+        },
+        {
+          "placeId": "place-jezreel-issachar",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:18"
+        },
+        {
+          "placeId": "place-chesulloth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:18"
+        },
+        {
+          "placeId": "place-shunem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:18"
+        },
+        {
+          "placeId": "place-hapharaim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:19"
+        },
+        {
+          "placeId": "place-shion",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:19"
+        },
+        {
+          "placeId": "place-anaharath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:19"
+        },
+        {
+          "placeId": "place-rabbith",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:20"
+        },
+        {
+          "placeId": "place-kishion",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:20"
+        },
+        {
+          "placeId": "place-ebez",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:20"
+        },
+        {
+          "placeId": "place-remeth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:21"
+        },
+        {
+          "placeId": "place-en-gannim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:21"
+        },
+        {
+          "placeId": "place-en-haddah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:21"
+        },
+        {
+          "placeId": "place-beth-pazzez",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:21"
+        },
+        {
+          "placeId": "place-mount-tabor",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書19:22"
+        },
+        {
+          "placeId": "place-shahazumah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:22"
+        },
+        {
+          "placeId": "place-beth-shemesh-issachar",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:22"
+        },
+        {
+          "placeId": "place-helkath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:25"
+        },
+        {
+          "placeId": "place-hali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:25"
+        },
+        {
+          "placeId": "place-beten",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:25"
+        },
+        {
+          "placeId": "place-achshaph",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:25"
+        },
+        {
+          "placeId": "place-allammelech",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:26"
+        },
+        {
+          "placeId": "place-amad",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:26"
+        },
+        {
+          "placeId": "place-mishal",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:26"
+        },
+        {
+          "placeId": "place-mount-carmel",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書19:26"
+        },
+        {
+          "placeId": "place-shihor-libnath",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書19:26"
+        },
+        {
+          "placeId": "place-beth-dagon-asher",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:27"
+        },
+        {
+          "placeId": "place-zebulun-border",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書19:27"
+        },
+        {
+          "placeId": "place-beth-emek",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:27"
+        },
+        {
+          "placeId": "place-neiel",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:27"
+        },
+        {
+          "placeId": "place-cabul",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:27"
+        },
+        {
+          "placeId": "place-ebron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:28"
+        },
+        {
+          "placeId": "place-rehob-ebron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:28"
+        },
+        {
+          "placeId": "place-hammon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:28"
+        },
+        {
+          "placeId": "place-kanah-asher",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:28"
+        },
+        {
+          "placeId": "place-sidon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:28"
+        },
+        {
+          "placeId": "place-ramah-asher",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:29"
+        },
+        {
+          "placeId": "place-tyre",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:29"
+        },
+        {
+          "placeId": "place-hosah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:29"
+        },
+        {
+          "placeId": "place-achzib-asher",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:29"
+        },
+        {
+          "placeId": "place-ummah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:30"
+        },
+        {
+          "placeId": "place-aphek-asher",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:30"
+        },
+        {
+          "placeId": "place-rehob",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:30"
+        },
+        {
+          "placeId": "place-heleph",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-allon",
+          "category": "其他",
+          "natural": false,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-zaanannim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-adami-nekeb",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-jabneel-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-lakkum",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:33"
+        },
+        {
+          "placeId": "place-aznoth-tabor",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:34"
+        },
+        {
+          "placeId": "place-hukkok",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:34"
+        },
+        {
+          "placeId": "place-zebulun-territory",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書19:34"
+        },
+        {
+          "placeId": "place-asher-territory",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書19:34"
+        },
+        {
+          "placeId": "place-judah-jordan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書19:34"
+        },
+        {
+          "placeId": "place-ziddim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:35"
+        },
+        {
+          "placeId": "place-zer",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:35"
+        },
+        {
+          "placeId": "place-hammath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:35"
+        },
+        {
+          "placeId": "place-rakkath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:35"
+        },
+        {
+          "placeId": "place-chinnereth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:35"
+        },
+        {
+          "placeId": "place-adamah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:36"
+        },
+        {
+          "placeId": "place-ramah-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:36"
+        },
+        {
+          "placeId": "place-hazor-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:36"
+        },
+        {
+          "placeId": "place-kedesh-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:37"
+        },
+        {
+          "placeId": "place-edrei-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:37"
+        },
+        {
+          "placeId": "place-en-hazor",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:37"
+        },
+        {
+          "placeId": "place-yiron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:38"
+        },
+        {
+          "placeId": "place-migdal-el",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:38"
+        },
+        {
+          "placeId": "place-horem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:38"
+        },
+        {
+          "placeId": "place-beth-anath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:38"
+        },
+        {
+          "placeId": "place-beth-shemesh-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:38"
+        },
+        {
+          "placeId": "place-zorah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:41"
+        },
+        {
+          "placeId": "place-eshtaol",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:41"
+        },
+        {
+          "placeId": "place-ir-shemesh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:41"
+        },
+        {
+          "placeId": "place-shaalbim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:42"
+        },
+        {
+          "placeId": "place-aijalon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:42"
+        },
+        {
+          "placeId": "place-ithlah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:42"
+        },
+        {
+          "placeId": "place-elon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:43"
+        },
+        {
+          "placeId": "place-ekron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:43"
+        },
+        {
+          "placeId": "place-eltekeh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:44"
+        },
+        {
+          "placeId": "place-gibbethon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:44"
+        },
+        {
+          "placeId": "place-baalath-dan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:44"
+        },
+        {
+          "placeId": "place-jehud",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:45"
+        },
+        {
+          "placeId": "place-bene-berak",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:45"
+        },
+        {
+          "placeId": "place-gath-rimmon-dan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:45"
+        },
+        {
+          "placeId": "place-me-jarkon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:46"
+        },
+        {
+          "placeId": "place-rakkon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:46"
+        },
+        {
+          "placeId": "place-joppa",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:46"
+        },
+        {
+          "placeId": "place-leshem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:47"
+        }
+      ]
+    },
+    {
+      "scene": 18,
+      "id": "scene-18",
+      "ref": "書19:49–51",
+      "places": [
+        {
+          "placeId": "place-ephraim-hills",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書19:50"
+        },
+        {
+          "placeId": "place-timnath-serah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:50"
+        },
+        {
+          "placeId": "place-shiloh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書19:51"
+        }
+      ]
+    },
+    {
+      "scene": 19,
+      "id": "scene-19",
+      "ref": "書20:1–9",
+      "places": [
+        {
+          "placeId": "place-naphtali-hills",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書20:7"
+        },
+        {
+          "placeId": "place-galilee",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書20:7"
+        },
+        {
+          "placeId": "place-kedesh-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書20:7"
+        },
+        {
+          "placeId": "place-ephraim-hills",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書20:7"
+        },
+        {
+          "placeId": "place-shechem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書20:7"
+        },
+        {
+          "placeId": "place-judah-hills",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書20:7"
+        },
+        {
+          "placeId": "place-hebron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書20:7"
+        },
+        {
+          "placeId": "place-jordan",
+          "category": "河",
+          "natural": true,
+          "firstRef": "書20:8"
+        },
+        {
+          "placeId": "place-jericho",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書20:8"
+        },
+        {
+          "placeId": "place-bezer",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書20:8"
+        },
+        {
+          "placeId": "place-gilead",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書20:8"
+        },
+        {
+          "placeId": "place-ramoth-gilead",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書20:8"
+        },
+        {
+          "placeId": "place-bashan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書20:8"
+        },
+        {
+          "placeId": "place-golan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書20:8"
+        }
+      ]
+    },
+    {
+      "scene": 20,
+      "id": "scene-20",
+      "ref": "書21:1–42",
+      "places": [
+        {
+          "placeId": "place-canaan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書21:2"
+        },
+        {
+          "placeId": "place-shiloh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:2"
+        },
+        {
+          "placeId": "place-bashan",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書21:6"
+        },
+        {
+          "placeId": "place-judah-hills",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書21:11"
+        },
+        {
+          "placeId": "place-hebron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:11"
+        },
+        {
+          "placeId": "place-libnah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:13"
+        },
+        {
+          "placeId": "place-jattir",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:14"
+        },
+        {
+          "placeId": "place-eshtemoa",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:14"
+        },
+        {
+          "placeId": "place-holon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:15"
+        },
+        {
+          "placeId": "place-debir",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:15"
+        },
+        {
+          "placeId": "place-ain",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:16"
+        },
+        {
+          "placeId": "place-juttah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:16"
+        },
+        {
+          "placeId": "place-beth-shemesh-aaron",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:16"
+        },
+        {
+          "placeId": "place-gibeon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:17"
+        },
+        {
+          "placeId": "place-geba",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:17"
+        },
+        {
+          "placeId": "place-anathoth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:18"
+        },
+        {
+          "placeId": "place-almon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:18"
+        },
+        {
+          "placeId": "place-ephraim-hills",
+          "category": "山",
+          "natural": true,
+          "firstRef": "書21:21"
+        },
+        {
+          "placeId": "place-shechem",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:21"
+        },
+        {
+          "placeId": "place-gezer",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:21"
+        },
+        {
+          "placeId": "place-kibzaim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:22"
+        },
+        {
+          "placeId": "place-beth-horon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:22"
+        },
+        {
+          "placeId": "place-eltekeh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:23"
+        },
+        {
+          "placeId": "place-gibbethon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:23"
+        },
+        {
+          "placeId": "place-aijalon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:24"
+        },
+        {
+          "placeId": "place-gath-rimmon-dan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:24"
+        },
+        {
+          "placeId": "place-taanach",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:25"
+        },
+        {
+          "placeId": "place-gath-rimmon-manasseh",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:25"
+        },
+        {
+          "placeId": "place-golan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:27"
+        },
+        {
+          "placeId": "place-beeshterah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:27"
+        },
+        {
+          "placeId": "place-kishion",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:28"
+        },
+        {
+          "placeId": "place-daberath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:28"
+        },
+        {
+          "placeId": "place-jarmuth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:29"
+        },
+        {
+          "placeId": "place-en-gannim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:29"
+        },
+        {
+          "placeId": "place-mishal",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:30"
+        },
+        {
+          "placeId": "place-abdon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:30"
+        },
+        {
+          "placeId": "place-helkath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:31"
+        },
+        {
+          "placeId": "place-rehob",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:31"
+        },
+        {
+          "placeId": "place-galilee",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書21:32"
+        },
+        {
+          "placeId": "place-kedesh-naphtali",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:32"
+        },
+        {
+          "placeId": "place-hammoth-dor",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:32"
+        },
+        {
+          "placeId": "place-kartan",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:32"
+        },
+        {
+          "placeId": "place-jokneam",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:34"
+        },
+        {
+          "placeId": "place-kartah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:34"
+        },
+        {
+          "placeId": "place-dimnah",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:35"
+        },
+        {
+          "placeId": "place-nahalal",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:35"
+        },
+        {
+          "placeId": "place-bezer",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:36"
+        },
+        {
+          "placeId": "place-jahaz",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:36"
+        },
+        {
+          "placeId": "place-kedemoth",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:37"
+        },
+        {
+          "placeId": "place-mephaath",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:37"
+        },
+        {
+          "placeId": "place-gilead",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書21:38"
+        },
+        {
+          "placeId": "place-ramoth-gilead",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:38"
+        },
+        {
+          "placeId": "place-mahanaim",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:38"
+        },
+        {
+          "placeId": "place-heshbon",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:39"
+        },
+        {
+          "placeId": "place-jazer",
+          "category": "城",
+          "natural": false,
+          "firstRef": "書21:39"
+        },
+        {
+          "placeId": "place-israel-land",
+          "category": "地區",
+          "natural": false,
+          "firstRef": "書21:41"
+        }
+      ]
+    },
+    {
+      "scene": 21,
+      "id": "scene-21",
+      "ref": "書21:43–45",
+      "places": []
+    }
+  ]
+}

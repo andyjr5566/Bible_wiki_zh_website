@@ -1,0 +1,81 @@
+id: seg-kanah-03
+paragraphs:
+- evidenceIds:
+  - jos-17-9
+  - kanah-sides
+  parts:
+  - text: 加拿河在以法蓮和瑪拿西之間，經文寫的是河的兩側：
+  - source: 和合本
+    ref: 書17:9
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 9
+    quote: 其界下到加拿河的南邊。在瑪拿西城邑中的這些城邑都歸以法蓮。瑪拿西的地界是在河北直通到海為止；
+- evidenceIds:
+  - kanah-sides
+  parts:
+  - source: BH
+    ref: 書16:8 註，引書17:9
+    file: raw_data/biblehub_study_joshua_16.txt
+    line: 260
+    quote: Joshua 17:9 places Ephraimite cities south of the brook and Manassite territory to its north, preserving order between neighboring tribes.
+    translation: 約書亞記17:9 把以法蓮的城邑放在河的南邊，把瑪拿西的地界放在河的北邊，維持了相鄰兩支派之間的次序。
+- evidenceIds:
+  - jos-16-8
+  parts:
+  - text: 以法蓮這一邊的記載從他普亞起：
+  - source: 和合本
+    ref: 書16:8
+    file: raw_scripture/約書亞記/第16章.txt
+    line: 8
+    quote: 從他普亞往西，到加拿河，直通到海為止。
+- evidenceIds:
+  - jos-17-8
+  - tappuah-region
+  parts:
+  - text: 他普亞的地和他普亞的城歸屬不同：
+  - source: 和合本
+    ref: 書17:8
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 8
+    quote: 他普亞地歸瑪拿西，只是瑪拿西境界上的他普亞城歸以法蓮子孫。
+  - source: CT
+    ref: 書17:8
+    file: raw_data/ccbiblestudy_CT_joshua_17.txt
+    line: 87
+    quote: 『他普亞地』指他普亞城的鄰接地
+- evidenceIds:
+  - tappuah-site
+  parts:
+  - source: GT
+    subsource: null
+    ref: 書16:8
+    file: raw_data/ccbiblestudy_GT_joshua_16.txt
+    line: 97
+    quote: 大概是阿布札拉德酋長遺址
+- evidenceIds:
+  - kanah-wadi
+  parts:
+  - source: BH
+    ref: 書16:8
+    file: raw_data/biblehub_study_joshua_16.txt
+    line: 260
+    quote: The Brook of Kanah, meaning “reed” or “stalk,” likely Wadi Qana, provided a recognizable natural boundary.
+    translation: 加拿河，意思是『蘆葦』或『莖』，大概就是加拿旱溪（Wadi Qana），是一條容易辨認的天然界線。
+- evidenceIds:
+  - kanah-confluence
+  parts:
+  - source: CT
+    ref: 書16:8
+    file: raw_data/ccbiblestudy_CT_joshua_16.txt
+    line: 73
+    quote: 『加拿河』是一條經常乾涸的旱溪，發源於示劍和示羅之間高約800公尺的山嶺，從東向西流往地中海，在距離海岸約10公里處與雅孔河會合，全長約46公里。
+- evidenceIds:
+  - jos-16-8
+  - jos-17-9
+  parts:
+  - text: 經文只說河的南邊和北邊，沒有說離河岸多遠。從河到海，經文寫的是：
+  - source: 和合本
+    ref: 書16:8
+    file: raw_scripture/約書亞記/第16章.txt
+    line: 8
+    quote: 直通到海為止

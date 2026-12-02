@@ -1,0 +1,135 @@
+id: allot-judah
+paragraphs:
+- evidenceIds:
+  - jos-15-1
+  parts:
+  - text: 經文把猶大四面的界線都寫了出來，先從整體位置說起（書15:1）：
+  - source: 和合本
+    ref: 書15:1
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 1
+    quote: 猶大支派按著宗族拈鬮所得之地是在儘南邊，到以東的交界，向南直到尋的曠野。
+- evidenceIds:
+  - jos-15-2
+  - jos-15-3
+  - jos-15-4
+  parts:
+  - text: 南界從鹽海的儘邊起，經過亞克拉濱坡的南邊、尋、加低斯巴尼亞的南邊、希斯崙、亞達珥、甲加（書15:2–3），再往西：
+  - source: 和合本
+    ref: 書15:4
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 4
+    quote: 接連到押們，通到埃及小河，直通到海為止。這就是他們的南界。
+- evidenceIds:
+  - jos-15-5
+  - jos-15-12
+  parts:
+  - text: 東邊和西邊各以一片海為界：
+  - source: 和合本
+    ref: 書15:5
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 5
+    quote: 東界是從鹽海南邊到約但河口。
+  - source: 和合本
+    ref: 書15:12
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 12
+    quote: 西界就是大海和靠近大海之地。
+- evidenceIds:
+  - jos-15-6
+  - jos-15-8
+  - jos-15-9
+  - jos-15-10
+  - jos-15-11
+  parts:
+  - text: 北界寫得最長，從約但河口的海汊起，經過伯曷拉、欣嫩子谷、基列耶琳（巴拉）、伯示麥、亭納（書15:5–10），最後：
+  - source: 和合本
+    ref: 書15:11
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 11
+    quote: 通到以革倫北邊，延到施基崙，接連到巴拉山；又通到雅比聶，直通到海為止。
+- evidenceIds:
+  - jos-15-8
+  parts:
+  - text: 北界經過耶路撒冷的南邊：
+  - source: 和合本
+    ref: 書15:8
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 8
+    quote: 上到欣嫩子谷，貼近耶布斯的南界（耶布斯就是耶路撒冷）；
+- evidenceIds:
+  - jos-15-20
+  - jos-15-21
+  - jos-15-33
+  - jos-15-48
+  - jos-15-61
+  - jos-15-63
+  parts:
+  - text: 猶大的城邑按地區分組列出，起頭分別是極南邊（書15:21）、高原（書15:33）、山地（書15:48）和曠野（書15:61）。耶路撒冷的耶布斯人是例外：
+  - source: 和合本
+    ref: 書15:63
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 63
+    quote: 至於住耶路撒冷的耶布斯人，猶大人不能把他們趕出去，耶布斯人卻在耶路撒冷與猶大人同住，直到今日。
+- evidenceIds:
+  - judah-ct-hinnom
+  parts:
+  - text: 界線上的欣嫩子谷：
+  - source: CT
+    ref: 書15:8
+    file: raw_data/ccbiblestudy_CT_joshua_15.txt
+    line: 85
+    quote: 『欣嫩子谷』耶路撒冷西南側長約兩公里的山谷；
+- evidenceIds:
+  - judah-gt-border
+  parts:
+  - source: GT
+    subsource: 約書亞記研經資料(蔡哲民等)
+    ref: 書15:5–11
+    file: raw_data/ccbiblestudy_GT_joshua_15.txt
+    line: 77
+    quote: 猶大的東界是死海的整個西邊直到約旦河流入死海的地方。至於北界則是從死海起向北延伸至伯曷拉，再轉西於耶路撒冷以南掠過後向北直達基列耶琳，轉向西南直達伯示麥，亭納，最後往西北延著梭烈河以至地中海。
+- evidenceIds:
+  - judah-kc-south
+  parts:
+  - source: KC
+    ref: 書15:1–4
+    file: raw_data/kingcomments_joshua_15.txt
+    line: 15
+    quote: Judah gets the southern part of the land, from the wilderness to the mountain on which Jerusalem lies. The southern border separates the land of Canaan from other peoples, including Edom and Egypt.
+    translation: 猶大得了這地的南部，從曠野到耶路撒冷所在的山。南界把迦南地和其他民族隔開，包括以東和埃及。
+- evidenceIds:
+  - judah-kc-two-waters
+  parts:
+  - source: KC
+    ref: 書15:5–12
+    file: raw_data/kingcomments_joshua_15.txt
+    line: 19
+    quote: 'The description of the east border and the west border of Judah is simple. These borders are indicated by two waters: ‘the Salt Sea’, or the Dead Sea, ‘as far as the mouth of the Jordan River’ in the east (verse 5a) and ‘the Great Sea’, or the Mediterranean Sea, in the west (verse 12a). The north border is described in detail (verses 5b-11) because it delimits Judah’s territory from the other tribes.'
+    translation: 猶大東界和西界的描述很簡單。這兩條界線由兩片水標示：東邊是『鹽海』，就是死海，『到約但河口』（5節上）；西邊是『大海』，就是地中海（12節上）。北界寫得很詳細（5節下至11節），因為它把猶大的地和其他支派分開。
+- evidenceIds:
+  - judah-bh-desert
+  parts:
+  - source: BH
+    ref: 書15:1
+    file: raw_data/biblehub_study_joshua_15.txt
+    line: 24
+    quote: The Wilderness of Zin formed part of Judah’s arid southern region
+    translation: 尋的曠野是猶大南邊乾旱地區的一部分。
+- evidenceIds:
+  - jos-15-7
+  - jos-18-17
+  parts:
+  - text: 猶大北界和便雅憫南界共用一段，兩邊的寫法略有不同。猶大寫的是：
+  - source: 和合本
+    ref: 書15:7
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 7
+    quote: 直向河南亞都冥坡對面的吉甲
+  - text: 便雅憫寫的是：
+  - source: 和合本
+    ref: 書18:17
+    file: raw_scripture/約書亞記/第18章.txt
+    line: 17
+    quote: 達到亞都冥坡對面的基利綠
+  - text: 經文沒有說這兩個名字是不是同一處（書15:7、書18:17）。

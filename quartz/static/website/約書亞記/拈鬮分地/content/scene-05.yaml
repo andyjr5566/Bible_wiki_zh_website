@@ -1,0 +1,33 @@
+id: scene-05
+paragraphs:
+- evidenceIds:
+  - jos-16-2
+  - jos-16-3
+  - jos-16-4
+  - jos-16-5
+  - jos-17-10
+  parts:
+  - text: 界線從伯特利、路斯往西下到下伯和崙，直到基色，通到海（書16:2–3）。約瑟的兩個兒子瑪拿西、以法蓮各得地業（書16:4）；以法蓮的東界是從亞他綠亞達到上伯和崙（書16:5）。南歸以法蓮，北歸瑪拿西，以海為界；北邊到亞設，東邊到以薩迦（書17:10）。
+- evidenceIds:
+  - jos-16-1
+  - scene-05-kc-joseph-border
+  parts:
+  - source: KC
+    ref: 書16:1–4
+    file: raw_data/kingcomments_joshua_16.txt
+    line: 21
+    quote: The south border of Joseph is the north border of Benjamin and Dan. In width, their territory extends over the whole land, from the Jordan to the Mediterranean Sea.
+    translation: 約瑟的南界，就是便雅憫和但的北界。他們的地從約但河到地中海，橫貫整片地。
+- evidenceIds:
+  - jos-17-11
+  - jos-17-12
+  - jos-17-13
+  parts:
+  - text: 瑪拿西在以薩迦和亞設境內，另有六個地名：伯善、以伯蓮、多珥、隱多珥、他納、米吉多（書17:11）。瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地（書17:12）。以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出（書17:13）。
+- evidenceIds:
+  - jos-17-15
+  - jos-17-16
+  - jos-17-17
+  - jos-17-18
+  parts:
+  - text: 約書亞回答約瑟的子孫，山地容不下就上去砍伐樹林，山地也要歸他們；迦南人雖有鐵車，雖然強盛，也能趕出去（書17:15–18）。

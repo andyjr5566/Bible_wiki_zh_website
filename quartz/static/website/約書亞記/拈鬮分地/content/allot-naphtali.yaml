@@ -1,0 +1,81 @@
+id: allot-naphtali
+paragraphs:
+- evidenceIds:
+  - jos-19-32
+  parts:
+  - source: 和合本
+    ref: 書19:32
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 32
+    quote: 為拿弗他利人，按著宗族，拈出第六鬮。
+- evidenceIds:
+  - jos-19-33
+  parts:
+  - text: 境界從希利弗起，通到約但河：
+  - source: 和合本
+    ref: 書19:33
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 33
+    quote: 他們的境界是從希利弗從撒拿音的橡樹，從亞大米尼吉和雅比聶，直到拉共，通到約但河；
+- evidenceIds:
+  - jos-19-34
+  parts:
+  - text: 四面的鄰居和約但河：
+  - source: 和合本
+    ref: 書19:34
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 34
+    quote: 又轉向西到亞斯納他泊，從那裡通到戶割，南邊到西布倫，西邊到亞設，又向日出之地，達到約但河那裡的猶大。
+- evidenceIds:
+  - jos-19-34
+  - naphtali-ct-judah
+  parts:
+  - text: 最後提到的猶大指什麼，經文沒有說明。
+  - source: CT
+    ref: 書19:34
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 271
+    quote: 拿弗他利支派的地業並未與猶大相鄰，本句意指約但河向南流直到死海，猶大地就在死海的西面；另有聖經學者認為猶大是靠近約但河岸的一個城鎮名，但無跡可尋。
+- evidenceIds:
+  - jos-19-35
+  - jos-19-36
+  - jos-19-37
+  - jos-19-38
+  parts:
+  - text: 經文列出堅固的城，共十九座城，還有屬城的村莊（書19:35–38）。
+- evidenceIds:
+  - naphtali-ct-neighbors
+  parts:
+  - text: 鄰居在哪個方向：
+  - source: CT
+    ref: 書19:32
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 255
+    quote: 拿弗他利支派的地業位於西布倫和以薩迦的北面，亞設的東面，約但河的西面。
+- evidenceIds:
+  - naphtali-gt-galilee
+  parts:
+  - source: GT
+    subsource: 《串珠聖經注釋》
+    ref: 書19:32–39
+    file: raw_data/ccbiblestudy_GT_joshua_19.txt
+    line: 413
+    quote: 拿弗他利所得之地：包括加利利東部直到約但河谷和加利利海；南面達他泊山，耶斯列谷。這一帶土地頗為肥沃。
+- evidenceIds:
+  - naphtali-kc-cities
+  parts:
+  - source: KC
+    ref: 書19:32–39
+    file: raw_data/kingcomments_joshua_19.txt
+    line: 51
+    quote: In the inheritance of Naphtali we find later Capernaum and Bethsaida, at the northern end of the sea of Tiberias, where the Lord Jesus did so many great works.
+    translation: 在拿弗他利的產業中，後來有迦百農和伯賽大，在提比哩亞海的北端，主耶穌在那裡行了許多大能的事。
+- evidenceIds:
+  - naphtali-bh-north
+  parts:
+  - source: BH
+    ref: 書19:39
+    file: raw_data/biblehub_study_joshua_19.txt
+    line: 1235
+    quote: Naphtali received its appointed portion in northern Canaan, a fertile and strategically important region near the Sea of Galilee and the upper Jordan Valley.
+    translation: 拿弗他利在迦南北部得了指定給他的部分，那是靠近加利利海和約但河上游谷地、肥沃而且有戰略價值的地區。

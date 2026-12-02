@@ -1,0 +1,66 @@
+id: seg-kanah-01
+paragraphs:
+- evidenceIds:
+  - jos-16-7
+  - jos-16-8
+  parts:
+  - text: 以法蓮的東界寫到約但河為止（書16:6–7），接下來另起一段，從他普亞往西：
+  - source: 和合本
+    ref: 書16:7
+    file: raw_scripture/約書亞記/第16章.txt
+    line: 7
+    quote: 達到耶利哥，通到約但河為止；
+  - source: 和合本
+    ref: 書16:8
+    file: raw_scripture/約書亞記/第16章.txt
+    line: 8
+    quote: 從他普亞往西，到加拿河，直通到海為止。
+- evidenceIds:
+  - jos-16-6
+  - jos-16-7
+  - jos-16-8
+  parts:
+  - text: 這兩段怎麼接起來，經文沒有寫。他普亞進入河谷的確切地點，經文也沒有說。
+- evidenceIds:
+  - jos-17-7
+  - jos-17-8
+  parts:
+  - text: 他普亞有地、有城，也有水泉：
+  - source: 和合本
+    ref: 書17:7
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 7
+    quote: 往北到隱他普亞居民之地。
+  - source: 和合本
+    ref: 書17:8
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 8
+    quote: 他普亞地歸瑪拿西，只是瑪拿西境界上的他普亞城歸以法蓮子孫。
+- evidenceIds:
+  - kanah-01-gt-spring
+  parts:
+  - text: 隱他普亞指什麼：
+  - source: GT
+    subsource: 《串珠聖經注釋》
+    ref: 書17:7
+    file: raw_data/ccbiblestudy_GT_joshua_17.txt
+    line: 112
+    quote: 「隱他普亞」：即他普亞的水泉。
+- evidenceIds:
+  - kanah-01-ct-tappuah
+  parts:
+  - text: 他普亞的位置：
+  - source: CT
+    ref: 書16:8
+    file: raw_data/ccbiblestudy_CT_joshua_16.txt
+    line: 73
+    quote: 『他普亞』位於示劍南方約15公里，示羅西北方約8公里
+- evidenceIds:
+  - tappuah-site
+  parts:
+  - source: GT
+    subsource: null
+    ref: 書16:8
+    file: raw_data/ccbiblestudy_GT_joshua_16.txt
+    line: 97
+    quote: 大概是阿布札拉德酋長遺址

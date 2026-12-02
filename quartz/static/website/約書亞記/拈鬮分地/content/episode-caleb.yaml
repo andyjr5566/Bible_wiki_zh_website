@@ -1,0 +1,76 @@
+id: episode-caleb
+paragraphs:
+- evidenceIds:
+  - jos-14-6
+  - jos-14-7
+  - jos-14-10
+  - jos-14-11
+  - jos-14-12
+  - jos-14-13
+  parts:
+  - text: 八十五歲的迦勒到吉甲見約書亞，求摩西當年應許他的山地。約書亞為他祝福，把希伯崙給了他（書14:6–13）。
+- evidenceIds:
+  - jos-14-9
+  parts:
+  - text: 迦勒提起摩西當日的誓言：
+  - source: 和合本
+    ref: 書14:9
+    file: raw_scripture/約書亞記/第14章.txt
+    line: 9
+    quote: 你腳所踏之地定要歸你和你的子孫永遠為業，因為你專心跟從耶和華─我的神。
+- evidenceIds:
+  - jos-14-10
+  - caleb-gt-years
+  parts:
+  - text: 迦勒說耶和華使他存活了這四十五年（書14:10）。
+  - source: GT
+    subsource: 約書亞記綜合解讀
+    ref: 書14:10
+    file: raw_data/ccbiblestudy_GT_joshua_14.txt
+    line: 97
+    quote: 「這四十五年」(10節)，包括曠野飄流的三十八年和征服迦南的七年。
+- evidenceIds:
+  - jos-15-13
+  - jos-15-14
+  - jos-21-11
+  - jos-21-12
+  - jos-21-13
+  parts:
+  - text: 約書亞把猶大人中的一段地，就是基列亞巴（希伯崙），分給迦勒。迦勒從那裡趕出亞衲族的三個族長：示篩、亞希幔、撻買（書15:13–14）。到書21章分利未人的城時，希伯崙和四圍的郊野給了亞倫的子孫，屬城的田地和村莊仍給迦勒為業（書21:11–13）。
+- evidenceIds:
+  - jos-14-13
+  - caleb-kc-grant
+  parts:
+  - source: KC
+    ref: 書14:13–15
+    file: raw_data/kingcomments_joshua_14.txt
+    line: 51
+    quote: As always we see the complete unity between what Moses has said and what Joshua does. Joshua acts entirely according to what the LORD and Moses have said, and gives Hebron to Caleb as an inheritance.
+    translation: 一如往常，我們看到摩西所說的和約書亞所做的完全一致。約書亞完全照耶和華和摩西所說的去做，把希伯崙給了迦勒為業。
+- evidenceIds:
+  - jos-15-15
+  - jos-15-16
+  - jos-15-17
+  - jos-15-18
+  - jos-15-19
+  parts:
+  - text: 迦勒又說，誰能攻打基列西弗（就是底璧）將城奪取，就把女兒押撒給他為妻。迦勒兄弟基納斯的兒子俄陀聶奪取了那城（書15:16–17）。押撒過門的時候，勸丈夫向迦勒求一塊田，自己也開口求水泉，迦勒就把上泉下泉賜給押撒（書15:18–19）。
+- evidenceIds:
+  - jos-15-15
+  - caleb-ct-debir
+  parts:
+  - source: CT
+    ref: 書15:15
+    file: raw_data/ccbiblestudy_CT_joshua_15.txt
+    line: 146
+    quote: 『底璧』不同於第七節的「底璧」，而是書十38的「底璧」，位於希伯崙西南方15公里，別是巴東北方約26公里；『基列西弗』即指底璧的原名(參士一11)。
+- evidenceIds:
+  - jos-15-19
+  - caleb-kc-springs
+  parts:
+  - source: KC
+    ref: 書15:19
+    file: raw_data/kingcomments_joshua_15.txt
+    line: 55
+    quote: The dry land does not yield anything. Water is needed and she asks for it.
+    translation: 乾旱的地什麼也不出產。需要水，押撒就開口求。

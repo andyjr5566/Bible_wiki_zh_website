@@ -1,0 +1,7381 @@
+{
+  "about": {
+    "id": "about",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "about-version",
+          "about-rebuild",
+          "about-revision"
+        ],
+        "parts": [
+          {
+            "text": "這張地圖叫本站經文重建圖，現在是第 1 版（2026）。每一段疆界、每一個地點，都是照經文的描述一段一段畫出來的，不是哪一本聖經地圖集的翻版。以後有新的證據，只改有新證據的那幾段，並記下改了什麼。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-valleys",
+          "about-jordan-check",
+          "about-no-sea"
+        ],
+        "parts": [
+          {
+            "text": "經文說以河、海、谷為界的地方，界線就沿著真實的河道、海岸和谷線畫。河谷的走向是用地形高程資料重新算出來的，約但河和基尼烈海另外與 Natural Earth 的線條核對。色塊不蓋到海上，也不越過約但河，經文另有記載的除外。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-saltsea",
+          "about-saltsea-approx",
+          "about-saltsea-limit"
+        ],
+        "parts": [
+          {
+            "text": "鹽海的岸線取近代水位的輪廓，南邊的淺盆另外參照衛星影像，是用高程和歷史影像推估的近似岸線，局部的邊緣不能當成古代精確的界點。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-glow"
+        ],
+        "parts": [
+          {
+            "text": "有些支派經文只列了城名，沒有寫疆界，例如西緬、但，以及以薩迦的大部分。這些支派不畫外框，只在已經定位的城四周畫一層淡淡的光暈，相鄰的光暈會連成一片，沒有硬邊。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-line-solid",
+          "about-line-dash",
+          "about-line-gap"
+        ],
+        "parts": [
+          {
+            "text": "界線有三種畫法。實線是順著河谷、山嶺走；虛線是經文只寫從哪裡到哪裡，沒有提地形，或是河道的走向還不穩定、辨認不出同一條谷的地方；斷開表示中間的地方還找不到，地圖不把兩端硬接起來。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-22",
+          "jos-19-29",
+          "jos-19-33"
+        ],
+        "parts": [
+          {
+            "text": "書19:22、29、33 分別寫以薩迦、亞設、拿弗他利的界線通到約但河或海，經文沒有寫沿著河或海岸取哪一段。本圖沿岸取哪一段，是本站的重建。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-dots"
+        ],
+        "parts": [
+          {
+            "text": "城點有三種樣子。實心圓點是位置較確定；空心圓圈是大概在這一帶；外面多一圈細虛線的圓點，是可能有好幾種說法，點開那座城，地圖會用淡淡的圓標出另一說的位置。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-order",
+          "about-far",
+          "about-unplaced"
+        ],
+        "parts": [
+          {
+            "text": "位置這樣決定：先看經文寫的方位和前後次序，再看遺址的辨認，然後看遺址的年代與考古調查的品質，最後參考其他獨立的研究。同一個地點有不同說法時，地圖標比較可信的一說，其他說法寫在那個地方的補充說明；兩說相距超過 25 公里的，不取中間點。找不到可靠位置的地名只列在名冊，經過它的界線就在那裡斷開。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-legend",
+          "jos-13-1",
+          "jos-16-10"
+        ],
+        "parts": [
+          {
+            "text": "色塊表示經文記載的分配，不表示當時已經得到。經文自己就分開寫，書13:1 說："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:1",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 1,
+            "quote": "還有許多未得之地，"
+          },
+          {
+            "text": "書16:10 說："
+          },
+          {
+            "source": "和合本",
+            "ref": "書16:10",
+            "file": "raw_scripture/約書亞記/第16章.txt",
+            "line": 10,
+            "quote": "他們沒有趕出住基色的迦南人；迦南人卻住在以法蓮人中間，成為做苦工的僕人，直到今日。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taken-kc-two-things"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書13:1–7",
+            "file": "raw_data/kingcomments_joshua_13.txt",
+            "line": 15,
+            "quote": "What must be taken possession of is determined by lot. Taking possession and dividing are two things.",
+            "translation": "必須去取得的地，是由拈鬮決定的。取得與分配是兩件事。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-judges"
+        ],
+        "parts": [
+          {
+            "text": "士師記第 1 章寫的是約書亞死後的情形。打開士師記對照，同一座城會多出士師記的記載，並用另一種記號和約書亞記的記載分開。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-cuv"
+        ],
+        "parts": [
+          {
+            "text": "出處與授權。和合本經文取自本站保存的電子檔，要查讀可以到信望愛聖經查詢。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-comm1",
+          "about-comm2",
+          "about-comm3"
+        ],
+        "parts": [
+          {
+            "text": "註釋用黃迦勒《基督徒文摘解經系列》、CCBibleStudy《拾穗》、KingComments 和 BibleHub Study 四套。本站保留原句與署名，英文引句另附繁體中文翻譯，摘要是本站自己寫的。這些註釋沒有註明開放授權，權利依原作者與出版者的條款。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-step",
+          "about-step-mod"
+        ],
+        "parts": [
+          {
+            "text": "原文詞義參考 STEP Bible / STEPBible-Data，採 CC BY 4.0，由 Tyndale House, Cambridge 起初編製，現由 STEPBible.org 維護。本站節選所需資料並配對本站的地點，原文引句保留原字。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-openbible",
+          "about-openbible-mod"
+        ],
+        "parts": [
+          {
+            "text": "地名候選與座標：OpenBible.info《Bible Geocoding Data》，CC BY 4.0。本站節選所需資料，依經文將同名城分筆，並將個別海岸城址微移至陸地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-pleiades",
+          "about-pleiades-mod"
+        ],
+        "parts": [
+          {
+            "text": "古代地名對照：Pleiades（The Contributors 編），正式封存版 4.1（2025-05-28），CC BY 3.0。本站從資料表節選本站範圍內的候選，並與分筆的地名核對。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-villages",
+          "about-villages-mod"
+        ],
+        "parts": [
+          {
+            "text": "遺址在鐵器時代有沒有人住：Andrea Titolo、Alessio Palmisano 的 From Villages to Empires，資料集 1.2，CC BY 4.0。本站節選與城址候選相符的鐵器時代紀錄，並計算遺址與候選的距離。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-terrain",
+          "about-terrain-mod"
+        ],
+        "parts": [
+          {
+            "text": "地形與水系：AWS Terrain Tiles（Mapzen Terrain Tiles）。上游的 SRTM 與 GMTED2010 來自美國地質調查局（USGS），ETOPO1 來自美國商務部 NOAA 國家環境資訊中心（NCEI），EU-DEM 由歐盟資助並使用 Copernicus 資料與資訊，依各原始資料的條款署名。本站把瓦片解碼、拼接、裁切，重算匯流、谷線和鹽海等高線，並產生明暗暈渲。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-ne",
+          "about-ne2"
+        ],
+        "parts": [
+          {
+            "text": "大海岸線取自 Natural Earth，公有領域；湖泊和河線用來核對基尼烈海與約但河。Made with Natural Earth."
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-esa",
+          "about-esa-mod"
+        ],
+        "parts": [
+          {
+            "text": "基尼烈海的輪廓取自 ESA WorldCover 2021，CC BY 4.0，本站抽取其中的永久水體，並用 Natural Earth 核對；鹽海南盆的水域也用它比對。© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-nasa",
+          "about-nasa2"
+        ],
+        "parts": [
+          {
+            "text": "鹽海南盆參照 NASA Earth Observatory 的鹽海影像，由 Robert Simmon 使用 USGS Landsat 資料製作，是美國政府公有領域影像。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-fhl",
+          "about-fhl2"
+        ],
+        "parts": [
+          {
+            "text": "信望愛聖經地圖：本站引用〈書圖九〉的解說文字，並附〈書圖七〉與〈書圖九〉的原頁連結；圖像留在原站，不放進本站。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "about-own"
+        ],
+        "parts": [
+          {
+            "text": "支派疆界、城邑光暈、名冊和勘地停駐點，是本站自己製作的。"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-asher": {
+    "id": "allot-asher",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-24"
+        ],
+        "parts": [
+          {
+            "source": "和合本",
+            "ref": "書19:24",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 24,
+            "quote": "為亞設支派，按著宗族，拈出第五鬮。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-25",
+          "jos-19-26"
+        ],
+        "parts": [
+          {
+            "text": "境界先列出七處地名（書19:25–26），然後："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:26",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 26,
+            "quote": "往西達到迦密，又到希曷立納，"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-28",
+          "jos-19-29"
+        ],
+        "parts": [
+          {
+            "text": "北邊到西頓和推羅，西邊直通到海："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:28",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 28,
+            "quote": "又到義伯崙、利合、哈們、加拿，直到西頓大城；"
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:29",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 29,
+            "quote": "轉到拉瑪和堅固城推羅；又轉到何薩，靠近亞革悉一帶地方，直通到海；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-30"
+        ],
+        "parts": [
+          {
+            "source": "和合本",
+            "ref": "書19:30",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 30,
+            "quote": "又有烏瑪、亞弗、利合，共二十二座城，還有屬城的村莊。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "asher-ct-neighbors"
+        ],
+        "parts": [
+          {
+            "text": "鄰居在哪個方向："
+          },
+          {
+            "source": "CT",
+            "ref": "書19:24",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 197,
+            "quote": "亞設支派的地業位於瑪拿西的北面，西布倫和拿弗他利的西面，其西界為地中海。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "asher-gt-coastal-strip"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《串珠聖經注釋》",
+            "ref": "書19:24–31",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 291,
+            "quote": "亞設所得之地：範圍由迦密山至北面推羅、西頓沿地中海岸，是寬二十公里的地帶。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "asher-kc-coast"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書19:24–31",
+            "file": "raw_data/kingcomments_joshua_19.txt",
+            "line": 47,
+            "quote": "The inheritance of Asher lies along the coast of the Mediterranean Sea.",
+            "translation": "亞設的產業沿著地中海岸。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "asher-bh-olive"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書19:24",
+            "file": "raw_data/biblehub_study_joshua_19.txt",
+            "line": 718,
+            "quote": "Asher, descended from Jacob’s son by Zilpah, received fertile territory in the northern coastal region of Canaan. Its land included rich agricultural areas suited for olive production",
+            "translation": "亞設支派是雅各與悉帕所生之子的後裔，在迦南北部沿海地區得了肥沃的土地。他們的地包括適合出產橄欖的豐富農業區"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-benjamin": {
+    "id": "allot-benjamin",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-1",
+          "jos-18-11"
+        ],
+        "parts": [
+          {
+            "text": "經文先記便雅憫的地業，下一個支派西緬才是第二鬮（書19:1）。便雅憫的位置："
+          },
+          {
+            "source": "和合本",
+            "ref": "書18:11",
+            "file": "raw_scripture/約書亞記/第18章.txt",
+            "line": 11,
+            "quote": "便雅憫支派，按著宗族拈鬮所得之地，是在猶大、約瑟子孫中間。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "benjamin-ct-neighbors"
+        ],
+        "parts": [
+          {
+            "text": "約瑟子孫指哪一支："
+          },
+          {
+            "source": "CT",
+            "ref": "書18:11",
+            "file": "raw_data/ccbiblestudy_CT_joshua_18.txt",
+            "line": 108,
+            "quote": "『在猶大、約瑟子孫中間』即指猶大地的北方，以法蓮地的南方。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-18-12",
+          "jos-18-14"
+        ],
+        "parts": [
+          {
+            "text": "北界和西界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書18:12",
+            "file": "raw_scripture/約書亞記/第18章.txt",
+            "line": 12,
+            "quote": "他們的北界是從約但河起，往上貼近耶利哥的北邊；又往西通過山地，直到伯亞文的曠野；"
+          },
+          {
+            "source": "和合本",
+            "ref": "書18:14",
+            "file": "raw_scripture/約書亞記/第18章.txt",
+            "line": 14,
+            "quote": "從伯和崙南對面的山，直達到猶大人的城基列巴力（基列巴力就是基列耶琳）；這是西界。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-18-19",
+          "jos-18-20"
+        ],
+        "parts": [
+          {
+            "text": "南界和東界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書18:19",
+            "file": "raw_scripture/約書亞記/第18章.txt",
+            "line": 19,
+            "quote": "直通到鹽海的北汊，就是約但河的南頭；這是南界。"
+          },
+          {
+            "source": "和合本",
+            "ref": "書18:20",
+            "file": "raw_scripture/約書亞記/第18章.txt",
+            "line": 20,
+            "quote": "東界是約但河。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-18-16",
+          "jos-15-8"
+        ],
+        "parts": [
+          {
+            "text": "南界經過耶路撒冷的南邊（書18:16），猶大的北界也寫到同一處（書15:8）："
+          },
+          {
+            "source": "和合本",
+            "ref": "書18:16",
+            "file": "raw_scripture/約書亞記/第18章.txt",
+            "line": 16,
+            "quote": "又下到欣嫩谷，貼近耶布斯的南邊；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-18-21",
+          "jos-18-22",
+          "jos-18-23",
+          "jos-18-24",
+          "jos-18-25",
+          "jos-18-26",
+          "jos-18-27",
+          "jos-18-28"
+        ],
+        "parts": [
+          {
+            "text": "城邑分兩組。第一組共十二座城（書18:21–24）；第二組共十四座城（書18:25–28），其中有耶布斯："
+          },
+          {
+            "source": "和合本",
+            "ref": "書18:28",
+            "file": "raw_scripture/約書亞記/第18章.txt",
+            "line": 28,
+            "quote": "洗拉、以利弗、耶布斯（耶布斯就是耶路撒冷）、基比亞、基列，共十四座城，還有屬城的村莊。這是便雅憫人按著宗族所得的地業。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "benjamin-gt-strip"
+        ],
+        "parts": [
+          {
+            "text": "地形的樣子："
+          },
+          {
+            "source": "GT",
+            "subsource": "《串珠聖經注釋》",
+            "ref": "書18:11–20",
+            "file": "raw_data/ccbiblestudy_GT_joshua_18.txt",
+            "line": 130,
+            "quote": "便雅憫分得之地：便雅憫支派分得猶大與約瑟支派之間東西伸展，由約但河直到伯和侖的狹長地帶，西面則與但支派相連。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "benjamin-kc-border"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書18:11–20",
+            "file": "raw_data/kingcomments_joshua_18.txt",
+            "line": 63,
+            "quote": "Benjamin borders in the south on Judah’s northern border and in the north on Ephraim. Benjamin, which itself is small, lies between two large territories.",
+            "translation": "便雅憫的南邊和猶大的北界相鄰，北邊和以法蓮相鄰。便雅憫本身很小，位在兩大片領土中間。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "benjamin-bh-routes"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書18:20",
+            "file": "raw_data/biblehub_study_joshua_18.txt",
+            "line": 668,
+            "quote": "Benjamin received a compact but strategically significant territory between Judah to the south and Ephraim to the north. Its cities and routes lay near the center of Israel’s life, including the region surrounding Jerusalem, which stood near the boundary between Benjamin and Judah.",
+            "translation": "便雅憫得了一片小而緊湊、卻有重要戰略地位的土地，南邊是猶大，北邊是以法蓮。它的城邑和道路靠近以色列生活的中心，包括耶路撒冷周圍一帶，耶路撒冷就在便雅憫與猶大的交界附近。"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-dan": {
+    "id": "allot-dan",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-40"
+        ],
+        "parts": [
+          {
+            "source": "和合本",
+            "ref": "書19:40",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 40,
+            "quote": "為但支派，按著宗族，拈出第七鬮。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-41",
+          "jos-19-42",
+          "jos-19-43",
+          "jos-19-44",
+          "jos-19-45",
+          "jos-19-46"
+        ],
+        "parts": [
+          {
+            "text": "境界從瑣拉、以實陶、伊珥示麥起，一路列到拉昆（書19:41–46），最後是："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:46",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 46,
+            "quote": "並約帕對面的地界。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-33"
+        ],
+        "parts": [
+          {
+            "text": "瑣拉和以實陶也出現在猶大的城邑名單裡："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:33",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 33,
+            "quote": "在高原有以實陶、瑣拉、亞實拿、"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-1-34"
+        ],
+        "parts": [
+          {
+            "text": "士師記記了但人被擠在山地："
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:34",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 34,
+            "quote": "亞摩利人強逼但人住在山地，不容他們下到平原；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-47"
+        ],
+        "parts": [
+          {
+            "text": "但人後來越過原得的地界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:47",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 47,
+            "quote": "但人的地界越過原得的地界；因為但人上去攻取利善，用刀擊殺城中的人，得了那城，住在其中，以他們先祖但的名將利善改名為但。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "dan-ct-neighbors"
+        ],
+        "parts": [
+          {
+            "text": "鄰居在哪個方向："
+          },
+          {
+            "source": "CT",
+            "ref": "書19:40",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 313,
+            "quote": "但支派的地業位於便雅憫的西面直到地中海，南北夾在猶大和以法蓮之間，相較於其他支派，顯得很小。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "dan-gt-original"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《聖經精讀本──約書亞記註解》",
+            "ref": "書19:40–48",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 517,
+            "quote": "其產業位於南邊的猶大與北邊的以法蓮之間,東有便雅憫的領土,西臨地中海。在屬於他們領土的城邑中,有許多亞摩利人(士1:34)與非利士人所佔據的地方。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "dan-kc-borders"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書19:40–48",
+            "file": "raw_data/kingcomments_joshua_19.txt",
+            "line": 55,
+            "quote": "The tribe of Dan has the most unclear borders. As a large tribe they are only assigned a small territory.",
+            "translation": "但支派的邊界最不清楚。作為一個大支派，他們只被分配到一小塊地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "dan-bh-coast"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書19:46",
+            "file": "raw_data/biblehub_study_joshua_19.txt",
+            "line": 1446,
+            "quote": "Rakkon belonged to Dan’s coastal inheritance, though its precise site is no longer known.",
+            "translation": "拉昆屬於但沿海的產業，不過它確切的位置現在已經不知道了。"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-ephraim": {
+    "id": "allot-ephraim",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-16-5"
+        ],
+        "parts": [
+          {
+            "text": "以法蓮在河西中部。經文先寫東界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書16:5",
+            "file": "raw_scripture/約書亞記/第16章.txt",
+            "line": 5,
+            "quote": "以法蓮子孫的境界，按著宗族所得的，記在下面：他們地業的東界是亞他綠亞達到上伯和崙；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-16-6",
+          "jos-16-7"
+        ],
+        "parts": [
+          {
+            "text": "東界接著經過北邊的密米他、他納示羅和雅挪哈（書16:6），再下到耶利哥，到約但河為止："
+          },
+          {
+            "source": "和合本",
+            "ref": "書16:7",
+            "file": "raw_scripture/約書亞記/第16章.txt",
+            "line": 7,
+            "quote": "從雅挪哈下到亞他綠，又到拿拉，達到耶利哥，通到約但河為止；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-16-8"
+        ],
+        "parts": [
+          {
+            "text": "另一段從他普亞起，往西到海："
+          },
+          {
+            "source": "和合本",
+            "ref": "書16:8",
+            "file": "raw_scripture/約書亞記/第16章.txt",
+            "line": 8,
+            "quote": "從他普亞往西，到加拿河，直通到海為止。這就是以法蓮支派按著宗族所得的地業。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-9"
+        ],
+        "parts": [
+          {
+            "text": "加拿河是以法蓮和瑪拿西之間的界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:9",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 9,
+            "quote": "其界下到加拿河的南邊。在瑪拿西城邑中的這些城邑都歸以法蓮。瑪拿西的地界是在河北直通到海為止；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-16-9"
+        ],
+        "parts": [
+          {
+            "text": "以法蓮另外還得了一些城邑："
+          },
+          {
+            "source": "和合本",
+            "ref": "書16:9",
+            "file": "raw_scripture/約書亞記/第16章.txt",
+            "line": 9,
+            "quote": "另外在瑪拿西人地業中得了些城邑和屬城的村莊。這都是分給以法蓮子孫的。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-16-10"
+        ],
+        "parts": [
+          {
+            "text": "基色的迦南人沒有趕出："
+          },
+          {
+            "source": "和合本",
+            "ref": "書16:10",
+            "file": "raw_scripture/約書亞記/第16章.txt",
+            "line": 10,
+            "quote": "他們沒有趕出住基色的迦南人；迦南人卻住在以法蓮人中間，成為做苦工的僕人，直到今日。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ephraim-ct-beth-horon"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書16:5",
+            "file": "raw_data/ccbiblestudy_CT_joshua_16.txt",
+            "line": 52,
+            "quote": "『上伯和崙』位於耶路撒冷西北方約16公里，伯特利西南方約12公里，海拔約600公尺。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ephraim-bh-central"
+        ],
+        "parts": [
+          {
+            "text": "以法蓮在中部，鄰居是誰："
+          },
+          {
+            "source": "BH",
+            "ref": "書16:5",
+            "file": "raw_data/biblehub_study_joshua_16.txt",
+            "line": 159,
+            "quote": "Ephraim’s territory occupied an important central section of the land, adjoining Benjamin and Manasseh.",
+            "translation": "以法蓮的地業佔了這片地中央的重要一段，與便雅憫和瑪拿西相鄰。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ephraim-bh-jordan"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書16:7",
+            "file": "raw_data/biblehub_study_joshua_16.txt",
+            "line": 233,
+            "quote": "The Jordan formed Ephraim’s eastern border and recalled Israel’s miraculous crossing into the Promised Land.",
+            "translation": "約但河是以法蓮的東界，也讓人想起以色列人神蹟般地渡河進入應許之地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ephraim-gt-allocation"
+        ],
+        "parts": [
+          {
+            "text": "瑪拿西地業裡為什麼有以法蓮的城："
+          },
+          {
+            "source": "GT",
+            "subsource": "《聖經精讀本──約書亞記註解》",
+            "ref": "書16:5–9",
+            "file": "raw_data/ccbiblestudy_GT_joshua_16.txt",
+            "line": 64,
+            "quote": "因根據均衡的原則，瑪拿西支派的產業中也包括了分給以法蓮支派的城邑(9節；17：9)。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ephraim-kc-city-list"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書16:4–9",
+            "file": "raw_data/kingcomments_joshua_16.txt",
+            "line": 25,
+            "quote": "In the description of Joseph’s inheritance only a few towns and villages are mentioned.",
+            "translation": "在約瑟產業的描述中，只提到少數幾座城鎮和村莊。"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-gad": {
+    "id": "allot-gad",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-13-24",
+          "jos-13-25"
+        ],
+        "parts": [
+          {
+            "text": "迦得的地也在約但河東，是摩西分給他們的（書13:24）。經文寫他們的境界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:25",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 25,
+            "quote": "他們的境界是雅謝和基列的各城，並亞捫人的一半地，直到拉巴前的亞羅珥；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-26"
+        ],
+        "parts": [
+          {
+            "source": "和合本",
+            "ref": "書13:26",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 26,
+            "quote": "從希實本到拉抹米斯巴和比多寧，又從瑪哈念到底璧的境界，"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-27"
+        ],
+        "parts": [
+          {
+            "text": "約但河是迦得的邊界，往北一直到基尼烈海的極邊："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:27",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 27,
+            "quote": "並谷中的伯亞蘭、伯寧拉、疏割、撒分，就是希實本王西宏國中的餘地，以及約但河與靠近約但河的地，直到基尼烈海的極邊，都在約但河東。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "gad-gt-jordan-valley"
+        ],
+        "parts": [
+          {
+            "text": "迦得在流便的哪一邊："
+          },
+          {
+            "source": "GT",
+            "subsource": "約書亞記綜合解讀",
+            "ref": "書13:24–28",
+            "file": "raw_data/ccbiblestudy_GT_joshua_13.txt",
+            "line": 356,
+            "quote": "他們位於流便支派的北部，包括「希實本王西宏國中的餘地」(27節），以及向北一直到加利利海的約旦河穀狹長地帶。具體位置和範圍參見地圖。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "gad-ct-gilead"
+        ],
+        "parts": [
+          {
+            "text": "經文說的『基列』有多大："
+          },
+          {
+            "source": "CT",
+            "ref": "書13:25",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 258,
+            "quote": "『基列』廣義泛指約但河東以色列人所佔領之地(參申三十四1)，狹義僅指雅博河以北包括巴珊地區在內，此處應指狹義的基列，但並非全部的基列地都劃歸迦得支派，乃是與瑪拿西半個支派瓜分(參31節)"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "gad-bh-gilead"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書13:25",
+            "file": "raw_data/biblehub_study_joshua_13.txt",
+            "line": 823,
+            "quote": "Gad received much of central Gilead, while other portions belonged to Reuben and the half-tribe of Manasseh. The land’s balm, forests, and pastures made it valuable, but its position east of the Jordan also exposed it to repeated conflict.",
+            "translation": "迦得得了基列中部的大部分，其他部分屬於流便和瑪拿西半支派。這片地的香膏、樹林和牧場使它很有價值，但它在約但河以東的位置，使這一帶容易反覆受到戰事波及。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-31",
+          "gad-kc-ramoth"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書13:24–28",
+            "file": "raw_data/kingcomments_joshua_13.txt",
+            "line": 59,
+            "quote": "Ramoth, in the inheritance of Gad, seems to have been the first city to fall back into the hands of the enemies of God’s people (1Kgs 22:3).",
+            "translation": "迦得產業中的拉末，似乎是第一座重新落入神子民仇敵手中的城（列王紀上22:3）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-25",
+          "jos-13-31"
+        ],
+        "parts": [
+          {
+            "text": "書13:25 寫迦得的境界有基列的各城，書13:31 寫瑪拿西半支派得基列的一半。經文沒有寫各自分到基列的哪一塊。"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-issachar": {
+    "id": "allot-issachar",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-17"
+        ],
+        "parts": [
+          {
+            "source": "和合本",
+            "ref": "書19:17",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 17,
+            "quote": "為以薩迦人，按著宗族，拈出第四鬮。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-18",
+          "jos-19-22"
+        ],
+        "parts": [
+          {
+            "text": "境界從耶斯列、基蘇律、書念起（書19:18），最後："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:22",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 22,
+            "quote": "又達到他泊、沙哈洗瑪、伯示麥，直通到約但河為止，共十六座城，還有屬城的村莊。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "issachar-ct-neighbors"
+        ],
+        "parts": [
+          {
+            "text": "鄰居在哪個方向："
+          },
+          {
+            "source": "CT",
+            "ref": "書19:17",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 148,
+            "quote": "以薩迦支派的地業位於瑪拿西的北面，西布倫的東面，拿弗他利的南面。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "issachar-gt-jezreel"
+        ],
+        "parts": [
+          {
+            "text": "這片地的樣子："
+          },
+          {
+            "source": "GT",
+            "subsource": "約書亞記綜合解讀",
+            "ref": "書19:17–23",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 213,
+            "quote": "17-23節是以薩迦支派產業的範圍，在下加利利南部。以薩迦的人口僅次於猶大和但支派，雖然土地面積不大，但卻包括迦南地最肥沃的耶斯列平原，土地肥美，物產豐富"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "issachar-kc-two-ends"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書19:17–23",
+            "file": "raw_data/kingcomments_joshua_19.txt",
+            "line": 37,
+            "quote": "Issachar’s inheritance extends from the Jordan in the east to the Mediterranean Sea in the west. In the south it borders Manasseh and in the north it borders Zebulun.",
+            "translation": "以薩迦的產業從東邊的約但河延伸到西邊的地中海。南邊與瑪拿西相鄰，北邊與西布倫相鄰。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "issachar-bh-fertility"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書19:23",
+            "file": "raw_data/biblehub_study_joshua_19.txt",
+            "line": 687,
+            "quote": "Issachar received its allotted portion in the fertile Jezreel Valley and surrounding regions, an area well suited for grain, vineyards, and livestock.",
+            "translation": "以薩迦得了肥沃的耶斯列谷和周圍地區中屬於他的一份，那一帶很適合種穀物、葡萄和養牲畜。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-22"
+        ],
+        "parts": [
+          {
+            "text": "經文寫到直通到約但河為止（書19:22），西邊到哪裡為止，經文沒有寫。KingComments 寫到地中海，黃迦勒和拾穗只講相鄰的支派與地區。"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-judah": {
+    "id": "allot-judah",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-15-1"
+        ],
+        "parts": [
+          {
+            "text": "經文把猶大四面的界線都寫了出來，先從整體位置說起（書15:1）："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:1",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 1,
+            "quote": "猶大支派按著宗族拈鬮所得之地是在儘南邊，到以東的交界，向南直到尋的曠野。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-2",
+          "jos-15-3",
+          "jos-15-4"
+        ],
+        "parts": [
+          {
+            "text": "南界從鹽海的儘邊起，經過亞克拉濱坡的南邊、尋、加低斯巴尼亞的南邊、希斯崙、亞達珥、甲加（書15:2–3），再往西："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:4",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 4,
+            "quote": "接連到押們，通到埃及小河，直通到海為止。這就是他們的南界。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-5",
+          "jos-15-12"
+        ],
+        "parts": [
+          {
+            "text": "東邊和西邊各以一片海為界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:5",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 5,
+            "quote": "東界是從鹽海南邊到約但河口。"
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:12",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 12,
+            "quote": "西界就是大海和靠近大海之地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-6",
+          "jos-15-8",
+          "jos-15-9",
+          "jos-15-10",
+          "jos-15-11"
+        ],
+        "parts": [
+          {
+            "text": "北界寫得最長，從約但河口的海汊起，經過伯曷拉、欣嫩子谷、基列耶琳（巴拉）、伯示麥、亭納（書15:5–10），最後："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:11",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 11,
+            "quote": "通到以革倫北邊，延到施基崙，接連到巴拉山；又通到雅比聶，直通到海為止。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-8"
+        ],
+        "parts": [
+          {
+            "text": "北界經過耶路撒冷的南邊："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:8",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 8,
+            "quote": "上到欣嫩子谷，貼近耶布斯的南界（耶布斯就是耶路撒冷）；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-20",
+          "jos-15-21",
+          "jos-15-33",
+          "jos-15-48",
+          "jos-15-61",
+          "jos-15-63"
+        ],
+        "parts": [
+          {
+            "text": "猶大的城邑按地區分組列出，起頭分別是極南邊（書15:21）、高原（書15:33）、山地（書15:48）和曠野（書15:61）。耶路撒冷的耶布斯人是例外："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:63",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 63,
+            "quote": "至於住耶路撒冷的耶布斯人，猶大人不能把他們趕出去，耶布斯人卻在耶路撒冷與猶大人同住，直到今日。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "judah-ct-hinnom"
+        ],
+        "parts": [
+          {
+            "text": "界線上的欣嫩子谷："
+          },
+          {
+            "source": "CT",
+            "ref": "書15:8",
+            "file": "raw_data/ccbiblestudy_CT_joshua_15.txt",
+            "line": 85,
+            "quote": "『欣嫩子谷』耶路撒冷西南側長約兩公里的山谷；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "judah-gt-border"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "約書亞記研經資料(蔡哲民等)",
+            "ref": "書15:5–11",
+            "file": "raw_data/ccbiblestudy_GT_joshua_15.txt",
+            "line": 77,
+            "quote": "猶大的東界是死海的整個西邊直到約旦河流入死海的地方。至於北界則是從死海起向北延伸至伯曷拉，再轉西於耶路撒冷以南掠過後向北直達基列耶琳，轉向西南直達伯示麥，亭納，最後往西北延著梭烈河以至地中海。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "judah-kc-south"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書15:1–4",
+            "file": "raw_data/kingcomments_joshua_15.txt",
+            "line": 15,
+            "quote": "Judah gets the southern part of the land, from the wilderness to the mountain on which Jerusalem lies. The southern border separates the land of Canaan from other peoples, including Edom and Egypt.",
+            "translation": "猶大得了這地的南部，從曠野到耶路撒冷所在的山。南界把迦南地和其他民族隔開，包括以東和埃及。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "judah-kc-two-waters"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書15:5–12",
+            "file": "raw_data/kingcomments_joshua_15.txt",
+            "line": 19,
+            "quote": "The description of the east border and the west border of Judah is simple. These borders are indicated by two waters: ‘the Salt Sea’, or the Dead Sea, ‘as far as the mouth of the Jordan River’ in the east (verse 5a) and ‘the Great Sea’, or the Mediterranean Sea, in the west (verse 12a). The north border is described in detail (verses 5b-11) because it delimits Judah’s territory from the other tribes.",
+            "translation": "猶大東界和西界的描述很簡單。這兩條界線由兩片水標示：東邊是『鹽海』，就是死海，『到約但河口』（5節上）；西邊是『大海』，就是地中海（12節上）。北界寫得很詳細（5節下至11節），因為它把猶大的地和其他支派分開。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "judah-bh-desert"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書15:1",
+            "file": "raw_data/biblehub_study_joshua_15.txt",
+            "line": 24,
+            "quote": "The Wilderness of Zin formed part of Judah’s arid southern region",
+            "translation": "尋的曠野是猶大南邊乾旱地區的一部分。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-7",
+          "jos-18-17"
+        ],
+        "parts": [
+          {
+            "text": "猶大北界和便雅憫南界共用一段，兩邊的寫法略有不同。猶大寫的是："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:7",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 7,
+            "quote": "直向河南亞都冥坡對面的吉甲"
+          },
+          {
+            "text": "便雅憫寫的是："
+          },
+          {
+            "source": "和合本",
+            "ref": "書18:17",
+            "file": "raw_scripture/約書亞記/第18章.txt",
+            "line": 17,
+            "quote": "達到亞都冥坡對面的基利綠"
+          },
+          {
+            "text": "經文沒有說這兩個名字是不是同一處（書15:7、書18:17）。"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-manasseh-east": {
+    "id": "allot-manasseh-east",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-13-29",
+          "jos-17-5"
+        ],
+        "parts": [
+          {
+            "text": "瑪拿西支派分成兩半。河東的這半支派，是摩西按著宗族分給他們的（書13:29）。經文說河東有基列和巴珊地，河西另有十分地也歸瑪拿西："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:5",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 5,
+            "quote": "除了約但河東的基列和巴珊地之外，還有十分地歸瑪拿西，"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-30"
+        ],
+        "parts": [
+          {
+            "text": "河東這一半的境界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:30",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 30,
+            "quote": "他們的境界是從瑪哈念起，包括巴珊全地，就是巴珊王噩的全國，並在巴珊、睚珥的一切城邑，共六十個。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-31"
+        ],
+        "parts": [
+          {
+            "source": "和合本",
+            "ref": "書13:31",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 31,
+            "quote": "基列的一半，並亞斯她錄、以得來，就是屬巴珊王噩國的二城，是按著宗族給瑪拿西的兒子瑪吉的一半子孫。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "manasseh-east-ct-bashan"
+        ],
+        "parts": [
+          {
+            "text": "巴珊在哪裡："
+          },
+          {
+            "source": "CT",
+            "ref": "書13:30",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 297,
+            "quote": "『巴珊全地』位於雅博河以北，黑門山以南的高原(即今戈蘭高原)，境內牧草繁茂，盛產牛羊。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "manasseh-east-kc-border"
+        ],
+        "parts": [
+          {
+            "text": "這支派和迦得的位置："
+          },
+          {
+            "source": "KC",
+            "ref": "書13:29–31",
+            "file": "raw_data/kingcomments_joshua_13.txt",
+            "line": 63,
+            "quote": "The inheritance of the half-tribe of Manasseh contains the kingdom of Og, famous for the best wood, that of the oak trees of Bashan. This tribe lies north of Gad, reaches up to Mount Hermon, and encloses part of Gilead.",
+            "translation": "瑪拿西半支派的產業包含噩的王國，那地因最好的木材，也就是巴珊的橡樹而著名。這支派在迦得以北，直到黑門山，並包括基列的一部分。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "manasseh-east-gt-region"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《串珠聖經注釋》",
+            "ref": "書13:29–31",
+            "file": "raw_data/ccbiblestudy_GT_joshua_13.txt",
+            "line": 425,
+            "quote": "瑪拿西半支派所得之地包括巴珊和基列北部一帶。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "manasseh-east-bh-gilead"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書13:31",
+            "file": "raw_data/biblehub_study_joshua_13.txt",
+            "line": 1006,
+            "quote": "The northern portion of Gilead belonged to the eastern half of Manasseh. Its fertile pastureland, forested hills, and strategic position east of the Jordan made it a valuable inheritance.",
+            "translation": "基列的北部屬於瑪拿西的東半支派。這裡肥沃的牧地、林木茂盛的山丘，以及在約但河以東的戰略位置，使它成為一份有價值的產業。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-31"
+        ],
+        "parts": [
+          {
+            "text": "基列這一半怎麼劃分，經文沒有再寫界線（書13:31）。"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-manasseh-west": {
+    "id": "allot-manasseh-west",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-17-1",
+          "jos-17-5",
+          "jos-17-7"
+        ],
+        "parts": [
+          {
+            "text": "瑪拿西是約瑟的長子（書17:1）。河東的基列和巴珊之外，河西另有十分地歸瑪拿西（書17:5）。河西瑪拿西的界線這樣開頭："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:7",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 7,
+            "quote": "瑪拿西的境界：從亞設起，到示劍前的密米他，往北到隱他普亞居民之地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-8"
+        ],
+        "parts": [
+          {
+            "text": "他普亞的地和城各歸不同的人："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:8",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 8,
+            "quote": "他普亞地歸瑪拿西，只是瑪拿西境界上的他普亞城歸以法蓮子孫。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-9",
+          "jos-17-10"
+        ],
+        "parts": [
+          {
+            "text": "南面和加拿河、以法蓮相連，往西到海："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:9",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 9,
+            "quote": "其界下到加拿河的南邊。在瑪拿西城邑中的這些城邑都歸以法蓮。瑪拿西的地界是在河北直通到海為止；"
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:10",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 10,
+            "quote": "南歸以法蓮，北歸瑪拿西，以海為界；北邊到亞設，東邊到以薩迦。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "manasseh-west-ct-neighbors"
+        ],
+        "parts": [
+          {
+            "text": "鄰居在哪個方向："
+          },
+          {
+            "source": "CT",
+            "ref": "書17:10",
+            "file": "raw_data/ccbiblestudy_CT_joshua_17.txt",
+            "line": 103,
+            "quote": "『以海為界』指以地中海為西界；『北邊』指瑪拿西的西北面是亞設，東北面是以薩迦。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "manasseh-west-gt-border"
+        ],
+        "parts": [
+          {
+            "text": "這段界線寫得有多清楚："
+          },
+          {
+            "source": "GT",
+            "subsource": "華爾頓《約書亞記背景注釋》",
+            "ref": "書17:7–11",
+            "file": "raw_data/ccbiblestudy_GT_joshua_17.txt",
+            "line": 131,
+            "quote": "本段對這支派範圍的描述頗為含糊，只說其領土在以法蓮的北鄰，示劍一帶，延伸至與亞設支派毗鄰。領土有時亦會重迭，至少他普亞城（見：書十二17）屬於以法蓮，但其周圍的區域卻分配給瑪拿西（見：書十六9）。西界是地中海，東面與以薩迦接壤。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "manasseh-west-bh-sides"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書17:9",
+            "file": "raw_data/biblehub_study_joshua_17.txt",
+            "line": 246,
+            "quote": "Manasseh’s territory lay north of the Brook of Kanah, while Ephraim’s inheritance extended southward. Clear boundaries guarded each tribe’s allotted possession and prevented future disputes. Manasseh’s inheritance was especially extensive, including land on both sides of the Jordan River.",
+            "translation": "瑪拿西的地在加拿河以北，以法蓮的產業向南延伸。清楚的界線守護各支派所得的地，防止日後的爭執。瑪拿西的產業特別廣大，包括約但河兩岸的土地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-11",
+          "jos-17-12",
+          "jos-17-13"
+        ],
+        "parts": [
+          {
+            "text": "瑪拿西另有六處城邑落在以薩迦和亞設的境內，各連同屬城的鎮市（書17:11）。這些城的居民沒有趕出："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:12",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 12,
+            "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。"
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:13",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 13,
+            "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "manasseh-west-kc-cities"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書17:11",
+            "file": "raw_data/kingcomments_joshua_17.txt",
+            "line": 39,
+            "quote": "Manasseh has cities with their towns in the territory of the tribes of Issachar and Asher.",
+            "translation": "瑪拿西在以薩迦和亞設支派的地界內有城邑和屬城的鎮市。"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-naphtali": {
+    "id": "allot-naphtali",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-32"
+        ],
+        "parts": [
+          {
+            "source": "和合本",
+            "ref": "書19:32",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 32,
+            "quote": "為拿弗他利人，按著宗族，拈出第六鬮。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-33"
+        ],
+        "parts": [
+          {
+            "text": "境界從希利弗起，通到約但河："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:33",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 33,
+            "quote": "他們的境界是從希利弗從撒拿音的橡樹，從亞大米尼吉和雅比聶，直到拉共，通到約但河；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-34"
+        ],
+        "parts": [
+          {
+            "text": "四面的鄰居和約但河："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:34",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 34,
+            "quote": "又轉向西到亞斯納他泊，從那裡通到戶割，南邊到西布倫，西邊到亞設，又向日出之地，達到約但河那裡的猶大。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-34",
+          "naphtali-ct-judah"
+        ],
+        "parts": [
+          {
+            "text": "最後提到的猶大指什麼，經文沒有說明。"
+          },
+          {
+            "source": "CT",
+            "ref": "書19:34",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 271,
+            "quote": "拿弗他利支派的地業並未與猶大相鄰，本句意指約但河向南流直到死海，猶大地就在死海的西面；另有聖經學者認為猶大是靠近約但河岸的一個城鎮名，但無跡可尋。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-35",
+          "jos-19-36",
+          "jos-19-37",
+          "jos-19-38"
+        ],
+        "parts": [
+          {
+            "text": "經文列出堅固的城，共十九座城，還有屬城的村莊（書19:35–38）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "naphtali-ct-neighbors"
+        ],
+        "parts": [
+          {
+            "text": "鄰居在哪個方向："
+          },
+          {
+            "source": "CT",
+            "ref": "書19:32",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 255,
+            "quote": "拿弗他利支派的地業位於西布倫和以薩迦的北面，亞設的東面，約但河的西面。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "naphtali-gt-galilee"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《串珠聖經注釋》",
+            "ref": "書19:32–39",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 413,
+            "quote": "拿弗他利所得之地：包括加利利東部直到約但河谷和加利利海；南面達他泊山，耶斯列谷。這一帶土地頗為肥沃。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "naphtali-kc-cities"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書19:32–39",
+            "file": "raw_data/kingcomments_joshua_19.txt",
+            "line": 51,
+            "quote": "In the inheritance of Naphtali we find later Capernaum and Bethsaida, at the northern end of the sea of Tiberias, where the Lord Jesus did so many great works.",
+            "translation": "在拿弗他利的產業中，後來有迦百農和伯賽大，在提比哩亞海的北端，主耶穌在那裡行了許多大能的事。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "naphtali-bh-north"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書19:39",
+            "file": "raw_data/biblehub_study_joshua_19.txt",
+            "line": 1235,
+            "quote": "Naphtali received its appointed portion in northern Canaan, a fertile and strategically important region near the Sea of Galilee and the upper Jordan Valley.",
+            "translation": "拿弗他利在迦南北部得了指定給他的部分，那是靠近加利利海和約但河上游谷地、肥沃而且有戰略價值的地區。"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-reuben": {
+    "id": "allot-reuben",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-13-8",
+          "jos-13-15",
+          "jos-13-16"
+        ],
+        "parts": [
+          {
+            "text": "流便的地在約但河東，是摩西分給他們的（書13:8、書13:15）。經文寫他們的境界從南邊的亞嫩谷起："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:16",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 16,
+            "quote": "他們的境界是亞嫩谷邊的亞羅珥和谷中的城，靠近米底巴的全平原；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-23"
+        ],
+        "parts": [
+          {
+            "text": "西邊以約但河為界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:23",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 23,
+            "quote": "流便人的境界就是約但河與靠近約但河的地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-17",
+          "jos-13-18",
+          "jos-13-19",
+          "jos-13-20",
+          "jos-13-23"
+        ],
+        "parts": [
+          {
+            "text": "經文接著列出流便的城邑，從希實本起，到伯耶西末為止（書13:17–20）。這些城和屬城的村莊，就是流便人按著宗族所得的（書13:23）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-21",
+          "reuben-ct-sihon"
+        ],
+        "parts": [
+          {
+            "text": "這片地原是亞摩利王西宏的國，西宏曾在希實本作王（書13:21）。西宏的全境怎麼分："
+          },
+          {
+            "source": "CT",
+            "ref": "書13:21",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 226,
+            "quote": "亞摩利王西宏所管轄過的全境並未全部劃歸流便支派，而由流便和迦得兩個支派瓜分。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "reuben-gt-boundary"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《串珠聖經注釋》",
+            "ref": "書13:15–23",
+            "file": "raw_data/ccbiblestudy_GT_joshua_13.txt",
+            "line": 255,
+            "quote": "流便支派所得之地在約但河東之南部：這裡所列的城市大概沿亞羅珥至希實本一帶。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "reuben-bh-medeba"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書13:16",
+            "file": "raw_data/biblehub_study_joshua_13.txt",
+            "line": 550,
+            "quote": "The fertile tableland around Medeba formed part of the broad eastern plains allotted to Reuben. This region had formerly been ruled from Heshbon by Sihon and was well suited for agriculture and livestock.",
+            "translation": "米底巴周圍肥沃的高原，是分給流便的東邊廣闊平原的一部分。這一帶從前由西宏在希實本統治，很適合農耕和畜牧。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-22",
+          "reuben-kc-balaam"
+        ],
+        "parts": [
+          {
+            "text": "流便這片地上，以色列人還殺了比珥的兒子術士巴蘭（書13:22）。"
+          },
+          {
+            "source": "KC",
+            "ref": "書13:22",
+            "file": "raw_data/kingcomments_joshua_13.txt",
+            "line": 55,
+            "quote": "In conquering the part that Reuben received as inheritance, the Israelites killed Balaam. It seems this was Moses’ last act of war before his death (Num 31:1-2,8).",
+            "translation": "以色列人在征服流便所得為業的那一部分時，殺了巴蘭。這似乎是摩西去世前最後一次戰爭行動（民數記31:1-2,8）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-23",
+          "jos-13-27"
+        ],
+        "parts": [
+          {
+            "text": "流便和迦得在約但河邊怎麼相接，經文沒有寫（書13:23、書13:27）。《串珠聖經注釋》講流便的城市，也只說大概在亞羅珥到希實本一帶。"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-simeon": {
+    "id": "allot-simeon",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-1",
+          "jos-19-9"
+        ],
+        "parts": [
+          {
+            "text": "經文說西緬的地業在猶大人地業中間（書19:1），是從猶大人地業中得來的（書19:9）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-2",
+          "jos-19-6",
+          "jos-19-7",
+          "jos-19-8"
+        ],
+        "parts": [
+          {
+            "text": "經文只列城名，沒有逐段寫出界線。城分兩組：第一組共十三座城（書19:2–6），第二組共四座城（書19:7）。村莊所及，一直到巴拉比珥，就是南地的拉瑪（書19:8）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "simeon-border"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書19:8",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 85,
+            "quote": "西緬支派的地業沒有明確的界線。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "simeon-negev"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《串珠聖經注釋》",
+            "ref": "書19:1–9",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 12,
+            "quote": "西緬支派的邊界未有清楚列出；所占地是在猶大支派以南的南地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "simeon-judah"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書19:1–9",
+            "file": "raw_data/kingcomments_joshua_19.txt",
+            "line": 13,
+            "quote": "By lot, Simeon gets an inheritance in the midst of Judah’s inheritance.",
+            "translation": "西緬藉著拈鬮，在猶大的產業中間得了一份產業。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "simeon-towns"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書19:9",
+            "file": "raw_data/biblehub_study_joshua_19.txt",
+            "line": 225,
+            "quote": "Simeon received no separate block of land alongside the other tribes but cities and surrounding pasturelands within Judah’s southern allotment.",
+            "translation": "西緬沒有和其他支派並列的一整塊地，所得的是猶大南部分地之內的城邑和周圍的牧地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "simeon-fhl"
+        ],
+        "parts": [
+          {
+            "source": "FHL",
+            "url": "https://bible.fhl.net/LMAP/index.php?gid=036",
+            "ref": "書19:1–9",
+            "file": "appendix/fhl_maps/texts/036_〈書圖九〉西緬和猶大支派的地業.txt",
+            "line": 7,
+            "quote": "只是兩支派間的界線並不清楚。本圖是按照西緬和猶大兩支派城邑之位置試繪，僅供參考。"
+          }
+        ]
+      }
+    ]
+  },
+  "allot-zebulun": {
+    "id": "allot-zebulun",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-10"
+        ],
+        "parts": [
+          {
+            "text": "西布倫是第三鬮："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:10",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 10,
+            "quote": "為西布倫人，按著宗族，拈出第三鬮。他們地業的境界是到撒立；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-11",
+          "jos-19-12",
+          "jos-19-13",
+          "jos-19-14"
+        ],
+        "parts": [
+          {
+            "text": "從撒立往西上到瑪拉拉、大巴設，達到約念前的河（書19:11）；又從撒立往東，到吉斯綠他泊的境界、大比拉、雅非亞（書19:12）；再往東接連到迦特希弗、以特加汛、臨門、尼亞（書19:13），繞過尼亞的北邊，轉到哈拿頓，通到伊弗他伊勒谷（書19:14）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-15"
+        ],
+        "parts": [
+          {
+            "text": "城邑那一節只列出五個名字，卻寫共十二座城："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:15",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 15,
+            "quote": "還有加他、拿哈拉、伸崙、以大拉、伯利恆，共十二座城，還有屬城的村莊。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-ct-cities"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書19:15",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 134,
+            "quote": "『共有十二座城』這裡僅列五座城，可能是邊界城，且不一定屬於西布倫的地業。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-10",
+          "jos-19-11",
+          "jos-19-12",
+          "jos-19-13",
+          "jos-19-14"
+        ],
+        "parts": [
+          {
+            "text": "西布倫臨不臨海，各家的說法不同。經文寫的界線（書19:10–14）沒有提到海。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-kc-seas"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書19:10–16",
+            "file": "raw_data/kingcomments_joshua_19.txt",
+            "line": 27,
+            "quote": "The inheritance of the tribe of Zebulun is bordered on the west side by the Mediterranean Sea and on the east side by the sea of Tiberias.",
+            "translation": "西布倫支派的產業，西邊以地中海為界，東邊以提比哩亞海為界。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-gt-inland"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《聖經精讀本──約書亞記註解》",
+            "ref": "書19:10–16",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 114,
+            "quote": "西布倫支派的境界相當於迦南北部的內陸地帶<14:1-5,12支派的地界>。這似乎不符合雅各的預言,西布倫將住在海口。(創49:13),但是,若能承認位於貿易要道的西布倫支派因經商而繁盛的事實,這一點就可以得到解決。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-bh-lower-galilee"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書19:16",
+            "file": "raw_data/biblehub_study_joshua_19.txt",
+            "line": 468,
+            "quote": "Zebulun received its allotted territory in the lower Galilee region, surrounded by the lands of several fellow tribes.",
+            "translation": "西布倫在下加利利地區得了分給他的地業，四周是幾個同胞支派的土地。"
+          }
+        ]
+      }
+    ]
+  },
+  "episode-caleb": {
+    "id": "episode-caleb",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-14-6",
+          "jos-14-7",
+          "jos-14-10",
+          "jos-14-11",
+          "jos-14-12",
+          "jos-14-13"
+        ],
+        "parts": [
+          {
+            "text": "八十五歲的迦勒到吉甲見約書亞，求摩西當年應許他的山地。約書亞為他祝福，把希伯崙給了他（書14:6–13）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-14-9"
+        ],
+        "parts": [
+          {
+            "text": "迦勒提起摩西當日的誓言："
+          },
+          {
+            "source": "和合本",
+            "ref": "書14:9",
+            "file": "raw_scripture/約書亞記/第14章.txt",
+            "line": 9,
+            "quote": "你腳所踏之地定要歸你和你的子孫永遠為業，因為你專心跟從耶和華─我的神。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-14-10",
+          "caleb-gt-years"
+        ],
+        "parts": [
+          {
+            "text": "迦勒說耶和華使他存活了這四十五年（書14:10）。"
+          },
+          {
+            "source": "GT",
+            "subsource": "約書亞記綜合解讀",
+            "ref": "書14:10",
+            "file": "raw_data/ccbiblestudy_GT_joshua_14.txt",
+            "line": 97,
+            "quote": "「這四十五年」(10節)，包括曠野飄流的三十八年和征服迦南的七年。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-13",
+          "jos-15-14",
+          "jos-21-11",
+          "jos-21-12",
+          "jos-21-13"
+        ],
+        "parts": [
+          {
+            "text": "約書亞把猶大人中的一段地，就是基列亞巴（希伯崙），分給迦勒。迦勒從那裡趕出亞衲族的三個族長：示篩、亞希幔、撻買（書15:13–14）。到書21章分利未人的城時，希伯崙和四圍的郊野給了亞倫的子孫，屬城的田地和村莊仍給迦勒為業（書21:11–13）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-14-13",
+          "caleb-kc-grant"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書14:13–15",
+            "file": "raw_data/kingcomments_joshua_14.txt",
+            "line": 51,
+            "quote": "As always we see the complete unity between what Moses has said and what Joshua does. Joshua acts entirely according to what the LORD and Moses have said, and gives Hebron to Caleb as an inheritance.",
+            "translation": "一如往常，我們看到摩西所說的和約書亞所做的完全一致。約書亞完全照耶和華和摩西所說的去做，把希伯崙給了迦勒為業。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-15",
+          "jos-15-16",
+          "jos-15-17",
+          "jos-15-18",
+          "jos-15-19"
+        ],
+        "parts": [
+          {
+            "text": "迦勒又說，誰能攻打基列西弗（就是底璧）將城奪取，就把女兒押撒給他為妻。迦勒兄弟基納斯的兒子俄陀聶奪取了那城（書15:16–17）。押撒過門的時候，勸丈夫向迦勒求一塊田，自己也開口求水泉，迦勒就把上泉下泉賜給押撒（書15:18–19）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-15",
+          "caleb-ct-debir"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書15:15",
+            "file": "raw_data/ccbiblestudy_CT_joshua_15.txt",
+            "line": 146,
+            "quote": "『底璧』不同於第七節的「底璧」，而是書十38的「底璧」，位於希伯崙西南方15公里，別是巴東北方約26公里；『基列西弗』即指底璧的原名(參士一11)。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-19",
+          "caleb-kc-springs"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書15:19",
+            "file": "raw_data/kingcomments_joshua_15.txt",
+            "line": 55,
+            "quote": "The dry land does not yield anything. Water is needed and she asks for it.",
+            "translation": "乾旱的地什麼也不出產。需要水，押撒就開口求。"
+          }
+        ]
+      }
+    ]
+  },
+  "episode-joseph-complaint": {
+    "id": "episode-joseph-complaint",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-17-14",
+          "jos-17-15"
+        ],
+        "parts": [
+          {
+            "text": "約瑟的子孫對約書亞說，耶和華既然賜福給他們，他們又族大人多，為什麼只分給他們一鬮一段之地（書17:14）。約書亞說，若嫌以法蓮山地窄小，可以上比利洗人、利乏音人之地，在樹林中砍伐樹木（書17:15）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-16",
+          "jos-17-17",
+          "jos-17-18"
+        ],
+        "parts": [
+          {
+            "text": "約瑟的子孫回答，山地容不下他們，而且住平原的迦南人，就是住伯善和耶斯列平原的人，都有鐵車（書17:16）。約書亞說，山地也要歸他們，雖是樹林也可以砍伐；迦南人雖有鐵車，雖然強盛，也能趕出去（書17:17–18）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "joseph-ct-clearing"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書17:18",
+            "file": "raw_data/ccbiblestudy_CT_joshua_17.txt",
+            "line": 169,
+            "quote": "約書亞提供兩個解決的辦法，其一是：開墾林地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "joseph-kc-more-land"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書17:14–18",
+            "file": "raw_data/kingcomments_joshua_17.txt",
+            "line": 47,
+            "quote": "So they don’t get more land, but they can make the land they have been given habitable by removing obstacles.",
+            "translation": "所以他們得不到更多的地，卻可以清除障礙，使分給他們的地適合居住。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "joseph-bh-highlands"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書17:15",
+            "file": "raw_data/biblehub_study_joshua_17.txt",
+            "line": 472,
+            "quote": "The central highlands provided Ephraim with an important homeland, but the tribe sought additional settled land. Joshua did not deny their need; he challenged them to possess territory that remained undeveloped and contested.",
+            "translation": "中部山地給了以法蓮一片重要的家園，但這個支派還想要更多可以定居的地。約書亞沒有否認他們的需要；他要他們去取得那些尚未開發、仍有爭奪的地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-16",
+          "joseph-gt-chariots"
+        ],
+        "parts": [
+          {
+            "text": "約瑟的子孫提到鐵車（書17:16）。"
+          },
+          {
+            "source": "GT",
+            "subsource": "《啟導本聖經約書亞記註釋》",
+            "ref": "書17:16",
+            "file": "raw_data/ccbiblestudy_GT_joshua_17.txt",
+            "line": 238,
+            "quote": "戰車中須承受重大摩擦的部分，例如車軸與車輪的邊，可能用鐵來替代或包邊，故稱“鐵車”。"
+          }
+        ]
+      }
+    ]
+  },
+  "episode-timnath-serah": {
+    "id": "episode-timnath-serah",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-49",
+          "jos-19-50"
+        ],
+        "parts": [
+          {
+            "text": "地分完以後，以色列人把約書亞所求的城，就是以法蓮山地的亭拿西拉，給了他。他修那城，住在其中（書19:49–50）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-24-30",
+          "jdg-2-9"
+        ],
+        "parts": [
+          {
+            "text": "約書亞死後，葬在他地業境內的亭拿西拉，在迦實山的北邊（書24:30）。士師記記載同一件事，地名寫成另一個樣子："
+          },
+          {
+            "source": "和合本",
+            "ref": "士2:9",
+            "file": "raw_scripture/士師記/第2章.txt",
+            "line": 9,
+            "quote": "以色列人將他葬在他地業的境內，就是在以法蓮山地的亭拿希烈，在迦實山的北邊。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "timnath-ct-location"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書19:50",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 395,
+            "quote": "『亭拿西拉』位於伯特利西北方約15公里，示羅西南方約19公里。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "timnath-gt-identification"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《聖經精讀本──約書亞記註解》",
+            "ref": "書19:49–50",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 623,
+            "quote": "一般認為,“亭拿西拉”與位於示劍西南約11.2公里處的今日毗勒貝他那是同一個地方。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "timnath-gt-ruling"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "約書亞記研經資料(蔡哲民等)",
+            "ref": "書19:50",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 637,
+            "quote": "可能暗示耶和華神在約書亞作探子偵查迦南時已經答應將此地賜給他，就像將希伯崙賜給迦勒一樣（ 14:13 15:13 ）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "timnath-kc-request"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書19:50",
+            "file": "raw_data/kingcomments_joshua_19.txt",
+            "line": 69,
+            "quote": "Joshua asks for Timnath-serah, which means ‘abundant portion’.",
+            "translation": "約書亞求的是亭拿西拉，意思是『豐盛的份』。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "timnath-bh-name"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書19:50",
+            "file": "raw_data/biblehub_study_joshua_19.txt",
+            "line": 1560,
+            "quote": "Timnath-serah, called Timnath-heres in Judges 2:9, became the home and later the burial place of Israel’s servant-leader.",
+            "translation": "亭拿西拉，在士師記2:9 稱為亭拿希烈，成了以色列這位僕人領袖的家，後來也成了他的安葬之地。"
+          }
+        ]
+      }
+    ]
+  },
+  "episode-transjordan-num32": {
+    "id": "episode-transjordan-num32",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "num-32-1",
+          "num-32-2",
+          "num-32-4",
+          "num-32-5"
+        ],
+        "parts": [
+          {
+            "text": "流便人和迦得人的牲畜極其眾多，他們看見雅謝和基列是可牧放牲畜的地，就來見摩西、祭司以利亞撒和會眾的首領，求把這地給他們為業，不要領他們過約但河（民32:1–5）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "num-32-6",
+          "num-32-7",
+          "num-32-8",
+          "num-32-9"
+        ],
+        "parts": [
+          {
+            "text": "摩西問他們，弟兄去打仗，難道他們竟坐在這裡嗎（民32:6）？他提起先前先祖從加低斯巴尼亞去窺探那地，回來使以色列人灰心喪膽（民32:8–9）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "num-32-16",
+          "num-32-17",
+          "num-32-18",
+          "num-32-19",
+          "num-32-20",
+          "num-32-21",
+          "num-32-22",
+          "num-32-23"
+        ],
+        "parts": [
+          {
+            "text": "兩個支派說，他們要在這裡為牲畜壘圈、為婦人孩子造城，自己帶兵器行在以色列人前頭，直等到以色列人各承受自己的產業（民32:16–18）。摩西說，若這樣行，所有帶兵器的人都要在耶和華面前過約但河，等耶和華趕出仇敵，然後可以回來，這地也歸他們為業（民32:20–22）。倘若不這樣行，就得罪耶和華（民32:23）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "num-32-33",
+          "jos-13-8",
+          "jos-13-32"
+        ],
+        "parts": [
+          {
+            "text": "摩西把亞摩利王西宏的國和巴珊王噩的國，連那地和周圍的城邑，給了迦得子孫、流便子孫，並約瑟的兒子瑪拿西半個支派（民32:33）。書13章記河東的地業，是摩西在約但河東對著耶利哥的摩押平原所分的（書13:32）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-4-12",
+          "jos-4-13",
+          "jos-22-1",
+          "jos-22-2",
+          "jos-22-3",
+          "jos-22-4"
+        ],
+        "parts": [
+          {
+            "text": "流便人、迦得人和瑪拿西半個支派的人，照摩西所吩咐的，帶著兵器在以色列人前頭過了約但河，約有四萬人（書4:12–13）。後來約書亞召他們來，說他們都遵守了摩西所吩咐的，現在可以轉回帳棚，到摩西在約但河東所賜給他們為業之地（書22:1–4）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "transjordan-gt-terms"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《民數記串珠聖經註釋》",
+            "ref": "民32:16–19",
+            "file": "raw_data/ccbiblestudy_GT_numbers_32.txt",
+            "line": 112,
+            "quote": "他們的男丁願參與爭戰，直到以色列其他支派定居迦南地為止；後來他們實踐了這承諾（書4:12; 22:1）。現在他們希望重建河東的城壘及羊圈，使婦孺牲畜有安身之地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "transjordan-kc-terms"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "民32:16–19",
+            "file": "raw_data/kingcomments_numbers_32.txt",
+            "line": 37,
+            "quote": "They prove that they are not afraid to enter the land by promising to help conquer it first.",
+            "translation": "他們答應先幫忙攻取那地，藉此證明自己並不害怕進入那地。"
+          }
+        ]
+      }
+    ]
+  },
+  "episode-zelophehad": {
+    "id": "episode-zelophehad",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-17-3",
+          "jos-17-4"
+        ],
+        "parts": [
+          {
+            "text": "西羅非哈沒有兒子，只有五個女兒：瑪拉、挪阿、曷拉、密迦、得撒（書17:3）。他們來到祭司以利亞撒、約書亞和眾首領面前，說耶和華曾吩咐摩西，在他們弟兄中分給他們產業。約書亞就照耶和華所吩咐的，在他們伯叔中把產業分給他們（書17:4）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "num-27-4"
+        ],
+        "parts": [
+          {
+            "text": "這件事早在摩西的時候就提過。五姊妹當時對摩西說："
+          },
+          {
+            "source": "和合本",
+            "ref": "民27:4",
+            "file": "raw_scripture/民數記/第27章.txt",
+            "line": 4,
+            "quote": "為什麼因我們的父親沒有兒子就把他的名從他族中除掉呢？求你們在我們父親的弟兄中分給我們產業。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "num-27-7"
+        ],
+        "parts": [
+          {
+            "text": "耶和華的回答是："
+          },
+          {
+            "source": "和合本",
+            "ref": "民27:7",
+            "file": "raw_scripture/民數記/第27章.txt",
+            "line": 7,
+            "quote": "西羅非哈的女兒說得有理。你定要在他們父親的弟兄中，把地分給他們為業；要將他們父親的產業歸給他們。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "num-36-6",
+          "num-36-7",
+          "num-36-10",
+          "num-36-12"
+        ],
+        "parts": [
+          {
+            "text": "後來耶和華吩咐，西羅非哈的女兒可以隨意嫁人，只是要嫁同宗支派的人，使以色列人的產業不從這支派歸到那支派（民36:6–7）。他們照著行，嫁入瑪拿西子孫的族中，產業仍留在同宗支派中（民36:10–12）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-5",
+          "jos-17-6"
+        ],
+        "parts": [
+          {
+            "text": "除了河東的基列和巴珊，瑪拿西在河西還有十分地；西羅非哈的女兒也在瑪拿西的子孫中得了產業（書17:5–6）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zelophehad-gt-petition"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《啟導本聖經約書亞記註釋》",
+            "ref": "書17:4",
+            "file": "raw_data/ccbiblestudy_GT_joshua_17.txt",
+            "line": 60,
+            "quote": "摩西死前，因西羅非哈的女兒提出抗辯，確立了有條件的女子繼承權，因西羅非哈無子，而眾女兒也同意只嫁給本族人（民二十七6；三十六10）。此處所記為他的五個女兒根據摩西的決定，要求取得產業，如願以償。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zelophehad-gt-ten"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "約書亞記綜合解讀",
+            "ref": "書17:5",
+            "file": "raw_data/ccbiblestudy_GT_joshua_17.txt",
+            "line": 94,
+            "quote": "河西「還有十分地」（5節），可能給了五個男丁的宗族（2節）和西羅非哈五個女兒的宗族（3節）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zelophehad-kc-appeal"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書17:3–4",
+            "file": "raw_data/kingcomments_joshua_17.txt",
+            "line": 19,
+            "quote": "Before going through the Jordan, they went to Moses to ask for an inheritance (Num 27:1-11). Now they come to Eleazar and Joshua to claim the promised inheritance.",
+            "translation": "在過約但河以前，他們到摩西那裡求產業（民27:1–11）。現在他們來到以利亞撒和約書亞面前，要求所應許的產業。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zelophehad-bh-grant"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書17:4",
+            "file": "raw_data/biblehub_study_joshua_17.txt",
+            "line": 118,
+            "quote": "Joshua fulfilled the earlier ruling by assigning the daughters land among the clans descended from Manasseh.",
+            "translation": "約書亞履行先前的裁決，把地分給這幾個女兒，就在瑪拿西後裔的各宗族之中。"
+          }
+        ]
+      }
+    ]
+  },
+  "grant-gezer": {
+    "id": "grant-gezer",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-21-20",
+          "jos-21-21"
+        ],
+        "parts": [
+          {
+            "text": "書21 分給哥轄其餘子孫的城，有從以法蓮支派分出來的："
+          },
+          {
+            "source": "和合本",
+            "ref": "書21:20",
+            "file": "raw_scripture/約書亞記/第21章.txt",
+            "line": 20,
+            "quote": "拈鬮所得的城有從以法蓮支派中分出來的"
+          },
+          {
+            "source": "和合本",
+            "ref": "書21:21",
+            "file": "raw_scripture/約書亞記/第21章.txt",
+            "line": 21,
+            "quote": "又給他們基色和屬城的郊野"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-16-10",
+          "jos-21-21"
+        ],
+        "parts": [
+          {
+            "text": "同一座城，書16:10 說迦南人還住在那裡、在以法蓮人中間做苦工；書21:21 又把這城連同郊野給了哥轄子孫。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "gezer-levites"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書21:21",
+            "file": "raw_data/biblehub_study_joshua_21.txt",
+            "line": 599,
+            "quote": "Its Levitical presence extended the spiritual ministry of the tribe throughout Israel.",
+            "translation": "利未人住在這裡，使這個支派的屬靈服事遍及以色列各地。"
+          }
+        ]
+      }
+    ]
+  },
+  "levite-table-intro": {
+    "id": "levite-table-intro",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-21-41",
+          "parallel-G604",
+          "parallel-C598"
+        ],
+        "parts": [
+          {
+            "text": "書21:41 說利未人在以色列人的地業中得了四十八座城。代上6:54–81 又把這些城列了一遍。兩邊並排，就看得出哪些城兩卷都有，名字有沒有差別。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "parallel-G604",
+          "parallel-C473",
+          "levite-tally"
+        ],
+        "parts": [
+          {
+            "text": "名字兩邊相同的城，對應是確定的，依據是兩卷在同一組清單裡都列了它。名字不同的城，對應不確定，只能附上註釋書怎麼對照。代上6 沒有列的城，就照實寫沒有列。四十八座城裡，二十五座兩邊名字相同，十八座寫法不同或只有註釋書提出的對照，五座代上6 沒有列。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-ashdod": {
+    "id": "place-ashdod",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-13-2",
+          "jos-13-3"
+        ],
+        "parts": [
+          {
+            "text": "亞實突在非利士五個首領所管的地中："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:3",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 3,
+            "quote": "有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-11-22"
+        ],
+        "parts": [
+          {
+            "text": "亞衲族人在這裡也有留下的："
+          },
+          {
+            "source": "和合本",
+            "ref": "書11:22",
+            "file": "raw_scripture/約書亞記/第11章.txt",
+            "line": 22,
+            "quote": "在以色列人的地沒有留下一個亞衲族人，只在迦薩、迦特，和亞實突有留下的。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-46",
+          "jos-15-47"
+        ],
+        "parts": [
+          {
+            "text": "猶大的城邑名單裡有亞實突："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:46",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 46,
+            "quote": "從以革倫直到海，一切靠近亞實突之地，並屬其地的村莊。"
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:47",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 47,
+            "quote": "亞實突和屬亞實突的鎮市村莊；迦薩和屬迦薩的鎮市村莊；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ashdod-gt-coast"
+        ],
+        "parts": [
+          {
+            "text": "亞實突的位置："
+          },
+          {
+            "source": "GT",
+            "subsource": "約書亞記研經資料(蔡哲民等)",
+            "ref": "書11:22",
+            "file": "raw_data/ccbiblestudy_GT_joshua_11.txt",
+            "line": 364,
+            "quote": "亞實突 Ashcold 是非利士人的一個主要城市，位於地中海沿岸，耶路撒冷西邊，即現在的 Esdud。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ashdod-bh-allotted"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書15:47",
+            "file": "raw_data/biblehub_study_joshua_15.txt",
+            "line": 1498,
+            "quote": "Though assigned within Judah’s inheritance, Ashdod remained a center of Philistine power for generations, showing that God’s promised boundaries required Israel’s continuing faith and obedience to possess.",
+            "translation": "亞實突雖然分在猶大的產業之內，卻世世代代都是非利士勢力的中心，顯示神所應許的疆界需要以色列繼續憑信心和順服去得著。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "philistine-ct-cities"
+        ],
+        "parts": [
+          {
+            "text": "非利士五城的排列："
+          },
+          {
+            "source": "CT",
+            "ref": "書13:3",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 58,
+            "quote": "這五個地區都在地中海沿岸，從南到北按序列名應為迦薩、亞實基倫、亞實突、迦特、以革倫，前面三地均在沿海，後面兩地稍偏向內陸。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "philistine-gt-control"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《啟導本聖經約書亞記註釋》",
+            "ref": "書11:22",
+            "file": "raw_data/ccbiblestudy_GT_joshua_11.txt",
+            "line": 354,
+            "quote": "這裡所舉迦薩等城為當日非利士人所居。非利士人到大衛時代才被以色列人控制。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "philistine-bh-hold"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書11:22",
+            "file": "raw_data/biblehub_study_joshua_11.txt",
+            "line": 766,
+            "quote": "These coastal cities remained in Philistine territory and lay beyond the areas secured during Joshua’s campaigns.",
+            "translation": "這些沿海城市仍屬非利士的地域，在約書亞戰役所確保的範圍之外。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-beth-shean": {
+    "id": "place-beth-shean",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-17-11"
+        ],
+        "parts": [
+          {
+            "text": "這城是瑪拿西在以薩迦和亞設境內得的："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:11",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 11,
+            "quote": "瑪拿西在以薩迦和亞設境內，有伯善和屬伯善的鎮市，"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-12",
+          "jos-17-13"
+        ],
+        "parts": [
+          {
+            "text": "但居民沒有趕出："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:12",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 12,
+            "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。"
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:13",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 13,
+            "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-1-27"
+        ],
+        "parts": [
+          {
+            "text": "士師記也記了："
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:27",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 27,
+            "quote": "瑪拿西沒有趕出伯善和屬伯善鄉村的居民，"
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:27",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 27,
+            "quote": "迦南人卻執意住在那些地方。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "beth-shean-ct-location"
+        ],
+        "parts": [
+          {
+            "text": "伯善的位置："
+          },
+          {
+            "source": "CT",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_CT_joshua_17.txt",
+            "line": 110,
+            "quote": "『伯善』位於耶斯列東南方約17公里，他納東方約26公里。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "beth-shean-gt-control"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《啟導本聖經約書亞記註釋》",
+            "ref": "書17:11–12",
+            "file": "raw_data/ccbiblestudy_GT_joshua_17.txt",
+            "line": 153,
+            "quote": "分給瑪拿西支派在以薩迦和亞設的不少鎮市，這時尚未取得，伯善便是其中一個。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "beth-shean-bh-routes"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書17:11",
+            "file": "raw_data/biblehub_study_joshua_17.txt",
+            "line": 320,
+            "quote": "Beth-shean stood at the eastern end of the Jezreel Valley near the Jordan Valley, making it a vital military and commercial center.",
+            "translation": "伯善位於耶斯列谷東端，靠近約但谷，是重要的軍事和商業中心。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-debir": {
+    "id": "place-debir",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-15-15",
+          "jos-15-49"
+        ],
+        "parts": [
+          {
+            "text": "底璧是俄陀聶奪取的城。經文說："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:15",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 15,
+            "quote": "這底璧從前名叫基列西弗"
+          },
+          {
+            "text": "猶大城邑的名單裡另有一個名字："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:49",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 49,
+            "quote": "基列薩拿就是底璧"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-16",
+          "jos-15-17"
+        ],
+        "parts": [
+          {
+            "text": "迦勒說，誰能攻下基列西弗，就把女兒押撒給他為妻（書15:16）。迦勒兄弟基納斯的兒子俄陀聶奪取了那城，迦勒就把押撒給他（書15:17）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "debir-distinction"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書15:15",
+            "file": "raw_data/ccbiblestudy_CT_joshua_15.txt",
+            "line": 146,
+            "quote": "『底璧』不同於第七節的「底璧」，而是書十38的「底璧」，位於希伯崙西南方15公里，別是巴東北方約26公里"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "debir-rabud"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "華爾頓《約書亞記背景注釋》",
+            "ref": "書15:15",
+            "file": "raw_data/ccbiblestudy_GT_joshua_15.txt",
+            "line": 228,
+            "quote": "聖經記述顯示這城位於希伯侖西南，猶大山地的南部。近代的挖掘顯示拉布德廢墟可能是其遺址。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "debir-alternatives"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "約書亞記研經資料(蔡哲民等)",
+            "ref": "書10:38",
+            "file": "raw_data/ccbiblestudy_GT_joshua_10.txt",
+            "line": 469,
+            "quote": "有考古學家認為是Tell Beit Mirsim，在希伯侖西南21公里，拉吉南11公里。但後來最新考古資料則傾向認為底璧是現代的拉布德廢墟(Khirbet Ra~bud)"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-21-15"
+        ],
+        "parts": [
+          {
+            "text": "底璧連同郊野，也列在書21:15 給亞倫子孫的城裡。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "debir-rabud",
+          "debir-alternatives",
+          "debir-distinction"
+        ],
+        "parts": [
+          {
+            "text": "上面各家給的方位與距離並不一致，這裡照原話並列。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-dor": {
+    "id": "place-dor",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-17-11"
+        ],
+        "parts": [
+          {
+            "text": "這城是瑪拿西在以薩迦和亞設境內得的："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:11",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 11,
+            "quote": "多珥的居民和屬多珥的鎮市；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-12",
+          "jos-17-13"
+        ],
+        "parts": [
+          {
+            "text": "但居民沒有趕出："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:12",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 12,
+            "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。"
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:13",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 13,
+            "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-1-27"
+        ],
+        "parts": [
+          {
+            "text": "士師記也記了："
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:27",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 27,
+            "quote": "多珥和屬多珥鄉村的居民，"
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:27",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 27,
+            "quote": "迦南人卻執意住在那些地方。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-12-23"
+        ],
+        "parts": [
+          {
+            "text": "多珥王曾列在戰果之中："
+          },
+          {
+            "source": "和合本",
+            "ref": "書12:23",
+            "file": "raw_scripture/約書亞記/第12章.txt",
+            "line": 23,
+            "quote": "一個是多珥山岡的多珥王，一個是吉甲的戈印王，"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "dor-ct-location"
+        ],
+        "parts": [
+          {
+            "text": "多珥的位置："
+          },
+          {
+            "source": "CT",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_CT_joshua_17.txt",
+            "line": 112,
+            "quote": "『多珥』位於米吉多西方約25公里，迦密山西麓的海邊。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "dor-gt-location"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "華爾頓《約書亞記背景注釋》",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_GT_joshua_17.txt",
+            "line": 131,
+            "quote": "在其他支派境內分配給瑪拿西的城市，除多珥以外，全在以斯德倫平原（Plain of Esdraelon；耶斯列平原東部不包括耶斯列穀的地區；見：書十二21）之上。這些城市計有伯善（胡斯恩遺址〔Tell el~Husn〕）、米吉多（穆特瑟林遺址〔Tell el~Mutesellim〕），納布盧斯附近的以伯蓮，迦密山南面沿海的多珥"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "dor-bh-harbor"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書17:11",
+            "file": "raw_data/biblehub_study_joshua_17.txt",
+            "line": 334,
+            "quote": "Dor was a prominent coastal city whose harbor supported trade and foreign influence. Naphath appears to identify the surrounding district connected with Dor, extending Manasseh’s assigned influence toward the Mediterranean coast.",
+            "translation": "多珥是一座著名的沿海城市，它的港口支持貿易和外來影響。Naphath 似乎指與多珥相連的周圍地區，使瑪拿西所分得的影響範圍向地中海沿岸延伸。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-en-dor": {
+    "id": "place-en-dor",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-17-11"
+        ],
+        "parts": [
+          {
+            "text": "隱多珥是瑪拿西在以薩迦和亞設境內得的三處山岡之一："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:11",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 11,
+            "quote": "又有三處山岡，就是隱多珥和屬隱多珥的鎮市；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-12",
+          "jos-17-13"
+        ],
+        "parts": [
+          {
+            "text": "但居民沒有趕出："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:12",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 12,
+            "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。"
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:13",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 13,
+            "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-1-27"
+        ],
+        "parts": [
+          {
+            "text": "士師記1:27 列出的是伯善、他納、多珥、以伯蓮、米吉多這五處，沒有隱多珥。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "en-dor-ct-location"
+        ],
+        "parts": [
+          {
+            "text": "三處山岡指哪三處，隱多珥在哪裡："
+          },
+          {
+            "source": "CT",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_CT_joshua_17.txt",
+            "line": 114,
+            "quote": "『三處山岡』指隱多珥、他納、米吉多等三個城邑，它們都坐落在山崗上；『隱多珥』位於伯善西北方約20公里，摩利山的北麓。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "en-dor-gt-location"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《串珠聖經注釋》",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_GT_joshua_17.txt",
+            "line": 159,
+            "quote": "「隱多珥」：在他泊山以南六公里（四英里）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "en-dor-bh-location"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書17:11",
+            "file": "raw_data/biblehub_study_joshua_17.txt",
+            "line": 341,
+            "quote": "Endor lay near Mount Tabor and became notorious as the place where Saul sought a medium on the eve of his death.",
+            "translation": "隱多珥靠近他泊山，因掃羅在臨死前夕到那裡尋找靈媒而惡名昭彰。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-gath": {
+    "id": "place-gath",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-11-22"
+        ],
+        "parts": [
+          {
+            "text": "經文把迦特和迦薩、亞實突並列："
+          },
+          {
+            "source": "和合本",
+            "ref": "書11:22",
+            "file": "raw_scripture/約書亞記/第11章.txt",
+            "line": 22,
+            "quote": "在以色列人的地沒有留下一個亞衲族人，只在迦薩、迦特，和亞實突有留下的。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-2",
+          "jos-13-3"
+        ],
+        "parts": [
+          {
+            "text": "迦特也在非利士五個首領所管的地中："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:3",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 3,
+            "quote": "有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-45",
+          "jos-15-46",
+          "jos-15-47"
+        ],
+        "parts": [
+          {
+            "text": "猶大沿海的城邑名單（書15:45–47）列了以革倫、亞實突、迦薩，沒有迦特。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "gath-gt-neighbor"
+        ],
+        "parts": [
+          {
+            "text": "迦特的位置："
+          },
+          {
+            "source": "GT",
+            "subsource": "《串珠聖經注釋》",
+            "ref": "書11:22",
+            "file": "raw_data/ccbiblestudy_GT_joshua_11.txt",
+            "line": 356,
+            "quote": "「迦特」：在迦薩之東北約卅二公里(二十英里)。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "gath-bh-giants"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書11:22",
+            "file": "raw_data/biblehub_study_joshua_11.txt",
+            "line": 766,
+            "quote": "The surviving giants in Gath especially anticipate later conflicts, including David’s defeat of Goliath, a giant from Gath, and the battles against other Philistine giants recorded during David’s reign (1 Samuel 17; 2 Samuel 21:15–22).",
+            "translation": "留在迦特的巨人特別預告了後來的衝突，包括大衛擊敗迦特的巨人歌利亞，以及大衛在位期間記載的與其他非利士巨人的戰爭（撒母耳記上17章；撒母耳記下21:15–22）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "philistine-ct-cities"
+        ],
+        "parts": [
+          {
+            "text": "非利士五城的排列："
+          },
+          {
+            "source": "CT",
+            "ref": "書13:3",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 58,
+            "quote": "這五個地區都在地中海沿岸，從南到北按序列名應為迦薩、亞實基倫、亞實突、迦特、以革倫，前面三地均在沿海，後面兩地稍偏向內陸。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "philistine-gt-control"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《啟導本聖經約書亞記註釋》",
+            "ref": "書11:22",
+            "file": "raw_data/ccbiblestudy_GT_joshua_11.txt",
+            "line": 354,
+            "quote": "這裡所舉迦薩等城為當日非利士人所居。非利士人到大衛時代才被以色列人控制。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "philistine-bh-hold"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書11:22",
+            "file": "raw_data/biblehub_study_joshua_11.txt",
+            "line": 766,
+            "quote": "These coastal cities remained in Philistine territory and lay beyond the areas secured during Joshua’s campaigns.",
+            "translation": "這些沿海城市仍屬非利士的地域，在約書亞戰役所確保的範圍之外。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-gaza": {
+    "id": "place-gaza",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-13-1",
+          "jos-13-2",
+          "jos-13-3"
+        ],
+        "parts": [
+          {
+            "text": "迦薩是非利士人的城。書13章列出還有許多未得之地，其中有非利士人的全境："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:3",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 3,
+            "quote": "有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-10-41"
+        ],
+        "parts": [
+          {
+            "text": "約書亞的攻擊曾到迦薩："
+          },
+          {
+            "source": "和合本",
+            "ref": "書10:41",
+            "file": "raw_scripture/約書亞記/第10章.txt",
+            "line": 41,
+            "quote": "約書亞從加低斯巴尼亞攻擊到迦薩，又攻擊歌珊全地，直到基遍。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-11-22"
+        ],
+        "parts": [
+          {
+            "text": "亞衲族人在這一帶還有留下的："
+          },
+          {
+            "source": "和合本",
+            "ref": "書11:22",
+            "file": "raw_scripture/約書亞記/第11章.txt",
+            "line": 22,
+            "quote": "在以色列人的地沒有留下一個亞衲族人，只在迦薩、迦特，和亞實突有留下的。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-47"
+        ],
+        "parts": [
+          {
+            "text": "猶大的城邑名單裡有迦薩："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:47",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 47,
+            "quote": "亞實突和屬亞實突的鎮市村莊；迦薩和屬迦薩的鎮市村莊；直到埃及小河，並大海和靠近大海之地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-1-18"
+        ],
+        "parts": [
+          {
+            "text": "士師記另有記載："
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:18",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 18,
+            "quote": "猶大又取了迦薩和迦薩的四境，亞實基倫和亞實基倫的四境，以革倫和以革倫的四境。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "philistine-ct-cities"
+        ],
+        "parts": [
+          {
+            "text": "非利士五城的位置："
+          },
+          {
+            "source": "CT",
+            "ref": "書13:3",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 58,
+            "quote": "這五個地區都在地中海沿岸，從南到北按序列名應為迦薩、亞實基倫、亞實突、迦特、以革倫，前面三地均在沿海，後面兩地稍偏向內陸。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "gaza-bh-route"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書15:47",
+            "file": "raw_data/biblehub_study_joshua_15.txt",
+            "line": 1507,
+            "quote": "Gaza controlled an important southern coastal region and lay on the major route between Egypt and Canaan. Its fortifications and influence made it a persistent Philistine stronghold.",
+            "translation": "迦薩控制著南部沿海的一個重要地區，位於埃及與迦南之間的主要道路上。它的防禦工事和影響力使它成為非利士人長期據守的要塞。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "philistine-gt-control"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《啟導本聖經約書亞記註釋》",
+            "ref": "書11:22",
+            "file": "raw_data/ccbiblestudy_GT_joshua_11.txt",
+            "line": 354,
+            "quote": "這裡所舉迦薩等城為當日非利士人所居。非利士人到大衛時代才被以色列人控制。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "philistine-bh-hold"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書11:22",
+            "file": "raw_data/biblehub_study_joshua_11.txt",
+            "line": 766,
+            "quote": "These coastal cities remained in Philistine territory and lay beyond the areas secured during Joshua’s campaigns.",
+            "translation": "這些沿海城市仍屬非利士的地域，在約書亞戰役所確保的範圍之外。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "philistine-kc-remaining"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書13:1–7",
+            "file": "raw_data/kingcomments_joshua_13.txt",
+            "line": 31,
+            "quote": "The enemies that still are present include the Philistines.",
+            "translation": "當時仍然存在的仇敵包括非利士人。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-geshur": {
+    "id": "place-geshur",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-13-11"
+        ],
+        "parts": [
+          {
+            "text": "河東分地的段落提到基述人和瑪迦人的地界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:11",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 11,
+            "quote": "又有基列地、基述人、瑪迦人的地界，並黑門全山、巴珊全地，直到撒迦；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-13"
+        ],
+        "parts": [
+          {
+            "source": "和合本",
+            "ref": "書13:13",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 13,
+            "quote": "以色列人卻沒有趕逐基述人、瑪迦人；這些人仍住在以色列中，直到今日。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-12-5"
+        ],
+        "parts": [
+          {
+            "text": "書12:5 也提到這兩族的境界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書12:5",
+            "file": "raw_scripture/約書亞記/第12章.txt",
+            "line": 5,
+            "quote": "他所管之地是黑門山、撒迦、巴珊全地，直到基述人和瑪迦人的境界，"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "geshur-maacah-ct-border"
+        ],
+        "parts": [
+          {
+            "text": "基述的位置："
+          },
+          {
+            "source": "CT",
+            "ref": "書13:11",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 146,
+            "quote": "『基述人、瑪迦人的地界』指巴珊地的北面，加利利海東面的兩個小邦，基述在南，瑪迦在北，這兩個小邦直到大衛王的時代仍存在(參撒下三3；十6)。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "geshur-maacah-bh-border"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書13:11",
+            "file": "raw_data/biblehub_study_joshua_13.txt",
+            "line": 385,
+            "quote": "Geshur and Maacah were small Aramean kingdoms near Israel’s northeastern frontier. Although their lands lay within the area assigned to Manasseh, Israel did not drive out their inhabitants, and they continued to dwell among the Israelites (Joshua 13:13).",
+            "translation": "基述和瑪迦是靠近以色列東北邊境的亞蘭小王國。雖然他們的地在分給瑪拿西的範圍之內，以色列人並沒有趕出他們的居民，他們繼續住在以色列人中間（約書亞記13:13）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "geshur-maacah-kc-residents"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書13:13",
+            "file": "raw_data/kingcomments_joshua_13.txt",
+            "line": 39,
+            "quote": "But just like in the land also in the wilderness side of the Jordan all enemies have not been driven out (verse 13).",
+            "translation": "但約但河靠曠野的這一邊，也和河西一樣，仍有仇敵沒有被趕出去（13節）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-2"
+        ],
+        "parts": [
+          {
+            "text": "書13:2 另有一處基述人的地，列在未得之地之中："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:2",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 2,
+            "quote": "就是非利士人的全境和基述人的全地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "geshur-gt-distinct"
+        ],
+        "parts": [
+          {
+            "text": "各家對這處基述的說法："
+          },
+          {
+            "source": "GT",
+            "subsource": "《串珠聖經注釋》",
+            "ref": "書13:2",
+            "file": "raw_data/ccbiblestudy_GT_joshua_13.txt",
+            "line": 48,
+            "quote": "「基述」：與12：5及13：11，13的基述不同，這地方屬南部。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "geshur-bh-south"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書13:2",
+            "file": "raw_data/biblehub_study_joshua_13.txt",
+            "line": 62,
+            "quote": "The Geshurites named here inhabited territory near the Philistine region and were among the peoples still remaining within the boundaries assigned to Israel. They are distinct from the northern kingdom of Geshur associated with David’s marriage to Maacah.",
+            "translation": "這裡所說的基述人住在靠近非利士地區的地方，是以色列境界內仍然存留的民族之一。他們不同於與大衛娶瑪迦有關的北方基述王國。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "geshur-ct-13-2"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書13:2",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 45,
+            "quote": "巴珊地的北面，加利利海東面的小邦，直到大衛王的時代仍存在(參撒下三3；十6)。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-gezer": {
+    "id": "place-gezer",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-16-3"
+        ],
+        "parts": [
+          {
+            "text": "基色在約瑟子孫的界線上：往西下到押利提人的境界、下伯和崙的境界，直到基色，通到海為止（書16:3）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-16-10"
+        ],
+        "parts": [
+          {
+            "text": "以法蓮得了這一帶，但基色的居民還在："
+          },
+          {
+            "source": "和合本",
+            "ref": "書16:10",
+            "file": "raw_scripture/約書亞記/第16章.txt",
+            "line": 10,
+            "quote": "他們沒有趕出住基色的迦南人；迦南人卻住在以法蓮人中間，成為做苦工的僕人，直到今日。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-1-29"
+        ],
+        "parts": [
+          {
+            "text": "士師記也記了這件事："
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:29",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 29,
+            "quote": "以法蓮沒有趕出住基色的迦南人。於是迦南人仍住在基色，在以法蓮中間。"
+          },
+          {
+            "text": "士師記這一節沒有提到做苦工。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "gezer-position"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書16:3",
+            "file": "raw_data/ccbiblestudy_CT_joshua_16.txt",
+            "line": 36,
+            "quote": "『基色』位於耶路撒冷西北西方約31公里，約帕東南方約27公里"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "gezer-site"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "約書亞記研經資料(蔡哲民等)",
+            "ref": "書16:3",
+            "file": "raw_data/ccbiblestudy_GT_joshua_16.txt",
+            "line": 60,
+            "quote": "遺址為Tell el Jezer(耶塞廢邱)，位於西方往耶路撒冷的要道(距離約30公里)"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "gezer-strategy"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書16:10",
+            "file": "raw_data/biblehub_study_joshua_16.txt",
+            "line": 318,
+            "quote": "Gezer guarded an important route between the coastal plain and the hill country, making it a valuable military and commercial center within Ephraim’s allotted territory.",
+            "translation": "基色扼守沿海平原與山地之間的一條要道，因此在分給以法蓮的境內，是一座重要的軍事和商業中心。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "gezer-labor"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書16:10",
+            "file": "raw_data/kingcomments_joshua_16.txt",
+            "line": 33,
+            "quote": "Perhaps the Ephraimites have seen gains in using the Canaanites as forced laborers.",
+            "translation": "也許以法蓮人看出，把迦南人當作苦工使用有好處。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-21-21"
+        ],
+        "parts": [
+          {
+            "text": "基色也列在書21:21 給哥轄子孫的城裡。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-ibleam": {
+    "id": "place-ibleam",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-17-11"
+        ],
+        "parts": [
+          {
+            "text": "這城是瑪拿西在以薩迦和亞設境內得的："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:11",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 11,
+            "quote": "以伯蓮和屬以伯蓮的鎮市，"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-12",
+          "jos-17-13"
+        ],
+        "parts": [
+          {
+            "text": "但居民沒有趕出："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:12",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 12,
+            "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。"
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:13",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 13,
+            "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-1-27"
+        ],
+        "parts": [
+          {
+            "text": "士師記也記了："
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:27",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 27,
+            "quote": "以伯蓮和屬以伯蓮鄉村的居民，"
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:27",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 27,
+            "quote": "迦南人卻執意住在那些地方。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ibleam-ct-location"
+        ],
+        "parts": [
+          {
+            "text": "以伯蓮的位置："
+          },
+          {
+            "source": "CT",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_CT_joshua_17.txt",
+            "line": 112,
+            "quote": "『以伯蓮』位於伯善西南西約21公里，米吉多東南南方約18公里"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ibleam-gt-location"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "華爾頓《約書亞記背景注釋》",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_GT_joshua_17.txt",
+            "line": 131,
+            "quote": "納布盧斯附近的以伯蓮"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ibleam-bh-route"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書17:11",
+            "file": "raw_data/biblehub_study_joshua_17.txt",
+            "line": 327,
+            "quote": "Ibleam lay along important routes through the Jezreel Valley and helped control movement between the coastal plain and the Jordan region.",
+            "translation": "以伯蓮位於穿過耶斯列谷的重要道路上，有助於控制沿海平原與約但地區之間的往來。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-jerusalem": {
+    "id": "place-jerusalem",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-18-16",
+          "jos-15-8"
+        ],
+        "parts": [
+          {
+            "text": "耶路撒冷在猶大和便雅憫的交界上。猶大的北界經過它的南邊（書15:8），便雅憫的南界也經過它的南邊（書18:16）："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:8",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 8,
+            "quote": "上到欣嫩子谷，貼近耶布斯的南界（耶布斯就是耶路撒冷）；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-63"
+        ],
+        "parts": [
+          {
+            "text": "猶大人的記載："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:63",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 63,
+            "quote": "至於住耶路撒冷的耶布斯人，猶大人不能把他們趕出去，耶布斯人卻在耶路撒冷與猶大人同住，直到今日。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-18-28"
+        ],
+        "parts": [
+          {
+            "text": "便雅憫的城邑名單裡也有它："
+          },
+          {
+            "source": "和合本",
+            "ref": "書18:28",
+            "file": "raw_scripture/約書亞記/第18章.txt",
+            "line": 28,
+            "quote": "洗拉、以利弗、耶布斯（耶布斯就是耶路撒冷）、基比亞、基列，共十四座城"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-1-8",
+          "jdg-1-21"
+        ],
+        "parts": [
+          {
+            "text": "士師記有兩處記載："
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:8",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 8,
+            "quote": "猶大人攻打耶路撒冷，將城攻取，用刀殺了城內的人，並且放火燒城。"
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:21",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 21,
+            "quote": "便雅憫人沒有趕出住耶路撒冷的耶布斯人。耶布斯人仍在耶路撒冷與便雅憫人同住，直到今日。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "2sa-5-6",
+          "2sa-5-7"
+        ],
+        "parts": [
+          {
+            "text": "到了大衛的時候："
+          },
+          {
+            "source": "和合本",
+            "ref": "撒下5:6",
+            "file": "raw_scripture/撒母耳記下/第5章.txt",
+            "line": 6,
+            "quote": "大衛和跟隨他的人到了耶路撒冷，要攻打住那地方的耶布斯人。"
+          },
+          {
+            "source": "和合本",
+            "ref": "撒下5:7",
+            "file": "raw_scripture/撒母耳記下/第5章.txt",
+            "line": 7,
+            "quote": "然而大衛攻取錫安的保障，就是大衛的城。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-1-8",
+          "jdg-1-21",
+          "2sa-5-7",
+          "jerusalem-gt-upper-lower"
+        ],
+        "parts": [
+          {
+            "text": "這幾處記載怎麼合起來讀："
+          },
+          {
+            "source": "GT",
+            "subsource": "《約書亞記雷氏研讀本》",
+            "ref": "書15:63",
+            "file": "raw_data/ccbiblestudy_GT_joshua_15.txt",
+            "line": 820,
+            "quote": "猶大人確實佔據了下城（ 士一8,21），但上城到了大衛王的時候才被佔領，而耶布斯人也被殲滅（撒下五6,7）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jerusalem-gt-border"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "約書亞記研經資料(蔡哲民等)",
+            "ref": "書15:63",
+            "file": "raw_data/ccbiblestudy_GT_joshua_15.txt",
+            "line": 835,
+            "quote": "耶路撒冷處於猶大與便雅憫的交界，因此雖然耶城是劃分給便雅憫( 18:16,28 )的，但很容易成為一個三不管地帶，不管是猶大或便雅憫都拿它沒辦法(士 1:8 的攻取可能只達到很短暫的控制)"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jerusalem-bh-jebusites"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書15:63",
+            "file": "raw_data/biblehub_study_joshua_15.txt",
+            "line": 2016,
+            "quote": "Judah’s allotment included territory surrounding Jerusalem, but the Jebusites retained control of the fortified city and its stronghold.",
+            "translation": "猶大的分地包括耶路撒冷周圍的土地，但耶布斯人仍然掌控這座設防的城和它的堡壘。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jerusalem-kc-border"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書18:11–28",
+            "file": "raw_data/kingcomments_joshua_18.txt",
+            "line": 21,
+            "quote": "Jerusalem lies between Benjamin and Judah.",
+            "translation": "耶路撒冷位於便雅憫與猶大之間。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-leshem": {
+    "id": "place-leshem",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-47"
+        ],
+        "parts": [
+          {
+            "text": "但人攻取利善，住在那裡，把城改名為但："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:47",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 47,
+            "quote": "但人的地界越過原得的地界；因為但人上去攻取利善，用刀擊殺城中的人，得了那城，住在其中，以他們先祖但的名將利善改名為但。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-18-27",
+          "jdg-18-29"
+        ],
+        "parts": [
+          {
+            "text": "士師記也記了這件事："
+          },
+          {
+            "source": "和合本",
+            "ref": "士18:27",
+            "file": "raw_scripture/士師記/第18章.txt",
+            "line": 27,
+            "quote": "就用刀殺了那民，又放火燒了那城，"
+          },
+          {
+            "source": "和合本",
+            "ref": "士18:29",
+            "file": "raw_scripture/士師記/第18章.txt",
+            "line": 29,
+            "quote": "照著他們始祖以色列之子但的名字，給那城起名叫但；原先那城名叫拉億。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-1-34",
+          "jdg-18-1"
+        ],
+        "parts": [
+          {
+            "text": "士師記記了亞摩利人在山地逼迫但人，以及但支派另尋居住的地方："
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:34",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 34,
+            "quote": "亞摩利人強逼但人住在山地，不容他們下到平原；"
+          },
+          {
+            "source": "和合本",
+            "ref": "士18:1",
+            "file": "raw_scripture/士師記/第18章.txt",
+            "line": 1,
+            "quote": "但支派的人仍是尋地居住；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "leshem-ct-distance"
+        ],
+        "parts": [
+          {
+            "text": "利善的位置："
+          },
+          {
+            "source": "CT",
+            "ref": "書19:47",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 362,
+            "quote": "『越過原得的地界』指不在相鄰的地方擴充地業，而是到以色列人尚未征服的土地去取得；『利善』是但城的原名，位於加利利海北方約40公里，夏瑣北北東方約27公里。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "leshem-gt-laish"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《聖經精讀本──約書亞記註解》",
+            "ref": "書19:47",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 601,
+            "quote": "利善: 亦被稱為“拉億”。為但支派所佔領後改為“但”。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "leshem-gt-migration"
+        ],
+        "parts": [
+          {
+            "text": "北遷的原因："
+          },
+          {
+            "source": "GT",
+            "subsource": "《啟導本聖經約書亞記註釋》",
+            "ref": "書19:47",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 597,
+            "quote": "但人分得的地原在地中海沿岸，因趕不出迦南人，迫居山地（士一34～35；十八1～2），才到北方覓地居住，於是佔據了利善。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "leshem-kc-expansion"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書19:47",
+            "file": "raw_data/kingcomments_joshua_19.txt",
+            "line": 57,
+            "quote": "Later Dan went looking for more territory (Jdg 18:1), after they first lost some of their territory (Jdg 1:34) to brothers and enemies. The territory has become too small by their own fault. Instead of humbling themselves about this, they set off self-willed to seek more territory.",
+            "translation": "後來但出去尋找更多領土（士師記18:1），在這之前他們先把一部分領土（士師記1:34）失給了弟兄和仇敵。這塊領土因他們自己的過失變得太小。他們沒有為此謙卑，反而自行其是地出發去尋找更多領土。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "leshem-bh-headwaters"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書19:47",
+            "file": "raw_data/biblehub_study_joshua_19.txt",
+            "line": 1473,
+            "quote": "Leshem, also called Laish, stood far north near the headwaters of the Jordan.",
+            "translation": "利善，又稱拉億，位於遙遠的北方，靠近約但河的發源處。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-maacah": {
+    "id": "place-maacah",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-13-11"
+        ],
+        "parts": [
+          {
+            "text": "河東分地的段落提到基述人、瑪迦人的地界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:11",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 11,
+            "quote": "又有基列地、基述人、瑪迦人的地界，並黑門全山、巴珊全地，直到撒迦；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-13"
+        ],
+        "parts": [
+          {
+            "text": "以色列人沒有趕出他們："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:13",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 13,
+            "quote": "以色列人卻沒有趕逐基述人、瑪迦人；這些人仍住在以色列中，直到今日。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-12-5"
+        ],
+        "parts": [
+          {
+            "text": "書12:5 也提到這兩族的境界："
+          },
+          {
+            "source": "和合本",
+            "ref": "書12:5",
+            "file": "raw_scripture/約書亞記/第12章.txt",
+            "line": 5,
+            "quote": "他所管之地是黑門山、撒迦、巴珊全地，直到基述人和瑪迦人的境界，"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "geshur-maacah-ct-border"
+        ],
+        "parts": [
+          {
+            "text": "瑪迦的位置："
+          },
+          {
+            "source": "CT",
+            "ref": "書13:11",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 146,
+            "quote": "『基述人、瑪迦人的地界』指巴珊地的北面，加利利海東面的兩個小邦，基述在南，瑪迦在北，這兩個小邦直到大衛王的時代仍存在(參撒下三3；十6)。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "geshur-maacah-bh-border"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書13:11",
+            "file": "raw_data/biblehub_study_joshua_13.txt",
+            "line": 385,
+            "quote": "Geshur and Maacah were small Aramean kingdoms near Israel’s northeastern frontier. Although their lands lay within the area assigned to Manasseh, Israel did not drive out their inhabitants, and they continued to dwell among the Israelites (Joshua 13:13).",
+            "translation": "基述和瑪迦是靠近以色列東北邊境的亞蘭小王國。雖然他們的地在分給瑪拿西的範圍之內，以色列人並沒有趕出他們的居民，他們繼續住在以色列人中間（約書亞記13:13）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "geshur-maacah-kc-residents"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書13:13",
+            "file": "raw_data/kingcomments_joshua_13.txt",
+            "line": 39,
+            "quote": "But just like in the land also in the wilderness side of the Jordan all enemies have not been driven out (verse 13).",
+            "translation": "但約但河靠曠野的這一邊，也和河西一樣，仍有仇敵沒有被趕出去（13節）。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-megiddo": {
+    "id": "place-megiddo",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-17-11"
+        ],
+        "parts": [
+          {
+            "text": "這城是瑪拿西在以薩迦和亞設境內得的："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:11",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 11,
+            "quote": "米吉多的居民和屬米吉多的鎮市。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-12",
+          "jos-17-13"
+        ],
+        "parts": [
+          {
+            "text": "但居民沒有趕出："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:12",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 12,
+            "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。"
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:13",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 13,
+            "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-1-27"
+        ],
+        "parts": [
+          {
+            "text": "士師記也記了："
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:27",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 27,
+            "quote": "米吉多和屬米吉多鄉村的居民；"
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:27",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 27,
+            "quote": "迦南人卻執意住在那些地方。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-12-21"
+        ],
+        "parts": [
+          {
+            "text": "米吉多王曾列在戰果之中："
+          },
+          {
+            "source": "和合本",
+            "ref": "書12:21",
+            "file": "raw_scripture/約書亞記/第12章.txt",
+            "line": 21,
+            "quote": "一個是他納王，一個是米吉多王，"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "megiddo-ct-location"
+        ],
+        "parts": [
+          {
+            "text": "米吉多的位置："
+          },
+          {
+            "source": "CT",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_CT_joshua_17.txt",
+            "line": 116,
+            "quote": "『米吉多』位於他納西北方約8公里，約念東南方約12公里，米吉多平原的西緣。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "megiddo-gt-site"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "華爾頓《約書亞記背景注釋》",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_GT_joshua_17.txt",
+            "line": 131,
+            "quote": "米吉多（穆特瑟林遺址〔Tell el~Mutesellim〕）"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "megiddo-bh-routes"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書17:11",
+            "file": "raw_data/biblehub_study_joshua_17.txt",
+            "line": 355,
+            "quote": "Megiddo commanded one of the chief international highways connecting Egypt and Mesopotamia.",
+            "translation": "米吉多控制著連接埃及與米所波大米的主要國際大道之一。"
+          }
+        ]
+      }
+    ]
+  },
+  "place-taanach": {
+    "id": "place-taanach",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-17-11"
+        ],
+        "parts": [
+          {
+            "text": "這城是瑪拿西在以薩迦和亞設境內得的："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:11",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 11,
+            "quote": "他納的居民和屬他納的鎮市，"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-12",
+          "jos-17-13"
+        ],
+        "parts": [
+          {
+            "text": "但居民沒有趕出："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:12",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 12,
+            "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。"
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:13",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 13,
+            "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jdg-1-27"
+        ],
+        "parts": [
+          {
+            "text": "士師記也記了："
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:27",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 27,
+            "quote": "他納和屬他納鄉村的居民，"
+          },
+          {
+            "source": "和合本",
+            "ref": "士1:27",
+            "file": "raw_scripture/士師記/第1章.txt",
+            "line": 27,
+            "quote": "迦南人卻執意住在那些地方。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-12-21"
+        ],
+        "parts": [
+          {
+            "text": "他納王也列在戰果之中："
+          },
+          {
+            "source": "和合本",
+            "ref": "書12:21",
+            "file": "raw_scripture/約書亞記/第12章.txt",
+            "line": 21,
+            "quote": "一個是他納王，一個是米吉多王，"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-21-25",
+          "taanach-ct-location"
+        ],
+        "parts": [
+          {
+            "text": "兩處註釋寫的方位相反。一處說："
+          },
+          {
+            "source": "CT",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_CT_joshua_17.txt",
+            "line": 116,
+            "quote": "『他納』位於米吉多東南方約8公里，以伯蓮西北方約11公里"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taanach-gt-location"
+        ],
+        "parts": [
+          {
+            "text": "另一處說："
+          },
+          {
+            "source": "GT",
+            "subsource": "華爾頓《約書亞記背景注釋》",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_GT_joshua_17.txt",
+            "line": 131,
+            "quote": "他納（米吉多西北四哩的蒂因尼克遺址）"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taanach-bh-route"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書17:11",
+            "file": "raw_data/biblehub_study_joshua_17.txt",
+            "line": 348,
+            "quote": "Taanach guarded a strategic approach through the Jezreel Valley.",
+            "translation": "他納守著穿過耶斯列谷的一條戰略通道。"
+          }
+        ]
+      }
+    ]
+  },
+  "problem-chronicles-levites": {
+    "id": "problem-chronicles-levites",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-21-34",
+          "jos-21-35",
+          "chr-6-77"
+        ],
+        "parts": [
+          {
+            "text": "書21 寫西布倫給米拉利族的城是四座："
+          },
+          {
+            "source": "和合本",
+            "ref": "書21:34",
+            "file": "raw_scripture/約書亞記/第21章.txt",
+            "line": 34,
+            "quote": "就是約念和屬城的郊野，加珥他和屬城的郊野，"
+          },
+          {
+            "source": "和合本",
+            "ref": "書21:35",
+            "file": "raw_scripture/約書亞記/第21章.txt",
+            "line": 35,
+            "quote": "丁拿和屬城的郊野，拿哈拉和屬城的郊野，共四座城；"
+          },
+          {
+            "text": "代上6 寫同一組城，只有兩座，名字也不一樣："
+          },
+          {
+            "source": "和合本",
+            "ref": "代上6:77",
+            "file": "raw_scripture/歷代志上/第6章.txt",
+            "line": 77,
+            "quote": "還有米拉利族的人在西布倫支派的地中得了臨摩挪與其郊野，他泊與其郊野；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "parallel-C598"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "代上6:77",
+            "file": "raw_data/ccbiblestudy_CT_1_chronicles_6.txt",
+            "line": 598,
+            "quote": "『臨摩挪』又名「約念」(書二十一34)；『他泊』又名「加珥他」(書二十一34)，可能是因為古代地名的變化、或一地多名。"
+          },
+          {
+            "source": "CT",
+            "ref": "代上6:77",
+            "file": "raw_data/ccbiblestudy_CT_1_chronicles_6.txt",
+            "line": 598,
+            "quote": "事實上僅列了十座城，而沒有提到西布倫支派地業中的「丁拿」和「拿哈拉」(書二十一35)"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "chr-gt-names"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "歷代志上聖經綜合解讀",
+            "ref": "代上6:77",
+            "file": "raw_data/ccbiblestudy_GT_1_chronicles_6.txt",
+            "line": 802,
+            "quote": "但「約念」(書二十一34)被寫為「臨摩挪」(77節)，「加珥他」(書二十一34)被寫為「他泊」(77節)，「雅雜」(書二十一36)被寫為「雅哈撒」(78節)，可能是因為古代地名的變化、或一地多名；並且沒有提到西布倫支派地業中的「丁拿」和「拿哈拉」(書二十一35)。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "parallel-J218"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《串珠聖經注釋》",
+            "ref": "書21:35",
+            "file": "raw_data/ccbiblestudy_GT_joshua_21.txt",
+            "line": 218,
+            "quote": "「丁拿」：或許是臨摩挪(參代上6：77)。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "parallel-C598",
+          "chr-gt-names",
+          "parallel-J218"
+        ],
+        "parts": [
+          {
+            "text": "西布倫這一組，黃迦勒把臨摩挪對到約念、把他泊對到加珥他，並說代上6 沒有提到丁拿和拿哈拉。《串珠聖經注釋》說丁拿或許是臨摩挪。拾穗的歷代志上聖經綜合解讀說名字不同可能是古代地名的變化，或一地多名，也說代上6 沒有提到丁拿和拿哈拉。"
+          }
+        ]
+      }
+    ]
+  },
+  "problem-city-counts": {
+    "id": "problem-city-counts",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-15-32",
+          "jos-15-36",
+          "jos-19-15",
+          "jos-19-30",
+          "jos-19-38",
+          "jos-13-30",
+          "count-judah-south",
+          "count-judah-lowland",
+          "count-zebulun",
+          "count-asher",
+          "count-naphtali",
+          "count-jair"
+        ],
+        "parts": [
+          {
+            "text": "書15章和書19章好幾處在一串城名的末尾寫了總數。這裡把三種數字分開看：經文寫的城數、經文逐名列出的城、疆界經過的地名。有些名單裡，疆界經過的地名也混在城名之間，所以數出來的名字不一定等於經文報的城數。猶大南地寫二十九座，名單有三十六個名字；猶大高原寫十四座，名單有十五個；西布倫寫十二座，書19:15 只列五個名字，本站把這一段出現的地名逐一數出十七個；亞設寫二十二座，本站數出二十三個地名；拿弗他利寫十九座，本站數出二十三個地名；睚珥的城邑寫共六十個，這節沒有逐城列名。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-32"
+        ],
+        "parts": [
+          {
+            "text": "猶大南地的名單，末尾寫的是："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:32",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 32,
+            "quote": "利巴勿、實忻、亞因、臨門，共二十九座城，還有屬城的村莊。"
+          },
+          {
+            "text": "從書15:21 數到書15:32，一共三十六個名字。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "judah-south-gt-lei"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《約書亞記雷氏研讀本》",
+            "ref": "書15:32",
+            "file": "raw_data/ccbiblestudy_GT_joshua_15.txt",
+            "line": 449,
+            "quote": "“ 共二十九座城”。這裏列出三十八個地點，不過其中九個可能太小，稱不上是“城市”，又或者它們是屬於西緬的地業（一九9）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "judah-south-gt-qian"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《串珠聖經注釋》",
+            "ref": "書15:32",
+            "file": "raw_data/ccbiblestudy_GT_joshua_15.txt",
+            "line": 455,
+            "quote": "「共二十九座城」：這裡所列的數目已超過二十九，有學者認為這是因為某些地方太小，未算作一個城。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-36"
+        ],
+        "parts": [
+          {
+            "text": "猶大高原的名單，末尾寫的是："
+          },
+          {
+            "source": "和合本",
+            "ref": "書15:36",
+            "file": "raw_scripture/約書亞記/第15章.txt",
+            "line": 36,
+            "quote": "沙拉音、亞底他音、基底拉、基底羅他音，共十四座城，還有屬城的村莊。"
+          },
+          {
+            "text": "從書15:33 數到書15:36，一共十五個名字。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "judah-lowland-gt"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "約書亞記綜合解讀",
+            "ref": "書15:36",
+            "file": "raw_data/ccbiblestudy_GT_joshua_15.txt",
+            "line": 481,
+            "quote": "這裡數點了十五座城，但基底拉和基底羅他音可能是同一座城的名字，所以總數是十四座城（36節）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-15"
+        ],
+        "parts": [
+          {
+            "text": "西布倫的書19:15 只列了五個名字，卻寫十二座城："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:15",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 15,
+            "quote": "還有加他、拿哈拉、伸崙、以大拉、伯利恆，共十二座城，還有屬城的村莊。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-ct-cities"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書19:15",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 134,
+            "quote": "『共有十二座城』這裡僅列五座城，可能是邊界城，且不一定屬於西布倫的地業。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-gt-copy"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "約書亞記研經資料(蔡哲民等)",
+            "ref": "書19:15",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 196,
+            "quote": "19:15 提到西布倫的領土內有12座城市，但是只有5座在這整段提及，可能是抄本文字佚失導致。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-30",
+          "jos-19-38"
+        ],
+        "parts": [
+          {
+            "text": "亞設的書19:30 和拿弗他利的書19:38 也有總數："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:30",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 30,
+            "quote": "又有烏瑪、亞弗、利合，共二十二座城，還有屬城的村莊。"
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:38",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 38,
+            "quote": "以利穩、密大伊勒、和璉、伯亞納、伯示麥，共十九座城，還有屬城的村莊。"
+          },
+          {
+            "text": "亞設的書19:25–30 把疆界經過的地點和城名接連寫在一起（例如往西達到迦密、直到西頓大城），只在末尾報二十二座，沒有標出哪些名字算在內；本站把這段出現的地名逐一數出二十三個。"
+          },
+          {
+            "text": "拿弗他利的書19:33–34 先寫疆界，經過希利弗、撒拿音的橡樹、亞大米尼吉、雅比聶、拉共、亞斯納他泊、戶割，共七個地名；書19:35 才開始列堅固的城，到書19:38 一共十六個名字。七個加十六個，就是本站數出的二十三個。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "naphtali-ct-count"
+        ],
+        "parts": [
+          {
+            "text": "十九這個總數怎麼算，黃迦勒有說明："
+          },
+          {
+            "source": "CT",
+            "ref": "書19:38",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 299,
+            "quote": "『共十九座城』33~38節所列城鎮合計。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-30"
+        ],
+        "parts": [
+          {
+            "text": "睚珥的城邑，經文寫共六十個，這節沒有逐城列名："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:30",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 30,
+            "quote": "並在巴珊、睚珥的一切城邑，共六十個。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jair-bh-sixty"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書13:30",
+            "file": "raw_data/biblehub_study_joshua_13.txt",
+            "line": 997,
+            "quote": "The sixty cities included the fortified settlements of Og’s former kingdom in Argob (Deuteronomy 3:4–5).",
+            "translation": "這六十座城包括噩王舊國在亞珥歌波的堅固城邑（申命記3:4–5）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "judah-south-gt-lei",
+          "judah-south-gt-qian",
+          "judah-lowland-gt",
+          "zebulun-ct-cities",
+          "zebulun-gt-copy",
+          "jair-bh-sixty",
+          "naphtali-ct-count"
+        ],
+        "parts": [
+          {
+            "text": "註釋書對其中幾處有解釋。猶大南地的差額，《約書亞記雷氏研讀本》說其中九個可能太小，稱不上城市，也可能屬於西緬的地業；《串珠聖經注釋》說有學者認為這是因為某些地方太小，未算作一個城。猶大高原，拾穗的約書亞記綜合解讀說基底拉和基底羅他音可能是同一座城的名字。西布倫那五座，黃迦勒說可能是邊界城，不一定屬於西布倫，拾穗收的蔡哲民等研經資料則說可能是抄本文字佚失。拿弗他利的十九座，黃迦勒說是書19:33–38 所列城鎮合計。BibleHub 說睚珥的六十座城包括噩王舊國在亞珥歌波的堅固城邑。"
+          }
+        ]
+      }
+    ]
+  },
+  "problem-judah-on-jordan": {
+    "id": "problem-judah-on-jordan",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-34"
+        ],
+        "parts": [
+          {
+            "text": "書19:34 寫拿弗他利地業的邊界，最後一句提到約但河那裡的猶大："
+          },
+          {
+            "source": "和合本",
+            "ref": "書19:34",
+            "file": "raw_scripture/約書亞記/第19章.txt",
+            "line": 34,
+            "quote": "又轉向西到亞斯納他泊，從那裡通到戶割，南邊到西布倫，西邊到亞設，又向日出之地，達到約但河那裡的猶大。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "naphtali-ct-judah"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書19:34",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 271,
+            "quote": "拿弗他利支派的地業並未與猶大相鄰，本句意指約但河向南流直到死海，猶大地就在死海的西面；另有聖經學者認為猶大是靠近約但河岸的一個城鎮名，但無跡可尋。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "judah-jordan-gt-jair"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "約書亞記綜合解讀",
+            "ref": "書19:34",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 459,
+            "quote": "「約旦河那裡的猶大」（35節），可能指河東瑪拿西半支派睚珥的二十三座城邑（代上二22）。睚珥的祖父是猶大人，祖母是瑪拿西人，所得的地業在約旦河東的基列地（十三30）"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "judah-jordan-bh-far"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書19:34",
+            "file": "raw_data/biblehub_study_joshua_19.txt",
+            "line": 1058,
+            "quote": "Judah’s principal inheritance lay far south of Naphtali, making this boundary reference difficult to identify geographically.",
+            "translation": "猶大主要的地業遠在拿弗他利以南，這處邊界的記載因此很難在地理上指認。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "judah-jordan-map"
+        ],
+        "parts": [
+          {
+            "text": "地圖上，拿弗他利的邊界走到這裡就斷開，沒有畫到某個確定的地方。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "naphtali-ct-judah",
+          "judah-jordan-gt-jair",
+          "judah-jordan-bh-far"
+        ],
+        "parts": [
+          {
+            "text": "各家的說法有三種。黃迦勒說這句話指約但河向南流到死海，猶大地就在死海西面；黃迦勒也提到另有學者認為猶大是約但河岸邊的一座城鎮，但沒有留下痕跡。拾穗的約書亞記綜合解讀說，這句話可能指河東瑪拿西半支派睚珥的二十三座城邑。BibleHub 只說猶大主要的地業遠在拿弗他利以南，這處邊界難以在地理上指認。"
+          }
+        ]
+      }
+    ]
+  },
+  "problem-reuben-gad": {
+    "id": "problem-reuben-gad",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-13-23",
+          "jos-13-27"
+        ],
+        "parts": [
+          {
+            "text": "流便在南邊，迦得在北邊，兩家的西邊都寫到約但河。流便這樣寫："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:23",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 23,
+            "quote": "流便人的境界就是約但河與靠近約但河的地。"
+          },
+          {
+            "text": "迦得這樣寫："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:27",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 27,
+            "quote": "以及約但河與靠近約但河的地，直到基尼烈海的極邊，都在約但河東。"
+          },
+          {
+            "text": "兩家在河邊從哪裡接起，經文沒有寫。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "reuben-gad-ct-east-bank",
+          "reuben-gad-ct-reuben-west",
+          "reuben-gad-ct-gad"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書13:23",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 242,
+            "quote": "指約但河東岸之地。"
+          },
+          {
+            "source": "CT",
+            "ref": "書13:23",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 360,
+            "quote": "「流便人的境界就是約但河與靠近約但河的地」(23節)：流便支派西面的境界。"
+          },
+          {
+            "source": "CT",
+            "ref": "書13:27",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 366,
+            "quote": "「希實本王西宏國中的餘地，以及約但河與靠近約但河的地，直到基尼烈海的極邊，都在約但河東」(27節)：迦得支派北面和西面的境界。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "reuben-gad-gt-reuben",
+          "reuben-gad-gt-gad"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《約書亞記雷氏研讀本》",
+            "ref": "書13:15–23",
+            "file": "raw_data/ccbiblestudy_GT_joshua_13.txt",
+            "line": 253,
+            "quote": "從前由摩押人佔領，這時分給流便支派的土地，位於死海的正東面。"
+          },
+          {
+            "source": "GT",
+            "subsource": "《約書亞記雷氏研讀本》",
+            "ref": "書13:24–28",
+            "file": "raw_data/ccbiblestudy_GT_joshua_13.txt",
+            "line": 350,
+            "quote": "分給迦得支派，位於死海以北的土地，原本是基列的一部分。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "reuben-gad-gt-valley"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《聖經精讀本──約書亞記註解》",
+            "ref": "書13:24–28",
+            "file": "raw_data/ccbiblestudy_GT_joshua_13.txt",
+            "line": 354,
+            "quote": "迦得支派之所以如此佔據狹長的約但谷地帶是因其地型上的優勢。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "gad-gt-jordan-valley"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "約書亞記綜合解讀",
+            "ref": "書13:24–28",
+            "file": "raw_data/ccbiblestudy_GT_joshua_13.txt",
+            "line": 356,
+            "quote": "他們位於流便支派的北部，包括「希實本王西宏國中的餘地」(27節），以及向北一直到加利利海的約旦河穀狹長地帶。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "reuben-gad-bh-reuben",
+          "reuben-gad-bh-heshbon"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書13:23",
+            "file": "raw_data/biblehub_study_joshua_13.txt",
+            "line": 762,
+            "quote": "Reuben’s inheritance lay east of the Jordan River, with the river forming its western boundary.",
+            "translation": "流便的產業在約但河東，河是它的西界。"
+          },
+          {
+            "source": "BH",
+            "ref": "書13:26",
+            "file": "raw_data/biblehub_study_joshua_13.txt",
+            "line": 852,
+            "quote": "Heshbon, formerly ruled by Sihon the Amorite, stood as a major landmark east of the Jordan and marked the southern reach of Gad’s inheritance near Reuben’s territory.",
+            "translation": "希實本從前是亞摩利人西宏的城，是約但河東的一處主要地標，標出迦得產業在南邊靠近流便地界的盡頭。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "reuben-gad-map"
+        ],
+        "parts": [
+          {
+            "text": "地圖上，流便的西邊沿著鹽海東岸，迦得的西邊沿著約但河東岸，兩家交接的地方留一小段斷口，沒有硬接起來。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "reuben-gad-ct-reuben-west",
+          "reuben-gad-gt-reuben",
+          "reuben-gad-gt-gad",
+          "reuben-gad-gt-valley",
+          "reuben-gad-bh-reuben",
+          "reuben-gad-bh-heshbon"
+        ],
+        "parts": [
+          {
+            "text": "黃迦勒說流便的西界是約但河東岸；拾穗《約書亞記雷氏研讀本》說流便的地在死海正東；BibleHub 說約但河是流便的西界。迦得在流便北邊：黃迦勒說是北面和西面的邊界，拾穗說是死海以北、沿約但谷地向北到加利利海的一條狹長地帶，BibleHub 說希實本是迦得產業在南邊的盡頭，靠近流便。這些說法都沒有寫兩家在河邊的分界在哪裡。"
+          }
+        ]
+      }
+    ]
+  },
+  "problem-shihor": {
+    "id": "problem-shihor",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-13-3"
+        ],
+        "parts": [
+          {
+            "text": "書13:3 列出未得之地，從埃及前的西曷河往北，直到以革倫的境界。西曷河是哪一條河，各家有兩個方向："
+          },
+          {
+            "source": "和合本",
+            "ref": "書13:3",
+            "file": "raw_scripture/約書亞記/第13章.txt",
+            "line": 3,
+            "quote": "從埃及前的西曷河往北，直到以革倫的境界，就算屬迦南人之地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "shihor-ct-two"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書13:3",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 56,
+            "quote": "『埃及前的西曷河』指埃及與以色列人領地的邊界小河，有謂尼羅河的東面支流，有謂即埃及小河"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "shihor-gt-lei"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《約書亞記雷氏研讀本》",
+            "ref": "書13:3",
+            "file": "raw_data/ccbiblestudy_GT_joshua_13.txt",
+            "line": 71,
+            "quote": "“西曷河”可能指尼羅河或埃及河(艾亞利詩河道是Wadi el~Arish）最東面的支流。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "shihor-gt-qidao"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《啟導本聖經約書亞記註釋》",
+            "ref": "書13:3",
+            "file": "raw_data/ccbiblestudy_GT_joshua_13.txt",
+            "line": 73,
+            "quote": "西曷河為以色列國與埃及邊界的埃及小河(民三十四5）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "shihor-gt-egypt-brook"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": null,
+            "ref": "書13:3",
+            "file": "raw_data/ccbiblestudy_GT_joshua_13.txt",
+            "line": 63,
+            "quote": "「埃及前的西曷河」(3節）就是埃及小河。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "shihor-gt-later"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": null,
+            "ref": "書13:3",
+            "file": "raw_data/ccbiblestudy_GT_joshua_13.txt",
+            "line": 75,
+            "quote": "「西曷河」：有時指尼羅河盡東的支流(賽23：3），有時指西乃沙漠東北角的埃及小河(書15：4），這裡可能是後者。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "shihor-bh-border"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書13:3",
+            "file": "raw_data/biblehub_study_joshua_13.txt",
+            "line": 73,
+            "quote": "The Shihor marked Israel’s southwestern boundary near Egypt, the land of Israel’s former bondage.",
+            "translation": "西曷河標出以色列西南方靠近埃及的邊界，埃及是以色列從前為奴之地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "shihor-map"
+        ],
+        "parts": [
+          {
+            "text": "地圖上，西曷河和埃及小河標在同一處，尼羅河最東邊支流那一說，寫在補充說明裡。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "shihor-ct-two",
+          "shihor-gt-lei",
+          "shihor-gt-qidao",
+          "shihor-gt-egypt-brook",
+          "shihor-gt-later",
+          "shihor-bh-border"
+        ],
+        "parts": [
+          {
+            "text": "黃迦勒和《約書亞記雷氏研讀本》把尼羅河最東邊的支流與埃及小河並列為兩種可能。《啟導本聖經約書亞記註釋》和拾穗的另一段直接說是埃及小河。拾穗還有一段指出兩種用法都有，這裡可能是埃及小河。BibleHub 只說它是以色列西南邊靠近埃及的界。"
+          }
+        ]
+      }
+    ]
+  },
+  "problem-taanach": {
+    "id": "problem-taanach",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-17-11",
+          "jos-12-21",
+          "jos-21-25",
+          "jdg-1-27"
+        ],
+        "parts": [
+          {
+            "text": "他納出現在好幾處經文：瑪拿西在以薩迦、亞設境內得到的城（書17:11）、列在戰敗的王之中的城（書12:21）、給利未人的城（書21:25），還有士師記裡沒有趕出居民的城（士1:27）。註釋寫它在米吉多的哪一邊，方向不一樣。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taanach-ct-location"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_CT_joshua_17.txt",
+            "line": 116,
+            "quote": "『他納』位於米吉多東南方約8公里，以伯蓮西北方約11公里"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taanach-gt-judges"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": null,
+            "ref": "士1:27",
+            "file": "raw_data/ccbiblestudy_GT_judges_1.txt",
+            "line": 495,
+            "quote": "「他納」：位於米吉多東南8公里處。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taanach-gt-other-view",
+          "taanach-gt-nw-km"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": null,
+            "ref": "書12:21",
+            "file": "raw_data/ccbiblestudy_GT_joshua_12.txt",
+            "line": 290,
+            "quote": "另有學者認為他納是位於米吉多東南方。"
+          },
+          {
+            "source": "GT",
+            "subsource": null,
+            "ref": "書12:21",
+            "file": "raw_data/ccbiblestudy_GT_joshua_12.txt",
+            "line": 289,
+            "quote": "創建於米吉多西北約六公里，俯瞰耶斯列谷之山頂上，今名蒂因尼克遺址"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taanach-gt-location"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "華爾頓《約書亞記背景注釋》",
+            "ref": "書17:11",
+            "file": "raw_data/ccbiblestudy_GT_joshua_17.txt",
+            "line": 131,
+            "quote": "他納（米吉多西北四哩的蒂因尼克遺址）"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taanach-map"
+        ],
+        "parts": [
+          {
+            "text": "地圖上，他納畫在米吉多的東南邊。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taanach-ct-location",
+          "taanach-gt-judges",
+          "taanach-gt-other-view",
+          "taanach-gt-nw-km",
+          "taanach-gt-location"
+        ],
+        "parts": [
+          {
+            "text": "黃迦勒和拾穗士師記1章的註解寫他納在米吉多東南約八公里。拾穗書12章的註解提到另有學者認為它在米吉多東南方，同一段另一句寫的是米吉多西北約六公里。華爾頓《約書亞記背景注釋》寫的是米吉多西北四哩。"
+          }
+        ]
+      }
+    ]
+  },
+  "problem-zebulun-sea": {
+    "id": "problem-zebulun-sea",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-10",
+          "jos-19-11",
+          "jos-19-12",
+          "jos-19-13",
+          "jos-19-14",
+          "gen-49-13"
+        ],
+        "parts": [
+          {
+            "text": "書19:10–14 寫西布倫的界線，沒有提到海。創世記裡雅各的祝福卻說："
+          },
+          {
+            "source": "和合本",
+            "ref": "創49:13",
+            "file": "raw_scripture/創世記/第49章.txt",
+            "line": 13,
+            "quote": "西布倫必住在海口，必成為停船的海口；他的境界必延到西頓。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-kc-seas"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書19:10–16",
+            "file": "raw_data/kingcomments_joshua_19.txt",
+            "line": 27,
+            "quote": "The inheritance of the tribe of Zebulun is bordered on the west side by the Mediterranean Sea and on the east side by the sea of Tiberias.",
+            "translation": "西布倫支派的產業，西邊以地中海為界，東邊以提比哩亞海為界。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-gt-inland"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《聖經精讀本──約書亞記註解》",
+            "ref": "書19:10–16",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 114,
+            "quote": "西布倫支派的境界相當於迦南北部的內陸地帶<14:1-5,12支派的地界>。這似乎不符合雅各的預言,西布倫將住在海口。(創49:13),但是,若能承認位於貿易要道的西布倫支派因經商而繁盛的事實,這一點就可以得到解決。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-gt-road"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "約書亞記綜合解讀",
+            "ref": "書19:10–16",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 116,
+            "quote": "雖然西布倫的地不在地中海沿岸，但耶斯列平原有古代國際貿易路線「沿海的路」（賽九1）通過"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-gt-acco",
+          "zebulun-gt-notfit"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": null,
+            "ref": "書19:15",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 188,
+            "quote": "西布倫的領土並沒有延伸到地中海，而且西布倫與海岸惟一的關聯好像是它和亞柯之間的貿易"
+          },
+          {
+            "source": "GT",
+            "subsource": null,
+            "ref": "書19:15",
+            "file": "raw_data/ccbiblestudy_GT_joshua_19.txt",
+            "line": 188,
+            "quote": "但這似乎不合創 49:13 和 申 33:18-19 的記載"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-bh-coast",
+          "zebulun-bh-med"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書19:10–16",
+            "file": "raw_data/biblehub_study_joshua_19.txt",
+            "line": 261,
+            "quote": "Zebulun’s territory lay near productive valleys and important travel routes, providing opportunities consistent with Jacob’s blessing concerning commerce and access toward the coast (Genesis 49:13).",
+            "translation": "西布倫的領土靠近物產豐富的谷地和重要的交通要道，這些條件與雅各祝福中關於商貿以及通往海岸的話相合（創世記49:13）。"
+          },
+          {
+            "source": "BH",
+            "ref": "書19:11",
+            "file": "raw_data/biblehub_study_joshua_19.txt",
+            "line": 272,
+            "quote": "Zebulun’s boundary advanced toward the Mediterranean region, marking the inheritance God assigned to the tribe.",
+            "translation": "西布倫的邊界向地中海一帶推進，標出神分給這支派的地業。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-ct-surrounded"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書19:10–16",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 422,
+            "quote": "西布倫支派的地業是被以薩迦、亞設、拿弗他利三支派包圍。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "zebulun-kc-seas",
+          "zebulun-gt-inland",
+          "zebulun-gt-road",
+          "zebulun-gt-acco",
+          "zebulun-gt-notfit",
+          "zebulun-bh-coast",
+          "zebulun-ct-surrounded"
+        ],
+        "parts": [
+          {
+            "text": "KingComments 說西布倫的西邊是地中海、東邊是提比哩亞海。《聖經精讀本》和拾穗的約書亞記綜合解讀說西布倫的地在內陸，不在地中海沿岸，並用貿易路線來解釋雅各的祝福。拾穗另一段未署名的註解也說西布倫沒有延伸到地中海，與海岸的關聯好像是和亞柯之間的貿易，接著說這似乎不合創49:13 和申33:18–19 的記載。BibleHub 說它靠近通往海岸的要道。黃迦勒只說它被以薩迦、亞設、拿弗他利三個支派包圍。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-01": {
+    "id": "scene-01",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-13-7"
+        ],
+        "parts": [
+          {
+            "text": "現在要分的，是給九個支派和瑪拿西半個支派（書13:7）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "scene-01-kc-campaign"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書13:1–7",
+            "file": "raw_data/kingcomments_joshua_13.txt",
+            "line": 7,
+            "quote": "The enemy’s main power is broken. Joshua has taken the whole the land (Jos 11:23). From Joshua 13 onward, the tribes, starting with the two and a half tribes on the other side of the Jordan, are each apportioned their own inheritance. They have to take possession of it themselves.",
+            "translation": "敵人的主力已經被擊破。約書亞已經取得全地（書11:23）。從約書亞記13章起，各支派各自分到自己的產業，先從約但河另一邊的兩個半支派開始。他們得自己去佔領。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-6",
+          "scene-01-ct-allotment"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書13:6",
+            "file": "raw_data/ccbiblestudy_CT_joshua_13.txt",
+            "line": 91,
+            "quote": "意指以上2~6節所列述的這些地，雖尚未實際佔領，但可視同領地給予拈鬮分配。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-02": {
+    "id": "scene-02",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-13-9",
+          "jos-13-10",
+          "jos-13-11",
+          "jos-13-12"
+        ],
+        "parts": [
+          {
+            "text": "河東的地從亞嫩谷邊的亞羅珥和米底巴的全平原起，包括亞摩利王西宏在希實本的諸城，以及基列、黑門全山和巴珊王噩的全國（書13:9–12）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-13-13"
+        ],
+        "parts": [
+          {
+            "text": "基述人和瑪迦人沒有被趕逐，仍然住在以色列中（書13:13）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "scene-02-bh-moses"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書13:15",
+            "file": "raw_data/biblehub_study_joshua_13.txt",
+            "line": 503,
+            "quote": "Moses distributed the territory east of the Jordan before his death, carrying out the LORD’s command and securing an inheritance for Israel’s tribes.",
+            "translation": "摩西在去世之前分配了約但河東的地，執行了耶和華的命令，為以色列的各支派確保了產業。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-03": {
+    "id": "scene-03",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-14-1",
+          "jos-14-2",
+          "jos-14-4"
+        ],
+        "parts": [
+          {
+            "text": "河西的地，由祭司以利亞撒、嫩的兒子約書亞和各支派的族長，照耶和華藉摩西的吩咐，拈鬮分給九個半支派（書14:1–2）。利未人沒有分到地，但分到居住的城邑，和牧養牲畜的郊野（書14:4）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-14-7",
+          "jos-14-9",
+          "jos-14-10",
+          "jos-14-11"
+        ],
+        "parts": [
+          {
+            "text": "迦勒四十歲時，被摩西從加低斯巴尼亞打發去窺探這地，摩西當日起誓，他腳所踏之地要歸他和子孫永遠為業（書14:7、9）。現在他八十五歲，力量還像那天一樣，無論是爭戰，是出入（書14:10–11）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-14-14",
+          "jos-14-15"
+        ],
+        "parts": [
+          {
+            "text": "希伯崙從此成了迦勒的產業，因為他專心跟從耶和華（書14:14）。這城從前名叫基列亞巴，亞巴是亞衲族中最尊大的人；這時國中太平，沒有爭戰了（書14:15）。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-04": {
+    "id": "scene-04",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-15-2",
+          "jos-15-3",
+          "jos-15-5",
+          "jos-15-6",
+          "jos-15-7",
+          "jos-15-9",
+          "jos-15-10",
+          "jos-15-11"
+        ],
+        "parts": [
+          {
+            "text": "南界從鹽海盡邊朝南的海汊起，經過亞克拉濱坡的南邊、尋、加低斯巴尼亞的南邊（書15:2–3）。東界是從鹽海南邊到約但河口（書15:5）。北界從約但河口的海汊起，經過伯曷拉、亞割谷、隱示麥泉、隱羅結（書15:5–7），經過欣嫩子谷（書15:8），再往西延到基列耶琳、伯示麥，通到以革倫北邊，直通到海（書15:9–11）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-21",
+          "jos-15-32",
+          "scene-04-gt-city-groups"
+        ],
+        "parts": [
+          {
+            "text": "猶大的城邑很多："
+          },
+          {
+            "source": "GT",
+            "subsource": "《聖經精讀本──約書亞記註解》",
+            "ref": "書15:20–62",
+            "file": "raw_data/ccbiblestudy_GT_joshua_15.txt",
+            "line": 27,
+            "quote": "屬於猶大支派的城邑可分為南邊的城邑(21-32節)、高原(33-47節)、山地(48-60節)、曠野(61,62節)等四個區域。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-15-13",
+          "jos-15-14",
+          "jos-15-16",
+          "jos-15-17"
+        ],
+        "parts": [
+          {
+            "text": "猶大境內基列亞巴（就是希伯崙）那一段地分給了迦勒（書15:13）。迦勒從那裡趕出亞衲族的三個族長（書15:14），又把女兒押撒給奪取基列西弗的俄陀聶為妻（書15:16–17）。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-05": {
+    "id": "scene-05",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-16-2",
+          "jos-16-3",
+          "jos-16-4",
+          "jos-16-5",
+          "jos-17-10"
+        ],
+        "parts": [
+          {
+            "text": "界線從伯特利、路斯往西下到下伯和崙，直到基色，通到海（書16:2–3）。約瑟的兩個兒子瑪拿西、以法蓮各得地業（書16:4）；以法蓮的東界是從亞他綠亞達到上伯和崙（書16:5）。南歸以法蓮，北歸瑪拿西，以海為界；北邊到亞設，東邊到以薩迦（書17:10）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-16-1",
+          "scene-05-kc-joseph-border"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書16:1–4",
+            "file": "raw_data/kingcomments_joshua_16.txt",
+            "line": 21,
+            "quote": "The south border of Joseph is the north border of Benjamin and Dan. In width, their territory extends over the whole land, from the Jordan to the Mediterranean Sea.",
+            "translation": "約瑟的南界，就是便雅憫和但的北界。他們的地從約但河到地中海，橫貫整片地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-11",
+          "jos-17-12",
+          "jos-17-13"
+        ],
+        "parts": [
+          {
+            "text": "瑪拿西在以薩迦和亞設境內，另有六個地名：伯善、以伯蓮、多珥、隱多珥、他納、米吉多（書17:11）。瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地（書17:12）。以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出（書17:13）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-15",
+          "jos-17-16",
+          "jos-17-17",
+          "jos-17-18"
+        ],
+        "parts": [
+          {
+            "text": "約書亞回答約瑟的子孫，山地容不下就上去砍伐樹林，山地也要歸他們；迦南人雖有鐵車，雖然強盛，也能趕出去（書17:15–18）。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-06": {
+    "id": "scene-06",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-18-5",
+          "jos-18-7"
+        ],
+        "parts": [
+          {
+            "text": "已經有地的支派，各有各的境內：猶大在南方，約瑟家在北方（書18:5）。流便、迦得和瑪拿西半支派，已經在約但河東得了摩西給他們的地業（書18:7）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-18-7"
+        ],
+        "parts": [
+          {
+            "text": "利未人在以色列人中間沒有分地，因為供耶和華祭司的職任就是他們的產業（書18:7）。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-07": {
+    "id": "scene-07",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-18-4",
+          "jos-18-2",
+          "ch18-surveyor-count"
+        ],
+        "parts": [
+          {
+            "text": "約書亞要每個支派選三個人（書18:4）。還沒分地的支派有七個（書18:2），合起來就是二十一人。他們要走遍那地，再回到約書亞那裡（書18:4）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-18-4"
+        ],
+        "parts": [
+          {
+            "text": "他們的任務，和合本寫作："
+          },
+          {
+            "source": "和合本",
+            "ref": "書18:4",
+            "file": "raw_scripture/約書亞記/第18章.txt",
+            "line": 4,
+            "quote": "按著各支派應得的地業寫明（或作：畫圖）"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ch18-map"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": null,
+            "ref": "書18:4",
+            "file": "raw_data/ccbiblestudy_GT_joshua_18.txt",
+            "line": 70,
+            "quote": "原文的意思的確是「書寫」，不過一般都認為這是去繪製地圖。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ch18-itinerary"
+        ],
+        "parts": [
+          {
+            "text": "經文沒有交代他們各走哪條路，也沒有說哪一組負責哪一分（書18:4–9）。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-08": {
+    "id": "scene-08",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "ch18-scroll"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書18:9",
+            "file": "raw_data/ccbiblestudy_CT_joshua_18.txt",
+            "line": 94,
+            "quote": "『冊子』當時尚無紙張，是寫在「羊皮卷」上。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ch18-record"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書18:9",
+            "file": "raw_data/biblehub_study_joshua_18.txt",
+            "line": 282,
+            "quote": "The written survey carefully recorded the cities and regions so that the land could be distributed fairly by lot.",
+            "translation": "這份書面的勘查仔細記下了各城邑與地區，好讓土地能用拈鬮公平分配。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-09": {
+    "id": "scene-09",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "ch18-before-god"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書18:10",
+            "file": "raw_data/kingcomments_joshua_18.txt",
+            "line": 39,
+            "quote": "Joshua casts the lot, in dependence on God, before Him, and assigns the seven parts of the land to the seven tribes.",
+            "translation": "約書亞倚靠神，在神面前拈鬮，把土地的七份分給七個支派。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ch18-assignment"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書18:6–10",
+            "file": "raw_data/biblehub_study_joshua_18.txt",
+            "line": 161,
+            "quote": "The survey established the portions, but the lot determined which tribe would receive each portion.",
+            "translation": "勘查定出了各份地，而拈鬮決定哪個支派領受哪一份。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-10": {
+    "id": "scene-10",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-18-11",
+          "jos-18-12",
+          "jos-18-20"
+        ],
+        "parts": [
+          {
+            "text": "第一鬮是便雅憫。北界從約但河起，貼近耶利哥的北邊，往西通過山地，到伯亞文的曠野（書18:12）。東界就是約但河（書18:20）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-18-21",
+          "jos-18-22",
+          "jos-18-24",
+          "jos-18-25",
+          "jos-18-28"
+        ],
+        "parts": [
+          {
+            "text": "城邑分兩組，第一組共十二座城（書18:21–24），第二組共十四座城（書18:25–28），其中有耶布斯（就是耶路撒冷），各有屬城的村莊。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "ch18-lots"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "華爾頓《約書亞記背景注釋》",
+            "ref": "書18:6–10",
+            "file": "raw_data/ccbiblestudy_GT_joshua_18.txt",
+            "line": 84,
+            "quote": "各支派按既定的次序差派代表，然後拈鬮決定該支派所得的是哪片土地。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-11": {
+    "id": "scene-11",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-2",
+          "jos-19-6",
+          "jos-19-7",
+          "jos-19-8"
+        ],
+        "parts": [
+          {
+            "text": "經文列了兩組城：第一組共十三座城（書19:2–6），第二組共四座城（書19:7）。這些城邑四圍的村莊，一直到巴拉比珥，就是南地的拉瑪（書19:8）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "simeon-border"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書19:8",
+            "file": "raw_data/ccbiblestudy_CT_joshua_19.txt",
+            "line": 85,
+            "quote": "西緬支派的地業沒有明確的界線。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-12": {
+    "id": "scene-12",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-11",
+          "jos-19-12",
+          "jos-19-14"
+        ],
+        "parts": [
+          {
+            "text": "從撒立往西上到瑪拉拉、大巴設（書19:11），又往東轉，經過吉斯綠他泊的境界、大比拉、雅非亞（書19:12），最後通到伊弗他伊勒谷（書19:14）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-15"
+        ],
+        "parts": [
+          {
+            "text": "城邑那一節列出加他、拿哈拉、伸崙、以大拉、伯利恆五個名字，經文寫的是共十二座城，還有屬城的村莊（書19:15）。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-13": {
+    "id": "scene-13",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-18"
+        ],
+        "parts": [
+          {
+            "text": "境界從耶斯列、基蘇律、書念起（書19:18）。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-14": {
+    "id": "scene-14",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-26",
+          "jos-19-28"
+        ],
+        "parts": [
+          {
+            "text": "境界往西達到迦密（書19:26），北邊到西頓大城（書19:28）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-30"
+        ],
+        "parts": [
+          {
+            "text": "經文寫的總數是二十二座城，還有屬城的村莊（書19:30）。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-15": {
+    "id": "scene-15",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-33",
+          "jos-19-34"
+        ],
+        "parts": [
+          {
+            "text": "境界通到約但河（書19:33）。南邊到西布倫，西邊到亞設，向東達到約但河那裡的猶大（書19:34）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-19-35",
+          "jos-19-38"
+        ],
+        "parts": [
+          {
+            "text": "堅固的城共十九座城，還有屬城的村莊（書19:35–38）。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-16": {
+    "id": "scene-16",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-40",
+          "jos-19-41",
+          "jos-19-46"
+        ],
+        "parts": [
+          {
+            "text": "第七鬮是但（書19:40）。他們的境界列出瑣拉、以實陶、伊珥示麥等地（書19:41），最後是約帕對面的地界（書19:46）。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-17": {
+    "id": "scene-17",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-18-11",
+          "jos-19-1",
+          "jos-19-10",
+          "jos-19-17",
+          "jos-19-24",
+          "jos-19-32",
+          "jos-19-40"
+        ],
+        "parts": [
+          {
+            "text": "七鬮依序是：便雅憫（書18:11）、西緬（書19:1）、西布倫（書19:10）、以薩迦（書19:17）、亞設（書19:24）、拿弗他利（書19:32）、但（書19:40）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-18-11",
+          "jos-19-1",
+          "jos-19-9",
+          "jos-19-47"
+        ],
+        "parts": [
+          {
+            "text": "其中兩個支派的地，經文交代了和鄰近支派的位置關係：便雅憫在猶大、約瑟子孫中間（書18:11）；西緬在猶大人地業中間，地業是從猶大人地業中得來的（書19:1、9）。但人則是後來越過原得的地界，攻取利善（書19:47）。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-18": {
+    "id": "scene-18",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-19-50",
+          "scene-18-bh-portion"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書19:49–50",
+            "file": "raw_data/biblehub_study_joshua_19.txt",
+            "line": 1540,
+            "quote": "Joshua received his portion only after the people had been provided for, displaying the humility and faithfulness that marked his leadership. By the Lord’s command, he received Timnath-serah in Ephraim’s hill country and rebuilt the city for his home.",
+            "translation": "約書亞是在百姓都得了分以後，才領受自己的一份，顯出他領導時一貫的謙卑與忠心。他照主的命令，得了以法蓮山地的亭拿西拉，重建那城，作為自己的住處。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-19": {
+    "id": "scene-19",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-20-2",
+          "jos-20-3"
+        ],
+        "parts": [
+          {
+            "text": "耶和華吩咐約書亞，叫以色列人設立逃城，使無心而誤殺人的，可以逃到那裡，躲避報血仇的人（書20:2–3）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-20-4",
+          "jos-20-5",
+          "jos-20-6"
+        ],
+        "parts": [
+          {
+            "text": "誤殺人的逃到城中，要站在城門口，把事情說給城內的長老聽，長老就把他收進城裡，給他地方住（書20:4）。報血仇的追來，長老不可把他交出去，因為他素無仇恨，是無心殺了人（書20:5）。他要站在會眾面前聽審判，等到那時的大祭司死了，才可以回到本城本家（書20:6）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-20-4",
+          "jos-20-6",
+          "scene-19-kc-gate"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書20:4–6",
+            "file": "raw_data/kingcomments_joshua_20.txt",
+            "line": 23,
+            "quote": "The escape from the avenger of blood by entering the city of refuge begins with an honest confession in the city gate, the place where the administration of the city speaks justice (Rth 4:1,11). The congregation of Israel (verse 6) must determine whether it happened accidentally.",
+            "translation": "藉著進入逃城，躲避報血仇的人，是從城門口誠實的供述開始的，城門是城中治理的人宣示公義的地方（得4:1,11）。以色列會眾（第6節）要判定這事是不是出於意外。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-20": {
+    "id": "scene-20",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-21-1",
+          "jos-21-2",
+          "jos-21-3"
+        ],
+        "parts": [
+          {
+            "text": "利未人的族長在示羅來見以利亞撒、約書亞和各支派的族長，說耶和華從前藉摩西吩咐，要給他們城邑居住，並城邑的郊野牧養牲畜（書21:1–2）。以色列人就從自己的地業中，把城邑和郊野給了利未人（書21:3）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-21-4",
+          "jos-21-5",
+          "jos-21-6",
+          "jos-21-7",
+          "jos-21-13",
+          "jos-21-21",
+          "jos-21-27",
+          "jos-21-32",
+          "jos-21-36",
+          "jos-21-38"
+        ],
+        "parts": [
+          {
+            "text": "這些城分給四組利未人：亞倫的子孫十三座（書21:4）、哥轄其餘的子孫十座（書21:5）、革順的子孫十三座（書21:6）、米拉利的子孫十二座（書21:7）。六座逃城也都列在這些城裡：希伯崙（書21:13）、示劍（書21:21）、哥蘭（書21:27）、基低斯（書21:32）、比悉（書21:36）、拉末（書21:38）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-21-41",
+          "scene-20-kc-instruction"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書21:1–42",
+            "file": "raw_data/kingcomments_joshua_21.txt",
+            "line": 7,
+            "quote": "The forty-eight Levite cities are scattered throughout the land. The Levites have the task of teaching the law in Israel. Because each tribe gives a few cities to the Levites, all Israelites can benefit from the service of the Levites.",
+            "translation": "四十八座利未人的城分散在全地。利未人的任務是在以色列中教導律法。因為每個支派都拿出幾座城給利未人，所有的以色列人都能從利未人的服事得益。"
+          }
+        ]
+      }
+    ]
+  },
+  "scene-21": {
+    "id": "scene-21",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-21-43",
+          "scene-21-kc-gift"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書21:43–45",
+            "file": "raw_data/kingcomments_joshua_21.txt",
+            "line": 9,
+            "quote": "He gives the land, He gives rest and He gives their enemies in their hands.",
+            "translation": "他賜下地，他賜下平安，他把仇敵交在他們手中。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-21-43",
+          "scene-21-bh-settlement"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書21:43",
+            "file": "raw_data/biblehub_study_joshua_21.txt",
+            "line": 1280,
+            "quote": "The tribes moved from wilderness wandering into established homes, fields, cities, and allotted territories.",
+            "translation": "各支派從曠野漂流，進入安定的家園、田地、城邑和分定的地界。"
+          }
+        ]
+      }
+    ]
+  },
+  "seg-kanah-01": {
+    "id": "seg-kanah-01",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-16-7",
+          "jos-16-8"
+        ],
+        "parts": [
+          {
+            "text": "以法蓮的東界寫到約但河為止（書16:6–7），接下來另起一段，從他普亞往西："
+          },
+          {
+            "source": "和合本",
+            "ref": "書16:7",
+            "file": "raw_scripture/約書亞記/第16章.txt",
+            "line": 7,
+            "quote": "達到耶利哥，通到約但河為止；"
+          },
+          {
+            "source": "和合本",
+            "ref": "書16:8",
+            "file": "raw_scripture/約書亞記/第16章.txt",
+            "line": 8,
+            "quote": "從他普亞往西，到加拿河，直通到海為止。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-16-6",
+          "jos-16-7",
+          "jos-16-8"
+        ],
+        "parts": [
+          {
+            "text": "這兩段怎麼接起來，經文沒有寫。他普亞進入河谷的確切地點，經文也沒有說。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-7",
+          "jos-17-8"
+        ],
+        "parts": [
+          {
+            "text": "他普亞有地、有城，也有水泉："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:7",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 7,
+            "quote": "往北到隱他普亞居民之地。"
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:8",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 8,
+            "quote": "他普亞地歸瑪拿西，只是瑪拿西境界上的他普亞城歸以法蓮子孫。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "kanah-01-gt-spring"
+        ],
+        "parts": [
+          {
+            "text": "隱他普亞指什麼："
+          },
+          {
+            "source": "GT",
+            "subsource": "《串珠聖經注釋》",
+            "ref": "書17:7",
+            "file": "raw_data/ccbiblestudy_GT_joshua_17.txt",
+            "line": 112,
+            "quote": "「隱他普亞」：即他普亞的水泉。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "kanah-01-ct-tappuah"
+        ],
+        "parts": [
+          {
+            "text": "他普亞的位置："
+          },
+          {
+            "source": "CT",
+            "ref": "書16:8",
+            "file": "raw_data/ccbiblestudy_CT_joshua_16.txt",
+            "line": 73,
+            "quote": "『他普亞』位於示劍南方約15公里，示羅西北方約8公里"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "tappuah-site"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": null,
+            "ref": "書16:8",
+            "file": "raw_data/ccbiblestudy_GT_joshua_16.txt",
+            "line": 97,
+            "quote": "大概是阿布札拉德酋長遺址"
+          }
+        ]
+      }
+    ]
+  },
+  "seg-kanah-02": {
+    "id": "seg-kanah-02",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-16-9"
+        ],
+        "parts": [
+          {
+            "text": "以法蓮除了自己的地，還在瑪拿西的地業中得了城邑："
+          },
+          {
+            "source": "和合本",
+            "ref": "書16:9",
+            "file": "raw_scripture/約書亞記/第16章.txt",
+            "line": 9,
+            "quote": "另外在瑪拿西人地業中得了些城邑和屬城的村莊。這都是分給以法蓮子孫的。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-9"
+        ],
+        "parts": [
+          {
+            "text": "這些城在加拿河的南邊："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:9",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 9,
+            "quote": "其界下到加拿河的南邊。在瑪拿西城邑中的這些城邑都歸以法蓮。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "kanah-02-ct-sides"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書17:9",
+            "file": "raw_data/ccbiblestudy_CT_joshua_17.txt",
+            "line": 96,
+            "quote": "即指加拿河的北邊歸瑪拿西，南邊歸以法蓮(參10節)。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "kanah-sides"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書16:8 註，引書17:9",
+            "file": "raw_data/biblehub_study_joshua_16.txt",
+            "line": 260,
+            "quote": "Joshua 17:9 places Ephraimite cities south of the brook and Manassite territory to its north, preserving order between neighboring tribes.",
+            "translation": "約書亞記17:9 把以法蓮的城邑放在河的南邊，把瑪拿西的地界放在河的北邊，維持了相鄰兩支派之間的次序。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-10"
+        ],
+        "parts": [
+          {
+            "text": "南北各歸哪一支派："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:10",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 10,
+            "quote": "南歸以法蓮，北歸瑪拿西，以海為界；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-16-9",
+          "jos-17-9"
+        ],
+        "parts": [
+          {
+            "text": "經文沒有逐一寫出這些城的名字，也沒有寫它們離河多遠。"
+          }
+        ]
+      }
+    ]
+  },
+  "seg-kanah-03": {
+    "id": "seg-kanah-03",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-17-9",
+          "kanah-sides"
+        ],
+        "parts": [
+          {
+            "text": "加拿河在以法蓮和瑪拿西之間，經文寫的是河的兩側："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:9",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 9,
+            "quote": "其界下到加拿河的南邊。在瑪拿西城邑中的這些城邑都歸以法蓮。瑪拿西的地界是在河北直通到海為止；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "kanah-sides"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書16:8 註，引書17:9",
+            "file": "raw_data/biblehub_study_joshua_16.txt",
+            "line": 260,
+            "quote": "Joshua 17:9 places Ephraimite cities south of the brook and Manassite territory to its north, preserving order between neighboring tribes.",
+            "translation": "約書亞記17:9 把以法蓮的城邑放在河的南邊，把瑪拿西的地界放在河的北邊，維持了相鄰兩支派之間的次序。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-16-8"
+        ],
+        "parts": [
+          {
+            "text": "以法蓮這一邊的記載從他普亞起："
+          },
+          {
+            "source": "和合本",
+            "ref": "書16:8",
+            "file": "raw_scripture/約書亞記/第16章.txt",
+            "line": 8,
+            "quote": "從他普亞往西，到加拿河，直通到海為止。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-17-8",
+          "tappuah-region"
+        ],
+        "parts": [
+          {
+            "text": "他普亞的地和他普亞的城歸屬不同："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:8",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 8,
+            "quote": "他普亞地歸瑪拿西，只是瑪拿西境界上的他普亞城歸以法蓮子孫。"
+          },
+          {
+            "source": "CT",
+            "ref": "書17:8",
+            "file": "raw_data/ccbiblestudy_CT_joshua_17.txt",
+            "line": 87,
+            "quote": "『他普亞地』指他普亞城的鄰接地"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "tappuah-site"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": null,
+            "ref": "書16:8",
+            "file": "raw_data/ccbiblestudy_GT_joshua_16.txt",
+            "line": 97,
+            "quote": "大概是阿布札拉德酋長遺址"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "kanah-wadi"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書16:8",
+            "file": "raw_data/biblehub_study_joshua_16.txt",
+            "line": 260,
+            "quote": "The Brook of Kanah, meaning “reed” or “stalk,” likely Wadi Qana, provided a recognizable natural boundary.",
+            "translation": "加拿河，意思是『蘆葦』或『莖』，大概就是加拿旱溪（Wadi Qana），是一條容易辨認的天然界線。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "kanah-confluence"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書16:8",
+            "file": "raw_data/ccbiblestudy_CT_joshua_16.txt",
+            "line": 73,
+            "quote": "『加拿河』是一條經常乾涸的旱溪，發源於示劍和示羅之間高約800公尺的山嶺，從東向西流往地中海，在距離海岸約10公里處與雅孔河會合，全長約46公里。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-16-8",
+          "jos-17-9"
+        ],
+        "parts": [
+          {
+            "text": "經文只說河的南邊和北邊，沒有說離河岸多遠。從河到海，經文寫的是："
+          },
+          {
+            "source": "和合本",
+            "ref": "書16:8",
+            "file": "raw_scripture/約書亞記/第16章.txt",
+            "line": 8,
+            "quote": "直通到海為止"
+          }
+        ]
+      }
+    ]
+  },
+  "seg-kanah-04": {
+    "id": "seg-kanah-04",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-17-9",
+          "jos-17-10"
+        ],
+        "parts": [
+          {
+            "text": "河的北邊是瑪拿西的地，經文說一直通到海："
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:9",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 9,
+            "quote": "瑪拿西的地界是在河北直通到海為止；"
+          },
+          {
+            "source": "和合本",
+            "ref": "書17:10",
+            "file": "raw_scripture/約書亞記/第17章.txt",
+            "line": 10,
+            "quote": "南歸以法蓮，北歸瑪拿西，以海為界；"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "kanah-04-ct-sea"
+        ],
+        "parts": [
+          {
+            "text": "海指哪一片："
+          },
+          {
+            "source": "CT",
+            "ref": "書17:10",
+            "file": "raw_data/ccbiblestudy_CT_joshua_17.txt",
+            "line": 103,
+            "quote": "『以海為界』指以地中海為西界"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "kanah-confluence"
+        ],
+        "parts": [
+          {
+            "text": "加拿河的樣子："
+          },
+          {
+            "source": "CT",
+            "ref": "書16:8",
+            "file": "raw_data/ccbiblestudy_CT_joshua_16.txt",
+            "line": 73,
+            "quote": "『加拿河』是一條經常乾涸的旱溪，發源於示劍和示羅之間高約800公尺的山嶺，從東向西流往地中海，在距離海岸約10公里處與雅孔河會合，全長約46公里。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "kanah-wadi"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書16:8",
+            "file": "raw_data/biblehub_study_joshua_16.txt",
+            "line": 260,
+            "quote": "The Brook of Kanah, meaning “reed” or “stalk,” likely Wadi Qana, provided a recognizable natural boundary.",
+            "translation": "加拿河，意思是『蘆葦』或『莖』，大概就是加拿旱溪（Wadi Qana），是一條容易辨認的天然界線。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-16-8",
+          "jos-17-9"
+        ],
+        "parts": [
+          {
+            "text": "經文只寫直通到海為止（書16:8、書17:9），沒有寫沿著哪一條水道入海，也沒有寫在哪裡入海。"
+          }
+        ]
+      }
+    ]
+  },
+  "taken-summary": {
+    "id": "taken-summary",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "jos-13-1",
+          "jos-13-2",
+          "jos-13-3",
+          "jos-13-4",
+          "jos-13-5",
+          "jos-13-6"
+        ],
+        "parts": [
+          {
+            "text": "書13章開頭，耶和華對年老的約書亞說，還有許多地方沒有得著，並列出非利士人的地、迦南人的地、西頓人的地和利巴嫩一帶（書13:1–5）。耶和華說他必趕出那裡的居民，又吩咐約書亞把這地拈鬮分給以色列人（書13:6）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "jos-21-43",
+          "jos-21-44",
+          "jos-21-45"
+        ],
+        "parts": [
+          {
+            "text": "書21章末了寫道，耶和華將向列祖起誓所應許的全地賜給以色列人，他們就得了為業，住在其中（書21:43）。仇敵中沒有一人站立得住（書21:44），應許的話一句也沒有落空（書21:45）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taken-kc-two-things",
+          "jos-13-1",
+          "jos-13-7"
+        ],
+        "parts": [
+          {
+            "source": "KC",
+            "ref": "書13:1–7",
+            "file": "raw_data/kingcomments_joshua_13.txt",
+            "line": 15,
+            "quote": "What must be taken possession of is determined by lot. Taking possession and dividing are two things.",
+            "translation": "必須去取得的地，是由拈鬮決定的。取得與分配是兩件事。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taken-ct-gradual"
+        ],
+        "parts": [
+          {
+            "source": "CT",
+            "ref": "書21:43",
+            "file": "raw_data/ccbiblestudy_CT_joshua_21.txt",
+            "line": 319,
+            "quote": "以色列人當時雖尚未完全征服迦南全地，但神已經事先明告，他們將逐漸佔據(參申七22)，直到以色列人人口增多，向著神全然順從，才能得到完全的應驗。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taken-gt-gradual"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "《約書亞記雷氏研讀本》",
+            "ref": "書21:43–45",
+            "file": "raw_data/ccbiblestudy_GT_joshua_21.txt",
+            "line": 256,
+            "quote": "以色列人確實仍未完全征服迦南地，但神已經告訴他們，他們將要逐漸佔據全地。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taken-gt-rights"
+        ],
+        "parts": [
+          {
+            "source": "GT",
+            "subsource": "約書亞記綜合解讀",
+            "ref": "書21:43–45",
+            "file": "raw_data/ccbiblestudy_GT_joshua_21.txt",
+            "line": 254,
+            "quote": "雖然迦南人還佔領著「未得之地」(十三1)，但這土地的使用權已經屬於以色列人了。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taken-bh-assignment"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書13:6",
+            "file": "raw_data/biblehub_study_joshua_13.txt",
+            "line": 216,
+            "quote": "Land not yet fully occupied was nevertheless assigned as Israel’s inheritance because God’s promise was certain.",
+            "translation": "尚未完全佔領的地，仍然分給以色列作產業，因為神的應許是確定的。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "taken-bh-rest"
+        ],
+        "parts": [
+          {
+            "source": "BH",
+            "ref": "書21:44",
+            "file": "raw_data/biblehub_study_joshua_21.txt",
+            "line": 1309,
+            "quote": "Later failures to drive out remaining inhabitants resulted from Israel’s disobedience, not from any inability in God to fulfill His promise.",
+            "translation": "後來沒有趕出剩下的居民，是因為以色列人不順服，並不是神沒有能力成就祂的應許。"
+          }
+        ]
+      }
+    ]
+  },
+  "tutorial": {
+    "id": "tutorial",
+    "paragraphs": [
+      {
+        "evidenceIds": [
+          "tutorial-1"
+        ],
+        "parts": [
+          {
+            "text": "先找一座城。在地圖上方的搜尋框打基色，再點清單裡的基色。"
+          },
+          {
+            "text": "找到了。地圖上的基色被紅圈圈起來，卡片在講這座城的事：上面是白話重點，往下是和合本經文。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "tutorial-2"
+        ],
+        "parts": [
+          {
+            "text": "點開卡片裡的各家怎麼說。"
+          },
+          {
+            "text": "卡片由淺到深排好。只想快速看懂，看最上面就夠了；想查證，或想看各家註釋怎麼讀，再往下點開。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "tutorial-3"
+        ],
+        "parts": [
+          {
+            "text": "點卡片裡的看加拿河這段界線。"
+          },
+          {
+            "text": "每一條界線都能點開，看經文怎麼寫、為什麼畫成實線或虛線、河的走向有多確定。虛線或斷開的地方，就是經文沒有細寫，或現在還找不到的地方。"
+          },
+          {
+            "text": "第一段到這裡。你已經會找城、開卡片，也能查一段界線是怎麼畫出來的。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "tutorial-4",
+          "jos-21-21"
+        ],
+        "parts": [
+          {
+            "text": "讓基色保持選著，點上面的分頁人怎麼住。"
+          },
+          {
+            "text": "切了分頁，基色還是選著，不用重找。地圖上各支派的底色淡下去，換成利未人的四十八座城浮上來。基色是其中一座，由以法蓮給出（書21:21）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "tutorial-5",
+          "jos-13-14",
+          "jos-21-26",
+          "jos-21-41"
+        ],
+        "parts": [
+          {
+            "text": "點組別按鈕裡的哥轄其餘的子孫，十座。"
+          },
+          {
+            "text": "這十座城都亮起來了。利未人沒有分到整片領土（書13:14），是分散住在各支派給的城裡（書21:41）。卡片把各支派給了哪些城列在一起，基色在其中（書21:21）。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "tutorial-6",
+          "jos-16-10"
+        ],
+        "parts": [
+          {
+            "text": "再點上面的分頁實際取得多少。"
+          },
+          {
+            "text": "還是同一座基色，換個角度看到另一件事：書16:10 說以法蓮沒有趕出住在基色的迦南人，讓他們留在以法蓮人中間做苦工。地圖上分了地，不代表當時已經完全拿下來。"
+          },
+          {
+            "text": "第二段到這裡。三個分頁看的是同一張地圖，選著一座城一路切換，就能把分給誰、誰去住、有沒有拿到串起來看。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "tutorial-7",
+          "jdg-1-29",
+          "jos-16-10"
+        ],
+        "parts": [
+          {
+            "text": "勾選卡片上方的約書亞死後（士師記第1章）。"
+          },
+          {
+            "text": "基色的卡片多出一欄，並列士1:29；地圖上基色旁邊也多了一個小記號。約書亞記和士師記寫的是不同時候的事，兩邊分開畫，不會混在一起。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "tutorial-8"
+        ],
+        "parts": [
+          {
+            "text": "點地圖左上角的本站經文重建圖・第1版（2026）。"
+          },
+          {
+            "text": "古代地名和疆界有很多考證上的討論。點開這裡，可以看這張圖用了哪些資料、怎麼取捨；以後有新證據改版，也會記在這裡。"
+          }
+        ]
+      },
+      {
+        "evidenceIds": [
+          "tutorial-9",
+          "jos-21-24",
+          "jos-21-25"
+        ],
+        "parts": [
+          {
+            "text": "按下方的捲到名冊，在名冊的搜尋框打迦特臨門。"
+          },
+          {
+            "text": "約書亞記有兩座城都叫迦特臨門，一座在但（書21:24），一座在瑪拿西（書21:25），名冊把它們分開列。點名冊裡找得到位置的城，畫面下方會先開一張小卡，不會把你正在讀的頁面拉走；想看地圖時，再按到地圖看。"
+          },
+          {
+            "text": "三段都做完了。你可以從開場故事順著經文一路讀下去，也可以隨時回到地圖，點任何一個支派、一段界線或一座城。"
+          }
+        ]
+      }
+    ]
+  }
+}

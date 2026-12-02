@@ -1,0 +1,77 @@
+id: problem-shihor
+paragraphs:
+- evidenceIds:
+  - jos-13-3
+  parts:
+  - text: 書13:3 列出未得之地，從埃及前的西曷河往北，直到以革倫的境界。西曷河是哪一條河，各家有兩個方向：
+  - source: 和合本
+    ref: 書13:3
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 3
+    quote: 從埃及前的西曷河往北，直到以革倫的境界，就算屬迦南人之地。
+- evidenceIds:
+  - shihor-ct-two
+  parts:
+  - source: CT
+    ref: 書13:3
+    file: raw_data/ccbiblestudy_CT_joshua_13.txt
+    line: 56
+    quote: 『埃及前的西曷河』指埃及與以色列人領地的邊界小河，有謂尼羅河的東面支流，有謂即埃及小河
+- evidenceIds:
+  - shihor-gt-lei
+  parts:
+  - source: GT
+    subsource: 《約書亞記雷氏研讀本》
+    ref: 書13:3
+    file: raw_data/ccbiblestudy_GT_joshua_13.txt
+    line: 71
+    quote: “西曷河”可能指尼羅河或埃及河(艾亞利詩河道是Wadi el~Arish）最東面的支流。
+- evidenceIds:
+  - shihor-gt-qidao
+  parts:
+  - source: GT
+    subsource: 《啟導本聖經約書亞記註釋》
+    ref: 書13:3
+    file: raw_data/ccbiblestudy_GT_joshua_13.txt
+    line: 73
+    quote: 西曷河為以色列國與埃及邊界的埃及小河(民三十四5）。
+- evidenceIds:
+  - shihor-gt-egypt-brook
+  parts:
+  - source: GT
+    subsource: null
+    ref: 書13:3
+    file: raw_data/ccbiblestudy_GT_joshua_13.txt
+    line: 63
+    quote: 「埃及前的西曷河」(3節）就是埃及小河。
+- evidenceIds:
+  - shihor-gt-later
+  parts:
+  - source: GT
+    subsource: null
+    ref: 書13:3
+    file: raw_data/ccbiblestudy_GT_joshua_13.txt
+    line: 75
+    quote: 「西曷河」：有時指尼羅河盡東的支流(賽23：3），有時指西乃沙漠東北角的埃及小河(書15：4），這裡可能是後者。
+- evidenceIds:
+  - shihor-bh-border
+  parts:
+  - source: BH
+    ref: 書13:3
+    file: raw_data/biblehub_study_joshua_13.txt
+    line: 73
+    quote: The Shihor marked Israel’s southwestern boundary near Egypt, the land of Israel’s former bondage.
+    translation: 西曷河標出以色列西南方靠近埃及的邊界，埃及是以色列從前為奴之地。
+- evidenceIds:
+  - shihor-map
+  parts:
+  - text: 地圖上，西曷河和埃及小河標在同一處，尼羅河最東邊支流那一說，寫在補充說明裡。
+- evidenceIds:
+  - shihor-ct-two
+  - shihor-gt-lei
+  - shihor-gt-qidao
+  - shihor-gt-egypt-brook
+  - shihor-gt-later
+  - shihor-bh-border
+  parts:
+  - text: 黃迦勒和《約書亞記雷氏研讀本》把尼羅河最東邊的支流與埃及小河並列為兩種可能。《啟導本聖經約書亞記註釋》和拾穗的另一段直接說是埃及小河。拾穗還有一段指出兩種用法都有，這裡可能是埃及小河。BibleHub 只說它是以色列西南邊靠近埃及的界。

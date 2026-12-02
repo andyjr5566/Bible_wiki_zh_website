@@ -1,0 +1,675 @@
+{
+  "version": "1.0",
+  "events": [
+    {
+      "placeId": "place-gaza",
+      "tribeId": null,
+      "ref": "書11:22",
+      "kind": "存留",
+      "quote": "只在迦薩、迦特，和亞實突有留下的。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-gath",
+      "tribeId": null,
+      "ref": "書11:22",
+      "kind": "存留",
+      "quote": "只在迦薩、迦特，和亞實突有留下的。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-ashdod",
+      "tribeId": null,
+      "ref": "書11:22",
+      "kind": "存留",
+      "quote": "只在迦薩、迦特，和亞實突有留下的。",
+      "book": "書"
+    },
+    {
+      "placeId": null,
+      "tribeId": null,
+      "ref": "書13:1",
+      "kind": "未得之地",
+      "quote": "約書亞年紀老邁，耶和華對他說：你年紀老邁了，還有許多未得之地，",
+      "book": "書",
+      "placeName": "未得之地"
+    },
+    {
+      "placeId": "place-philistia",
+      "tribeId": null,
+      "ref": "書13:2",
+      "kind": "未得之地",
+      "quote": "就是非利士人的全境和基述人的全地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-geshur-south",
+      "tribeId": null,
+      "ref": "書13:2",
+      "kind": "未得之地",
+      "quote": "就是非利士人的全境和基述人的全地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-egypt",
+      "tribeId": null,
+      "ref": "書13:3",
+      "kind": "未得之地",
+      "quote": "從埃及前的西曷河往北，直到以革倫的境界，就算屬迦南人之地。有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地，並有南方亞衛人之地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-shihor",
+      "tribeId": null,
+      "ref": "書13:3",
+      "kind": "未得之地",
+      "quote": "從埃及前的西曷河往北，直到以革倫的境界，就算屬迦南人之地。有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地，並有南方亞衛人之地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-ekron",
+      "tribeId": null,
+      "ref": "書13:3",
+      "kind": "未得之地",
+      "quote": "從埃及前的西曷河往北，直到以革倫的境界，就算屬迦南人之地。有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地，並有南方亞衛人之地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-canaan",
+      "tribeId": null,
+      "ref": "書13:3",
+      "kind": "未得之地",
+      "quote": "從埃及前的西曷河往北，直到以革倫的境界，就算屬迦南人之地。有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地，並有南方亞衛人之地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-philistia",
+      "tribeId": null,
+      "ref": "書13:3",
+      "kind": "未得之地",
+      "quote": "從埃及前的西曷河往北，直到以革倫的境界，就算屬迦南人之地。有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地，並有南方亞衛人之地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-gaza",
+      "tribeId": null,
+      "ref": "書13:3",
+      "kind": "未得之地",
+      "quote": "從埃及前的西曷河往北，直到以革倫的境界，就算屬迦南人之地。有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地，並有南方亞衛人之地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-ashdod",
+      "tribeId": null,
+      "ref": "書13:3",
+      "kind": "未得之地",
+      "quote": "從埃及前的西曷河往北，直到以革倫的境界，就算屬迦南人之地。有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地，並有南方亞衛人之地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-ashkelon",
+      "tribeId": null,
+      "ref": "書13:3",
+      "kind": "未得之地",
+      "quote": "從埃及前的西曷河往北，直到以革倫的境界，就算屬迦南人之地。有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地，並有南方亞衛人之地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-gath",
+      "tribeId": null,
+      "ref": "書13:3",
+      "kind": "未得之地",
+      "quote": "從埃及前的西曷河往北，直到以革倫的境界，就算屬迦南人之地。有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地，並有南方亞衛人之地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-avvite-land",
+      "tribeId": null,
+      "ref": "書13:3",
+      "kind": "未得之地",
+      "quote": "從埃及前的西曷河往北，直到以革倫的境界，就算屬迦南人之地。有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地，並有南方亞衛人之地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-canaan",
+      "tribeId": null,
+      "ref": "書13:4",
+      "kind": "未得之地",
+      "quote": "又有迦南人的全地，並屬西頓人的米亞拉到亞弗，直到亞摩利人的境界。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-sidon",
+      "tribeId": null,
+      "ref": "書13:4",
+      "kind": "未得之地",
+      "quote": "又有迦南人的全地，並屬西頓人的米亞拉到亞弗，直到亞摩利人的境界。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-mearah",
+      "tribeId": null,
+      "ref": "書13:4",
+      "kind": "未得之地",
+      "quote": "又有迦南人的全地，並屬西頓人的米亞拉到亞弗，直到亞摩利人的境界。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-aphek-north",
+      "tribeId": null,
+      "ref": "書13:4",
+      "kind": "未得之地",
+      "quote": "又有迦南人的全地，並屬西頓人的米亞拉到亞弗，直到亞摩利人的境界。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-amorite-border",
+      "tribeId": null,
+      "ref": "書13:4",
+      "kind": "未得之地",
+      "quote": "又有迦南人的全地，並屬西頓人的米亞拉到亞弗，直到亞摩利人的境界。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-gebal",
+      "tribeId": null,
+      "ref": "書13:5",
+      "kind": "未得之地",
+      "quote": "還有迦巴勒人之地，並向日出的全利巴嫩，就是從黑門山根的巴力迦得，直到哈馬口。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-lebanon",
+      "tribeId": null,
+      "ref": "書13:5",
+      "kind": "未得之地",
+      "quote": "還有迦巴勒人之地，並向日出的全利巴嫩，就是從黑門山根的巴力迦得，直到哈馬口。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-mount-hermon",
+      "tribeId": null,
+      "ref": "書13:5",
+      "kind": "未得之地",
+      "quote": "還有迦巴勒人之地，並向日出的全利巴嫩，就是從黑門山根的巴力迦得，直到哈馬口。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-baal-gad",
+      "tribeId": null,
+      "ref": "書13:5",
+      "kind": "未得之地",
+      "quote": "還有迦巴勒人之地，並向日出的全利巴嫩，就是從黑門山根的巴力迦得，直到哈馬口。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-lebo-hamath",
+      "tribeId": null,
+      "ref": "書13:5",
+      "kind": "未得之地",
+      "quote": "還有迦巴勒人之地，並向日出的全利巴嫩，就是從黑門山根的巴力迦得，直到哈馬口。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-lebanon",
+      "tribeId": null,
+      "ref": "書13:6",
+      "kind": "未得之地",
+      "quote": "山地的一切居民，從利巴嫩直到米斯利弗瑪音，就是所有的西頓人，我必在以色列人面前趕出他們去。你只管照我所吩咐的，將這地拈鬮分給以色列人為業。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-misrephoth-maim",
+      "tribeId": null,
+      "ref": "書13:6",
+      "kind": "未得之地",
+      "quote": "山地的一切居民，從利巴嫩直到米斯利弗瑪音，就是所有的西頓人，我必在以色列人面前趕出他們去。你只管照我所吩咐的，將這地拈鬮分給以色列人為業。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-sidon",
+      "tribeId": null,
+      "ref": "書13:6",
+      "kind": "未得之地",
+      "quote": "山地的一切居民，從利巴嫩直到米斯利弗瑪音，就是所有的西頓人，我必在以色列人面前趕出他們去。你只管照我所吩咐的，將這地拈鬮分給以色列人為業。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-geshur",
+      "tribeId": null,
+      "ref": "書13:13",
+      "kind": "仍住在當中",
+      "quote": "以色列人卻沒有趕逐基述人、瑪迦人；這些人仍住在以色列中，直到今日。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-maacah",
+      "tribeId": null,
+      "ref": "書13:13",
+      "kind": "仍住在當中",
+      "quote": "以色列人卻沒有趕逐基述人、瑪迦人；這些人仍住在以色列中，直到今日。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-jerusalem",
+      "tribeId": "allot-judah",
+      "ref": "書15:63",
+      "kind": "仍住在當中",
+      "quote": "至於住耶路撒冷的耶布斯人，猶大人不能把他們趕出去，耶布斯人卻在耶路撒冷與猶大人同住，直到今日。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-gezer",
+      "tribeId": "allot-ephraim",
+      "ref": "書16:10",
+      "kind": "做苦工",
+      "quote": "他們沒有趕出住基色的迦南人；迦南人卻住在以法蓮人中間，成為做苦工的僕人，直到今日。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-beth-shean",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:12",
+      "kind": "仍住在當中",
+      "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-ibleam",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:12",
+      "kind": "仍住在當中",
+      "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-dor",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:12",
+      "kind": "仍住在當中",
+      "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-en-dor",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:12",
+      "kind": "仍住在當中",
+      "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-taanach",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:12",
+      "kind": "仍住在當中",
+      "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-megiddo",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:12",
+      "kind": "仍住在當中",
+      "quote": "只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-beth-shean",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:13",
+      "kind": "做苦工",
+      "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-ibleam",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:13",
+      "kind": "做苦工",
+      "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-dor",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:13",
+      "kind": "做苦工",
+      "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-en-dor",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:13",
+      "kind": "做苦工",
+      "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-taanach",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:13",
+      "kind": "做苦工",
+      "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-megiddo",
+      "tribeId": "allot-manasseh-west",
+      "ref": "書17:13",
+      "kind": "做苦工",
+      "quote": "及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-beth-shean",
+      "tribeId": null,
+      "ref": "書17:16",
+      "kind": "仍住在當中",
+      "quote": "住伯善和屬伯善的鎮市",
+      "book": "書"
+    },
+    {
+      "placeId": "place-valley-of-jezreel",
+      "tribeId": null,
+      "ref": "書17:16",
+      "kind": "仍住在當中",
+      "quote": "住耶斯列平原的人",
+      "book": "書"
+    },
+    {
+      "placeId": "place-leshem",
+      "tribeId": "allot-dan",
+      "ref": "書19:47",
+      "kind": "攻取",
+      "quote": "但人上去攻取利善，用刀擊殺城中的人，得了那城",
+      "book": "書"
+    },
+    {
+      "placeId": null,
+      "tribeId": null,
+      "ref": "書21:43",
+      "kind": "總結",
+      "quote": "這樣，耶和華將從前向他們列祖起誓所應許的全地賜給以色列人，他們就得了為業，住在其中。",
+      "book": "書",
+      "placeName": "全地"
+    },
+    {
+      "placeId": null,
+      "tribeId": null,
+      "ref": "書21:44",
+      "kind": "總結",
+      "quote": "耶和華照著向他們列祖起誓所應許的一切話，使他們四境平安；他們一切仇敵中，沒有一人在他們面前站立得住。耶和華把一切仇敵都交在他們手中。",
+      "book": "書",
+      "placeName": "四境"
+    },
+    {
+      "placeId": null,
+      "tribeId": null,
+      "ref": "書21:45",
+      "kind": "總結",
+      "quote": "耶和華應許賜福給以色列家的話一句也沒有落空，都應驗了。",
+      "book": "書"
+    },
+    {
+      "placeId": "place-jerusalem",
+      "tribeId": "allot-judah",
+      "ref": "士1:8",
+      "kind": "攻取",
+      "quote": "猶大人攻打耶路撒冷，將城攻取，用刀殺了城內的人，並且放火燒城。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-debir",
+      "tribeId": "allot-judah",
+      "ref": "士1:13",
+      "kind": "攻取",
+      "quote": "奪取了那城",
+      "book": "士"
+    },
+    {
+      "placeId": "place-judah-wilderness",
+      "tribeId": "allot-judah",
+      "ref": "士1:16",
+      "kind": "仍住在當中",
+      "quote": "就住在民中",
+      "book": "士"
+    },
+    {
+      "placeId": "place-hormah",
+      "tribeId": "allot-judah",
+      "ref": "士1:17",
+      "kind": "攻取",
+      "quote": "猶大和他哥哥西緬同去，擊殺了住洗法的迦南人，將城盡行毀滅，那城的名便叫何珥瑪。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-gaza",
+      "tribeId": "allot-judah",
+      "ref": "士1:18",
+      "kind": "攻取",
+      "quote": "猶大又取了迦薩和迦薩的四境，亞實基倫和亞實基倫的四境，以革倫和以革倫的四境。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-ashkelon",
+      "tribeId": "allot-judah",
+      "ref": "士1:18",
+      "kind": "攻取",
+      "quote": "猶大又取了迦薩和迦薩的四境，亞實基倫和亞實基倫的四境，以革倫和以革倫的四境。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-ekron",
+      "tribeId": "allot-judah",
+      "ref": "士1:18",
+      "kind": "攻取",
+      "quote": "猶大又取了迦薩和迦薩的四境，亞實基倫和亞實基倫的四境，以革倫和以革倫的四境。",
+      "book": "士"
+    },
+    {
+      "placeId": null,
+      "tribeId": "allot-judah",
+      "ref": "士1:19",
+      "kind": "仍住在當中",
+      "quote": "不能趕出平原的居民",
+      "book": "士",
+      "placeName": "平原"
+    },
+    {
+      "placeId": "place-jerusalem",
+      "tribeId": "allot-benjamin",
+      "ref": "士1:21",
+      "kind": "仍住在當中",
+      "quote": "便雅憫人沒有趕出住耶路撒冷的耶布斯人。耶布斯人仍在耶路撒冷與便雅憫人同住，直到今日。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-beth-shean",
+      "tribeId": "allot-manasseh-west",
+      "ref": "士1:27",
+      "kind": "仍住在當中",
+      "quote": "瑪拿西沒有趕出伯善和屬伯善鄉村的居民，他納和屬他納鄉村的居民，多珥和屬多珥鄉村的居民，以伯蓮和屬以伯蓮鄉村的居民，米吉多和屬米吉多鄉村的居民；迦南人卻執意住在那些地方。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-taanach",
+      "tribeId": "allot-manasseh-west",
+      "ref": "士1:27",
+      "kind": "仍住在當中",
+      "quote": "瑪拿西沒有趕出伯善和屬伯善鄉村的居民，他納和屬他納鄉村的居民，多珥和屬多珥鄉村的居民，以伯蓮和屬以伯蓮鄉村的居民，米吉多和屬米吉多鄉村的居民；迦南人卻執意住在那些地方。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-dor",
+      "tribeId": "allot-manasseh-west",
+      "ref": "士1:27",
+      "kind": "仍住在當中",
+      "quote": "瑪拿西沒有趕出伯善和屬伯善鄉村的居民，他納和屬他納鄉村的居民，多珥和屬多珥鄉村的居民，以伯蓮和屬以伯蓮鄉村的居民，米吉多和屬米吉多鄉村的居民；迦南人卻執意住在那些地方。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-ibleam",
+      "tribeId": "allot-manasseh-west",
+      "ref": "士1:27",
+      "kind": "仍住在當中",
+      "quote": "瑪拿西沒有趕出伯善和屬伯善鄉村的居民，他納和屬他納鄉村的居民，多珥和屬多珥鄉村的居民，以伯蓮和屬以伯蓮鄉村的居民，米吉多和屬米吉多鄉村的居民；迦南人卻執意住在那些地方。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-megiddo",
+      "tribeId": "allot-manasseh-west",
+      "ref": "士1:27",
+      "kind": "仍住在當中",
+      "quote": "瑪拿西沒有趕出伯善和屬伯善鄉村的居民，他納和屬他納鄉村的居民，多珥和屬多珥鄉村的居民，以伯蓮和屬以伯蓮鄉村的居民，米吉多和屬米吉多鄉村的居民；迦南人卻執意住在那些地方。",
+      "book": "士"
+    },
+    {
+      "placeId": null,
+      "tribeId": null,
+      "ref": "士1:28",
+      "kind": "做苦工",
+      "quote": "及至以色列強盛了，就使迦南人做苦工，沒有把他們全然趕出。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-gezer",
+      "tribeId": "allot-ephraim",
+      "ref": "士1:29",
+      "kind": "仍住在當中",
+      "quote": "以法蓮沒有趕出住基色的迦南人。於是迦南人仍住在基色，在以法蓮中間。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-kitron",
+      "tribeId": "allot-zebulun",
+      "ref": "士1:30",
+      "kind": "做苦工",
+      "quote": "西布倫沒有趕出基倫的居民和拿哈拉的居民。於是迦南人仍住在西布倫中間，成了服苦的人。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-nahalal",
+      "tribeId": "allot-zebulun",
+      "ref": "士1:30",
+      "kind": "做苦工",
+      "quote": "西布倫沒有趕出基倫的居民和拿哈拉的居民。於是迦南人仍住在西布倫中間，成了服苦的人。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-acco",
+      "tribeId": "allot-asher",
+      "ref": "士1:31",
+      "kind": "仍住在當中",
+      "quote": "亞設沒有趕出亞柯和西頓的居民，亞黑拉和亞革悉的居民，黑巴、亞弗革與利合的居民。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-sidon",
+      "tribeId": "allot-asher",
+      "ref": "士1:31",
+      "kind": "仍住在當中",
+      "quote": "亞設沒有趕出亞柯和西頓的居民，亞黑拉和亞革悉的居民，黑巴、亞弗革與利合的居民。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-ahlab",
+      "tribeId": "allot-asher",
+      "ref": "士1:31",
+      "kind": "仍住在當中",
+      "quote": "亞設沒有趕出亞柯和西頓的居民，亞黑拉和亞革悉的居民，黑巴、亞弗革與利合的居民。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-achzib-asher",
+      "tribeId": "allot-asher",
+      "ref": "士1:31",
+      "kind": "仍住在當中",
+      "quote": "亞設沒有趕出亞柯和西頓的居民，亞黑拉和亞革悉的居民，黑巴、亞弗革與利合的居民。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-helbah",
+      "tribeId": "allot-asher",
+      "ref": "士1:31",
+      "kind": "仍住在當中",
+      "quote": "亞設沒有趕出亞柯和西頓的居民，亞黑拉和亞革悉的居民，黑巴、亞弗革與利合的居民。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-aphik",
+      "tribeId": "allot-asher",
+      "ref": "士1:31",
+      "kind": "仍住在當中",
+      "quote": "亞設沒有趕出亞柯和西頓的居民，亞黑拉和亞革悉的居民，黑巴、亞弗革與利合的居民。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-rehob",
+      "tribeId": "allot-asher",
+      "ref": "士1:31",
+      "kind": "仍住在當中",
+      "quote": "亞設沒有趕出亞柯和西頓的居民，亞黑拉和亞革悉的居民，黑巴、亞弗革與利合的居民。",
+      "book": "士"
+    },
+    {
+      "placeId": null,
+      "tribeId": "allot-asher",
+      "ref": "士1:32",
+      "kind": "仍住在當中",
+      "quote": "於是，亞設因為沒有趕出那地的迦南人，就住在他們中間。",
+      "book": "士",
+      "placeName": "那地"
+    },
+    {
+      "placeId": "place-beth-shemesh-naphtali",
+      "tribeId": "allot-naphtali",
+      "ref": "士1:33",
+      "kind": "做苦工",
+      "quote": "拿弗他利沒有趕出伯示麥和伯亞納的居民，於是拿弗他利就住在那地的迦南人中間；然而伯示麥和伯亞納的居民成了服苦的人。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-beth-anath",
+      "tribeId": "allot-naphtali",
+      "ref": "士1:33",
+      "kind": "做苦工",
+      "quote": "拿弗他利沒有趕出伯示麥和伯亞納的居民，於是拿弗他利就住在那地的迦南人中間；然而伯示麥和伯亞納的居民成了服苦的人。",
+      "book": "士"
+    },
+    {
+      "placeId": null,
+      "tribeId": "allot-dan",
+      "ref": "士1:34",
+      "kind": "仍住在當中",
+      "quote": "亞摩利人強逼但人住在山地，不容他們下到平原；",
+      "book": "士",
+      "placeName": "山地／平原"
+    },
+    {
+      "placeId": "place-mount-heres",
+      "tribeId": null,
+      "ref": "士1:35",
+      "kind": "做苦工",
+      "quote": "亞摩利人卻執意住在希烈山和亞雅倫並沙賓。然而約瑟家勝了他們，使他們成了服苦的人。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-aijalon",
+      "tribeId": null,
+      "ref": "士1:35",
+      "kind": "做苦工",
+      "quote": "亞摩利人卻執意住在希烈山和亞雅倫並沙賓。然而約瑟家勝了他們，使他們成了服苦的人。",
+      "book": "士"
+    },
+    {
+      "placeId": "place-shaalbim",
+      "tribeId": null,
+      "ref": "士1:35",
+      "kind": "做苦工",
+      "quote": "亞摩利人卻執意住在希烈山和亞雅倫並沙賓。然而約瑟家勝了他們，使他們成了服苦的人。",
+      "book": "士"
+    }
+  ]
+}

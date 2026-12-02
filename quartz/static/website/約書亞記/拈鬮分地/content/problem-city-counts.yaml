@@ -1,0 +1,144 @@
+id: problem-city-counts
+paragraphs:
+- evidenceIds:
+  - jos-15-32
+  - jos-15-36
+  - jos-19-15
+  - jos-19-30
+  - jos-19-38
+  - jos-13-30
+  - count-judah-south
+  - count-judah-lowland
+  - count-zebulun
+  - count-asher
+  - count-naphtali
+  - count-jair
+  parts:
+  - text: 書15章和書19章好幾處在一串城名的末尾寫了總數。這裡把三種數字分開看：經文寫的城數、經文逐名列出的城、疆界經過的地名。有些名單裡，疆界經過的地名也混在城名之間，所以數出來的名字不一定等於經文報的城數。猶大南地寫二十九座，名單有三十六個名字；猶大高原寫十四座，名單有十五個；西布倫寫十二座，書19:15 只列五個名字，本站把這一段出現的地名逐一數出十七個；亞設寫二十二座，本站數出二十三個地名；拿弗他利寫十九座，本站數出二十三個地名；睚珥的城邑寫共六十個，這節沒有逐城列名。
+- evidenceIds:
+  - jos-15-32
+  parts:
+  - text: 猶大南地的名單，末尾寫的是：
+  - source: 和合本
+    ref: 書15:32
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 32
+    quote: 利巴勿、實忻、亞因、臨門，共二十九座城，還有屬城的村莊。
+  - text: 從書15:21 數到書15:32，一共三十六個名字。
+- evidenceIds:
+  - judah-south-gt-lei
+  parts:
+  - source: GT
+    subsource: 《約書亞記雷氏研讀本》
+    ref: 書15:32
+    file: raw_data/ccbiblestudy_GT_joshua_15.txt
+    line: 449
+    quote: “ 共二十九座城”。這裏列出三十八個地點，不過其中九個可能太小，稱不上是“城市”，又或者它們是屬於西緬的地業（一九9）。
+- evidenceIds:
+  - judah-south-gt-qian
+  parts:
+  - source: GT
+    subsource: 《串珠聖經注釋》
+    ref: 書15:32
+    file: raw_data/ccbiblestudy_GT_joshua_15.txt
+    line: 455
+    quote: 「共二十九座城」：這裡所列的數目已超過二十九，有學者認為這是因為某些地方太小，未算作一個城。
+- evidenceIds:
+  - jos-15-36
+  parts:
+  - text: 猶大高原的名單，末尾寫的是：
+  - source: 和合本
+    ref: 書15:36
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 36
+    quote: 沙拉音、亞底他音、基底拉、基底羅他音，共十四座城，還有屬城的村莊。
+  - text: 從書15:33 數到書15:36，一共十五個名字。
+- evidenceIds:
+  - judah-lowland-gt
+  parts:
+  - source: GT
+    subsource: 約書亞記綜合解讀
+    ref: 書15:36
+    file: raw_data/ccbiblestudy_GT_joshua_15.txt
+    line: 481
+    quote: 這裡數點了十五座城，但基底拉和基底羅他音可能是同一座城的名字，所以總數是十四座城（36節）。
+- evidenceIds:
+  - jos-19-15
+  parts:
+  - text: 西布倫的書19:15 只列了五個名字，卻寫十二座城：
+  - source: 和合本
+    ref: 書19:15
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 15
+    quote: 還有加他、拿哈拉、伸崙、以大拉、伯利恆，共十二座城，還有屬城的村莊。
+- evidenceIds:
+  - zebulun-ct-cities
+  parts:
+  - source: CT
+    ref: 書19:15
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 134
+    quote: 『共有十二座城』這裡僅列五座城，可能是邊界城，且不一定屬於西布倫的地業。
+- evidenceIds:
+  - zebulun-gt-copy
+  parts:
+  - source: GT
+    subsource: 約書亞記研經資料(蔡哲民等)
+    ref: 書19:15
+    file: raw_data/ccbiblestudy_GT_joshua_19.txt
+    line: 196
+    quote: 19:15 提到西布倫的領土內有12座城市，但是只有5座在這整段提及，可能是抄本文字佚失導致。
+- evidenceIds:
+  - jos-19-30
+  - jos-19-38
+  parts:
+  - text: 亞設的書19:30 和拿弗他利的書19:38 也有總數：
+  - source: 和合本
+    ref: 書19:30
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 30
+    quote: 又有烏瑪、亞弗、利合，共二十二座城，還有屬城的村莊。
+  - source: 和合本
+    ref: 書19:38
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 38
+    quote: 以利穩、密大伊勒、和璉、伯亞納、伯示麥，共十九座城，還有屬城的村莊。
+  - text: 亞設的書19:25–30 把疆界經過的地點和城名接連寫在一起（例如往西達到迦密、直到西頓大城），只在末尾報二十二座，沒有標出哪些名字算在內；本站把這段出現的地名逐一數出二十三個。
+  - text: 拿弗他利的書19:33–34 先寫疆界，經過希利弗、撒拿音的橡樹、亞大米尼吉、雅比聶、拉共、亞斯納他泊、戶割，共七個地名；書19:35 才開始列堅固的城，到書19:38 一共十六個名字。七個加十六個，就是本站數出的二十三個。
+- evidenceIds:
+  - naphtali-ct-count
+  parts:
+  - text: 十九這個總數怎麼算，黃迦勒有說明：
+  - source: CT
+    ref: 書19:38
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 299
+    quote: 『共十九座城』33~38節所列城鎮合計。
+- evidenceIds:
+  - jos-13-30
+  parts:
+  - text: 睚珥的城邑，經文寫共六十個，這節沒有逐城列名：
+  - source: 和合本
+    ref: 書13:30
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 30
+    quote: 並在巴珊、睚珥的一切城邑，共六十個。
+- evidenceIds:
+  - jair-bh-sixty
+  parts:
+  - source: BH
+    ref: 書13:30
+    file: raw_data/biblehub_study_joshua_13.txt
+    line: 997
+    quote: The sixty cities included the fortified settlements of Og’s former kingdom in Argob (Deuteronomy 3:4–5).
+    translation: 這六十座城包括噩王舊國在亞珥歌波的堅固城邑（申命記3:4–5）。
+- evidenceIds:
+  - judah-south-gt-lei
+  - judah-south-gt-qian
+  - judah-lowland-gt
+  - zebulun-ct-cities
+  - zebulun-gt-copy
+  - jair-bh-sixty
+  - naphtali-ct-count
+  parts:
+  - text: 註釋書對其中幾處有解釋。猶大南地的差額，《約書亞記雷氏研讀本》說其中九個可能太小，稱不上城市，也可能屬於西緬的地業；《串珠聖經注釋》說有學者認為這是因為某些地方太小，未算作一個城。猶大高原，拾穗的約書亞記綜合解讀說基底拉和基底羅他音可能是同一座城的名字。西布倫那五座，黃迦勒說可能是邊界城，不一定屬於西布倫，拾穗收的蔡哲民等研經資料則說可能是抄本文字佚失。拿弗他利的十九座，黃迦勒說是書19:33–38 所列城鎮合計。BibleHub 說睚珥的六十座城包括噩王舊國在亞珥歌波的堅固城邑。

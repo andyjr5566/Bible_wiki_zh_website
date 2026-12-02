@@ -1,0 +1,22 @@
+id: scene-02
+paragraphs:
+- evidenceIds:
+  - jos-13-9
+  - jos-13-10
+  - jos-13-11
+  - jos-13-12
+  parts:
+  - text: 河東的地從亞嫩谷邊的亞羅珥和米底巴的全平原起，包括亞摩利王西宏在希實本的諸城，以及基列、黑門全山和巴珊王噩的全國（書13:9–12）。
+- evidenceIds:
+  - jos-13-13
+  parts:
+  - text: 基述人和瑪迦人沒有被趕逐，仍然住在以色列中（書13:13）。
+- evidenceIds:
+  - scene-02-bh-moses
+  parts:
+  - source: BH
+    ref: 書13:15
+    file: raw_data/biblehub_study_joshua_13.txt
+    line: 503
+    quote: Moses distributed the territory east of the Jordan before his death, carrying out the LORD’s command and securing an inheritance for Israel’s tribes.
+    translation: 摩西在去世之前分配了約但河東的地，執行了耶和華的命令，為以色列的各支派確保了產業。

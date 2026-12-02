@@ -1,0 +1,25 @@
+id: scene-10
+paragraphs:
+- evidenceIds:
+  - jos-18-11
+  - jos-18-12
+  - jos-18-20
+  parts:
+  - text: 第一鬮是便雅憫。北界從約但河起，貼近耶利哥的北邊，往西通過山地，到伯亞文的曠野（書18:12）。東界就是約但河（書18:20）。
+- evidenceIds:
+  - jos-18-21
+  - jos-18-22
+  - jos-18-24
+  - jos-18-25
+  - jos-18-28
+  parts:
+  - text: 城邑分兩組，第一組共十二座城（書18:21–24），第二組共十四座城（書18:25–28），其中有耶布斯（就是耶路撒冷），各有屬城的村莊。
+- evidenceIds:
+  - ch18-lots
+  parts:
+  - source: GT
+    subsource: 華爾頓《約書亞記背景注釋》
+    ref: 書18:6–10
+    file: raw_data/ccbiblestudy_GT_joshua_18.txt
+    line: 84
+    quote: 各支派按既定的次序差派代表，然後拈鬮決定該支派所得的是哪片土地。

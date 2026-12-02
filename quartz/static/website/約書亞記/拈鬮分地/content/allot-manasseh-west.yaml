@@ -1,0 +1,90 @@
+id: allot-manasseh-west
+paragraphs:
+- evidenceIds:
+  - jos-17-1
+  - jos-17-5
+  - jos-17-7
+  parts:
+  - text: 瑪拿西是約瑟的長子（書17:1）。河東的基列和巴珊之外，河西另有十分地歸瑪拿西（書17:5）。河西瑪拿西的界線這樣開頭：
+  - source: 和合本
+    ref: 書17:7
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 7
+    quote: 瑪拿西的境界：從亞設起，到示劍前的密米他，往北到隱他普亞居民之地。
+- evidenceIds:
+  - jos-17-8
+  parts:
+  - text: 他普亞的地和城各歸不同的人：
+  - source: 和合本
+    ref: 書17:8
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 8
+    quote: 他普亞地歸瑪拿西，只是瑪拿西境界上的他普亞城歸以法蓮子孫。
+- evidenceIds:
+  - jos-17-9
+  - jos-17-10
+  parts:
+  - text: 南面和加拿河、以法蓮相連，往西到海：
+  - source: 和合本
+    ref: 書17:9
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 9
+    quote: 其界下到加拿河的南邊。在瑪拿西城邑中的這些城邑都歸以法蓮。瑪拿西的地界是在河北直通到海為止；
+  - source: 和合本
+    ref: 書17:10
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 10
+    quote: 南歸以法蓮，北歸瑪拿西，以海為界；北邊到亞設，東邊到以薩迦。
+- evidenceIds:
+  - manasseh-west-ct-neighbors
+  parts:
+  - text: 鄰居在哪個方向：
+  - source: CT
+    ref: 書17:10
+    file: raw_data/ccbiblestudy_CT_joshua_17.txt
+    line: 103
+    quote: 『以海為界』指以地中海為西界；『北邊』指瑪拿西的西北面是亞設，東北面是以薩迦。
+- evidenceIds:
+  - manasseh-west-gt-border
+  parts:
+  - text: 這段界線寫得有多清楚：
+  - source: GT
+    subsource: 華爾頓《約書亞記背景注釋》
+    ref: 書17:7–11
+    file: raw_data/ccbiblestudy_GT_joshua_17.txt
+    line: 131
+    quote: 本段對這支派範圍的描述頗為含糊，只說其領土在以法蓮的北鄰，示劍一帶，延伸至與亞設支派毗鄰。領土有時亦會重迭，至少他普亞城（見：書十二17）屬於以法蓮，但其周圍的區域卻分配給瑪拿西（見：書十六9）。西界是地中海，東面與以薩迦接壤。
+- evidenceIds:
+  - manasseh-west-bh-sides
+  parts:
+  - source: BH
+    ref: 書17:9
+    file: raw_data/biblehub_study_joshua_17.txt
+    line: 246
+    quote: Manasseh’s territory lay north of the Brook of Kanah, while Ephraim’s inheritance extended southward. Clear boundaries guarded each tribe’s allotted possession and prevented future disputes. Manasseh’s inheritance was especially extensive, including land on both sides of the Jordan River.
+    translation: 瑪拿西的地在加拿河以北，以法蓮的產業向南延伸。清楚的界線守護各支派所得的地，防止日後的爭執。瑪拿西的產業特別廣大，包括約但河兩岸的土地。
+- evidenceIds:
+  - jos-17-11
+  - jos-17-12
+  - jos-17-13
+  parts:
+  - text: 瑪拿西另有六處城邑落在以薩迦和亞設的境內，各連同屬城的鎮市（書17:11）。這些城的居民沒有趕出：
+  - source: 和合本
+    ref: 書17:12
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 12
+    quote: 只是瑪拿西子孫不能趕出這些城的居民，迦南人偏要住在那地。
+  - source: 和合本
+    ref: 書17:13
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 13
+    quote: 及至以色列人強盛了，就使迦南人做苦工，沒有把他們全然趕出。
+- evidenceIds:
+  - manasseh-west-kc-cities
+  parts:
+  - source: KC
+    ref: 書17:11
+    file: raw_data/kingcomments_joshua_17.txt
+    line: 39
+    quote: Manasseh has cities with their towns in the territory of the tribes of Issachar and Asher.
+    translation: 瑪拿西在以薩迦和亞設支派的地界內有城邑和屬城的鎮市。

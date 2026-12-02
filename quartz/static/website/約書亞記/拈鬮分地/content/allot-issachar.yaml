@@ -1,0 +1,61 @@
+id: allot-issachar
+paragraphs:
+- evidenceIds:
+  - jos-19-17
+  parts:
+  - source: 和合本
+    ref: 書19:17
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 17
+    quote: 為以薩迦人，按著宗族，拈出第四鬮。
+- evidenceIds:
+  - jos-19-18
+  - jos-19-22
+  parts:
+  - text: 境界從耶斯列、基蘇律、書念起（書19:18），最後：
+  - source: 和合本
+    ref: 書19:22
+    file: raw_scripture/約書亞記/第19章.txt
+    line: 22
+    quote: 又達到他泊、沙哈洗瑪、伯示麥，直通到約但河為止，共十六座城，還有屬城的村莊。
+- evidenceIds:
+  - issachar-ct-neighbors
+  parts:
+  - text: 鄰居在哪個方向：
+  - source: CT
+    ref: 書19:17
+    file: raw_data/ccbiblestudy_CT_joshua_19.txt
+    line: 148
+    quote: 以薩迦支派的地業位於瑪拿西的北面，西布倫的東面，拿弗他利的南面。
+- evidenceIds:
+  - issachar-gt-jezreel
+  parts:
+  - text: 這片地的樣子：
+  - source: GT
+    subsource: 約書亞記綜合解讀
+    ref: 書19:17–23
+    file: raw_data/ccbiblestudy_GT_joshua_19.txt
+    line: 213
+    quote: 17-23節是以薩迦支派產業的範圍，在下加利利南部。以薩迦的人口僅次於猶大和但支派，雖然土地面積不大，但卻包括迦南地最肥沃的耶斯列平原，土地肥美，物產豐富
+- evidenceIds:
+  - issachar-kc-two-ends
+  parts:
+  - source: KC
+    ref: 書19:17–23
+    file: raw_data/kingcomments_joshua_19.txt
+    line: 37
+    quote: Issachar’s inheritance extends from the Jordan in the east to the Mediterranean Sea in the west. In the south it borders Manasseh and in the north it borders Zebulun.
+    translation: 以薩迦的產業從東邊的約但河延伸到西邊的地中海。南邊與瑪拿西相鄰，北邊與西布倫相鄰。
+- evidenceIds:
+  - issachar-bh-fertility
+  parts:
+  - source: BH
+    ref: 書19:23
+    file: raw_data/biblehub_study_joshua_19.txt
+    line: 687
+    quote: Issachar received its allotted portion in the fertile Jezreel Valley and surrounding regions, an area well suited for grain, vineyards, and livestock.
+    translation: 以薩迦得了肥沃的耶斯列谷和周圍地區中屬於他的一份，那一帶很適合種穀物、葡萄和養牲畜。
+- evidenceIds:
+  - jos-19-22
+  parts:
+  - text: 經文寫到直通到約但河為止（書19:22），西邊到哪裡為止，經文沒有寫。KingComments 寫到地中海，黃迦勒和拾穗只講相鄰的支派與地區。

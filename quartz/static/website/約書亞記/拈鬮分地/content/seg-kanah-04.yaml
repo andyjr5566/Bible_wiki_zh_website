@@ -1,0 +1,49 @@
+id: seg-kanah-04
+paragraphs:
+- evidenceIds:
+  - jos-17-9
+  - jos-17-10
+  parts:
+  - text: 河的北邊是瑪拿西的地，經文說一直通到海：
+  - source: 和合本
+    ref: 書17:9
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 9
+    quote: 瑪拿西的地界是在河北直通到海為止；
+  - source: 和合本
+    ref: 書17:10
+    file: raw_scripture/約書亞記/第17章.txt
+    line: 10
+    quote: 南歸以法蓮，北歸瑪拿西，以海為界；
+- evidenceIds:
+  - kanah-04-ct-sea
+  parts:
+  - text: 海指哪一片：
+  - source: CT
+    ref: 書17:10
+    file: raw_data/ccbiblestudy_CT_joshua_17.txt
+    line: 103
+    quote: 『以海為界』指以地中海為西界
+- evidenceIds:
+  - kanah-confluence
+  parts:
+  - text: 加拿河的樣子：
+  - source: CT
+    ref: 書16:8
+    file: raw_data/ccbiblestudy_CT_joshua_16.txt
+    line: 73
+    quote: 『加拿河』是一條經常乾涸的旱溪，發源於示劍和示羅之間高約800公尺的山嶺，從東向西流往地中海，在距離海岸約10公里處與雅孔河會合，全長約46公里。
+- evidenceIds:
+  - kanah-wadi
+  parts:
+  - source: BH
+    ref: 書16:8
+    file: raw_data/biblehub_study_joshua_16.txt
+    line: 260
+    quote: The Brook of Kanah, meaning “reed” or “stalk,” likely Wadi Qana, provided a recognizable natural boundary.
+    translation: 加拿河，意思是『蘆葦』或『莖』，大概就是加拿旱溪（Wadi Qana），是一條容易辨認的天然界線。
+- evidenceIds:
+  - jos-16-8
+  - jos-17-9
+  parts:
+  - text: 經文只寫直通到海為止（書16:8、書17:9），沒有寫沿著哪一條水道入海，也沒有寫在哪裡入海。

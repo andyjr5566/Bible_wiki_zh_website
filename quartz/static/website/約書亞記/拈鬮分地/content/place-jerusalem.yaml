@@ -1,0 +1,100 @@
+id: place-jerusalem
+paragraphs:
+- evidenceIds:
+  - jos-18-16
+  - jos-15-8
+  parts:
+  - text: 耶路撒冷在猶大和便雅憫的交界上。猶大的北界經過它的南邊（書15:8），便雅憫的南界也經過它的南邊（書18:16）：
+  - source: 和合本
+    ref: 書15:8
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 8
+    quote: 上到欣嫩子谷，貼近耶布斯的南界（耶布斯就是耶路撒冷）；
+- evidenceIds:
+  - jos-15-63
+  parts:
+  - text: 猶大人的記載：
+  - source: 和合本
+    ref: 書15:63
+    file: raw_scripture/約書亞記/第15章.txt
+    line: 63
+    quote: 至於住耶路撒冷的耶布斯人，猶大人不能把他們趕出去，耶布斯人卻在耶路撒冷與猶大人同住，直到今日。
+- evidenceIds:
+  - jos-18-28
+  parts:
+  - text: 便雅憫的城邑名單裡也有它：
+  - source: 和合本
+    ref: 書18:28
+    file: raw_scripture/約書亞記/第18章.txt
+    line: 28
+    quote: 洗拉、以利弗、耶布斯（耶布斯就是耶路撒冷）、基比亞、基列，共十四座城
+- evidenceIds:
+  - jdg-1-8
+  - jdg-1-21
+  parts:
+  - text: 士師記有兩處記載：
+  - source: 和合本
+    ref: 士1:8
+    file: raw_scripture/士師記/第1章.txt
+    line: 8
+    quote: 猶大人攻打耶路撒冷，將城攻取，用刀殺了城內的人，並且放火燒城。
+  - source: 和合本
+    ref: 士1:21
+    file: raw_scripture/士師記/第1章.txt
+    line: 21
+    quote: 便雅憫人沒有趕出住耶路撒冷的耶布斯人。耶布斯人仍在耶路撒冷與便雅憫人同住，直到今日。
+- evidenceIds:
+  - 2sa-5-6
+  - 2sa-5-7
+  parts:
+  - text: 到了大衛的時候：
+  - source: 和合本
+    ref: 撒下5:6
+    file: raw_scripture/撒母耳記下/第5章.txt
+    line: 6
+    quote: 大衛和跟隨他的人到了耶路撒冷，要攻打住那地方的耶布斯人。
+  - source: 和合本
+    ref: 撒下5:7
+    file: raw_scripture/撒母耳記下/第5章.txt
+    line: 7
+    quote: 然而大衛攻取錫安的保障，就是大衛的城。
+- evidenceIds:
+  - jdg-1-8
+  - jdg-1-21
+  - 2sa-5-7
+  - jerusalem-gt-upper-lower
+  parts:
+  - text: 這幾處記載怎麼合起來讀：
+  - source: GT
+    subsource: 《約書亞記雷氏研讀本》
+    ref: 書15:63
+    file: raw_data/ccbiblestudy_GT_joshua_15.txt
+    line: 820
+    quote: 猶大人確實佔據了下城（ 士一8,21），但上城到了大衛王的時候才被佔領，而耶布斯人也被殲滅（撒下五6,7）。
+- evidenceIds:
+  - jerusalem-gt-border
+  parts:
+  - source: GT
+    subsource: 約書亞記研經資料(蔡哲民等)
+    ref: 書15:63
+    file: raw_data/ccbiblestudy_GT_joshua_15.txt
+    line: 835
+    quote: 耶路撒冷處於猶大與便雅憫的交界，因此雖然耶城是劃分給便雅憫( 18:16,28 )的，但很容易成為一個三不管地帶，不管是猶大或便雅憫都拿它沒辦法(士 1:8 的攻取可能只達到很短暫的控制)
+- evidenceIds:
+  - jerusalem-bh-jebusites
+  parts:
+  - source: BH
+    ref: 書15:63
+    file: raw_data/biblehub_study_joshua_15.txt
+    line: 2016
+    quote: Judah’s allotment included territory surrounding Jerusalem, but the Jebusites retained control of the fortified city and its stronghold.
+    translation: 猶大的分地包括耶路撒冷周圍的土地，但耶布斯人仍然掌控這座設防的城和它的堡壘。
+- evidenceIds:
+  - jerusalem-kc-border
+  parts:
+  - source: KC
+    ref: 書18:11–28
+    file: raw_data/kingcomments_joshua_18.txt
+    line: 21
+    quote: Jerusalem lies between Benjamin and Judah.
+    translation: 耶路撒冷位於便雅憫與猶大之間。

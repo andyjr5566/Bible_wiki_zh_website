@@ -1,0 +1,73 @@
+id: place-gath
+paragraphs:
+- evidenceIds:
+  - jos-11-22
+  parts:
+  - text: 經文把迦特和迦薩、亞實突並列：
+  - source: 和合本
+    ref: 書11:22
+    file: raw_scripture/約書亞記/第11章.txt
+    line: 22
+    quote: 在以色列人的地沒有留下一個亞衲族人，只在迦薩、迦特，和亞實突有留下的。
+- evidenceIds:
+  - jos-13-2
+  - jos-13-3
+  parts:
+  - text: 迦特也在非利士五個首領所管的地中：
+  - source: 和合本
+    ref: 書13:3
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 3
+    quote: 有非利士人五個首領所管的迦薩人、亞實突人、亞實基倫人、迦特人、以革倫人之地
+- evidenceIds:
+  - jos-15-45
+  - jos-15-46
+  - jos-15-47
+  parts:
+  - text: 猶大沿海的城邑名單（書15:45–47）列了以革倫、亞實突、迦薩，沒有迦特。
+- evidenceIds:
+  - gath-gt-neighbor
+  parts:
+  - text: 迦特的位置：
+  - source: GT
+    subsource: 《串珠聖經注釋》
+    ref: 書11:22
+    file: raw_data/ccbiblestudy_GT_joshua_11.txt
+    line: 356
+    quote: 「迦特」：在迦薩之東北約卅二公里(二十英里)。
+- evidenceIds:
+  - gath-bh-giants
+  parts:
+  - source: BH
+    ref: 書11:22
+    file: raw_data/biblehub_study_joshua_11.txt
+    line: 766
+    quote: The surviving giants in Gath especially anticipate later conflicts, including David’s defeat of Goliath, a giant from Gath, and the battles against other Philistine giants recorded during David’s reign (1 Samuel 17; 2 Samuel 21:15–22).
+    translation: 留在迦特的巨人特別預告了後來的衝突，包括大衛擊敗迦特的巨人歌利亞，以及大衛在位期間記載的與其他非利士巨人的戰爭（撒母耳記上17章；撒母耳記下21:15–22）。
+- evidenceIds:
+  - philistine-ct-cities
+  parts:
+  - text: 非利士五城的排列：
+  - source: CT
+    ref: 書13:3
+    file: raw_data/ccbiblestudy_CT_joshua_13.txt
+    line: 58
+    quote: 這五個地區都在地中海沿岸，從南到北按序列名應為迦薩、亞實基倫、亞實突、迦特、以革倫，前面三地均在沿海，後面兩地稍偏向內陸。
+- evidenceIds:
+  - philistine-gt-control
+  parts:
+  - source: GT
+    subsource: 《啟導本聖經約書亞記註釋》
+    ref: 書11:22
+    file: raw_data/ccbiblestudy_GT_joshua_11.txt
+    line: 354
+    quote: 這裡所舉迦薩等城為當日非利士人所居。非利士人到大衛時代才被以色列人控制。
+- evidenceIds:
+  - philistine-bh-hold
+  parts:
+  - source: BH
+    ref: 書11:22
+    file: raw_data/biblehub_study_joshua_11.txt
+    line: 766
+    quote: These coastal cities remained in Philistine territory and lay beyond the areas secured during Joshua’s campaigns.
+    translation: 這些沿海城市仍屬非利士的地域，在約書亞戰役所確保的範圍之外。

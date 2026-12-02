@@ -1,0 +1,30 @@
+id: scene-07
+paragraphs:
+- evidenceIds:
+  - jos-18-4
+  - jos-18-2
+  - ch18-surveyor-count
+  parts:
+  - text: 約書亞要每個支派選三個人（書18:4）。還沒分地的支派有七個（書18:2），合起來就是二十一人。他們要走遍那地，再回到約書亞那裡（書18:4）。
+- evidenceIds:
+  - jos-18-4
+  parts:
+  - text: 他們的任務，和合本寫作：
+  - source: 和合本
+    ref: 書18:4
+    file: raw_scripture/約書亞記/第18章.txt
+    line: 4
+    quote: 按著各支派應得的地業寫明（或作：畫圖）
+- evidenceIds:
+  - ch18-map
+  parts:
+  - source: GT
+    subsource: null
+    ref: 書18:4
+    file: raw_data/ccbiblestudy_GT_joshua_18.txt
+    line: 70
+    quote: 原文的意思的確是「書寫」，不過一般都認為這是去繪製地圖。
+- evidenceIds:
+  - ch18-itinerary
+  parts:
+  - text: 經文沒有交代他們各走哪條路，也沒有說哪一組負責哪一分（書18:4–9）。

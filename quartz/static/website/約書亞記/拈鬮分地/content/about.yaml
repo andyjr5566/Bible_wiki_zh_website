@@ -1,0 +1,135 @@
+id: about
+paragraphs:
+- evidenceIds:
+  - about-version
+  - about-rebuild
+  - about-revision
+  parts:
+  - text: 這張地圖叫本站經文重建圖，現在是第 1 版（2026）。每一段疆界、每一個地點，都是照經文的描述一段一段畫出來的，不是哪一本聖經地圖集的翻版。以後有新的證據，只改有新證據的那幾段，並記下改了什麼。
+- evidenceIds:
+  - about-valleys
+  - about-jordan-check
+  - about-no-sea
+  parts:
+  - text: 經文說以河、海、谷為界的地方，界線就沿著真實的河道、海岸和谷線畫。河谷的走向是用地形高程資料重新算出來的，約但河和基尼烈海另外與 Natural Earth 的線條核對。色塊不蓋到海上，也不越過約但河，經文另有記載的除外。
+- evidenceIds:
+  - about-saltsea
+  - about-saltsea-approx
+  - about-saltsea-limit
+  parts:
+  - text: 鹽海的岸線取近代水位的輪廓，南邊的淺盆另外參照衛星影像，是用高程和歷史影像推估的近似岸線，局部的邊緣不能當成古代精確的界點。
+- evidenceIds:
+  - about-glow
+  parts:
+  - text: 有些支派經文只列了城名，沒有寫疆界，例如西緬、但，以及以薩迦的大部分。這些支派不畫外框，只在已經定位的城四周畫一層淡淡的光暈，相鄰的光暈會連成一片，沒有硬邊。
+- evidenceIds:
+  - about-line-solid
+  - about-line-dash
+  - about-line-gap
+  parts:
+  - text: 界線有三種畫法。實線是順著河谷、山嶺走；虛線是經文只寫從哪裡到哪裡，沒有提地形，或是河道的走向還不穩定、辨認不出同一條谷的地方；斷開表示中間的地方還找不到，地圖不把兩端硬接起來。
+- evidenceIds:
+  - jos-19-22
+  - jos-19-29
+  - jos-19-33
+  parts:
+  - text: 書19:22、29、33 分別寫以薩迦、亞設、拿弗他利的界線通到約但河或海，經文沒有寫沿著河或海岸取哪一段。本圖沿岸取哪一段，是本站的重建。
+- evidenceIds:
+  - about-dots
+  parts:
+  - text: 城點有三種樣子。實心圓點是位置較確定；空心圓圈是大概在這一帶；外面多一圈細虛線的圓點，是可能有好幾種說法，點開那座城，地圖會用淡淡的圓標出另一說的位置。
+- evidenceIds:
+  - about-order
+  - about-far
+  - about-unplaced
+  parts:
+  - text: 位置這樣決定：先看經文寫的方位和前後次序，再看遺址的辨認，然後看遺址的年代與考古調查的品質，最後參考其他獨立的研究。同一個地點有不同說法時，地圖標比較可信的一說，其他說法寫在那個地方的補充說明；兩說相距超過 25 公里的，不取中間點。找不到可靠位置的地名只列在名冊，經過它的界線就在那裡斷開。
+- evidenceIds:
+  - about-legend
+  - jos-13-1
+  - jos-16-10
+  parts:
+  - text: 色塊表示經文記載的分配，不表示當時已經得到。經文自己就分開寫，書13:1 說：
+  - source: 和合本
+    ref: 書13:1
+    file: raw_scripture/約書亞記/第13章.txt
+    line: 1
+    quote: 還有許多未得之地，
+  - text: 書16:10 說：
+  - source: 和合本
+    ref: 書16:10
+    file: raw_scripture/約書亞記/第16章.txt
+    line: 10
+    quote: 他們沒有趕出住基色的迦南人；迦南人卻住在以法蓮人中間，成為做苦工的僕人，直到今日。
+- evidenceIds:
+  - taken-kc-two-things
+  parts:
+  - source: KC
+    ref: 書13:1–7
+    file: raw_data/kingcomments_joshua_13.txt
+    line: 15
+    quote: What must be taken possession of is determined by lot. Taking possession and dividing are two things.
+    translation: 必須去取得的地，是由拈鬮決定的。取得與分配是兩件事。
+- evidenceIds:
+  - about-judges
+  parts:
+  - text: 士師記第 1 章寫的是約書亞死後的情形。打開士師記對照，同一座城會多出士師記的記載，並用另一種記號和約書亞記的記載分開。
+- evidenceIds:
+  - about-cuv
+  parts:
+  - text: 出處與授權。和合本經文取自本站保存的電子檔，要查讀可以到信望愛聖經查詢。
+- evidenceIds:
+  - about-comm1
+  - about-comm2
+  - about-comm3
+  parts:
+  - text: 註釋用黃迦勒《基督徒文摘解經系列》、CCBibleStudy《拾穗》、KingComments 和 BibleHub Study 四套。本站保留原句與署名，英文引句另附繁體中文翻譯，摘要是本站自己寫的。這些註釋沒有註明開放授權，權利依原作者與出版者的條款。
+- evidenceIds:
+  - about-step
+  - about-step-mod
+  parts:
+  - text: 原文詞義參考 STEP Bible / STEPBible-Data，採 CC BY 4.0，由 Tyndale House, Cambridge 起初編製，現由 STEPBible.org 維護。本站節選所需資料並配對本站的地點，原文引句保留原字。
+- evidenceIds:
+  - about-openbible
+  - about-openbible-mod
+  parts:
+  - text: 地名候選與座標：OpenBible.info《Bible Geocoding Data》，CC BY 4.0。本站節選所需資料，依經文將同名城分筆，並將個別海岸城址微移至陸地。
+- evidenceIds:
+  - about-pleiades
+  - about-pleiades-mod
+  parts:
+  - text: 古代地名對照：Pleiades（The Contributors 編），正式封存版 4.1（2025-05-28），CC BY 3.0。本站從資料表節選本站範圍內的候選，並與分筆的地名核對。
+- evidenceIds:
+  - about-villages
+  - about-villages-mod
+  parts:
+  - text: 遺址在鐵器時代有沒有人住：Andrea Titolo、Alessio Palmisano 的 From Villages to Empires，資料集 1.2，CC BY 4.0。本站節選與城址候選相符的鐵器時代紀錄，並計算遺址與候選的距離。
+- evidenceIds:
+  - about-terrain
+  - about-terrain-mod
+  parts:
+  - text: 地形與水系：AWS Terrain Tiles（Mapzen Terrain Tiles）。上游的 SRTM 與 GMTED2010 來自美國地質調查局（USGS），ETOPO1 來自美國商務部 NOAA 國家環境資訊中心（NCEI），EU-DEM 由歐盟資助並使用 Copernicus 資料與資訊，依各原始資料的條款署名。本站把瓦片解碼、拼接、裁切，重算匯流、谷線和鹽海等高線，並產生明暗暈渲。
+- evidenceIds:
+  - about-ne
+  - about-ne2
+  parts:
+  - text: 大海岸線取自 Natural Earth，公有領域；湖泊和河線用來核對基尼烈海與約但河。Made with Natural Earth.
+- evidenceIds:
+  - about-esa
+  - about-esa-mod
+  parts:
+  - text: 基尼烈海的輪廓取自 ESA WorldCover 2021，CC BY 4.0，本站抽取其中的永久水體，並用 Natural Earth 核對；鹽海南盆的水域也用它比對。© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium。
+- evidenceIds:
+  - about-nasa
+  - about-nasa2
+  parts:
+  - text: 鹽海南盆參照 NASA Earth Observatory 的鹽海影像，由 Robert Simmon 使用 USGS Landsat 資料製作，是美國政府公有領域影像。
+- evidenceIds:
+  - about-fhl
+  - about-fhl2
+  parts:
+  - text: 信望愛聖經地圖：本站引用〈書圖九〉的解說文字，並附〈書圖七〉與〈書圖九〉的原頁連結；圖像留在原站，不放進本站。
+- evidenceIds:
+  - about-own
+  parts:
+  - text: 支派疆界、城邑光暈、名冊和勘地停駐點，是本站自己製作的。

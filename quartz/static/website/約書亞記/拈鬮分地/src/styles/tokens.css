@@ -1,0 +1,165 @@
+:root {
+  /* 基礎介面（依設計稿 1.1 與 8.3） */
+  --jld-bg: #f4f3ef;
+  --jld-surface: #fbfaf7;
+  --jld-surface-2: #eceae3;
+  --jld-ink: #22252a;
+  --jld-ink-2: #3e4249;
+  --jld-ink-3: #575b63;
+  --jld-border: #d6d3ca;
+  --jld-border-strong: #b9b5aa;
+  --jld-accent: #284a7c;
+  --jld-accent-hover: #1b355c;
+  --jld-select: #b53426;
+  --jld-unconq: #783c2a;
+  --jld-judges: #8c5616;
+  --jld-neutral: #6e7787;
+  --jld-halo: #fbfaf7;
+  --jld-water: #5d879c;
+
+  /* 第二期自然地理與經文提及高亮（依設計稿 §9.1 / §9.3） */
+  --jld-river-major: #2f6b8a;
+  --jld-river-minor: #3d738f;
+  --jld-valley-line: #527687;
+  --jld-water-silent: #7d9eb0;
+  --jld-water-ink: #1d4e6b;
+  --jld-valley-ink: #3b535e;
+  --jld-mtn-mark: #594b3b;
+  --jld-mtn-ink: #45392c;
+  --jld-region-ink: #5e5548;
+
+  --jld-mention-bg: #fff7e0;
+  --jld-mention-border: #a65d14;
+  --jld-mention-ring: #9e540f;
+  --jld-mention-glow: rgba(255, 244, 210, 0.92);
+
+  /* 10.1 無框溫和亮起 */
+  --jld-mention-accent: #9e540f;
+  --jld-mention-halo: #fff5db;
+  --jld-mention-water-glow: rgba(232, 178, 88, 0.34);
+  --jld-mention-underline: rgba(158, 84, 15, 0.78);
+
+  /* 10.2 城點確定度 */
+  --jld-city-solid: #2d3440;
+  --jld-city-approx-stroke: #464e5a;
+  --jld-city-alt-ring: rgba(87, 91, 99, 0.82);
+
+  /* 10.3 經文連動與邊緣指向膠囊 */
+  --jld-link-ref-underline: rgba(158, 84, 15, 0.58);
+  --jld-link-ref-hover-bg: rgba(255, 244, 210, 0.65);
+  --jld-link-ripple: rgba(180, 98, 22, 0.78);
+  --jld-link-aura: rgba(232, 168, 72, 0.42);
+  --jld-edge-pill-bg: rgba(255, 250, 236, 0.96);
+  --jld-edge-pill-border: #9e540f;
+  --jld-edge-pill-ink: #22252a;
+
+  /* 10.4 光暈上限與 10.5 引線 */
+  --jld-halo-group-opacity: 0.26;
+  --jld-leader-stroke: #575b63;
+  --jld-leader-mention: #9e540f;
+
+  /* 13 支派填色與加深描邊 */
+  --jld-t-reuben: #8f4c31;      --jld-t-reuben-stroke: #6e3822;
+  --jld-t-gad: #a6923d;         --jld-t-gad-stroke: #6e5f20;
+  --jld-t-manasseh-e: #467554;  --jld-t-manasseh-e-stroke: #2e543a;
+  --jld-t-judah: #9c4438;       --jld-t-judah-stroke: #752f26;
+  --jld-t-simeon: #c98d34;      --jld-t-simeon-stroke: #855814;
+  --jld-t-benjamin: #4c3b7a;    --jld-t-benjamin-stroke: #352759;
+  --jld-t-dan: #307d94;         --jld-t-dan-stroke: #1d586b;
+  --jld-t-ephraim: #79963d;     --jld-t-ephraim-stroke: #4d6320;
+  --jld-t-manasseh-w: #2d5840;  --jld-t-manasseh-w-stroke: #1d3d2b;
+  --jld-t-issachar: #b88e2e;    --jld-t-issachar-stroke: #785a14;
+  --jld-t-zebulun: #256c78;     --jld-t-zebulun-stroke: #174b54;
+  --jld-t-asher: #6d8ec2;       --jld-t-asher-stroke: #3c5b8c;
+  --jld-t-naphtali: #733864;    --jld-t-naphtali-stroke: #522447;
+
+  /* 利未四組 */
+  --jld-clan-aaron: #b53426;
+  --jld-clan-kohath: #1c5f82;
+  --jld-clan-gershon: #664091;
+  --jld-clan-merari: #2b6b36;
+
+  /* 字型與尺度 */
+  --jld-font-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', 'Noto Serif CJK TC', Georgia, serif;
+  --jld-font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', system-ui, -apple-system, sans-serif;
+  --jld-inv-zoom: 1;
+
+  --jld-sp-1: 4px;
+  --jld-sp-2: 8px;
+  --jld-sp-3: 12px;
+  --jld-sp-4: 16px;
+  --jld-sp-5: 20px;
+  --jld-sp-6: 24px;
+  --jld-sp-8: 32px;
+  --jld-sp-12: 48px;
+
+  --jld-radius-sm: 6px;
+  --jld-radius-md: 8px;
+  --jld-radius-lg: 12px;
+  --jld-shadow: 0 6px 20px rgba(24, 27, 32, 0.12);
+
+  --jld-topbar-h: 56px;
+  --jld-tabbar-h: 52px;
+}
+
+:root[data-theme='dark'] {
+  --jld-bg: #17191c;
+  --jld-surface: #202328;
+  --jld-surface-2: #292d34;
+  --jld-ink: #f0eee8;
+  --jld-ink-2: #c8c6be;
+  --jld-ink-3: #9d9b93;
+  --jld-border: #363b42;
+  --jld-border-strong: #515863;
+  --jld-accent: #7aa7e8;
+  --jld-accent-hover: #9bc0f2;
+  --jld-select: #ef6a5b;
+  --jld-unconq: #f29b8e;
+  --jld-judges: #ebb65e;
+  --jld-neutral: #8b95a6;
+  --jld-halo: #1b1d21;
+  --jld-water: #5c8aa1;
+
+  /* 第二期自然地理與經文提及高亮（深色主題） */
+  --jld-river-major: #6cb8de;
+  --jld-river-minor: #7fc2e3;
+  --jld-valley-line: #8fb4c8;
+  --jld-water-silent: #688799;
+  --jld-water-ink: #a7d6f0;
+  --jld-valley-ink: #b8d2df;
+  --jld-mtn-mark: #c7b69f;
+  --jld-mtn-ink: #dfd3c3;
+  --jld-region-ink: #cec4b4;
+
+  --jld-clan-aaron: #f27468;
+  --jld-clan-kohath: #62b6e5;
+  --jld-clan-gershon: #b894e6;
+  --jld-clan-merari: #6bc47c;
+
+  --jld-mention-bg: #3b2d18;
+  --jld-mention-border: #e39b48;
+  --jld-mention-ring: #efab5a;
+  --jld-mention-glow: rgba(94, 67, 25, 0.85);
+
+  --jld-mention-accent: #e6b35c;
+  --jld-mention-halo: rgba(38, 31, 18, 0.92);
+  --jld-mention-water-glow: rgba(240, 201, 117, 0.28);
+  --jld-mention-underline: rgba(230, 179, 92, 0.82);
+
+  --jld-city-solid: #dde2ea;
+  --jld-city-approx-stroke: #b8c0cc;
+  --jld-city-alt-ring: rgba(170, 178, 191, 0.82);
+
+  --jld-link-ref-underline: rgba(230, 179, 92, 0.58);
+  --jld-link-ref-hover-bg: rgba(240, 201, 117, 0.18);
+  --jld-link-ripple: rgba(240, 201, 117, 0.78);
+  --jld-link-aura: rgba(240, 201, 117, 0.34);
+  --jld-edge-pill-bg: rgba(36, 33, 28, 0.95);
+  --jld-edge-pill-border: #e6b35c;
+  --jld-edge-pill-ink: #f2efe9;
+
+  --jld-halo-group-opacity: 0.22;
+  --jld-leader-stroke: #aab2bf;
+  --jld-leader-mention: #e6b35c;
+  --jld-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}

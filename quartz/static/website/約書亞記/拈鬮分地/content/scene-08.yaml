@@ -1,0 +1,19 @@
+id: scene-08
+paragraphs:
+- evidenceIds:
+  - ch18-scroll
+  parts:
+  - source: CT
+    ref: 書18:9
+    file: raw_data/ccbiblestudy_CT_joshua_18.txt
+    line: 94
+    quote: 『冊子』當時尚無紙張，是寫在「羊皮卷」上。
+- evidenceIds:
+  - ch18-record
+  parts:
+  - source: BH
+    ref: 書18:9
+    file: raw_data/biblehub_study_joshua_18.txt
+    line: 282
+    quote: The written survey carefully recorded the cities and regions so that the land could be distributed fairly by lot.
+    translation: 這份書面的勘查仔細記下了各城邑與地區，好讓土地能用拈鬮公平分配。

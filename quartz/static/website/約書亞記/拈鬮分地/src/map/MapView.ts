@@ -33,6 +33,7 @@ import {
   createShilohTentMarker,
   createSurveyorMarker,
   createTakenMarker,
+  surveyorDimensions,
   type MarkerOptions,
 } from './symbols';
 import {
@@ -41,6 +42,7 @@ import {
   type LabelCandidate,
   type LabelLayoutBounds,
   type ScreenBox,
+  type WaterPolySvg,
 } from './labels';
 
 export interface StoryRenderState {
@@ -284,6 +286,25 @@ function pickSeaLabelPoint(waterMask: [number, number][], vb: ViewBoxRect, scale
   if (openWidthPx < 82) return null;
   return [(leftWaterX + coastX) / 2, targetY];
 }
+
+const WATER_POLYS_SVG: WaterPolySvg[] = ['mediterranean', 'galilee', 'dead-sea']
+  .map((id): WaterPolySvg | null => {
+    const mask = GEOM.natural[id]?.waterMask;
+    if (!mask?.length) return null;
+    const pts = mask.map(([lo, la]) => project(lo, la) as readonly [number, number]);
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const [x, y] of pts) {
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+    return { id, pts, minX, maxX, minY, maxY };
+  })
+  .filter((x): x is WaterPolySvg => x !== null);
 
 function metersToSvgRadius(lon: number, lat: number, radiusM: number): number {
   const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
@@ -546,8 +567,35 @@ export class MapView {
   private userLegendCollapsed: boolean | null = null;
   private linkedPlaceId: string | null = null;
   private edgeTargetCoord: [number, number] | null = null;
+  private highlightTimer: number | null = null;
   private toastTimer: number | null = null;
   private hasBankClips = false;
+  private lastPlacedLabelBoxesCss: ScreenBox[] = [];
+  private lastSymbolBoxesCss: ScreenBox[] = [];
+  private lastPlacedLabelIds = new Set<string>();
+  private storyCache: {
+    key: string;
+    scale: number;
+    frameBounds: LabelLayoutBounds;
+    staticSymbolBoxesCss: ScreenBox[];
+    lockedLabelBoxesCss: ScreenBox[];
+    uiBaseCss: ScreenBox[];
+    isMobile: boolean;
+    mapWidthCss: number;
+    survDims: { scale: number; halfW: number; halfH: number; haloW: number };
+    shilohGlowEl: Element | null;
+    surveyorsLayer: SVGGElement | null;
+    surveyorNodes: SVGGElement[];
+    surveyorSpecs: Array<{ gx: number; gy: number; tx: number; ty: number; spreadX: number; spreadY: number }>;
+    lotRevealPaths: Array<{ el: SVGPathElement; targetOp: number }>;
+    lotRevealClusters: Array<{ el: SVGGElement; targetOp: number }>;
+    lotNeutralEls: SVGElement[];
+    lotColorEls: SVGElement[];
+    lotLabelId: string | null;
+    lotLabelEl: Element | null;
+    s20LeviteNodes: Array<{ el: SVGGElement; clanIdx: number }>;
+    s2TribeNodes: Array<{ id: string; startP: number; targetFillOp: number; fillPath: SVGPathElement | null; haloG: SVGGElement | null; boundaryG: SVGGElement | null }>;
+  } | null = null;
 
   constructor(mode: 'story' | 'workbench', callbacks: MapViewCallbacks = {}) {
     this.mode = mode;
@@ -595,6 +643,7 @@ export class MapView {
     this.legendToggle.addEventListener('click', () => {
       const collapsed = this.legendBox.classList.toggle('is-collapsed');
       this.userLegendCollapsed = collapsed;
+      this.storyCache = null;
       this.syncLegendToggleLabel();
     });
 
@@ -645,6 +694,7 @@ export class MapView {
       const s = store.get();
       if (s.theme !== prevTheme) {
         prevTheme = s.theme;
+        this.storyCache = null;
         this.reliefImg.setAttribute('href', s.theme === 'dark' ? reliefDarkUrl : reliefUrl);
       }
     });
@@ -801,6 +851,7 @@ export class MapView {
       base.append(
         svgEl('path', {
           class: 'jld-water-poly',
+          'data-water-id': id,
           d: pointsToPath(nat.waterMask, true),
           fill: '#b7cfd9',
           'fill-opacity': id === 'mediterranean' ? '0.16' : '0.26',
@@ -815,43 +866,47 @@ export class MapView {
     this.svg.append(base);
   }
 
-  private getAspect(): number {
+  private getFrameSize(): { w: number; h: number } {
     const r = this.frame.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 ? r.width / r.height : 1;
+    if (r.width > 0 && r.height > 0) {
+      return { w: r.width, h: r.height };
+    }
+    return { w: 600, h: 500 };
   }
 
-  private getFrameBoundsCss(): LabelLayoutBounds {
-    const r = this.frame.getBoundingClientRect();
-    const w = r.width > 0 ? r.width : 600;
-    const h = r.height > 0 ? r.height : 500;
-    const scale = this.getScaleCssPerSvg();
-    const drawW = this.viewBox.w * scale;
-    const drawH = this.viewBox.h * scale;
+  private getAspect(): number {
+    const { w, h } = this.getFrameSize();
+    return h > 0 ? w / h : 1;
+  }
+
+  private getFrameBoundsCss(vb: ViewBoxRect = this.viewBox): LabelLayoutBounds {
+    const { w, h } = this.getFrameSize();
+    const scale = this.getScaleCssPerSvg(vb);
+    const drawW = vb.w * scale;
+    const drawH = vb.h * scale;
     const offsetX = (w - drawW) / 2;
     const offsetY = (h - drawH) / 2;
     return {
-      minX: this.viewBox.x * scale + Math.max(0, -offsetX),
-      minY: this.viewBox.y * scale + Math.max(0, -offsetY),
-      maxX: this.viewBox.x * scale + Math.min(drawW, w - offsetX),
-      maxY: this.viewBox.y * scale + Math.min(drawH, h - offsetY),
+      minX: vb.x * scale + Math.max(0, -offsetX),
+      minY: vb.y * scale + Math.max(0, -offsetY),
+      maxX: vb.x * scale + Math.min(drawW, w - offsetX),
+      maxY: vb.y * scale + Math.min(drawH, h - offsetY),
     };
   }
 
-  private getScaleCssPerSvg(): number {
-    const r = this.frame.getBoundingClientRect();
-    const w = r.width > 0 ? r.width : 600;
-    const h = r.height > 0 ? r.height : 500;
-    return Math.min(w / this.viewBox.w, h / this.viewBox.h);
+  private getScaleCssPerSvg(vb: ViewBoxRect = this.viewBox): number {
+    const { w, h } = this.getFrameSize();
+    return Math.min(w / vb.w, h / vb.h);
   }
 
-  private domRectToLayoutCss(domR: DOMRect, frameR: DOMRect, scale: number): ScreenBox | null {
+  private domRectToLayoutCss(domR: DOMRect, frameR: DOMRect, scale: number, vb: ViewBoxRect = this.viewBox): ScreenBox | null {
     if (domR.width <= 0 || domR.height <= 0 || frameR.width <= 0 || frameR.height <= 0) return null;
-    const drawW = this.viewBox.w * scale;
-    const drawH = this.viewBox.h * scale;
+    const drawW = vb.w * scale;
+    const drawH = vb.h * scale;
     const offsetX = (frameR.width - drawW) / 2;
     const offsetY = (frameR.height - drawH) / 2;
-    const ox = this.viewBox.x * scale - offsetX;
-    const oy = this.viewBox.y * scale - offsetY;
+    const ox = vb.x * scale - offsetX;
+    const oy = vb.y * scale - offsetY;
     const il = Math.max(domR.left, frameR.left);
     const it = Math.max(domR.top, frameR.top);
     const ir = Math.min(domR.right, frameR.right);
@@ -865,10 +920,10 @@ export class MapView {
     };
   }
 
-  private getUiBlockBoxesCss(includeLegend: boolean): ScreenBox[] {
+  private getUiBlockBoxesCss(includeLegend: boolean, vb: ViewBoxRect = this.viewBox): ScreenBox[] {
     const fR = this.frame.getBoundingClientRect();
     if (fR.width <= 0 || fR.height <= 0) return [];
-    const scale = this.getScaleCssPerSvg();
+    const scale = this.getScaleCssPerSvg(vb);
     const blocks: ScreenBox[] = [];
     const targets: Array<Element | null> = [
       this.versionBtn,
@@ -879,17 +934,17 @@ export class MapView {
     ];
     for (const elNode of targets) {
       if (!elNode) continue;
-      const box = this.domRectToLayoutCss(elNode.getBoundingClientRect(), fR, scale);
+      const box = this.domRectToLayoutCss(elNode.getBoundingClientRect(), fR, scale, vb);
       if (box) blocks.push(box);
     }
     if (!includeLegend) {
       // 保留左下角圖例收合鈕區域，避免符號／叢集點畫在「圖例 ▴」位置下
-      const drawW = this.viewBox.w * scale;
-      const drawH = this.viewBox.h * scale;
+      const drawW = vb.w * scale;
+      const drawH = vb.h * scale;
       const offsetX = (fR.width - drawW) / 2;
       const offsetY = (fR.height - drawH) / 2;
-      const ox = this.viewBox.x * scale - offsetX;
-      const oy = this.viewBox.y * scale - offsetY;
+      const ox = vb.x * scale - offsetX;
+      const oy = vb.y * scale - offsetY;
       const isMobile = window.innerWidth < 1024;
       const m = isMobile ? 6 : 10;
       const colW = 92;
@@ -955,11 +1010,15 @@ export class MapView {
         this.applyViewBox(t);
         this.targetViewBox = null;
         this.rafId = null;
-        this.rerenderCurrent();
+        if (this.mode !== 'story') {
+          this.rerenderCurrent();
+        }
         onDone?.();
       } else {
         this.applyViewBox(next);
-        this.rerenderCurrent();
+        if (this.mode !== 'story') {
+          this.rerenderCurrent();
+        }
         this.rafId = requestAnimationFrame(step);
       }
     };
@@ -968,6 +1027,8 @@ export class MapView {
 
   private zoomAroundSvgPoint(svgX: number, svgY: number, factor: number) {
     this.manualZoomed = true;
+    this.storyCache = null;
+    this.clearHighlight();
     const oldVb = this.viewBox;
     const safeAspect = Math.max(0.35, Math.min(2.8, this.getAspect() || 1));
     const maxW = RELIEF_META.width * 1.45;
@@ -1033,10 +1094,14 @@ export class MapView {
   }
 
   /** 10.3 經文↔地圖互動連動：滑過或點選地名時亮起或提示畫面外位置（絕不捲頁） */
-  highlightPlace(placeId: string | null) {
+  highlightPlace(placeId: string | null, mode: 'hover' | 'tap' = 'hover') {
     if (!placeId) {
       this.clearHighlight();
       return;
+    }
+    if (this.highlightTimer !== null) {
+      window.clearTimeout(this.highlightTimer);
+      this.highlightTimer = null;
     }
     this.linkedPlaceId = placeId;
     this.edgePillBtn.hidden = true;
@@ -1049,9 +1114,18 @@ export class MapView {
       return;
     }
     this.renderInteractiveHighlight(placeId);
+    if (mode === 'tap') {
+      this.highlightTimer = window.setTimeout(() => {
+        this.clearHighlight();
+      }, 3600);
+    }
   }
 
   clearHighlight() {
+    if (this.highlightTimer !== null) {
+      window.clearTimeout(this.highlightTimer);
+      this.highlightTimer = null;
+    }
     this.linkedPlaceId = null;
     this.edgeTargetCoord = null;
     this.edgePillBtn.hidden = true;
@@ -1064,9 +1138,7 @@ export class MapView {
     const coord = getPlaceCoord(placeId);
     if (!coord) return;
 
-    const frameR = this.frame.getBoundingClientRect();
-    const fW = frameR.width > 0 ? frameR.width : 600;
-    const fH = frameR.height > 0 ? frameR.height : 500;
+    const { w: fW, h: fH } = this.getFrameSize();
     const [px, py] = project(coord[0], coord[1]);
     const scr = this.svgToScreen(px, py);
     const margin = 16;
@@ -1080,20 +1152,66 @@ export class MapView {
       const vy = scr.y - cy;
       const deg = (Math.atan2(vy, vx) * 180) / Math.PI;
       const arrow = arrowForAngle(deg);
-      const pillPad = 14;
-      const halfW = fW / 2 - 48;
-      const halfH = fH / 2 - 22;
-      const tx = Math.abs(vx) > 1e-4 ? halfW / Math.abs(vx) : Infinity;
-      const ty = Math.abs(vy) > 1e-4 ? halfH / Math.abs(vy) : Infinity;
+      const pillLabel = `${arrow} ${getPlaceName(placeId)}`;
+      const pillW = Math.max(66, Math.min(144, pillLabel.length * 13 + 30));
+      const pillH = 30;
+      const halfSpanW = fW / 2 - pillW / 2 - 12;
+      const halfSpanH = fH / 2 - 26;
+      const tx = Math.abs(vx) > 1e-4 ? halfSpanW / Math.abs(vx) : Infinity;
+      const ty = Math.abs(vy) > 1e-4 ? halfSpanH / Math.abs(vy) : Infinity;
       const t = Math.min(tx, ty);
-      let ex = cx + vx * t;
-      let ey = cy + vy * t;
+      const baseX = Math.max(pillW / 2 + 10, Math.min(fW - pillW / 2 - 10, cx + vx * t));
+      const baseY = Math.max(46, Math.min(fH - 28, cy + vy * t));
 
-      // 閃避右上縮放／左上版本／下方圖例
-      ex = Math.max(pillPad + 44, Math.min(fW - pillPad - 44, ex));
-      ey = Math.max(46, Math.min(fH - 46, ey));
+      const scale = this.getScaleCssPerSvg();
+      const drawW = this.viewBox.w * scale;
+      const drawH = this.viewBox.h * scale;
+      const offsetX = (fW - drawW) / 2;
+      const offsetY = (fH - drawH) / 2;
+      const ox = this.viewBox.x * scale - offsetX;
+      const oy = this.viewBox.y * scale - offsetY;
+      const toScreen = (b: ScreenBox): ScreenBox => ({
+        left: b.left - ox,
+        top: b.top - oy,
+        right: b.right - ox,
+        bottom: b.bottom - oy,
+      });
+      const labelScreen = this.lastPlacedLabelBoxesCss.map(toScreen);
+      const symScreen = this.lastSymbolBoxesCss.map(toScreen);
+      const uiScreen = this.getUiBlockBoxesCss(true).map(toScreen);
 
-      this.edgePillBtn.textContent = `${arrow} ${getPlaceName(placeId)}`;
+      const hits = (rx: number, ry: number, blockers: ScreenBox[]) => {
+        const box: ScreenBox = { left: rx - pillW / 2, top: ry - pillH / 2, right: rx + pillW / 2, bottom: ry + pillH / 2 };
+        return blockers.some((b) => boxesOverlap(box, b, 4));
+      };
+
+      let ex = baseX;
+      let ey = baseY;
+      const isHorizEdge = Math.abs(vy) >= Math.abs(vx);
+      const tangShifts = [0, -34, 34, -68, 68, -102, 102, -138, 138];
+      const normShifts = [0, -24, 24, -48, 48];
+      let picked = false;
+      for (const strict of [true, false]) {
+        const blockers = strict ? [...uiScreen, ...labelScreen, ...symScreen] : [...uiScreen, ...labelScreen];
+        for (const n of normShifts) {
+          for (const d of tangShifts) {
+            const rawX = baseX + (isHorizEdge ? d : (vx > 0 ? -Math.abs(n) : Math.abs(n)));
+            const rawY = baseY + (isHorizEdge ? (vy > 0 ? -Math.abs(n) : Math.abs(n)) : d);
+            const cxCand = Math.max(pillW / 2 + 10, Math.min(fW - pillW / 2 - 10, rawX));
+            const cyCand = Math.max(46, Math.min(fH - 28, rawY));
+            if (!hits(cxCand, cyCand, blockers)) {
+              ex = cxCand;
+              ey = cyCand;
+              picked = true;
+              break;
+            }
+          }
+          if (picked) break;
+        }
+        if (picked) break;
+      }
+
+      this.edgePillBtn.textContent = pillLabel;
       this.edgePillBtn.style.left = `${ex.toFixed(0)}px`;
       this.edgePillBtn.style.top = `${ey.toFixed(0)}px`;
       this.edgePillBtn.style.transform = 'translate(-50%, -50%)';
@@ -1230,6 +1348,8 @@ export class MapView {
       const dx = (e.clientX - startX) / scale;
       const dy = (e.clientY - startY) / scale;
       this.manualZoomed = true;
+      this.storyCache = null;
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) this.clearHighlight();
       this.applyViewBox(clampViewBox({ ...startVb, x: startVb.x - dx, y: startVb.y - dy }, this.getAspect()));
     });
 
@@ -1271,6 +1391,7 @@ export class MapView {
   }
 
   private onResize() {
+    this.storyCache = null;
     if (!this.manualZoomed) {
       if (this.mode === 'story' && this.lastStoryState) {
         this.applyViewBox(bboxToViewBox(this.lastStoryState.camera, this.getAspect()));
@@ -1299,7 +1420,7 @@ export class MapView {
   }
 
   /** 自動避讓：絕不讓圖例蓋住任何已繪製符號、勘地人或選中地點（含直式與橫式手機）。 */
-  private avoidLegendOverlap(occupiedBoxesCss: ScreenBox[]) {
+  private avoidLegendOverlap(occupiedBoxesCss: ScreenBox[], vb: ViewBoxRect = this.viewBox) {
     const isMobile = window.innerWidth < 1024;
     if (this.userLegendCollapsed !== null) {
       this.legendBox.classList.toggle('is-collapsed', this.userLegendCollapsed);
@@ -1312,13 +1433,13 @@ export class MapView {
       this.syncLegendToggleLabel();
       return;
     }
-    const scale = this.getScaleCssPerSvg();
-    const drawW = this.viewBox.w * scale;
-    const drawH = this.viewBox.h * scale;
+    const scale = this.getScaleCssPerSvg(vb);
+    const drawW = vb.w * scale;
+    const drawH = vb.h * scale;
     const offsetX = (frameR.width - drawW) / 2;
     const offsetY = (frameR.height - drawH) / 2;
-    const ox = this.viewBox.x * scale - offsetX;
-    const oy = this.viewBox.y * scale - offsetY;
+    const ox = vb.x * scale - offsetX;
+    const oy = vb.y * scale - offsetY;
     const margin = isMobile ? 6 : 10;
 
     const tryMode = (collapsed: boolean): boolean => {
@@ -1522,6 +1643,7 @@ export class MapView {
         mentioned: isMentioned,
         opacity: isMentioned ? 1 : 0.92 * waterAlpha,
         staysInPlace: true,
+        allowOnWater: true,
       });
     }
 
@@ -1537,12 +1659,13 @@ export class MapView {
       const [px, py] = project(nat.label[0], nat.label[1]);
       if (px < vb.x + 10 || px > vb.x + vb.w - 10 || py < vb.y + 10 || py > vb.y + vb.h - 10) continue;
 
-      const rHalf = isSel || isMentioned ? 15.5 : 8;
+      const isMajorMtn = MAJOR_NATURAL_IDS.has(id);
+      const rHalf = isSel || isMentioned ? 15.5 : isMajorMtn ? 8 : 7;
       const symBox = this.makeSymbolBox(px, py, scale, rHalf, rHalf, rHalf, rHalf);
       const markerEl = createMountainMarker({
         x: px,
         y: py,
-        major: MAJOR_NATURAL_IDS.has(id),
+        major: isMajorMtn,
         selected: isSel,
         mentioned: isMentioned,
         isMobile,
@@ -1563,7 +1686,7 @@ export class MapView {
             priority: isSel ? 1 : 3,
             variant: 'mtn',
             mentioned: isMentioned,
-            symbolRadiusCss: 14,
+            symbolRadiusCss: 15,
           });
         }
       } else {
@@ -1574,8 +1697,8 @@ export class MapView {
           y: py,
           priority: 5,
           variant: 'mtn',
-          symbolRadiusCss: 8.5,
-          attachedSymbol: { el: markerEl, rCss: 9.5 },
+          symbolRadiusCss: isMajorMtn ? 7.5 : 6.5,
+          attachedSymbol: { el: markerEl, rCss: rHalf + 0.5 },
         });
       }
     }
@@ -1625,7 +1748,8 @@ export class MapView {
     interactive?: boolean;
     isSelectedTribe?: boolean;
     suppressLineIds?: Set<string>;
-  }) {
+    suppressDots?: boolean;
+  }): { fillPath: SVGPathElement | null; haloG: SVGGElement | null; boundaryG: SVGGElement } | void {
     const {
       id,
       gFillsHalos,
@@ -1658,6 +1782,9 @@ export class MapView {
     const isDark = document.documentElement.dataset.theme === 'dark';
     const haloCap = isDark ? 0.22 : 0.26;
 
+    let polyRef: SVGPathElement | null = null;
+    let haloRef: SVGGElement | null = null;
+
     if (fillData && fillData.coordinates?.length > 0 && t.kind === 'polygon') {
       const fillWrap = svgEl('g', { 'clip-path': bankClipAttr });
       const polyEl = svgEl('path', {
@@ -1672,6 +1799,7 @@ export class MapView {
       if (interactive) {
         polyEl.addEventListener('click', () => this.callbacks.onSelectTribe?.(id, st.name));
       }
+      polyRef = polyEl;
       fillWrap.append(polyEl);
       gFillsHalos.append(fillWrap);
     } else if (t.kind === 'cluster' && t.halo?.centers?.length) {
@@ -1687,6 +1815,7 @@ export class MapView {
       if (interactive) {
         haloGroup.addEventListener('click', () => this.callbacks.onSelectTribe?.(id, st.name));
       }
+      haloRef = haloGroup;
       for (const [lon, lat] of t.halo.centers) {
         const [px, py] = project(lon, lat);
         const rSvg = metersToSvgRadius(lon, lat, t.halo.radiusM || 13000);
@@ -1710,23 +1839,26 @@ export class MapView {
       if (!dotPts.length) dotPts.push(...t.points);
 
       const dotOp = Math.max(0.25, Math.min(0.95, strokeOpacity)).toFixed(2);
-      const localSeen: Array<{ x: number; y: number }> = [];
-      for (const pt of dotPts) {
-        const [px, py] = project(pt[0], pt[1]);
-        const cx = px * scale;
-        const cy = py * scale;
-        if (localSeen.some((o) => Math.hypot(o.x - cx, o.y - cy) < 16)) continue;
-        localSeen.push({ x: cx, y: cy });
-        pendingDots.push({
-          px,
-          py,
-          fill,
-          opacity: dotOp,
-          onClick: interactive ? () => this.callbacks.onSelectTribe?.(id, st.name) : undefined,
-        });
+      if (!opts.suppressDots) {
+        const localSeen: Array<{ x: number; y: number }> = [];
+        for (const pt of dotPts) {
+          const [px, py] = project(pt[0], pt[1]);
+          const cx = px * scale;
+          const cy = py * scale;
+          if (localSeen.some((o) => Math.hypot(o.x - cx, o.y - cy) < 16)) continue;
+          localSeen.push({ x: cx, y: cy });
+          pendingDots.push({
+            px,
+            py,
+            fill,
+            opacity: dotOp,
+            onClick: interactive ? () => this.callbacks.onSelectTribe?.(id, st.name) : undefined,
+          });
+        }
       }
     }
 
+    const boundaryWrap = svgEl('g', { 'data-tribe-boundary': id });
     const parts = PARTS_BY_TRIBE.get(id) ?? [];
     for (const part of parts) {
       if (suppressLineIds?.has(part.id)) continue;
@@ -1749,8 +1881,9 @@ export class MapView {
           this.callbacks.onSelectTribe?.(id, st.name);
         });
       }
-      gBoundaries.append(segLine);
+      boundaryWrap.append(segLine);
     }
+    gBoundaries.append(boundaryWrap);
 
     if (showName && t.label) {
       const [lx, ly] = project(t.label[0], t.label[1] + labelShiftLat);
@@ -1767,6 +1900,7 @@ export class MapView {
         opacity: Math.max(0.7, Math.min(1, fillOpacity * 2.6)),
       });
     }
+    return { fillPath: polyRef, haloG: haloRef, boundaryG: boundaryWrap };
   }
 
   /** 將所有聚落背景點在最後繪入 #layer-markers，避開符號、勘地人、標籤與 UI 浮層。 */
@@ -1777,8 +1911,8 @@ export class MapView {
     uiBlocksCss: ScreenBox[],
     scale: number,
     isMobile: boolean,
+    vb: ViewBoxRect = this.viewBox,
   ) {
-    const vb = this.viewBox;
     const dotR = isMobile ? 5.2 : 4.5;
     const dotBoxHalf = dotR + 4.5;
     const drawnBoxes: ScreenBox[] = [];
@@ -1825,9 +1959,10 @@ export class MapView {
       }
       gMarkers.append(dotAnchor);
     }
+    return drawnBoxes;
   }
 
-  /** 將勘地人配置在最近且不互撞、不蓋住符號或邊角按鈕的安全位置 */
+  /** 將勘地人配置在最近且不互撞、不蓋住符號或標籤或邊角按鈕的安全位置 */
   private placeSurveyorNonOverlapping(
     targetPx: number,
     targetPy: number,
@@ -1835,11 +1970,12 @@ export class MapView {
     occupiedBoxesCss: ScreenBox[],
     uiBlocksCss: ScreenBox[],
     frameBoundsCss: LabelLayoutBounds,
+    halfW = 3.2,
+    halfH = 5.0,
+    surveyorBoxesCss: ScreenBox[] = [],
   ): { px: number; py: number; box: ScreenBox } | null {
     const cx0 = targetPx * scale;
     const cy0 = targetPy * scale;
-    const halfW = 5.5;
-    const halfH = 7.5;
 
     const testAt = (cx: number, cy: number): ScreenBox | null => {
       const box: ScreenBox = { left: cx - halfW, top: cy - halfH, right: cx + halfW, bottom: cy + halfH };
@@ -1852,7 +1988,8 @@ export class MapView {
         return null;
       }
       if (uiBlocksCss.some((u) => boxesOverlap(box, u, 4))) return null;
-      if (occupiedBoxesCss.some((b) => boxesOverlap(box, b, 2))) return null;
+      if (occupiedBoxesCss.some((b) => boxesOverlap(box, b, 3))) return null;
+      if (surveyorBoxesCss.some((b) => boxesOverlap(box, b, 1))) return null;
       return box;
     };
 
@@ -1860,8 +1997,8 @@ export class MapView {
     if (direct) return { px: targetPx, py: targetPy, box: direct };
 
     const inv = 1 / Math.max(0.05, scale);
-    for (let ring = 14; ring <= 140; ring += 12) {
-      for (let deg = 0; deg < 360; deg += 30) {
+    for (let ring = 6; ring <= 220; ring += 6) {
+      for (let deg = 0; deg < 360; deg += 24) {
         const rad = (deg * Math.PI) / 180;
         const cx = cx0 + Math.cos(rad) * ring;
         const cy = cy0 + Math.sin(rad) * ring;
@@ -1872,21 +2009,180 @@ export class MapView {
     return null;
   }
 
+  private buildGatherTargets(sx: number, sy: number, scale: number, mapW: number, isMobile: boolean): {
+    positions: Array<[number, number]>;
+    clusterBoxCss: ScreenBox;
+  } {
+    const dims = surveyorDimensions(mapW, isMobile);
+    const inv = 1 / Math.max(0.05, scale);
+    const rows = [5, 6, 5, 5]; // 5 + 6 + 5 + 5 = 21 位勘地人緊密排在示羅旁（直徑 <= 60px，彼此零重疊）
+    const dx = mapW <= 440 ? 6.4 : isMobile ? 6.9 : 7.5;
+    const dy = mapW <= 440 ? 9.4 : isMobile ? 10.0 : 11.1;
+    const offsetXCss = mapW <= 440 ? 35 : isMobile ? 37 : 41;
+    const offsetYCss = 1;
+    const cx = sx * scale + offsetXCss;
+    const cy = sy * scale + offsetYCss;
+    const positions: Array<[number, number]> = [];
+    let minL = Infinity;
+    let minT = Infinity;
+    let maxR = -Infinity;
+    let maxB = -Infinity;
+    for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+      const count = rows[rIdx];
+      const pyCss = cy + (rIdx - 1.5) * dy;
+      for (let cIdx = 0; cIdx < count; cIdx++) {
+        const pxCss = cx + (cIdx - (count - 1) * 0.5) * dx;
+        positions.push([pxCss * inv, pyCss * inv]);
+        minL = Math.min(minL, pxCss - dims.halfW);
+        minT = Math.min(minT, pyCss - dims.halfH);
+        maxR = Math.max(maxR, pxCss + dims.halfW);
+        maxB = Math.max(maxB, pyCss + dims.halfH);
+      }
+    }
+    return {
+      positions,
+      clusterBoxCss: { left: minL - 3, top: minT - 3, right: maxR + 3, bottom: maxB + 3 },
+    };
+  }
+
+  private updateStoryDynamicProgress(s: number, p: number) {
+    const cache = this.storyCache;
+    if (!cache) return;
+
+    if (s === 2 && cache.s2TribeNodes.length > 0) {
+      for (const item of cache.s2TribeNodes) {
+        const t = clamp01((p - item.startP) / 0.25);
+        const fillOp = item.targetFillOp * t;
+        if (item.fillPath) item.fillPath.setAttribute('fill-opacity', Math.min(0.44, fillOp).toFixed(2));
+        if (item.haloG) item.haloG.setAttribute('opacity', Math.min(0.26, fillOp * 1.1).toFixed(2));
+        if (item.boundaryG) item.boundaryG.setAttribute('opacity', t.toFixed(2));
+      }
+      return;
+    }
+
+    if ((s === 7 || s === 9) && cache.surveyorNodes.length > 0) {
+      const { scale, frameBounds, staticSymbolBoxesCss, lockedLabelBoxesCss, uiBaseCss, survDims, surveyorNodes, surveyorSpecs, shilohGlowEl } = cache;
+      const travelBlockerBoxes = [...staticSymbolBoxesCss, ...lockedLabelBoxesCss];
+      const placedInFrame: ScreenBox[] = [];
+
+      for (let i = 0; i < surveyorNodes.length; i++) {
+        const spec = surveyorSpecs[i];
+        const node = surveyorNodes[i];
+        if (!spec || !node) continue;
+
+        let px = spec.spreadX;
+        let py = spec.spreadY;
+        let op = 1;
+
+        if (s === 7) {
+          if (p <= 0.12) {
+            px = spec.gx;
+            py = spec.gy;
+          } else {
+            const stagger = (i % 7) * 0.017;
+            const e = easeInOutCubic(clamp01((p - 0.12 - stagger) / (0.76 - stagger)));
+            px = lerp(spec.gx, spec.spreadX, e);
+            py = lerp(spec.gy, spec.spreadY, e);
+            if (e < 0.999) {
+              const dodged = this.placeSurveyorNonOverlapping(px, py, scale, travelBlockerBoxes, uiBaseCss, frameBounds, survDims.halfW, survDims.halfH, placedInFrame);
+              if (dodged) {
+                px = dodged.px;
+                py = dodged.py;
+                placedInFrame.push(dodged.box);
+              }
+            }
+          }
+        } else {
+          if (p >= 0.85) {
+            px = spec.gx;
+            py = spec.gy;
+            op = p >= 0.88 ? lerp(1, 0.72, clamp01((p - 0.88) / 0.12)) : 1;
+          } else {
+            const stagger = (i % 7) * 0.015;
+            const e = easeInOutCubic(clamp01((p - stagger) / (0.85 - stagger)));
+            px = lerp(spec.spreadX, spec.gx, e);
+            py = lerp(spec.spreadY, spec.gy, e);
+            const dodged = this.placeSurveyorNonOverlapping(px, py, scale, travelBlockerBoxes, uiBaseCss, frameBounds, survDims.halfW, survDims.halfH, placedInFrame);
+            if (dodged) {
+              px = dodged.px;
+              py = dodged.py;
+              placedInFrame.push(dodged.box);
+            }
+          }
+        }
+        node.setAttribute('transform', `translate(${px.toFixed(2)}, ${py.toFixed(2)})`);
+        node.setAttribute('opacity', op.toFixed(3));
+      }
+      if (shilohGlowEl instanceof SVGElement) {
+        shilohGlowEl.style.display = s === 9 && p >= 0.85 ? '' : 'none';
+      }
+      return;
+    }
+
+    if (s >= 10 && s <= 16) {
+      const motionOff = document.documentElement.dataset.motion === 'off';
+      const show = motionOff || p >= 0.15;
+      for (const elNode of cache.lotNeutralEls) {
+        (elNode as SVGElement).style.display = show ? 'none' : '';
+      }
+      for (const elNode of cache.lotColorEls) {
+        (elNode as SVGElement).style.display = show ? '' : 'none';
+      }
+      if (cache.lotLabelEl instanceof SVGElement) {
+        cache.lotLabelEl.style.display = show ? '' : 'none';
+      }
+      if (show) {
+        const fadeIn = motionOff ? 1 : clamp01((p - 0.15) / 0.4);
+        for (const lp of cache.lotRevealPaths) {
+          lp.el.setAttribute('fill-opacity', lerp(0.28, lp.targetOp, fadeIn).toFixed(2));
+        }
+        for (const lc of cache.lotRevealClusters) {
+          lc.el.setAttribute('opacity', lerp(0.22, lc.targetOp, fadeIn).toFixed(2));
+        }
+      }
+      return;
+    }
+
+    if (s === 20 && cache.s20LeviteNodes.length > 0) {
+      const motionOff = document.documentElement.dataset.motion === 'off';
+      const visibleGroups = motionOff ? 4 : Math.min(4, Math.floor(p * 4) + 1);
+      for (const item of cache.s20LeviteNodes) {
+        item.el.setAttribute('opacity', item.clanIdx >= visibleGroups ? '0.20' : '1');
+      }
+    }
+  }
+
   renderStory(state: StoryRenderState, skipCamera = false) {
     const prevScene = this.lastStoryState?.scene;
     this.lastStoryState = state;
-    if (!skipCamera && prevScene !== state.scene && !this.manualZoomed) {
-      this.animateTo(bboxToViewBox(state.camera, this.getAspect()), false);
+    const aspect = this.getAspect();
+    const targetCameraVb = bboxToViewBox(state.camera, aspect);
+    const switchingCamera = !skipCamera && prevScene !== state.scene && !this.manualZoomed;
+    if (switchingCamera) {
+      this.animateTo(targetCameraVb, false);
     } else if (this.viewBox.w === RELIEF_META.width && prevScene === undefined) {
-      this.applyViewBox(bboxToViewBox(state.camera, this.getAspect()));
+      this.applyViewBox(targetCameraVb);
     }
 
     const motionOff = document.documentElement.dataset.motion === 'off';
     const p = motionOff ? 1 : clamp01(state.progress);
     const s = state.scene;
     const isMobile = window.innerWidth < 1024;
-    const scale = this.getScaleCssPerSvg();
-    const frameBounds = this.getFrameBoundsCss();
+    const { w: frameW, h: frameH } = this.getFrameSize();
+    const layoutVb = (!skipCamera && !this.manualZoomed)
+      ? (switchingCamera ? targetCameraVb : (this.targetViewBox ?? this.viewBox))
+      : this.viewBox;
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    const vbKey = `${layoutVb.x.toFixed(1)},${layoutVb.y.toFixed(1)},${layoutVb.w.toFixed(1)},${layoutVb.h.toFixed(1)}`;
+    const cacheKey = `${s}|${vbKey}|${frameW.toFixed(0)}x${frameH.toFixed(0)}|${isMobile ? 1 : 0}|${motionOff ? 'off' : 'on'}|${theme}|${this.userLegendCollapsed ?? 'auto'}`;
+
+    if (this.storyCache && this.storyCache.key === cacheKey) {
+      this.updateStoryDynamicProgress(s, p);
+      return;
+    }
+
+    const scale = this.getScaleCssPerSvg(layoutVb);
+    const frameBounds = this.getFrameBoundsCss(layoutVb);
 
     this.dynamicLayer.replaceChildren();
     this.edgePillBtn.hidden = true;
@@ -1900,7 +2196,7 @@ export class MapView {
 
     const labels: LabelCandidate[] = [];
     const symbolBoxesCss: ScreenBox[] = [];
-    const uiBaseCss = this.getUiBlockBoxesCss(false);
+    const uiBaseCss = this.getUiBlockBoxesCss(false, layoutVb);
     const plottedPlaceIds = new Set<string>();
     const pendingDots: Array<{ px: number; py: number; fill: string; opacity: string }> = [];
 
@@ -1920,7 +2216,7 @@ export class MapView {
     // 提及地點與自然地標（第 17 幕七鬮總覽與第 21 幕結語不隨機亮起城名）
     const activeMentions = s === 17 || s === 21
       ? []
-      : selectCappedMentions(state.mentionedPlaceIds, this.viewBox, scale, isMobile ? 6 : 9);
+      : selectCappedMentions(state.mentionedPlaceIds, layoutVb, scale, isMobile ? 6 : 9);
     if (s === 16 && !activeMentions.includes('place-leshem') && getPlaceCoord('place-leshem')) {
       activeMentions.push('place-leshem');
     }
@@ -1931,6 +2227,8 @@ export class MapView {
       if (nat) mentionedNatIds.add(nat.id);
     }
 
+    const prevTarget = this.targetViewBox;
+    this.targetViewBox = layoutVb;
     this.renderNaturalLayer({
       gHydro,
       gMarkers,
@@ -1944,6 +2242,7 @@ export class MapView {
       selectedPlaceId: null,
       interactive: false,
     });
+    this.targetViewBox = prevTarget;
 
     if (s === 1) {
       for (const u of GEOM.unconquered) {
@@ -2009,7 +2308,7 @@ export class MapView {
       labelShiftLat = 0,
       labelPriority?: 1 | 2 | 3 | 4 | 5 | 6,
     ) => {
-      this.drawTribeTerritory({
+      return this.drawTribeTerritory({
         id,
         gFillsHalos,
         gBoundaries,
@@ -2026,10 +2325,26 @@ export class MapView {
       });
     };
 
+    const s2TribeNodes: NonNullable<MapView['storyCache']>['s2TribeNodes'] = [];
     if (s === 2) {
-      if (p >= 0.05) drawStoryTribe('allot-reuben', 0.36 * clamp01((p - 0.05) / 0.25), 0.9, true);
-      if (p >= 0.33) drawStoryTribe('allot-gad', 0.36 * clamp01((p - 0.33) / 0.25), 0.9, true);
-      if (p >= 0.62) drawStoryTribe('allot-manasseh-east', 0.34 * clamp01((p - 0.62) / 0.25), 0.9, true);
+      const specs2: Array<{ id: string; startP: number; targetFillOp: number }> = [
+        { id: 'allot-reuben', startP: 0.05, targetFillOp: 0.36 },
+        { id: 'allot-gad', startP: 0.33, targetFillOp: 0.36 },
+        { id: 'allot-manasseh-east', startP: 0.62, targetFillOp: 0.34 },
+      ];
+      for (const spec of specs2) {
+        const res = drawStoryTribe(spec.id, spec.targetFillOp, 0.9, true);
+        if (res) {
+          s2TribeNodes.push({
+            id: spec.id,
+            startP: spec.startP,
+            targetFillOp: spec.targetFillOp,
+            fillPath: res.fillPath,
+            haloG: res.haloG,
+            boundaryG: res.boundaryG,
+          });
+        }
+      }
     }
 
     if (s === 3) {
@@ -2095,6 +2410,12 @@ export class MapView {
       drawStoryTribe('allot-manasseh-west', 0.36, 0.95, true);
     }
 
+    const survDims = surveyorDimensions(frameW, isMobile);
+    let shilohGlowEl: Element | null = null;
+    let gatherInfo: { positions: Array<[number, number]>; clusterBoxCss: ScreenBox } | null = null;
+    const gSurveyors = s >= 6 && s <= 9 ? svgEl('g', { id: `layer-surveyors-${this.mode}` }) : null;
+    const surveyorNodes: SVGGElement[] = [];
+
     if (s >= 6 && s <= 9) {
       for (const id of ['allot-reuben', 'allot-gad', 'allot-manasseh-east', 'allot-judah', 'allot-ephraim', 'allot-manasseh-west']) {
         drawStoryTribe(id, 0.24, 0.85, true, null, false, s === 8 && id === 'allot-judah' ? 0.18 : 0);
@@ -2116,66 +2437,36 @@ export class MapView {
       if (shilohCoord) {
         plottedPlaceIds.add('place-shiloh');
         const [sx, sy] = project(shilohCoord[0], shilohCoord[1]);
-        const returnGlow = s === 9 && p >= 0.85;
-        const r = returnGlow ? 21 : 15;
+        const r = s === 9 ? 16 : 13.5;
         const box = this.makeSymbolBox(sx, sy, scale, r, r, r, r);
         if (canPlaceSymbol(box, false)) {
-          gMarkers.append(createShilohTentMarker({ x: sx, y: sy, isMobile, clickable: false, glow: returnGlow }));
+          const shilohMarker = createShilohTentMarker({ x: sx, y: sy, isMobile, clickable: false, glow: s === 9 && p >= 0.85 });
+          shilohGlowEl = shilohMarker.querySelector('.jld-shiloh-glow');
+          gMarkers.append(shilohMarker);
           symbolBoxesCss.push(box);
-          labels.push({ id: 'shiloh', text: '示羅', x: sx, y: sy, priority: 1, variant: 'city', symbolRadiusCss: 15 });
+          labels.push({ id: 'shiloh', text: '示羅', x: sx, y: sy, priority: 1, variant: 'city', symbolRadiusCss: 14 });
         }
-      }
 
-      if (shilohCoord && (s === 7 || s === 8 || s === 9)) {
-        const originCoord = shilohCoord;
-        const [sx, sy] = project(originCoord[0], originCoord[1]);
-        const spots = GEOM.survey;
-        const inv = 1 / Math.max(0.05, scale);
-
-        for (let i = 0; i < spots.length; i++) {
-          const [tx, ty] = project(spots[i][0], spots[i][1]);
-          const col = i % 3;
-          const row = Math.floor(i / 3);
-          const formDxCss = 28 + col * 15;
-          const formDyCss = (row - 3) * 19;
-          const gatherX = sx + formDxCss * inv;
-          const gatherY = sy + formDyCss * inv;
-
-          let targetX = tx;
-          let targetY = ty;
-          let op = 1;
-          const haloW = s === 8 ? 2.2 : 3.2;
-
-          if (s === 7) {
-            if (p <= 0.12) {
-              targetX = gatherX;
-              targetY = gatherY;
-            } else {
-              const stagger = (i % 7) * 0.017;
-              const localP = clamp01((p - 0.12 - stagger) / (0.76 - stagger));
-              const e = easeInOutCubic(localP);
-              targetX = lerp(gatherX, tx, e);
-              targetY = lerp(gatherY, ty, e);
-            }
-          } else if (s === 8) {
-            op = 0.34;
-          } else if (s === 9) {
-            const stagger = (i % 7) * 0.015;
-            const localP = clamp01((p - stagger) / (0.85 - stagger));
-            const e = easeInOutCubic(localP);
-            targetX = lerp(tx, gatherX, e);
-            targetY = lerp(ty, gatherY, e);
-            op = p >= 0.88 ? lerp(1, 0.72, clamp01((p - 0.88) / 0.12)) : 1;
+        if (s === 7 || s === 9) {
+          gatherInfo = this.buildGatherTargets(sx, sy, scale, frameW, isMobile);
+          symbolBoxesCss.push(gatherInfo.clusterBoxCss);
+        } else if (s === 8) {
+          for (let i = 0; i < GEOM.survey.length; i++) {
+            const [tx, ty] = project(GEOM.survey[i][0], GEOM.survey[i][1]);
+            const placedSurv = this.placeSurveyorNonOverlapping(tx, ty, scale, symbolBoxesCss, uiBaseCss, frameBounds, survDims.halfW, survDims.halfH);
+            if (!placedSurv) continue;
+            symbolBoxesCss.push(placedSurv.box);
+            gSurveyors?.append(createSurveyorMarker(placedSurv.px, placedSurv.py, isMobile, 0.34, survDims.haloW, frameW));
           }
-
-          const placedSurv = this.placeSurveyorNonOverlapping(targetX, targetY, scale, symbolBoxesCss, uiBaseCss, frameBounds);
-          if (!placedSurv) continue;
-          symbolBoxesCss.push(placedSurv.box);
-          gMarkers.append(createSurveyorMarker(placedSurv.px, placedSurv.py, isMobile, op, haloW));
         }
       }
     }
 
+    const lotRevealPaths: NonNullable<MapView['storyCache']>['lotRevealPaths'] = [];
+    const lotRevealClusters: NonNullable<MapView['storyCache']>['lotRevealClusters'] = [];
+    const lotNeutralEls: SVGElement[] = [];
+    const lotColorEls: SVGElement[] = [];
+    let lotLabelId: string | null = null;
     if (s >= 10 && s <= 17) {
       const revealedCount = s === 17 ? 7 : s - 9;
       for (const id of ['allot-reuben', 'allot-gad', 'allot-manasseh-east', 'allot-judah', 'allot-ephraim', 'allot-manasseh-west']) {
@@ -2188,11 +2479,11 @@ export class MapView {
         if (shilohCoord) {
           plottedPlaceIds.add('place-shiloh');
           const [sx, sy] = project(shilohCoord[0], shilohCoord[1]);
-          const box = this.makeSymbolBox(sx, sy, scale, 15, 15, 15, 15);
+          const box = this.makeSymbolBox(sx, sy, scale, 13.5, 13.5, 13.5, 13.5);
           if (canPlaceSymbol(box)) {
             gMarkers.append(createShilohTentMarker({ x: sx, y: sy, isMobile, clickable: false }));
             symbolBoxesCss.push(box);
-            labels.push({ id: 'shiloh', text: '示羅', x: sx, y: sy, priority: 4, variant: 'city', symbolRadiusCss: 15 });
+            labels.push({ id: 'shiloh', text: '示羅', x: sx, y: sy, priority: 4, variant: 'city', symbolRadiusCss: 14 });
           }
         }
       }
@@ -2200,15 +2491,49 @@ export class MapView {
       for (let i = 0; i < LOT_TRIBE_ORDER.length; i++) {
         const id = LOT_TRIBE_ORDER[i];
         const lotNum = i + 1;
-        const isRevealed = lotNum < revealedCount || s === 17 || (lotNum === revealedCount && p >= 0.15);
         const isCurrent = s < 17 && lotNum === revealedCount;
+        const isPastOrAll = lotNum < revealedCount || s === 17;
 
-        if (!isRevealed) {
+        if (isCurrent) {
+          const neutralRes = this.drawTribeTerritory({
+            id,
+            gFillsHalos,
+            gBoundaries,
+            labels,
+            pendingDots,
+            fillOpacity: 0.30,
+            strokeOpacity: 0.86,
+            showName: false,
+            lotNum: null,
+            forceNeutral: true,
+            scale,
+            suppressDots: true,
+          });
+          if (neutralRes) {
+            if (neutralRes.fillPath) lotNeutralEls.push(neutralRes.fillPath);
+            if (neutralRes.haloG) lotNeutralEls.push(neutralRes.haloG);
+            lotNeutralEls.push(neutralRes.boundaryG);
+          }
+
+          const targetOp = id === 'allot-benjamin' ? 0.38 : 0.32;
+          const colorRes = drawStoryTribe(id, targetOp, 0.95, true, lotNum, false, 0, undefined);
+          lotLabelId = `lbl-${id}`;
+          if (colorRes) {
+            if (colorRes.fillPath) {
+              lotColorEls.push(colorRes.fillPath);
+              lotRevealPaths.push({ el: colorRes.fillPath, targetOp });
+            }
+            if (colorRes.haloG) {
+              lotColorEls.push(colorRes.haloG);
+              lotRevealClusters.push({ el: colorRes.haloG, targetOp: Math.min(0.26, targetOp * 1.1) });
+            }
+            lotColorEls.push(colorRes.boundaryG);
+          }
+        } else if (!isPastOrAll) {
           drawStoryTribe(id, 0.30, 0.86, false, null, true);
         } else {
-          const fadeIn = isCurrent ? clamp01((p - 0.15) / 0.4) : 1;
-          const fillOp = lerp(0.28, id === 'allot-benjamin' ? 0.38 : 0.32, fadeIn);
-          drawStoryTribe(id, fillOp, 0.95, true, lotNum, false, 0, s === 17 ? 1 : undefined);
+          const targetOp = id === 'allot-benjamin' ? 0.38 : 0.32;
+          drawStoryTribe(id, targetOp, 0.95, true, lotNum, false, 0, s === 17 ? 1 : undefined);
         }
       }
     }
@@ -2259,6 +2584,7 @@ export class MapView {
       }
     }
 
+    const s20LeviteNodes: NonNullable<MapView['storyCache']>['s20LeviteNodes'] = [];
     if (s === 20) {
       for (const id of Object.keys(GEOM.tribes)) {
         drawStoryTribe(id, 0.10, 0.35, false);
@@ -2269,16 +2595,18 @@ export class MapView {
       const levItems20 = GEOM.levite
         .map((l) => {
           const pid = l.grantId.replace('grant-', 'place-');
-          const coord = l.lon !== null && l.lat !== null ? [l.lon, l.lat] as [number, number] : getPlaceCoord(pid);
+          const coord = l.lon !== null && l.lat !== null ? ([l.lon, l.lat] as [number, number]) : getPlaceCoord(pid);
           if (!coord) return null;
           const siteKey = getCanonicalSiteKey(pid);
           if (seenSiteKeys.has(siteKey)) return null;
           seenSiteKeys.add(siteKey);
-          const faded = clanOrder.indexOf(l.clan) >= visibleGroups;
+          const clanIdx = clanOrder.indexOf(l.clan);
+          const faded = clanIdx >= visibleGroups;
           const r = l.refuge ? 12.5 : 8;
           return {
             l,
             pid,
+            clanIdx,
             faded,
             lon: coord[0],
             lat: coord[1],
@@ -2296,7 +2624,9 @@ export class MapView {
         if (!canPlaceSymbol(box, item.l.refuge)) continue;
         plottedPlaceIds.add(item.pid);
         for (const sid of getSameSiteIds(item.pid)) plottedPlaceIds.add(sid);
-        gMarkers.append(createLeviteMarker({ x: lx, y: ly, clan: item.l.clan, refuge: item.l.refuge, faded: item.faded, certainty: getPlaceCertainty(item.pid), isMobile, clickable: false }));
+        const markerEl = createLeviteMarker({ x: lx, y: ly, clan: item.l.clan, refuge: item.l.refuge, faded: item.faded, certainty: getPlaceCertainty(item.pid), isMobile, clickable: false });
+        s20LeviteNodes.push({ el: markerEl, clanIdx: item.clanIdx });
+        gMarkers.append(markerEl);
         symbolBoxesCss.push(box);
         if (hiddenItems.length > 0) {
           const badgeSlot = pickClusterBadgeOffset(lx * scale, ly * scale, symbolBoxesCss, uiBaseCss, frameBounds);
@@ -2356,16 +2686,63 @@ export class MapView {
 
     // 先依符號避讓圖例位置，再讀取包含圖例在內的全部浮層矩形
     this.updateStoryLegend(s);
-    this.avoidLegendOverlap(symbolBoxesCss);
-    const uiAllCss = this.getUiBlockBoxesCss(true);
+    this.avoidLegendOverlap(symbolBoxesCss, layoutVb);
+    const uiAllCss = this.getUiBlockBoxesCss(true, layoutVb);
 
-    const lblRes = layoutLabels(labels, scale, symbolBoxesCss, frameBounds, uiAllCss, isMobile);
+    const preferIds = prevScene === s ? this.lastPlacedLabelIds : undefined;
+    const lblRes = layoutLabels(labels, scale, symbolBoxesCss, frameBounds, uiAllCss, isMobile, preferIds, WATER_POLYS_SVG);
     for (const symEl of lblRes.attachedSymbols) {
       gMarkers.append(symEl);
     }
 
     const allOccAfterLabels = [...symbolBoxesCss, ...lblRes.placedBoxesCss];
-    this.flushClusterDots(pendingDots, gMarkers, allOccAfterLabels, uiAllCss, scale, isMobile);
+    const dotBoxes = this.flushClusterDots(pendingDots, gMarkers, allOccAfterLabels, uiAllCss, scale, isMobile, layoutVb);
+
+    const surveyorSpecs: NonNullable<MapView['storyCache']>['surveyorSpecs'] = [];
+    if ((s === 7 || s === 9) && gSurveyors && gatherInfo) {
+      const placedSpreadBoxes = [...symbolBoxesCss, ...lblRes.placedBoxesCss, ...dotBoxes];
+      for (let i = 0; i < GEOM.survey.length; i++) {
+        const [gx, gy] = gatherInfo.positions[i] ?? [0, 0];
+        const [tx, ty] = project(GEOM.survey[i][0], GEOM.survey[i][1]);
+        const placedSpread = this.placeSurveyorNonOverlapping(tx, ty, scale, placedSpreadBoxes, uiAllCss, frameBounds, survDims.halfW, survDims.halfH);
+        if (!placedSpread) continue;
+        const spreadX = placedSpread.px;
+        const spreadY = placedSpread.py;
+        placedSpreadBoxes.push(placedSpread.box);
+        surveyorSpecs.push({ gx, gy, tx, ty, spreadX, spreadY });
+        const node = createSurveyorMarker(gx, gy, isMobile, 1, survDims.haloW, frameW);
+        surveyorNodes.push(node);
+        gSurveyors.append(node);
+      }
+    }
+
+    this.lastPlacedLabelBoxesCss = lblRes.placedBoxesCss;
+    this.lastSymbolBoxesCss = symbolBoxesCss;
+    this.lastPlacedLabelIds = new Set(lblRes.placedIds);
+
+    this.storyCache = {
+      key: cacheKey,
+      scale,
+      frameBounds,
+      staticSymbolBoxesCss: [...symbolBoxesCss, ...dotBoxes],
+      lockedLabelBoxesCss: lblRes.placedBoxesCss,
+      uiBaseCss: uiAllCss,
+      isMobile,
+      mapWidthCss: frameW,
+      survDims,
+      shilohGlowEl,
+      surveyorsLayer: gSurveyors,
+      surveyorNodes,
+      surveyorSpecs,
+      lotRevealPaths,
+      lotRevealClusters,
+      lotNeutralEls,
+      lotColorEls,
+      lotLabelId,
+      lotLabelEl: lotLabelId ? lblRes.el.querySelector(`[data-lbl-id="${lotLabelId}"]`) : null,
+      s20LeviteNodes,
+      s2TribeNodes,
+    };
 
     this.dynamicLayer.append(
       gFillsHalos,
@@ -2373,8 +2750,11 @@ export class MapView {
       gBoundaries,
       gMarkers,
       lblRes.el,
+      ...(gSurveyors ? [gSurveyors] : []),
       gInteractive,
     );
+
+    this.updateStoryDynamicProgress(s, p);
   }
 
   private createStandardPlaceMarker(
@@ -3196,8 +3576,9 @@ export class MapView {
           const isSel = Boolean(state.selectedPlaceId && group.placeIds.includes(state.selectedPlaceId));
           const hasBadge = Boolean(group.jos && group.jdg) || Boolean(secondaryAction);
           const certainty = getPlaceCertainty(placeId);
-          const halfW = isSel ? 17 : hasBadge ? 17 : 7.0;
-          const halfH = isSel ? 17 : hasBadge ? 17 : 7.0;
+          const baseHalf = certainty === 'multi' ? (isMobile ? 12 : 11) : (isMobile ? 8.5 : 7.5);
+          const halfW = isSel ? 18 : hasBadge ? 17 : baseHalf;
+          const halfH = halfW;
           const displayName = group.placeIds.length > 1 ? formatMergedSiteName(group.placeIds) : getPlaceName(placeId);
           const isKeyTaken = group.placeIds.some((id) => KEY_TAKEN_IDS.has(id));
           return {
@@ -3403,13 +3784,17 @@ export class MapView {
     this.avoidLegendOverlap(symbolBoxesCss);
     const uiAllCss = this.getUiBlockBoxesCss(true);
 
-    const lblRes = layoutLabels(labels, scale, symbolBoxesCss, frameBounds, uiAllCss, isMobile);
+    const lblRes = layoutLabels(labels, scale, symbolBoxesCss, frameBounds, uiAllCss, isMobile, this.lastPlacedLabelIds, WATER_POLYS_SVG);
     for (const symEl of lblRes.attachedSymbols) {
       gMarkers.append(symEl);
     }
 
     const allOccAfterLabels = [...symbolBoxesCss, ...lblRes.placedBoxesCss];
     this.flushClusterDots(pendingDots, gMarkers, allOccAfterLabels, uiAllCss, scale, isMobile);
+
+    this.lastPlacedLabelBoxesCss = lblRes.placedBoxesCss;
+    this.lastSymbolBoxesCss = symbolBoxesCss;
+    this.lastPlacedLabelIds = new Set(lblRes.placedIds);
 
     this.dynamicLayer.append(
       gFillsHalos,

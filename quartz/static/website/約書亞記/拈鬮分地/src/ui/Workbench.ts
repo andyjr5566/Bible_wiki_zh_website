@@ -174,6 +174,18 @@ export class Workbench {
     }
     requestAnimationFrame(syncTabbarHeight);
 
+    this.panelEl.addEventListener('scroll', () => this.mapView.clearHighlight(), { passive: true });
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        const t = e.target as HTMLElement | null;
+        if (!t?.closest('.jld-place-ref, .jld-edge-pill')) {
+          this.mapView.clearHighlight();
+        }
+      },
+      { passive: true },
+    );
+
     store.subscribe(() => this.sync());
     this.sync();
   }
@@ -433,7 +445,7 @@ export class Workbench {
 
     const handlePlaceLink: PlaceLinkHandler = (placeId, mode) => {
       if (mode === 'leave') this.mapView.clearHighlight();
-      else this.mapView.highlightPlace(placeId);
+      else this.mapView.highlightPlace(placeId, mode === 'tap' ? 'tap' : 'hover');
     };
 
     if (s.selectedSegmentId) {
@@ -515,7 +527,7 @@ export class Workbench {
 
     const handlePlaceLink: PlaceLinkHandler = (placeId, mode) => {
       if (mode === 'leave') this.mapView.clearHighlight();
-      else this.mapView.highlightPlace(placeId);
+      else this.mapView.highlightPlace(placeId, mode === 'tap' ? 'tap' : 'hover');
     };
 
     if (s.selectedPlaceId) {
@@ -591,7 +603,7 @@ export class Workbench {
 
     const handlePlaceLink: PlaceLinkHandler = (placeId, mode) => {
       if (mode === 'leave') this.mapView.clearHighlight();
-      else this.mapView.highlightPlace(placeId);
+      else this.mapView.highlightPlace(placeId, mode === 'tap' ? 'tap' : 'hover');
     };
 
     if (s.selectedPlaceId) {

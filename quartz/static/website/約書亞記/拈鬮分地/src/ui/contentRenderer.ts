@@ -10,6 +10,67 @@ import { el } from './dom';
 
 export type PlaceLinkHandler = (placeId: string | null, mode?: 'hover' | 'tap' | 'leave') => void;
 
+let recentTouchInput = false;
+let pointerDownPos: { x: number; y: number; scrollY: number; isTouch: boolean } | null = null;
+let dragScrolledSinceDown = false;
+let inputModalityBound = false;
+
+function ensureInputModalityListeners() {
+  if (inputModalityBound || typeof window === 'undefined') return;
+  inputModalityBound = true;
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      const isTouch = e.pointerType === 'touch';
+      recentTouchInput = isTouch;
+      pointerDownPos = { x: e.clientX, y: e.clientY, scrollY: window.scrollY, isTouch };
+      dragScrolledSinceDown = false;
+    },
+    { capture: true, passive: true },
+  );
+  const resetDragSoon = () => {
+    pointerDownPos = null;
+    window.setTimeout(() => {
+      dragScrolledSinceDown = false;
+    }, 80);
+  };
+  document.addEventListener('pointerup', resetDragSoon, { capture: true, passive: true });
+  document.addEventListener('pointercancel', resetDragSoon, { capture: true, passive: true });
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+        recentTouchInput = false;
+      } else if (pointerDownPos && pointerDownPos.isTouch) {
+        if (
+          Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y) > 8 ||
+          Math.abs(window.scrollY - pointerDownPos.scrollY) > 6
+        ) {
+          dragScrolledSinceDown = true;
+        }
+      }
+    },
+    { capture: true, passive: true },
+  );
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (pointerDownPos && Math.abs(window.scrollY - pointerDownPos.scrollY) > 6) {
+        dragScrolledSinceDown = true;
+      }
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    'keydown',
+    () => {
+      recentTouchInput = false;
+      dragScrolledSinceDown = false;
+    },
+    { capture: true, passive: true },
+  );
+}
+
 export function appendPlaceLinkedText(
   target: HTMLElement,
   text: string,
@@ -59,6 +120,7 @@ export function appendPlaceLinkedText(
     if (idx > lastIdx) {
       target.append(document.createTextNode(text.slice(lastIdx, idx)));
     }
+    ensureInputModalityListeners();
     const btn = el(
       'button',
       {
@@ -69,15 +131,21 @@ export function appendPlaceLinkedText(
       m[0],
     );
     btn.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'touch') onLink(pid, 'hover');
+      if (e.pointerType !== 'touch' && !recentTouchInput) onLink(pid, 'hover');
     });
     btn.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'touch') onLink(null, 'leave');
+      if (e.pointerType !== 'touch' && !recentTouchInput) onLink(null, 'leave');
     });
-    btn.addEventListener('focus', () => onLink(pid, 'hover'));
+    btn.addEventListener('focus', () => {
+      if (!recentTouchInput && btn.matches(':focus-visible')) onLink(pid, 'hover');
+    });
     btn.addEventListener('blur', () => onLink(null, 'leave'));
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (dragScrolledSinceDown) {
+        dragScrolledSinceDown = false;
+        return;
+      }
       onLink(pid, 'tap');
     });
     target.append(btn);

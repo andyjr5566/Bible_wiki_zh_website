@@ -66,13 +66,18 @@
   pointer-events: none;
 }
 
-.jld-marker-anchor:hover .jld-marker-hover-ring,
-.jld-marker-anchor:focus-visible .jld-marker-hover-ring {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .jld-marker-anchor:hover .jld-marker-hover-ring {
+    opacity: 1;
+  }
+
+  .jld-marker-anchor:hover .jld-marker-body {
+    transform: scale(1.15);
+  }
 }
 
-.jld-marker-anchor:hover .jld-marker-body {
-  transform: scale(1.15);
+.jld-marker-anchor:focus-visible .jld-marker-hover-ring {
+  opacity: 1;
 }
 
 .jld-marker-anchor:focus-visible {
@@ -119,9 +124,11 @@
   cursor: pointer;
 }
 
-.jld-seg-group:hover .jld-seg-line {
-  stroke-width: 3.6px !important;
-  stroke-opacity: 1 !important;
+@media (hover: hover) and (pointer: fine) {
+  .jld-seg-group:hover .jld-seg-line {
+    stroke-width: 3.6px !important;
+    stroke-opacity: 1 !important;
+  }
 }
 
 .jld-seg-group:focus-visible {
@@ -376,8 +383,10 @@
   white-space: nowrap;
 }
 
-.jld-edge-pill:hover {
-  border-color: var(--jld-accent);
+@media (hover: hover) and (pointer: fine) {
+  .jld-edge-pill:hover {
+    border-color: var(--jld-accent);
+  }
 }
 
 .jld-map-toast {
@@ -454,9 +463,11 @@
   display: none;
 }
 
-.jld-map-version-btn:hover {
-  border-color: var(--jld-ink-2);
-  background: var(--jld-surface);
+@media (hover: hover) and (pointer: fine) {
+  .jld-map-version-btn:hover {
+    border-color: var(--jld-ink-2);
+    background: var(--jld-surface);
+  }
 }
 
 .jld-map-zoom-stack {
@@ -486,9 +497,11 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.jld-zoom-btn:hover {
-  background: var(--jld-surface);
-  border-color: var(--jld-ink);
+@media (hover: hover) and (pointer: fine) {
+  .jld-zoom-btn:hover {
+    background: var(--jld-surface);
+    border-color: var(--jld-ink);
+  }
 }
 
 @media (max-width: 1023px), (max-height: 460px) {

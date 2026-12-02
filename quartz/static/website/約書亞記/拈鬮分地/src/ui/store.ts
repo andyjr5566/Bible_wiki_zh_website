@@ -107,7 +107,6 @@ class Store {
   }
 
   private emit() {
-    this.syncHtmlAttrs();
     for (const fn of this.listeners) fn();
   }
 
@@ -122,7 +121,9 @@ class Store {
     } catch {
       // 忽略無痕模式寫入限制
     }
-    this.patch({ motion: on });
+    this.state = { ...this.state, motion: on };
+    this.syncHtmlAttrs();
+    this.emit();
   }
 
   setTheme(theme: 'light' | 'dark') {
@@ -131,7 +132,9 @@ class Store {
     } catch {
       // 忽略無痕模式寫入限制
     }
-    this.patch({ theme });
+    this.state = { ...this.state, theme };
+    this.syncHtmlAttrs();
+    this.emit();
     this.announce(theme === 'dark' ? '已切換為深色模式' : '已切換為淺色模式');
   }
 

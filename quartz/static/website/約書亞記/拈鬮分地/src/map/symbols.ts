@@ -86,9 +86,15 @@ function wrapAnchor(opts: MarkerOptions, bodyNodes: SVGElement[]): SVGGElement {
     });
   }
   if (opts.onHover) {
-    anchor.addEventListener('mouseenter', () => opts.onHover?.(true));
-    anchor.addEventListener('mouseleave', () => opts.onHover?.(false));
-    anchor.addEventListener('focus', () => opts.onHover?.(true));
+    anchor.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'touch') opts.onHover?.(true);
+    });
+    anchor.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'touch') opts.onHover?.(false);
+    });
+    anchor.addEventListener('focus', () => {
+      if (anchor.matches(':focus-visible')) opts.onHover?.(true);
+    });
     anchor.addEventListener('blur', () => opts.onHover?.(false));
   }
 
@@ -129,7 +135,7 @@ export function createCityMarker(
   }
 
   if (certainty === 'area') {
-    const r = opts.radius ?? (opts.selected ? (opts.isMobile ? 9.5 : 8.5) : opts.isMobile ? 7.5 : 6.5);
+    const r = opts.radius ?? (opts.selected ? (opts.isMobile ? 9.5 : 9) : opts.isMobile ? 7.5 : 6.5);
     nodes.push(
       svgEl('circle', {
         r,
@@ -147,7 +153,7 @@ export function createCityMarker(
     return wrapAnchor(opts, nodes);
   }
 
-  const r = opts.radius ?? (opts.selected ? (opts.isMobile ? 9 : 8) : opts.isMobile ? 8 : 7);
+  const r = opts.radius ?? (opts.selected ? (opts.isMobile ? 9.5 : 9) : opts.isMobile ? 8 : 7);
   return wrapAnchor(opts, [
     svgEl('circle', {
       r,
@@ -159,10 +165,10 @@ export function createCityMarker(
 }
 
 export function createShilohTentMarker(opts: MarkerOptions & { glow?: boolean }): SVGGElement {
-  const sc = opts.isMobile ? 1.12 : 1;
+  const sc = opts.isMobile ? 0.88 : 0.84;
   const rx = (n: number) => +(n * sc).toFixed(2);
   const nodes: SVGElement[] = [];
-  if (opts.glow) {
+  if (opts.glow !== undefined) {
     nodes.push(
       svgEl('circle', {
         r: rx(19),
@@ -171,6 +177,8 @@ export function createShilohTentMarker(opts: MarkerOptions & { glow?: boolean })
         stroke: 'var(--jld-accent, #284a7c)',
         'stroke-width': '2',
         'stroke-opacity': '0.5',
+        class: 'jld-shiloh-glow',
+        ...(opts.glow ? {} : { style: 'display:none;' }),
       }),
     );
   }
@@ -178,9 +186,9 @@ export function createShilohTentMarker(opts: MarkerOptions & { glow?: boolean })
   const canopy = `M${rx(-2.8)},${rx(-8.5)} L${rx(2.8)},${rx(-8.5)} Q${rx(6.4)},${rx(-1.8)} ${rx(10.8)},${rx(6.5)} L${rx(-10.8)},${rx(6.5)} Q${rx(-6.4)},${rx(-1.8)} ${rx(-2.8)},${rx(-8.5)} Z`;
   const framePaths = [
     canopy,
-    `M${rx(-10.2)},${rx(5)} L${rx(-14.6)},${rx(6.5)} M${rx(-14.6)},${rx(4.8)} L${rx(-14.6)},${rx(7.8)}`,
-    `M${rx(10.2)},${rx(5)} L${rx(14.6)},${rx(6.5)} M${rx(14.6)},${rx(4.8)} L${rx(14.6)},${rx(7.8)}`,
-    `M${rx(-12.5)},${rx(6.5)} L${rx(12.5)},${rx(6.5)}`,
+    `M${rx(-10.2)},${rx(5)} L${rx(-14.2)},${rx(6.5)} M${rx(-14.2)},${rx(4.8)} L${rx(-14.2)},${rx(7.8)}`,
+    `M${rx(10.2)},${rx(5)} L${rx(14.2)},${rx(6.5)} M${rx(14.2)},${rx(4.8)} L${rx(14.2)},${rx(7.8)}`,
+    `M${rx(-12.2)},${rx(6.5)} L${rx(12.2)},${rx(6.5)}`,
   ];
   // 白色／深底邊暈框確保暗景／亮景都清楚不糊
   for (const d of framePaths) {
@@ -189,7 +197,7 @@ export function createShilohTentMarker(opts: MarkerOptions & { glow?: boolean })
         d,
         fill: d === canopy ? 'var(--jld-halo, #fbfaf7)' : 'none',
         stroke: 'var(--jld-halo, #fbfaf7)',
-        'stroke-width': '5',
+        'stroke-width': '4.2',
         'stroke-linecap': 'round',
         'stroke-linejoin': 'round',
       }),
@@ -200,7 +208,7 @@ export function createShilohTentMarker(opts: MarkerOptions & { glow?: boolean })
       d: canopy,
       fill: 'var(--jld-halo, #fbfaf7)',
       stroke: 'var(--jld-ink, #22252a)',
-      'stroke-width': '2.1',
+      'stroke-width': '2',
       'stroke-linejoin': 'round',
     }),
     // 平屋脊橫梁強調帳幕水平頂
@@ -210,25 +218,25 @@ export function createShilohTentMarker(opts: MarkerOptions & { glow?: boolean })
       x2: rx(3.8),
       y2: rx(-8.5),
       stroke: 'var(--jld-ink, #22252a)',
-      'stroke-width': '2.4',
+      'stroke-width': '2.2',
       'stroke-linecap': 'round',
     }),
     // 左右牽繩與營釘
     svgEl('path', {
-      d: `M${rx(-9.6)},${rx(4.2)} L${rx(-14.6)},${rx(6.5)} M${rx(-14.6)},${rx(4.8)} L${rx(-14.6)},${rx(7.8)} M${rx(9.6)},${rx(4.2)} L${rx(14.6)},${rx(6.5)} M${rx(14.6)},${rx(4.8)} L${rx(14.6)},${rx(7.8)}`,
+      d: `M${rx(-9.6)},${rx(4.2)} L${rx(-14.2)},${rx(6.5)} M${rx(-14.2)},${rx(4.8)} L${rx(-14.2)},${rx(7.8)} M${rx(9.6)},${rx(4.2)} L${rx(14.2)},${rx(6.5)} M${rx(14.2)},${rx(4.8)} L${rx(14.2)},${rx(7.8)}`,
       fill: 'none',
       stroke: 'var(--jld-ink, #22252a)',
-      'stroke-width': '1.6',
+      'stroke-width': '1.5',
       'stroke-linecap': 'round',
     }),
     // 營地基線
     svgEl('line', {
-      x1: rx(-12.5),
+      x1: rx(-12.2),
       y1: rx(6.5),
-      x2: rx(12.5),
+      x2: rx(12.2),
       y2: rx(6.5),
       stroke: 'var(--jld-ink, #22252a)',
-      'stroke-width': '2',
+      'stroke-width': '1.9',
       'stroke-linecap': 'round',
     }),
     // 中央深色帳門開口
@@ -240,7 +248,35 @@ export function createShilohTentMarker(opts: MarkerOptions & { glow?: boolean })
   return wrapAnchor(opts, nodes);
 }
 
-export function createSurveyorMarker(x: number, y: number, isMobile: boolean, opacity = 1, haloWidth = 3.2): SVGGElement {
+export function surveyorDimensions(mapWidthCss: number, isMobile: boolean): { scale: number; halfW: number; halfH: number; haloW: number } {
+  if (mapWidthCss <= 440) {
+    const s = 0.44;
+    return {
+      scale: s,
+      halfW: +(3.5 * s + 1.0).toFixed(2),
+      halfH: +(7.3 * s + 0.9).toFixed(2),
+      haloW: 1.5,
+    };
+  }
+  const s = isMobile ? 0.48 : 0.56;
+  return {
+    scale: s,
+    halfW: +(3.5 * s + 1.0).toFixed(2),
+    halfH: +(7.3 * s + 0.9).toFixed(2),
+    haloW: isMobile ? 1.6 : 1.9,
+  };
+}
+
+export function createSurveyorMarker(
+  x: number,
+  y: number,
+  isMobile: boolean,
+  opacity = 1,
+  haloWidth?: number,
+  mapWidthCss = isMobile ? 390 : 720,
+): SVGGElement {
+  const { scale: s, haloW } = surveyorDimensions(mapWidthCss, isMobile);
+  const hw = haloWidth ?? haloW;
   const g = svgEl('g', {
     transform: `translate(${x.toFixed(2)}, ${y.toFixed(2)})`,
     opacity: opacity.toFixed(3),
@@ -251,14 +287,13 @@ export function createSurveyorMarker(x: number, y: number, isMobile: boolean, op
     class: 'jld-marker-group',
     style: 'transform: scale(var(--jld-inv-zoom, 1)); transform-origin: 0 0; transform-box: view-box;',
   });
-  const hr = isMobile ? 2.8 : 2.5;
-  const hy = isMobile ? -5.0 : -4.5;
-  const bodyD = isMobile
-    ? 'M-4.0,6.8 L-2.8,-1.8 Q0,-3.8 2.8,-1.8 L4.0,6.8 Z'
-    : 'M-3.5,6.0 L-2.5,-1.6 Q0,-3.5 2.5,-1.6 L3.5,6.0 Z';
+  const r2 = (v: number) => +(v * s).toFixed(2);
+  const hr = r2(2.6);
+  const hy = r2(-4.7);
+  const bodyD = `M${r2(-3.5)},${r2(5.6)} L${r2(-2.4)},${r2(-1.6)} Q0,${r2(-3.4)} ${r2(2.4)},${r2(-1.6)} L${r2(3.5)},${r2(5.6)} Z`;
 
   scaled.append(
-    svgEl('g', { stroke: 'var(--jld-halo, #fbfaf7)', 'stroke-width': String(haloWidth), 'stroke-linejoin': 'round', fill: 'var(--jld-ink, #22252a)' },
+    svgEl('g', { stroke: 'var(--jld-halo, #fbfaf7)', 'stroke-width': String(hw), 'stroke-linejoin': 'round', fill: 'var(--jld-ink, #22252a)' },
       svgEl('circle', { cx: 0, cy: hy, r: hr }),
       svgEl('path', { d: bodyD }),
     ),
@@ -276,7 +311,7 @@ export function createLeviteMarker(
   const color = meta.color;
   const certainty = opts.certainty ?? 'exact';
   const hollow = certainty === 'area';
-  const half = opts.selected ? (opts.isMobile ? 9.5 : 8.5) : opts.isMobile ? 8 : 7;
+  const half = opts.selected ? (opts.isMobile ? 9.5 : 9) : opts.isMobile ? 8 : 7;
   const nodes: SVGElement[] = [];
 
   if (certainty === 'multi' && !opts.refuge) {
@@ -401,7 +436,7 @@ export function createTakenMarker(
   },
 ): SVGGElement {
   const certainty = opts.certainty ?? 'exact';
-  const r = opts.selected ? (opts.isMobile ? 9.5 : 8.5) : opts.isMobile ? 7.5 : 6.6;
+  const r = opts.selected ? (opts.isMobile ? 9.5 : 9) : opts.isMobile ? 7.5 : 6.6;
   const mainColor = opts.judgesOnly ? 'var(--jld-judges, #8c5616)' : 'var(--jld-unconq, #783c2a)';
   const nodes: SVGElement[] = [];
 

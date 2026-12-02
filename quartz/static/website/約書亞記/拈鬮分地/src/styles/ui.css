@@ -1064,7 +1064,14 @@
   transition: background-color 140ms ease, border-bottom-color 140ms ease;
 }
 
-.jld-place-ref:hover,
+@media (hover: hover) and (pointer: fine) {
+  .jld-place-ref:hover {
+    background: var(--jld-link-ref-hover-bg);
+    border-bottom-style: solid;
+    border-bottom-color: var(--jld-mention-accent);
+  }
+}
+
 .jld-place-ref:focus-visible,
 .jld-place-ref.is-linked {
   background: var(--jld-link-ref-hover-bg);

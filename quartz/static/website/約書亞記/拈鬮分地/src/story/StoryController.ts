@@ -102,6 +102,9 @@ export class StoryController {
   private currentScene = 1;
   private currentProgress = 0;
   private rafPending = false;
+  private sceneMetrics: Array<{ top: number; height: number }> | null = null;
+  private cachedMapBottom = 0;
+  private lastScrollYForClear = 0;
   private onJumpToWorkbench: (tab?: TabId) => void;
 
   constructor(
@@ -124,8 +127,30 @@ export class StoryController {
       mapCol,
     );
 
+    const invalidateMetrics = () => {
+      this.sceneMetrics = null;
+    };
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(invalidateMetrics);
+      ro.observe(this.streamEl);
+      ro.observe(this.mapView.root);
+    }
+    this.streamEl.addEventListener('toggle', invalidateMetrics, { capture: true });
     window.addEventListener('scroll', this.handleScroll, { passive: true });
-    window.addEventListener('resize', this.handleScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      invalidateMetrics();
+      this.handleScroll();
+    }, { passive: true });
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        const t = e.target as HTMLElement | null;
+        if (!t?.closest('.jld-place-ref, .jld-edge-pill')) {
+          this.mapView.clearHighlight();
+        }
+      },
+      { passive: true },
+    );
     document.addEventListener('click', (e) => {
       const t = e.target as HTMLElement | null;
       if (!t?.closest('.jld-place-ref, .jld-edge-pill')) {
@@ -147,7 +172,8 @@ export class StoryController {
       if (mode === 'leave') {
         this.mapView.clearHighlight();
       } else {
-        this.mapView.highlightPlace(placeId);
+        this.lastScrollYForClear = window.scrollY;
+        this.mapView.highlightPlace(placeId, mode === 'tap' ? 'tap' : 'hover');
       }
     };
 
@@ -356,6 +382,10 @@ export class StoryController {
   }
 
   private handleScroll = () => {
+    if (Math.abs(window.scrollY - this.lastScrollYForClear) > 10) {
+      this.mapView.clearHighlight();
+      this.lastScrollYForClear = window.scrollY;
+    }
     if (this.rafPending) return;
     this.rafPending = true;
     requestAnimationFrame(() => {
@@ -364,25 +394,37 @@ export class StoryController {
     });
   };
 
+  private ensureSceneMetrics() {
+    const sy = window.scrollY;
+    const mapRect = this.mapView.root.getBoundingClientRect();
+    this.cachedMapBottom = mapRect.bottom;
+    this.sceneMetrics = this.sceneEls.map((elNode) => {
+      const r = elNode.getBoundingClientRect();
+      return { top: sy + r.top, height: r.height };
+    });
+  }
+
   /**
    * 依當前捲動位置純計算目前幕次與進度 [0, 1]，無任何累加旗標。
    */
   updateFromScroll() {
     if (!this.sceneEls.length) return;
     const isMobilePortrait = window.innerWidth < 1024 && !(window.innerHeight <= 460 && window.innerWidth > window.innerHeight);
-    const mapRect = this.mapView.root.getBoundingClientRect();
-    const triggerY = isMobilePortrait ? mapRect.bottom + 84 : Math.max(120, window.innerHeight * 0.58);
+    if (!this.sceneMetrics) {
+      this.ensureSceneMetrics();
+    }
+    const sy = window.scrollY;
+    const triggerAbsY = sy + (isMobilePortrait ? Math.max(this.cachedMapBottom, 52 + this.mapView.root.clientHeight) + 84 : Math.max(120, window.innerHeight * 0.58));
 
     let activeIdx = 0;
-    for (let i = 0; i < this.sceneEls.length; i++) {
-      const r = this.sceneEls[i].getBoundingClientRect();
-      if (r.top <= triggerY) activeIdx = i;
+    const metrics = this.sceneMetrics!;
+    for (let i = 0; i < metrics.length; i++) {
+      if (metrics[i].top <= triggerAbsY) activeIdx = i;
     }
 
-    const activeEl = this.sceneEls[activeIdx];
-    const r = activeEl.getBoundingClientRect();
-    const span = Math.max(120, r.height - 80);
-    const rawProgress = (triggerY - r.top) / span;
+    const m = metrics[activeIdx];
+    const span = Math.max(120, m.height - 80);
+    const rawProgress = (triggerAbsY - m.top) / span;
     const progress = Math.max(0, Math.min(1, rawProgress));
     const sceneNum = activeIdx + 1;
 
@@ -395,11 +437,15 @@ export class StoryController {
   applySceneState(sceneNum: number, progress: number) {
     const def = SCENES[sceneNum - 1] ?? SCENES[0];
     const changedScene = sceneNum !== this.currentScene;
+    const prevIdx = this.currentScene - 1;
     this.currentScene = sceneNum;
     this.currentProgress = progress;
 
-    for (let i = 0; i < this.sceneEls.length; i++) {
-      this.sceneEls[i].classList.toggle('is-active', i === sceneNum - 1);
+    if (changedScene || !this.sceneEls[sceneNum - 1]?.classList.contains('is-active')) {
+      if (this.sceneEls[prevIdx]) this.sceneEls[prevIdx].classList.remove('is-active');
+      for (let i = 0; i < this.sceneEls.length; i++) {
+        this.sceneEls[i].classList.toggle('is-active', i === sceneNum - 1);
+      }
     }
 
     const mentionedPlaceIds = (SCENE_PLACES.get(def.id) ?? []).map((p) => p.placeId);
@@ -411,6 +457,7 @@ export class StoryController {
     });
 
     if (changedScene) {
+      this.mapView.clearHighlight();
       store.patch({ storyScene: sceneNum, storyProgress: progress });
       // 無障礙動態朗讀：純依幕次計算，確保從第 10 幕往回捲到第 8／9 幕時不殘留已揭曉支派名
       if (sceneNum === 8) {

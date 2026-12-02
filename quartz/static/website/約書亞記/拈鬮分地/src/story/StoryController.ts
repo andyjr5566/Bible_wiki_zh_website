@@ -13,7 +13,19 @@ import {
 import { appendPlaceLinkedText, renderContentParagraphs, type PlaceLinkHandler } from '../ui/contentRenderer';
 import { store, type TabId } from '../ui/store';
 import { MapView } from '../map/MapView';
-import { LOT_CAMERA, SCENES, type SceneDef } from './scenes';
+import { SCENES, type SceneDef } from './scenes';
+
+const REQUIRED_STORY_LANDMARKS: Record<number, readonly string[]> = {
+  1: ['place-shihor', 'place-lebo-hamath'],
+  2: ['place-medeba', 'place-mahanaim', 'place-arnon'],
+  3: ['place-kadesh-barnea'],
+  4: ['place-edom', 'place-wilderness-of-zin', 'place-brook-of-egypt'],
+  5: ['place-jericho', 'place-tappuah-ephraim'],
+  10: ['place-jericho', 'place-bethel', 'place-hinnom', 'place-jerusalem', 'place-en-rogel'],
+  12: ['place-jokneam-stream'],
+  14: ['place-hosah', 'place-achzib-asher'],
+  19: ['place-jericho', 'place-jordan'],
+};
 
 const LOT_CN = ['一', '二', '三', '四', '五', '六', '七'];
 
@@ -282,6 +294,7 @@ export class StoryController {
               type: 'button',
               className: 'jld-link-btn',
               title: `在地圖上看${st.name}`,
+              'data-story-tribe': id,
             },
               el('span', {
                 style: `display:inline-block;width:10px;height:10px;border-radius:2px;background:${st.fill};margin-right:6px;`,
@@ -293,7 +306,7 @@ export class StoryController {
           el('td', null, st.drawType),
         );
         tr.querySelector('button')?.addEventListener('click', () => {
-          this.mapView.focusBbox(LOT_CAMERA[id], false);
+          this.mapView.focusStoryTribe(id);
         });
         tbody.append(tr);
       });
@@ -414,7 +427,7 @@ export class StoryController {
       this.ensureSceneMetrics();
     }
     const sy = window.scrollY;
-    const triggerAbsY = sy + (isMobilePortrait ? Math.max(this.cachedMapBottom, 52 + this.mapView.root.clientHeight) + 84 : Math.max(120, window.innerHeight * 0.58));
+    const triggerAbsY = sy + (isMobilePortrait ? Math.max(this.cachedMapBottom, 52 + this.mapView.root.clientHeight) + 16 : Math.max(120, window.innerHeight * 0.58));
 
     let activeIdx = 0;
     const metrics = this.sceneMetrics!;
@@ -449,11 +462,20 @@ export class StoryController {
     }
 
     const mentionedPlaceIds = (SCENE_PLACES.get(def.id) ?? []).map((p) => p.placeId);
+    const verseKeys = new Set([...def.verseKeys, ...(def.extraVerseKeys ?? [])]);
+    const scriptureLinks = this.sceneEls[sceneNum - 1]?.querySelectorAll<HTMLElement>('.jld-verse-display [data-place-ref], .jld-verse-more-item [data-place-ref]');
+    const requiredPlaceIds = [...new Set([
+      ...(SCENE_PLACES.get(def.id) ?? []).filter(place => verseKeys.has(place.firstRef)).map(place => place.placeId),
+      ...Array.from(scriptureLinks ?? [], link => link.dataset.placeRef!).filter(Boolean),
+      ...(REQUIRED_STORY_LANDMARKS[sceneNum] ?? []),
+    ])];
+    const activeCam = window.innerWidth < 1024 && def.mobileCamera ? def.mobileCamera : def.camera;
     this.mapView.renderStory({
       scene: sceneNum,
       progress,
-      camera: def.camera,
+      camera: activeCam,
       mentionedPlaceIds,
+      requiredPlaceIds,
     });
 
     if (changedScene) {

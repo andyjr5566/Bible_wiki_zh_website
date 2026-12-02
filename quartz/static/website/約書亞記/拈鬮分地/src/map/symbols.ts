@@ -14,13 +14,17 @@ export interface MarkerOptions {
   ariaLabel?: string;
   onClick?: () => void;
   onHover?: (hovered: boolean) => void;
+  merged?: boolean;
 }
 
-function wrapAnchor(opts: MarkerOptions, bodyNodes: SVGElement[]): SVGGElement {
-  const hitR = opts.selected ? 24 : 22;
+function wrapAnchor(opts: MarkerOptions, bodyNodes: SVGElement[], kinds: string[]): SVGGElement {
+  const hitR = opts.clickable === false ? 11 : opts.selected ? 24 : 22;
+  const markKinds = [...kinds, ...(opts.merged ? ['same-site'] : [])].join(' ');
   const anchor = svgEl('g', {
     class: `jld-marker-anchor${opts.clickable === false ? ' is-static' : ''}`,
     transform: `translate(${opts.x.toFixed(2)}, ${opts.y.toFixed(2)})`,
+    'data-point-name': opts.ariaLabel,
+    'data-point-kinds': markKinds,
     ...(opts.placeId ? { 'data-place-id': opts.placeId } : {}),
     ...(opts.clickable !== false
       ? {
@@ -36,8 +40,10 @@ function wrapAnchor(opts: MarkerOptions, bodyNodes: SVGElement[]): SVGGElement {
     style: 'transform: scale(var(--jld-inv-zoom, 1)); transform-origin: 0 0; transform-box: view-box;',
   });
 
-  if (opts.clickable !== false) {
+  if (opts.clickable !== false || opts.ariaLabel) {
     scaled.append(svgEl('circle', { r: hitR, class: 'jld-marker-hitbox' }));
+  }
+  if (opts.clickable !== false) {
     const focusR = opts.selected ? 20 : 16;
     scaled.append(svgEl('circle', { r: focusR + 2.5, class: 'jld-marker-focus-outer' }));
     scaled.append(svgEl('circle', { r: focusR, class: 'jld-marker-focus-inner' }));
@@ -54,6 +60,7 @@ function wrapAnchor(opts: MarkerOptions, bodyNodes: SVGElement[]): SVGGElement {
         stroke: '#b53426',
         'stroke-width': opts.isMobile ? '3.2' : '3',
         class: 'jld-selected-ring',
+        'data-map-kind': 'selected',
       }),
     );
   } else if (opts.mentioned) {
@@ -63,11 +70,12 @@ function wrapAnchor(opts: MarkerOptions, bodyNodes: SVGElement[]): SVGGElement {
       svgEl('circle', {
         r: ringR,
         class: 'jld-mention-ring',
+        'data-map-kind': 'mentioned',
       }),
     );
   }
 
-  const body = svgEl('g', { class: 'jld-marker-body', style: 'transform-origin: 0 0;' });
+  const body = svgEl('g', { class: 'jld-marker-body', 'data-map-kind': markKinds, style: 'transform-origin: 0 0;' });
   for (const n of bodyNodes) body.append(n);
   scaled.append(body);
   anchor.append(scaled);
@@ -102,10 +110,11 @@ function wrapAnchor(opts: MarkerOptions, bodyNodes: SVGElement[]): SVGGElement {
 }
 
 export function createCityMarker(
-  opts: MarkerOptions & { fill?: string; stroke?: string; radius?: number },
+  opts: MarkerOptions & { fill?: string; stroke?: string; radius?: number; judges?: boolean },
 ): SVGGElement {
   const certainty = opts.certainty ?? 'exact';
   const nodes: SVGElement[] = [];
+  const kinds = [`city-${certainty}`, ...(opts.judges ? ['judges'] : [])];
 
   if (certainty === 'multi') {
     const outerR = opts.isMobile ? 11 : 10;
@@ -131,7 +140,7 @@ export function createCityMarker(
         'stroke-width': '3',
       }),
     );
-    return wrapAnchor(opts, nodes);
+    return wrapAnchor(opts, nodes, kinds);
   }
 
   if (certainty === 'area') {
@@ -150,7 +159,7 @@ export function createCityMarker(
         'stroke-width': '2.8',
       }),
     );
-    return wrapAnchor(opts, nodes);
+    return wrapAnchor(opts, nodes, kinds);
   }
 
   const r = opts.radius ?? (opts.selected ? (opts.isMobile ? 9.5 : 9) : opts.isMobile ? 8 : 7);
@@ -161,7 +170,7 @@ export function createCityMarker(
       stroke: opts.stroke ?? 'var(--jld-halo, #fbfaf7)',
       'stroke-width': '2.2',
     }),
-  ]);
+  ], kinds);
 }
 
 export function createShilohTentMarker(opts: MarkerOptions & { glow?: boolean }): SVGGElement {
@@ -178,6 +187,7 @@ export function createShilohTentMarker(opts: MarkerOptions & { glow?: boolean })
         'stroke-width': '2',
         'stroke-opacity': '0.5',
         class: 'jld-shiloh-glow',
+        'data-map-kind': 'shiloh-glow',
         ...(opts.glow ? {} : { style: 'display:none;' }),
       }),
     );
@@ -245,7 +255,7 @@ export function createShilohTentMarker(opts: MarkerOptions & { glow?: boolean })
       fill: 'var(--jld-ink, #22252a)',
     }),
   );
-  return wrapAnchor(opts, nodes);
+  return wrapAnchor(opts, nodes, ['shiloh']);
 }
 
 export function surveyorDimensions(mapWidthCss: number, isMobile: boolean): { scale: number; halfW: number; halfH: number; haloW: number } {
@@ -282,6 +292,9 @@ export function createSurveyorMarker(
     opacity: opacity.toFixed(3),
     'aria-hidden': 'true',
     class: 'jld-surveyor',
+    'data-map-kind': 'surveyor',
+    'data-point-name': '勘地的人',
+    'data-point-kinds': 'surveyor',
   });
   const scaled = svgEl('g', {
     class: 'jld-marker-group',
@@ -302,6 +315,14 @@ export function createSurveyorMarker(
   );
   g.append(scaled);
   return g;
+}
+
+export function createRefugeMarker(opts: MarkerOptions): SVGGElement {
+  return wrapAnchor(opts, [
+    svgEl('circle', { r: 12.5, fill: 'none', stroke: 'var(--jld-halo)', 'stroke-width': 4.8 }),
+    svgEl('circle', { r: 12.5, fill: 'none', stroke: 'var(--jld-ink)', 'stroke-width': 2.4 }),
+    svgEl('circle', { r: 5.5, fill: 'var(--jld-halo)', stroke: 'var(--jld-ink)', 'stroke-width': 2 }),
+  ], ['refuge']);
 }
 
 export function createLeviteMarker(
@@ -384,7 +405,11 @@ export function createLeviteMarker(
     );
   }
 
-  const g = wrapAnchor(opts, nodes);
+  const kinds = [`clan-${opts.clan}`];
+  if (opts.refuge) kinds.push('refuge');
+  if (hollow || (certainty === 'multi' && !opts.refuge)) kinds.push(`city-${certainty}`);
+  const g = wrapAnchor(opts, nodes, kinds);
+  g.classList.add('jld-levite-marker');
   if (opts.faded) g.setAttribute('opacity', '0.20');
   return g;
 }
@@ -470,7 +495,12 @@ export function createTakenMarker(
     nodes.push(badgeG);
   }
 
-  return wrapAnchor(opts, nodes);
+  const prefix = opts.judgesOnly ? 'judges' : 'taken';
+  const kinds = [`${prefix}-${opts.action}`];
+  if (opts.secondaryAction) kinds.push(`${prefix}-${opts.secondaryAction}`);
+  if (opts.judgesBadgeAction) kinds.push(`judges-${opts.judgesBadgeAction}`);
+  if (certainty === 'multi' || (certainty === 'area' && opts.action !== '仍有存留')) kinds.push(`city-${certainty}`);
+  return wrapAnchor(opts, nodes, kinds);
 }
 
 export function createAltCandidateMarker(opts: MarkerOptions): SVGGElement {
@@ -483,7 +513,7 @@ export function createAltCandidateMarker(opts: MarkerOptions): SVGGElement {
       'stroke-width': '2',
       'stroke-dasharray': '3 2.5',
     }),
-  ]);
+  ], ['alternative']);
 }
 
 /** 設計稿 §9.1 山脈／山地雙線稜峰小符號（一般為精簡小標 11×9 css px，提及或選取時略放大） */
@@ -530,5 +560,5 @@ export function createMountainMarker(opts: MarkerOptions & { major?: boolean }):
       'stroke-linejoin': 'round',
     }),
   );
-  return wrapAnchor(opts, nodes);
+  return wrapAnchor(opts, nodes, ['mountain']);
 }

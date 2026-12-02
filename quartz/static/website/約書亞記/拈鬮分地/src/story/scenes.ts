@@ -8,6 +8,7 @@ export interface SceneDef {
   verseKeys: string[];
   extraVerseKeys?: string[];
   camera: readonly [number, number, number, number];
+  mobileCamera?: readonly [number, number, number, number];
   contentId: string;
   nextHint: string;
   longScrub?: boolean;
@@ -42,7 +43,7 @@ export const SCENES: SceneDef[] = [
     scene: 4, id: 'scene-04', refRange: '書15', title: '猶大的四界與城邑',
     verseKeys: ['書15:1'],
     extraVerseKeys: ['書15:4', '書15:8', '書15:12', '書15:63'],
-    camera: [30.7, 33.9, 32.1, 35.7],
+    camera: [30.7, 33.63, 32.1, 35.7],
     contentId: 'scene-04',
     nextHint: '約瑟家：以法蓮與瑪拿西（書16–17）',
   },
@@ -88,7 +89,7 @@ export const SCENES: SceneDef[] = [
     scene: 10, id: 'scene-10', refRange: '書18:11–28', title: '第一鬮：便雅憫',
     verseKeys: ['書18:11'],
     extraVerseKeys: ['書18:16', '書18:19'],
-    camera: [31.0, 33.85, 33.65, 36.25],
+    camera: [31.37, 34.72, 32.48, 35.75],
     contentId: 'scene-10',
     nextHint: '第二鬮：西緬（書19:1）',
   },
@@ -110,6 +111,7 @@ export const SCENES: SceneDef[] = [
     scene: 13, id: 'scene-13', refRange: '書19:17–23', title: '第四鬮：以薩迦',
     verseKeys: ['書19:17', '書19:22'],
     camera: [32.3, 35.0, 32.9, 35.7],
+    mobileCamera: [32.28, 34.85, 32.92, 35.68],
     contentId: 'scene-13',
     nextHint: '第五鬮：亞設（書19:24）',
   },
@@ -118,6 +120,7 @@ export const SCENES: SceneDef[] = [
     verseKeys: ['書19:24'],
     extraVerseKeys: ['書19:29'],
     camera: [32.5, 34.8, 33.7, 35.7],
+    mobileCamera: [32.5, 34.65, 33.68, 35.65],
     contentId: 'scene-14',
     nextHint: '第六鬮：拿弗他利（書19:32）',
   },
@@ -125,6 +128,7 @@ export const SCENES: SceneDef[] = [
     scene: 15, id: 'scene-15', refRange: '書19:32–39', title: '第六鬮：拿弗他利',
     verseKeys: ['書19:32'],
     camera: [32.6, 35.1, 33.7, 35.9],
+    mobileCamera: [32.6, 34.72, 33.65, 35.72],
     contentId: 'scene-15',
     nextHint: '第七鬮：但（書19:40）',
   },
@@ -139,6 +143,7 @@ export const SCENES: SceneDef[] = [
     scene: 17, id: 'scene-17', refRange: '書18:11–19:48', title: '七鬮的結果',
     verseKeys: [],
     camera: [30.75, 33.75, 33.75, 36.25],
+    mobileCamera: [31.05, 34.52, 33.38, 35.63],
     contentId: 'scene-17',
     nextHint: '約書亞得亭拿西拉（書19:49–51）',
   },

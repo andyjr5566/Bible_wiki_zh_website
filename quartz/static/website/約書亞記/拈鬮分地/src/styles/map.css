@@ -42,6 +42,10 @@
   cursor: default;
 }
 
+[data-point-name][role='button'] {
+  cursor: pointer;
+}
+
 .jld-marker-scale {
   transform: scale(var(--jld-inv-zoom, 1));
   transform-box: fill-box;
@@ -157,6 +161,19 @@
   pointer-events: none;
 }
 
+.jld-boundary-casing {
+  fill: none;
+  stroke: var(--jld-halo, #fbfaf7);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.jld-boundary-gap-end {
+  pointer-events: none;
+}
+
 /* 文字標籤（6 級優先序碰撞退讓後） */
 .jld-map-label {
   font-family: var(--jld-font-sans);
@@ -223,7 +240,7 @@
 
 .jld-map-label--river-path {
   font-family: var(--jld-font-sans);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   fill: var(--jld-water-ink);
   paint-order: stroke;
@@ -235,14 +252,14 @@
 }
 
 .jld-map-label--valley {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   fill: var(--jld-valley-ink);
   stroke-width: 3.5px;
 }
 
 .jld-map-label--mtn {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   fill: var(--jld-mtn-ink);
   stroke-width: 3.5px;
@@ -335,6 +352,13 @@
   stroke: var(--jld-leader-mention);
 }
 
+.jld-leader-origin {
+  fill: var(--jld-leader-stroke);
+  stroke: var(--jld-halo);
+  stroke-width: 1.4px;
+  pointer-events: none;
+}
+
 /* 10.3 經文↔地圖互動漣漪（單次擴散，不循環閃爍） */
 @keyframes jld-ripple-once {
   0% {
@@ -415,11 +439,21 @@
 }
 
 @media (max-width: 1023px) {
-  .jld-map-label--city {
+  .jld-map-label--city,
+  .jld-label-city-mentioned {
     font-size: 15px;
   }
   .jld-map-label--selected {
     font-size: 16px;
+  }
+  .jld-map-label--unconq,
+  .jld-map-label--water,
+  .jld-map-label--river-path,
+  .jld-map-label--valley,
+  .jld-map-label--mtn,
+  .jld-map-label--region,
+  .jld-map-label--alt {
+    font-size: 14px;
   }
 }
 
@@ -431,9 +465,10 @@
 
 .jld-lot-pill-txt {
   font-family: var(--jld-font-sans);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   fill: var(--jld-surface);
+  stroke: none;
   font-variant-numeric: tabular-nums;
 }
 
@@ -581,15 +616,81 @@
   margin-top: 4px;
 }
 
+.jld-map-legend:not(.is-collapsed) {
+  width: min(var(--legend-width, 414px), calc(100% - 20px));
+  max-width: none;
+}
+
+.jld-map-legend-body {
+  --legend-body-limit: min(var(--legend-limit, 158px), 32cqh);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 12px;
+  max-height: var(--legend-body-limit);
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.jld-map-legend.is-measuring .jld-map-legend-body {
+  height: var(--legend-body-limit);
+}
+
+.jld-map-legend.is-narrow .jld-map-legend-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.jld-map-frame {
+  container-type: size;
+}
+
 .jld-legend-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 4px;
+  gap: 6px;
+  min-width: 0;
+  line-height: 1.3;
 }
 
-.jld-legend-row:first-child {
-  margin-top: 0;
+.jld-legend-row > svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.jld-legend-glyph {
+  flex-shrink: 0;
+  min-width: 20px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.jld-legend-cluster, .jld-legend-lot {
+  padding-inline: 3px;
+  border-radius: 99px;
+  background: var(--jld-ink);
+  color: var(--jld-bg);
+  font-size: 10px;
+}
+
+.jld-map-point-info {
+  position: absolute;
+  z-index: 16;
+  width: max-content;
+  max-width: min(270px, calc(100% - 12px));
+  padding: 6px 9px;
+  border-radius: var(--jld-radius-md);
+  background: var(--jld-bg);
+  border: 1px solid var(--jld-border-strong);
+  box-shadow: var(--jld-shadow);
+  color: var(--jld-ink);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.jld-map-point-info span {
+  display: block;
+  color: var(--jld-ink-2);
 }
 
 .jld-legend-swatch {
@@ -611,8 +712,9 @@
 }
 
 .jld-legend-note {
-  margin: 6px 0 0;
-  padding-top: 6px;
+  grid-column: 1 / -1;
+  margin: 3px 0 0;
+  padding-top: 4px;
   border-top: 1px solid var(--jld-border);
   font-size: 12px;
   color: var(--jld-ink-3);
@@ -639,6 +741,16 @@
   .jld-map-legend.is-right {
     left: auto;
     right: 6px;
+  }
+  .jld-map-legend:not(.is-collapsed) {
+    width: min(var(--legend-width, 290px), calc(100% - 12px));
+  }
+  .jld-map-legend-body {
+    --legend-body-limit: min(var(--legend-limit, 155px), 33cqh);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jld-map-legend.is-collapsed .jld-map-legend-toggle {
+    min-height: 34px;
   }
 }
 

@@ -482,6 +482,18 @@ const KANAH_SEG_SPECS: Array<{
   { id: 'seg-kanah-04', from: 'place-kanah', to: 'place-sea-west', drawing: '斷開', confidence: '中' },
 ];
 
+export function renderReferenceBoundaryCard(segmentId: string): HTMLElement {
+  const reuben = segmentId === 'seg-reuben-jordan';
+  const ref = reuben ? '書13:23' : '書19:29';
+  return el('article', { className: 'jld-card', 'data-segment-card': segmentId },
+    cardHeader(reuben ? '流便地業的西緣' : '亞設的海岸', ref),
+    el('blockquote', { className: 'jld-verse-quote' }, `「${formatInnerQuotes(verseText(ref))}」（${ref}）`),
+    el('dl', { className: 'jld-dl' },
+      el('dt', null, '怎麼畫'), el('dd', null, reuben ? '依鹽海東岸重建' : '靠近何薩、亞革悉一帶通到海；沿海走向用虛線示意'),
+      el('dt', null, '有多確定'), el('dd', null, reuben ? '與迦得的交接點待考' : '沿海走向是推估'),
+    ));
+}
+
 export function renderKanahCard(
   segmentId: string,
   onOpenVersion: () => void,

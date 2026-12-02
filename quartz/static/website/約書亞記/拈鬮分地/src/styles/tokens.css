@@ -161,5 +161,22 @@
   --jld-halo-group-opacity: 0.22;
   --jld-leader-stroke: #aab2bf;
   --jld-leader-mention: #e6b35c;
+  --jld-neutral-stroke: #c4ccd6;
+
+  /* 13 支派深色模式描邊（提高明度以保持暗底可讀性） */
+  --jld-t-reuben-stroke: #e08c67;
+  --jld-t-gad-stroke: #dfc85a;
+  --jld-t-manasseh-e-stroke: #7dc491;
+  --jld-t-judah-stroke: #eb8273;
+  --jld-t-simeon-stroke: #f0b354;
+  --jld-t-benjamin-stroke: #a593e0;
+  --jld-t-dan-stroke: #6bc2db;
+  --jld-t-ephraim-stroke: #b3d169;
+  --jld-t-manasseh-w-stroke: #6dc492;
+  --jld-t-issachar-stroke: #e6bc55;
+  --jld-t-zebulun-stroke: #64c4d4;
+  --jld-t-asher-stroke: #97b9ed;
+  --jld-t-naphtali-stroke: #d482be;
+
   --jld-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }

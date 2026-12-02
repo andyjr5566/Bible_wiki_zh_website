@@ -16,7 +16,7 @@ import {
   verseText,
 } from './data';
 import { formatInnerQuotes, renderContentParagraphs, type PlaceLinkHandler } from './contentRenderer';
-import { renderKanahCard, renderPlaceCard, renderTribeCard } from './Cards';
+import { renderKanahCard, renderReferenceBoundaryCard, renderPlaceCard, renderTribeCard } from './Cards';
 import { store, type StepperStage, type TabId } from './store';
 import { MapView } from '../map/MapView';
 import type { Clan } from '../data/types';
@@ -449,7 +449,9 @@ export class Workbench {
     };
 
     if (s.selectedSegmentId) {
-      nodes.push(el('div', { className: 'jld-selected-card-slot' }, renderKanahCard(s.selectedSegmentId, this.onOpenVersion, handlePlaceLink)));
+      nodes.push(el('div', { className: 'jld-selected-card-slot' }, s.selectedSegmentId.startsWith('seg-kanah')
+        ? renderKanahCard(s.selectedSegmentId, this.onOpenVersion, handlePlaceLink)
+        : renderReferenceBoundaryCard(s.selectedSegmentId)));
     } else if (s.selectedTribeId) {
       nodes.push(el('div', { className: 'jld-selected-card-slot' }, renderTribeCard(s.selectedTribeId, this.onOpenVersion, handlePlaceLink)));
     } else if (s.selectedPlaceId) {

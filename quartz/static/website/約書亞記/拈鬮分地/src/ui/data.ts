@@ -86,6 +86,7 @@ export interface GeoSegment {
   from: string | null;
   to: string | null;
   partial: boolean;
+  gapEndpoints?: string[];
   label: string;
   direction: string;
   reason: string;

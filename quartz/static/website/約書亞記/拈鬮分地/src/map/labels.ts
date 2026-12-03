@@ -38,6 +38,7 @@ export interface LabelCandidate {
   staysInPlace?: boolean;
   allowLeader?: boolean;
   allowOnWater?: boolean;
+  allowCrossBank?: boolean;
   mustPlace?: boolean;
   altAnchorsSvg?: ReadonlyArray<readonly [number, number]>;
   containsCenterSvg?: (svgX: number, svgY: number) => boolean;
@@ -61,7 +62,9 @@ export interface LabelLayoutBounds {
   maxY: number;
 }
 
-interface Seg2D {
+export type BankZone = 'west' | 'east' | 'water' | 'outside';
+
+export interface Seg2D {
   x1: number;
   y1: number;
   x2: number;
@@ -73,6 +76,7 @@ export interface LabelLayoutResult {
   attachedSymbols: SVGGElement[];
   placedBoxesCss: ScreenBox[];
   placedIds: string[];
+  placedLeadersCss: Seg2D[];
 }
 
 function labelFontSize(variant: LabelCandidate['variant'], isMobile = false): number {
@@ -123,12 +127,44 @@ export function boxesOverlap(a: ScreenBox, b: ScreenBox, pad = 4): boolean {
 
 function insideFrame(box: ScreenBox, frame: LabelLayoutBounds | null, margin = 14): boolean {
   if (!frame) return true;
+  const m = Math.max(8, margin);
   return (
-    box.left >= frame.minX + margin &&
-    box.right <= frame.maxX - margin &&
-    box.top >= frame.minY + margin &&
-    box.bottom <= frame.maxY - margin
+    box.left >= frame.minX + m &&
+    box.right <= frame.maxX - m &&
+    box.top >= frame.minY + m &&
+    box.bottom <= frame.maxY - m
   );
+}
+
+export function segmentIntersectsBox(seg: Seg2D, box: ScreenBox, pad = 2): boolean {
+  const minX = box.left - pad;
+  const maxX = box.right + pad;
+  const minY = box.top - pad;
+  const maxY = box.bottom + pad;
+  const dx = seg.x2 - seg.x1;
+  const dy = seg.y2 - seg.y1;
+  let t0 = 0;
+  let t1 = 1;
+  for (const [p, q] of [
+    [-dx, seg.x1 - minX],
+    [dx, maxX - seg.x1],
+    [-dy, seg.y1 - minY],
+    [dy, maxY - seg.y1],
+  ] as const) {
+    if (Math.abs(p) < 1e-9) {
+      if (q < 0) return false;
+    } else {
+      const r = q / p;
+      if (p < 0) {
+        if (r > t1) return false;
+        if (r > t0) t0 = r;
+      } else {
+        if (r < t0) return false;
+        if (r < t1) t1 = r;
+      }
+    }
+  }
+  return t0 <= t1;
 }
 
 function ccw(ax: number, ay: number, bx: number, by: number, cx: number, cy: number): number {
@@ -286,11 +322,14 @@ export function layoutLabels(
   isMobile = false,
   preferredIds?: ReadonlySet<string>,
   waterPolysSvg: ReadonlyArray<WaterPolySvg> = [],
+  classifyBankSvg?: (svgX: number, svgY: number) => BankZone,
 ): LabelLayoutResult {
   const root = svgEl('g', { class: 'jld-labels-root' });
   const leaderLayer = svgEl('g', { class: 'jld-leaders-layer', 'aria-hidden': 'true' });
   const textLayer = svgEl('g', { class: 'jld-labels-layer', 'aria-hidden': 'true' });
   const attachedSymbols: SVGGElement[] = [];
+  const MAX_LEADERS = 3;
+  const maxLeaderLen = isMobile ? 24 : 32;
 
   const sorted = [...candidates].sort((a, b) => {
     if (a.priority !== b.priority) return a.priority - b.priority;
@@ -308,12 +347,18 @@ export function layoutLabels(
     return 0;
   });
   const blocked: ScreenBox[] = [...uiOverlayBoxesCss, ...occupiedBoxesCss];
+  const symbolBoxes: ScreenBox[] = [...occupiedBoxesCss];
   const placedBoxesCss: ScreenBox[] = [];
+  const placedRegionBoxesCss: ScreenBox[] = [];
   const placedIds: string[] = [];
+  const placedNonTribeTexts = new Set<string>();
   const placedLeadersCss: Seg2D[] = [];
   let leaderCount = 0;
 
   for (const c of sorted) {
+    if (c.variant !== 'tribe' && c.variant !== 'alt' && placedNonTribeTexts.has(c.text)) {
+      continue;
+    }
     const cx = c.x * scaleSvgToCss;
     const cy = c.y * scaleSvgToCss;
 
@@ -322,7 +367,11 @@ export function layoutLabels(
     if (c.attachedSymbol) {
       const r = c.attachedSymbol.rCss;
       attachedBox = { left: cx - r, top: cy - r, right: cx + r, bottom: cy + r };
-      if (!insideFrame(attachedBox, frameBoundsCss, 14) || blocked.some((b) => boxesOverlap(attachedBox!, b, 3))) {
+      if (
+        !insideFrame(attachedBox, frameBoundsCss, 14) ||
+        blocked.some((b) => boxesOverlap(attachedBox!, b, 3)) ||
+        placedRegionBoxesCss.some((rb) => boxesOverlap(attachedBox!, rb, (isMobile ? 14 : 13) + 1))
+      ) {
         continue;
       }
     }
@@ -333,6 +382,8 @@ export function layoutLabels(
     const maxEdgeGap = isMobile ? 7.5 : 9.5;
     const isWaterRole = c.allowOnWater === true;
     const inlineBadge = c.compactBadge !== undefined;
+    const anchorBank = classifyBankSvg ? classifyBankSvg(c.x, c.y) : null;
+    const oppositeBank = anchorBank === 'west' ? 'east' : anchorBank === 'east' ? 'west' : null;
 
     let chosenDx = 0;
     let chosenDy = 0;
@@ -355,7 +406,14 @@ export function layoutLabels(
     ) => {
       if (!insideFrame(box, frameBoundsCss, frameMargin)) return false;
       if (uiOverlayBoxesCss.some((u) => boxesOverlap(box, u, Math.min(6, extraPad + 2)))) return false;
-      if (!isWaterRole && waterPolysSvg.length > 0 && boxIntersectsWater(locationBox, scaleSvgToCss, waterPolysSvg)) {
+      const maxInset = c.mustPlace && c.priority === 0 ? 7.5 : 5;
+      const insetX = Math.min(maxInset, (box.right - box.left) * 0.13);
+      const geoBox: ScreenBox =
+        !c.subBadge && !c.vertical && box.right - box.left > 16
+          ? { left: box.left + insetX, right: box.right - insetX, top: box.top + 1.5, bottom: box.bottom - 1.5 }
+          : box;
+      const geoLocBox: ScreenBox = locationBox === box ? geoBox : locationBox;
+      if (!isWaterRole && waterPolysSvg.length > 0 && (boxIntersectsWater(geoLocBox, scaleSvgToCss, waterPolysSvg) || boxIntersectsWater(geoBox, scaleSvgToCss, waterPolysSvg))) {
         return false;
       }
       const invScale = 1 / Math.max(0.05, scaleSvgToCss);
@@ -365,7 +423,22 @@ export function layoutLabels(
       const maxSvgY = locationBox.bottom * invScale;
       const midSvgX = (minSvgX + maxSvgX) * 0.5;
       const midSvgY = (minSvgY + maxSvgY) * 0.5;
-      if (c.containsCenterSvg && locationBox !== box &&
+      if (classifyBankSvg && !isWaterRole && !c.allowCrossBank && oppositeBank) {
+        const bMinX = geoBox.left * invScale;
+        const bMaxX = geoBox.right * invScale;
+        const bMinY = geoBox.top * invScale;
+        const bMaxY = geoBox.bottom * invScale;
+        const bMidX = (bMinX + bMaxX) * 0.5;
+        const bMidY = (bMinY + bMaxY) * 0.5;
+        for (const sx of [bMinX, bMidX, bMaxX]) {
+          for (const sy of [bMinY, bMidY, bMaxY]) {
+            const z = classifyBankSvg(sx, sy);
+            if (z === 'water' || z === oppositeBank) return false;
+          }
+        }
+      }
+      if (placedLeadersCss.some((seg) => segmentIntersectsBox(seg, box, 2))) return false;
+      if (!isLeaderCallout && c.containsCenterSvg && locationBox !== box &&
           !c.containsCenterSvg((box.left + box.right) * invScale * 0.5, (box.top + box.bottom) * invScale * 0.5)) return false;
       if (isLeaderCallout) {
         if (c.allowCalloutBoxSvg && !c.allowCalloutBoxSvg(minSvgX, minSvgY, maxSvgX, maxSvgY, midSvgX, midSvgY)) {
@@ -380,6 +453,33 @@ export function layoutLabels(
           Math.abs((b.left + b.right) * 0.5 - cx) < 2 &&
           Math.abs((b.top + b.bottom) * 0.5 - cy) < 2;
         if (boxesOverlap(box, b, isOwnSym ? 0.5 : extraPad)) return false;
+      }
+      if (c.variant === 'region' || c.variant === 'unconq') {
+        const minSymClearance = Math.ceil(fs);
+        if (symbolBoxes.some((b) => boxesOverlap(box, b, minSymClearance))) return false;
+      }
+      return true;
+    };
+
+    const isLeaderValid = (seg: Seg2D, ownX: number, ownY: number): boolean => {
+      if (Math.hypot(seg.x2 - seg.x1, seg.y2 - seg.y1) > maxLeaderLen) return false;
+      if (placedLeadersCss.some((prev) => segmentsCross(seg, prev))) return false;
+      if (placedBoxesCss.some((b) => segmentIntersectsBox(seg, b, 2))) return false;
+      for (const b of blocked) {
+        const isOwnSym =
+          !c.centerAnchor &&
+          Math.abs((b.left + b.right) * 0.5 - ownX) < 2 &&
+          Math.abs((b.top + b.bottom) * 0.5 - ownY) < 2;
+        if (!isOwnSym && segmentIntersectsBox(seg, b, 2)) return false;
+      }
+      if (classifyBankSvg && !isWaterRole) {
+        const invScale = 1 / Math.max(0.05, scaleSvgToCss);
+        for (const t of [0.2, 0.4, 0.6, 0.8, 1]) {
+          const sx = (seg.x1 + (seg.x2 - seg.x1) * t) * invScale;
+          const sy = (seg.y1 + (seg.y2 - seg.y1) * t) * invScale;
+          const z = classifyBankSvg(sx, sy);
+          if (z === 'water' || (!c.allowCrossBank && oppositeBank && z === oppositeBank)) return false;
+        }
       }
       return true;
     };
@@ -402,6 +502,22 @@ export function layoutLabels(
                 [18, -14], [-18, -14], [18, 18], [-18, 18],
                 [36, 4], [-36, 4], [36, -16], [-36, -16], [36, 18], [-36, 18],
                 [46, 4], [-46, 4], [0, -32], [0, 34],
+                ...(c.variant === 'region' || c.variant === 'unconq'
+                  ? [
+                      [-28, 28] as [number, number],
+                      [28, 28] as [number, number],
+                      [-28, -28] as [number, number],
+                      [28, -28] as [number, number],
+                      [0, -40] as [number, number],
+                      [0, 42] as [number, number],
+                      [44, -20] as [number, number],
+                      [44, 20] as [number, number],
+                      [-44, -20] as [number, number],
+                      [-44, 20] as [number, number],
+                      [54, 4] as [number, number],
+                      [-54, 4] as [number, number],
+                    ]
+                  : []),
               ];
 
       const anchorPointsSvg: Array<readonly [number, number]> = [
@@ -412,9 +528,9 @@ export function layoutLabels(
         [cx, cy],
         ...((c.altAnchorsSvg ?? []).map(([axSvg, aySvg]): [number, number] => [axSvg * scaleSvgToCss, aySvg * scaleSvgToCss])),
       ];
-      // GOAL §5：字級守最小值，絕不靠縮小文字塞進窄區
+      // GOAL §5：字級守最小值，絕不靠縮小文字塞進窄區；邊界至少留 8px 絕不裁切
       const padMarginTiers: Array<[number, number]> = c.mustPlace
-        ? [[3, 14], [1.5, 9], [0.5, 4]]
+        ? [[3, 14], [1.5, 10], [0.5, 8]]
         : [[3, 14]];
 
       // 第 1 階段：原字級直接放入自己地業範圍內（不用引線）
@@ -432,7 +548,8 @@ export function layoutLabels(
               box.left -= badgeHalfSpan;
               box.right += badgeHalfSpan;
             }
-            if (!fitsAll(box, extraPad, frameMargin, false, textBox) || edgeDistToBox(axCss, ayCss, textBox) > 38) continue;
+            const maxEdgeDist = c.variant === 'region' || c.variant === 'unconq' ? 54 : 38;
+            if (!fitsAll(box, extraPad, frameMargin, false, textBox) || edgeDistToBox(axCss, ayCss, textBox) > maxEdgeDist) continue;
             anchorSvgX = axSvg;
             anchorSvgY = aySvg;
             chosenDx = sdx;
@@ -446,12 +563,14 @@ export function layoutLabels(
         }
       }
 
-      // 第 2 階段：己境放不下原字級時，從己境錨點拉細引線至同岸空地或大海水面（絕不跨河）
-      if (!chosenBox && (c.allowLeader || c.requiredPlaceIds) && (leaderCount < 9 || c.mustPlace)) {
+      // 第 2 階段：僅在同岸陸地且未超上限時，允許短引線外推（手機 <= 24px、桌機 <= 32px，最多 3 條）
+      if (!chosenBox && c.allowLeader && leaderCount < MAX_LEADERS) {
         const lSymR = c.containsCenterSvg ? 2 : (c.symbolRadiusCss ?? 8);
         const defaultAngles = [-90, 180, -150, 150, -60, -120, 0, 60, 120, 90, -30, 30, -15, 15, -45, 45, -75, 75, -105, 105, -135, 135, -165, 165];
         const angles = c.preferredCalloutAnglesDeg ?? defaultAngles;
-        const radii = c.containsCenterSvg ? [26, 36, 48, 62, 78, 96, 116, 138, 162] : c.requiredPlaceIds ? [24, 35, 46, 59, 75, 96, 122, 150] : [32, 42, 54, 70];
+        const radii = c.subBadge
+          ? (isMobile ? [24, 30, 36, 44, 52] : [28, 38, 48, 56])
+          : (isMobile ? [16, 20, 24] : [20, 26, 30]);
         const calloutAnchorIndices: number[] = [];
         if (anchorPointsCss.length <= 12) {
           for (let i = 0; i < anchorPointsCss.length; i++) calloutAnchorIndices.push(i);
@@ -459,7 +578,7 @@ export function layoutLabels(
           const step = Math.max(1, Math.floor(anchorPointsCss.length / 10));
           for (let i = 0; i < anchorPointsCss.length; i += step) calloutAnchorIndices.push(i);
         }
-        const calloutTiers: Array<[number, number]> = c.mustPlace ? [[2, 8], [0.5, 4]] : [[2.5, 12]];
+        const calloutTiers: Array<[number, number]> = c.mustPlace ? [[2, 10], [1, 8]] : [[2.5, 12]];
 
         outerCalloutSearch: for (const [extraPad, frameMargin] of calloutTiers) {
           for (const rDist of radii) {
@@ -472,28 +591,32 @@ export function layoutLabels(
                 const rad = (deg * Math.PI) / 180;
                 const cosA = Math.cos(rad);
                 const sinA = Math.sin(rad);
-                const anchor: 'start' | 'middle' | 'end' =
+                const baseAnchor: 'start' | 'middle' | 'end' =
                   cosA > 0.35 ? 'start' : cosA < -0.35 ? 'end' : 'middle';
-                const sdx = cosA * rDist;
-                const sdy = sinA * rDist + 4.5;
-                const box = makeTextBox(cx, cy, baseDx + sdx, baseDy + sdy, anchor, w, h, fs, c.vertical, Boolean(c.subBadge) && !inlineBadge, 1);
-                if (inlineBadge) {
-                  box.left -= badgeHalfSpan;
-                  box.right += badgeHalfSpan;
+                const anchorChoices: Array<'start' | 'middle' | 'end'> =
+                  baseAnchor === 'middle' ? ['middle'] : [baseAnchor, 'middle'];
+                for (const anchor of anchorChoices) {
+                  const sdx = cosA * rDist;
+                  const sdy = sinA * rDist + 4.5;
+                  const box = makeTextBox(cx, cy, baseDx + sdx, baseDy + sdy, anchor, w, h, fs, c.vertical, Boolean(c.subBadge) && !inlineBadge, 1);
+                  if (inlineBadge) {
+                    box.left -= badgeHalfSpan;
+                    box.right += badgeHalfSpan;
+                  }
+                  const textBox = c.subBadge ? makeTextBox(cx, cy, baseDx + sdx, baseDy + sdy, anchor, w, h, fs, c.vertical, false, 1) : box;
+                  if (!fitsAll(box, extraPad, frameMargin, true, textBox)) continue;
+                  const seg = clipLeaderEnd(axCss, ayCss, box, lSymR);
+                  if (!seg || !isLeaderValid(seg, axCss, ayCss)) continue;
+                  anchorSvgX = axSvg;
+                  anchorSvgY = aySvg;
+                  chosenDx = sdx;
+                  chosenDy = sdy;
+                  chosenAnchor = anchor;
+                  chosenBox = box;
+                  chosenFontScale = 1;
+                  leaderSegCss = seg;
+                  break outerCalloutSearch;
                 }
-                const textBox = c.subBadge ? makeTextBox(cx, cy, baseDx + sdx, baseDy + sdy, anchor, w, h, fs, c.vertical, false, 1) : box;
-                if (!fitsAll(box, extraPad, frameMargin, true, textBox)) continue;
-                const seg = clipLeaderEnd(axCss, ayCss, box, lSymR);
-                if (!seg || placedLeadersCss.some((prev) => segmentsCross(seg, prev))) continue;
-                anchorSvgX = axSvg;
-                anchorSvgY = aySvg;
-                chosenDx = sdx;
-                chosenDy = sdy;
-                chosenAnchor = anchor;
-                chosenBox = box;
-                chosenFontScale = 1;
-                leaderSegCss = seg;
-                break outerCalloutSearch;
               }
             }
           }
@@ -508,6 +631,7 @@ export function layoutLabels(
       const bottomGapDy = Math.ceil(fs * 0.94);
       const topGapDy = Math.ceil(fs * 0.28);
 
+      const tuckX = Math.round(symR * 0.45);
       const offsets: Array<{ dx: number; dy: number; anchor: 'start' | 'middle' | 'end' }> = [
         { dx: symR + closeGap, dy: baselineCenter, anchor: 'start' },
         { dx: -(symR + closeGap), dy: baselineCenter, anchor: 'end' },
@@ -517,92 +641,93 @@ export function layoutLabels(
         { dx: dxDiag, dy: yEdgeDiag + bottomGapDy, anchor: 'start' },
         { dx: -dxDiag, dy: -(yEdgeDiag + topGapDy), anchor: 'end' },
         { dx: -dxDiag, dy: yEdgeDiag + bottomGapDy, anchor: 'end' },
+        // 窄陸帶內縮備援（如加利利基低斯介於地中海與約但河之間，保持緊貼記號不跨水跨岸）
+        { dx: 3, dy: symR + closeGap + bottomGapDy, anchor: 'end' },
+        { dx: 0, dy: symR + closeGap + bottomGapDy, anchor: 'end' },
+        { dx: 3, dy: -(symR + closeGap + topGapDy), anchor: 'end' },
+        { dx: 0, dy: -(symR + closeGap + topGapDy), anchor: 'end' },
+        { dx: -3, dy: symR + closeGap + bottomGapDy, anchor: 'start' },
+        { dx: 0, dy: symR + closeGap + bottomGapDy, anchor: 'start' },
+        { dx: 0, dy: -(symR + closeGap + topGapDy), anchor: 'start' },
+        { dx: tuckX, dy: -(symR + closeGap + topGapDy), anchor: 'end' },
+        { dx: tuckX, dy: symR + closeGap + bottomGapDy, anchor: 'end' },
+        { dx: -tuckX, dy: -(symR + closeGap + topGapDy), anchor: 'start' },
+        { dx: -tuckX, dy: symR + closeGap + bottomGapDy, anchor: 'start' },
       ];
-      for (const opt of offsets) {
-        const box = makeTextBox(cx, cy, opt.dx, opt.dy, opt.anchor, w, h, fs, false, false);
-        if (fitsAll(box, 4)) {
-          chosenDx = opt.dx;
-          chosenDy = opt.dy;
-          chosenAnchor = opt.anchor;
-          chosenBox = box;
-          break;
+      const directTiers: Array<[number, number]> = c.mustPlace || c.priority === 0 ? [[4, 14], [2, 10]] : [[4, 14]];
+      outerPointDirect: for (const [extraPad, frameMargin] of directTiers) {
+        for (const opt of offsets) {
+          const box = makeTextBox(cx, cy, opt.dx, opt.dy, opt.anchor, w, h, fs, false, false);
+          if (fitsAll(box, extraPad, frameMargin)) {
+            chosenDx = opt.dx;
+            chosenDy = opt.dy;
+            chosenAnchor = opt.anchor;
+            chosenBox = box;
+            break outerPointDirect;
+          }
         }
       }
 
-      // 第 2 階段：僅高優先（選取／提及／重要地標）允許短距離引線外推；其餘放不下即隱名
-      if (!chosenBox && (c.requiredPlaceIds || c.priority === 1 || (Boolean(c.mentioned || c.priority <= 4) && leaderCount < 5))) {
-        const angles = c.priority === 1
+      // 第 2 階段：僅高優先且畫面引線未滿 3 條時，允許短距離引線外推（手機 <= 24px、桌機 <= 32px）；絕不跨河、絕不交錯
+      if (!chosenBox && leaderCount < MAX_LEADERS && (c.requiredPlaceIds || c.priority <= 1 || Boolean(c.mentioned || c.priority <= 4))) {
+        const angles = c.priority <= 1
           ? Array.from({ length: 24 }, (_, k) => k * 15)
           : [0, 30, -30, 60, -60, 180, 150, -150, 120, -120, 90, -90];
-        const radii = c.priority === 1
-          ? [symR + 14, symR + 22, symR + 30, symR + 40, symR + 50]
-          : [symR + 14, symR + 22, symR + 30];
+        const radii = isMobile
+          ? [symR + 10, symR + 16, symR + 21]
+          : [symR + 12, symR + 18, symR + 24, symR + 30];
 
         outer: for (const rDist of radii) {
           for (const deg of angles) {
             const rad = (deg * Math.PI) / 180;
             const cosA = Math.cos(rad);
             const sinA = Math.sin(rad);
-            const anchor: 'start' | 'middle' | 'end' =
+            const baseAnchor: 'start' | 'middle' | 'end' =
               cosA > 0.35 ? 'start' : cosA < -0.35 ? 'end' : 'middle';
-            const dx = cosA * rDist;
-            const dy = sinA * rDist + Math.round(fs * 0.32);
-            const box = makeTextBox(cx, cy, dx, dy, anchor, w, h, fs, false, false);
-            if (!fitsAll(box, 4)) continue;
+            const anchorChoices: Array<'start' | 'middle' | 'end'> =
+              baseAnchor === 'middle' ? ['middle', 'end', 'start'] : [baseAnchor, 'middle'];
+            for (const anchor of anchorChoices) {
+              const dx = cosA * rDist;
+              const dy = sinA * rDist + Math.round(fs * 0.32);
+              const box = makeTextBox(cx, cy, dx, dy, anchor, w, h, fs, false, false);
+              if (!fitsAll(box, c.mustPlace || c.priority === 0 ? 2 : 4, 8)) continue;
 
-            const rawLeft = anchor === 'middle' ? cx + dx - w / 2 : anchor === 'end' ? cx + dx - w : cx + dx;
-            const rawBox: ScreenBox = {
-              left: rawLeft + 2.5,
-              top: cy + dy - fs * 0.96,
-              right: rawLeft + w - 2.5,
-              bottom: cy + dy + fs * 0.18,
-            };
-            const needsLeader = edgeDistToBox(cx, cy, rawBox) > symR + maxEdgeGap - 1.5;
-            const seg = clipLeaderEnd(cx, cy, box, symR);
-            if (needsLeader && !seg) continue;
-            if (seg && placedLeadersCss.some((prev) => segmentsCross(seg, prev))) continue;
+              const rawLeft = anchor === 'middle' ? cx + dx - w / 2 : anchor === 'end' ? cx + dx - w : cx + dx;
+              const rawBox: ScreenBox = {
+                left: rawLeft + 2.5,
+                top: cy + dy - fs * 0.96,
+                right: rawLeft + w - 2.5,
+                bottom: cy + dy + fs * 0.18,
+              };
+              const needsLeader = edgeDistToBox(cx, cy, rawBox) > symR + maxEdgeGap - 1.5;
+              const seg = clipLeaderEnd(cx, cy, box, symR);
+              if (needsLeader && !seg) continue;
+              if (seg && !isLeaderValid(seg, cx, cy)) continue;
 
-            chosenDx = dx;
-            chosenDy = dy;
-            chosenAnchor = anchor;
-            chosenBox = box;
-            leaderSegCss = seg;
-            break outer;
+              chosenDx = dx;
+              chosenDy = dy;
+              chosenAnchor = anchor;
+              chosenBox = box;
+              leaderSegCss = seg;
+              break outer;
+            }
           }
         }
       }
     }
 
     if (!chosenBox && inlineBadge && c.variant === 'tribe') {
+      // 絕不使用直排硬塞：僅嘗試緊湊兩行橫排
       const anchors = [[c.x, c.y], ...(c.altAnchorsSvg ?? [])];
       const shifts: Array<[number, number]> = [
         [0, 0], [0, 4], [0, -4], [0, 9], [0, -9], [8, 0], [-8, 0],
-        [0, 14], [0, -14], [0, 19], [0, -19], [14, 0], [-14, 0],
-        [0, 25], [0, -25], [22, 0], [-22, 0],
-        [10, 14], [-10, 14], [10, -14], [-10, -14],
+        [0, 14], [0, -14], [14, 0], [-14, 0],
       ];
-      verticalLot: for (const extraPad of [1, 0.2, 0]) {
+      compactHorizLot: for (const extraPad of [1.5, 0.5]) {
         for (const [xSvg, ySvg] of anchors) {
           for (const [dx, dy] of shifts) {
             const x = xSvg * scaleSvgToCss + dx;
             const y = ySvg * scaleSvgToCss + dy;
-            const halfHeight = c.text.length * 8.2 + 3;
-            // 1) 直書＋右旁圈標（寬 38px）
-            const sideBox = { left: x - 19, top: y - halfHeight, right: x + 19, bottom: y + halfHeight };
-            const sideLoc = { left: x - 15, top: y - halfHeight + 2, right: x + 15, bottom: y + halfHeight - 2 };
-            if (fitsAll(sideBox, extraPad, 3, false, sideLoc)) {
-              anchorSvgX = xSvg;
-              anchorSvgY = ySvg;
-              chosenAnchor = 'middle';
-              chosenDx = dx;
-              chosenDy = dy;
-              chosenVertical = true;
-              chosenBadgeBelow = false;
-              chosenTwoByTwo = false;
-              chosenBox = sideBox;
-              break verticalLot;
-            }
-            // 2) 2×2 緊湊排法（四字：兩行＋下圈；三字：上二字、下一字配右圈；二字：橫二字＋下圈，高僅 43px）
             if (c.text.length === 4 || c.text.length === 3 || c.text.length === 2) {
               const twoBox = c.text.length === 4
                 ? { left: x - 19, top: y - 31, right: x + 19, bottom: y + 35 }
@@ -614,7 +739,7 @@ export function layoutLabels(
                 : c.text.length === 3
                   ? { left: x - 16, top: y - 15.5, right: x + 17, bottom: y + 13.5 }
                   : { left: x - 15.5, top: y - 17.5, right: x + 15.5, bottom: y + 19.5 };
-              if (fitsAll(twoBox, extraPad, 3, false, twoLoc)) {
+              if (fitsAll(twoBox, extraPad, 8, false, twoLoc)) {
                 anchorSvgX = xSvg;
                 anchorSvgY = ySvg;
                 chosenAnchor = 'middle';
@@ -624,64 +749,27 @@ export function layoutLabels(
                 chosenBadgeBelow = c.text.length !== 3;
                 chosenTwoByTwo = true;
                 chosenBox = twoBox;
-                break verticalLot;
+                break compactHorizLot;
               }
-            }
-            // 3) 單欄直書＋下方圈標（僅寬 22px，適合極狹長帶狀區）
-            const stackHalfH = halfHeight + 8.5;
-            const stackBox = { left: x - 11.5, top: y - stackHalfH, right: x + 11.5, bottom: y + stackHalfH };
-            const stackLoc = { left: x - 9, top: y - stackHalfH + 3, right: x + 9, bottom: y + stackHalfH - 3 };
-            if (fitsAll(stackBox, extraPad, 3, false, stackLoc)) {
-              anchorSvgX = xSvg;
-              anchorSvgY = ySvg;
-              chosenAnchor = 'middle';
-              chosenDx = dx;
-              chosenDy = dy;
-              chosenVertical = true;
-              chosenBadgeBelow = true;
-              chosenTwoByTwo = false;
-              chosenBox = stackBox;
-              break verticalLot;
             }
           }
         }
-      }
-    }
-    if (!chosenBox && frameBoundsCss && c.requiredPlaceIds?.length) {
-      const left = frameBoundsCss.minX + 12;
-      const right = frameBoundsCss.maxX - 12;
-      const top = frameBoundsCss.minY + 12;
-      const bottom = frameBoundsCss.maxY - 12;
-      const ax = Math.max(left, Math.min(right, cx));
-      const ay = Math.max(top, Math.min(bottom, cy));
-      const localScale = Math.max(0.05, scaleSvgToCss);
-      const candidates: Array<[number, number]> = [];
-      for (let y = top + 13; y < bottom; y += 13) {
-        for (let x = left + 13; x < right; x += 13) candidates.push([x, y]);
-      }
-      candidates.sort((a, b) => Math.hypot(a[0] - ax, a[1] - ay) - Math.hypot(b[0] - ax, b[1] - ay));
-      for (const [x, y] of candidates) {
-        const box = makeTextBox(cx, cy, x - cx, y - cy, 'middle', w, h, fs, c.vertical, false);
-        if (!fitsAll(box, 2, 6)) continue;
-        const line = clipLeaderEnd(ax, ay, box, c.centerAnchor ? 2 : symR);
-        if (!line || placedLeadersCss.some(prev => segmentsCross(line, prev))) continue;
-        anchorSvgX = ax / localScale;
-        anchorSvgY = ay / localScale;
-        chosenAnchor = 'middle';
-        chosenDx = x - ax;
-        chosenDy = y - ay;
-        chosenBox = box;
-        leaderSegCss = line;
-        break;
       }
     }
     if (!chosenBox) continue;
 
     blocked.push(chosenBox);
     placedBoxesCss.push(chosenBox);
+    if (c.variant === 'region' || c.variant === 'unconq') {
+      placedRegionBoxesCss.push(chosenBox);
+    }
     placedIds.push(c.id);
+    if (c.variant !== 'tribe' && c.variant !== 'alt') {
+      placedNonTribeTexts.add(c.text);
+    }
     if (c.attachedSymbol && attachedBox) {
       blocked.push(attachedBox);
+      symbolBoxes.push(attachedBox);
       placedBoxesCss.push(attachedBox);
       attachedSymbols.push(c.attachedSymbol.el);
     }
@@ -698,6 +786,7 @@ export function layoutLabels(
           x2: (leaderSegCss.x2 * invZoom).toFixed(2),
           y2: (leaderSegCss.y2 * invZoom).toFixed(2),
           class: `jld-leader-line${c.mentioned ? ' jld-leader-line--mention' : ''}`,
+          'data-lbl-id': c.id,
           'vector-effect': 'non-scaling-stroke',
         }),
       );
@@ -857,5 +946,5 @@ export function layoutLabels(
   }
 
   root.append(leaderLayer, textLayer);
-  return { el: root, attachedSymbols, placedBoxesCss, placedIds };
+  return { el: root, attachedSymbols, placedBoxesCss, placedIds, placedLeadersCss };
 }

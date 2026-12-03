@@ -19,15 +19,17 @@ export const SCENES: SceneDef[] = [
     scene: 1, id: 'scene-01', refRange: '書13:1–7', title: '還有許多未得之地',
     verseKeys: ['書13:1', '書13:6'],
     extraVerseKeys: ['書13:2', '書13:3', '書13:4', '書13:5'],
-    camera: [30.6, 33.75, 34.5, 36.6],
+    camera: [31.38, 34.26, 31.94, 35.02],
+    mobileCamera: [31.38, 34.26, 31.94, 35.02],
     contentId: 'scene-01',
     nextHint: '河東兩個半支派（書13:8–33）',
+    longScrub: true,
   },
   {
     scene: 2, id: 'scene-02', refRange: '書13:8–33', title: '河東兩個半支派',
     verseKeys: ['書13:8'],
     extraVerseKeys: ['書13:14', '書13:16', '書13:23', '書13:25', '書13:30', '書13:33'],
-    camera: [31.2, 34.7, 33.5, 36.6],
+    camera: [31.05, 34.7, 33.48, 36.6],
     contentId: 'scene-02',
     nextHint: '吉甲・迦勒求希伯崙（書14）',
   },
@@ -35,7 +37,7 @@ export const SCENES: SceneDef[] = [
     scene: 3, id: 'scene-03', refRange: '書14', title: '吉甲・迦勒求希伯崙',
     verseKeys: ['書14:12', '書14:13'],
     extraVerseKeys: ['書14:6'],
-    camera: [31.1, 34.3, 32.2, 35.8],
+    camera: [30.48, 34.25, 32.15, 35.80],
     contentId: 'scene-03',
     nextHint: '猶大的四界與城邑（書15）',
   },
@@ -43,7 +45,7 @@ export const SCENES: SceneDef[] = [
     scene: 4, id: 'scene-04', refRange: '書15', title: '猶大的四界與城邑',
     verseKeys: ['書15:1'],
     extraVerseKeys: ['書15:4', '書15:8', '書15:12', '書15:63'],
-    camera: [30.7, 33.63, 32.1, 35.7],
+    camera: [30.52, 33.62, 32.12, 35.85],
     contentId: 'scene-04',
     nextHint: '約瑟家：以法蓮與瑪拿西（書16–17）',
   },
@@ -110,8 +112,8 @@ export const SCENES: SceneDef[] = [
   {
     scene: 13, id: 'scene-13', refRange: '書19:17–23', title: '第四鬮：以薩迦',
     verseKeys: ['書19:17', '書19:22'],
-    camera: [32.3, 35.0, 32.9, 35.7],
-    mobileCamera: [32.28, 34.85, 32.92, 35.68],
+    camera: [32.36, 35.15, 32.82, 35.68],
+    mobileCamera: [32.42, 35.22, 32.78, 35.62],
     contentId: 'scene-13',
     nextHint: '第五鬮：亞設（書19:24）',
   },
@@ -119,8 +121,8 @@ export const SCENES: SceneDef[] = [
     scene: 14, id: 'scene-14', refRange: '書19:24–31', title: '第五鬮：亞設',
     verseKeys: ['書19:24'],
     extraVerseKeys: ['書19:29'],
-    camera: [32.5, 34.8, 33.7, 35.7],
-    mobileCamera: [32.5, 34.65, 33.68, 35.65],
+    camera: [32.62, 34.94, 33.62, 35.50],
+    mobileCamera: [32.64, 34.96, 33.12, 35.38],
     contentId: 'scene-14',
     nextHint: '第六鬮：拿弗他利（書19:32）',
   },
@@ -143,7 +145,7 @@ export const SCENES: SceneDef[] = [
     scene: 17, id: 'scene-17', refRange: '書18:11–19:48', title: '七鬮的結果',
     verseKeys: [],
     camera: [30.75, 33.75, 33.75, 36.25],
-    mobileCamera: [31.05, 34.52, 33.38, 35.63],
+    mobileCamera: [31.02, 34.35, 32.35, 35.62],
     contentId: 'scene-17',
     nextHint: '約書亞得亭拿西拉（書19:49–51）',
   },
@@ -157,7 +159,7 @@ export const SCENES: SceneDef[] = [
   {
     scene: 19, id: 'scene-19', refRange: '書20', title: '六座逃城',
     verseKeys: ['書20:7', '書20:8'],
-    camera: [31.3, 34.5, 33.4, 36.3],
+    camera: [31.22, 34.48, 33.42, 36.35],
     contentId: 'scene-19',
     nextHint: '利未人的四十八城（書21）',
   },
@@ -181,11 +183,31 @@ export const LOT_CAMERA: Record<string, readonly [number, number, number, number
   'allot-benjamin': [31.5, 34.7, 32.3, 35.7],
   'allot-simeon': [30.9, 34.3, 31.7, 35.4],
   'allot-zebulun': [32.4, 34.9, 33.1, 35.7],
-  'allot-issachar': [32.3, 35.0, 32.9, 35.7],
-  'allot-asher': [32.5, 34.8, 33.7, 35.7],
+  'allot-issachar': [32.36, 35.15, 32.82, 35.68],
+  'allot-asher': [32.62, 34.94, 33.62, 35.50],
   'allot-naphtali': [32.6, 35.1, 33.7, 35.9],
   'allot-dan': [31.5, 34.6, 32.3, 35.3],
 };
+
+export function getSceneCamera(
+  def: SceneDef,
+  isMobile: boolean,
+  progress: number,
+): readonly [number, number, number, number] {
+  if (def.scene === 1) {
+    return progress >= 0.45 ? [32.85, 34.80, 34.38, 36.52] : [31.38, 34.26, 31.94, 35.02];
+  }
+  if (isMobile) {
+    if (def.scene === 14) {
+      return progress >= 0.48 ? [32.84, 34.98, 33.60, 35.48] : [32.64, 34.96, 33.12, 35.38];
+    }
+    if (def.scene === 17) {
+      return progress >= 0.48 ? [32.32, 34.86, 33.38, 35.70] : [31.02, 34.35, 32.35, 35.62];
+    }
+    if (def.mobileCamera) return def.mobileCamera;
+  }
+  return def.camera;
+}
 
 export function getLotMeta(lotIndex: number) {
   const id = LOT_TRIBE_ORDER[lotIndex];

@@ -583,7 +583,7 @@ export function renderTribeCard(
           if (!placed) {
             return el('span', { className: 'jld-badge-pill' }, `${name}（還找不到）`);
           }
-          const btn = el('button', { type: 'button', className: 'jld-step-pill' }, name);
+          const btn = el('button', { type: 'button', className: 'jld-step-pill', 'data-place-ref': item.placeId }, name);
           btn.addEventListener('click', () => store.selectPlace(item.placeId, name));
           return btn;
         }),
@@ -623,9 +623,19 @@ export function renderTribeCard(
   const vt = verseText(firstRef);
   const tribeContent = CONTENT[tribeId];
   const cityGroups = getTribeCityGroups(tribeId);
-  const totalCities = cityGroups.reduce((sum, g) => sum + g.cities.length, 0);
+  const groupPlaceIds = new Set(cityGroups.flatMap((g) => g.cities.map((c) => c.placeId)));
+  const tribeGeom = GEOM.tribes[tribeId];
+  const extraCityIds = [...new Set([
+    ...(tribeGeom?.cityIds ?? []),
+    ...(tribeGeom?.placeIds ?? []).filter((pid) => PLACE_BY_ID.get(pid)?.category === '城' || GEOM.places[pid]?.category === '城'),
+  ])].filter((pid) =>
+    !groupPlaceIds.has(pid) &&
+    Boolean(getPlaceCoord(pid)) &&
+    !NATURAL_BY_PLACE_ID.has(pid),
+  );
+  const totalCities = cityGroups.reduce((sum, g) => sum + g.cities.length, 0) + extraCityIds.length;
 
-  const cityListEl = cityGroups.length
+  const cityListEl = cityGroups.length || extraCityIds.length
     ? el(
         'details',
         { className: 'jld-details', open: totalCities <= 30 },
@@ -658,7 +668,7 @@ export function renderTribeCard(
                       if (!hasCoord) {
                         return el('span', { className: 'jld-badge-pill' }, `${cname}（還找不到）`);
                       }
-                      const btn = el('button', { type: 'button', className: 'jld-step-pill' }, cname);
+                      const btn = el('button', { type: 'button', className: 'jld-step-pill', 'data-place-ref': c.placeId }, cname);
                       btn.addEventListener('click', () => store.selectPlace(c.placeId, cname));
                       return btn;
                     }),
@@ -666,6 +676,23 @@ export function renderTribeCard(
                 : el('span', { style: 'font-size:13px;color:var(--jld-ink-3);' }, '這節沒有逐城列名'),
             );
           }),
+          extraCityIds.length
+            ? el(
+                'div',
+                { style: 'display:flex;flex-direction:column;gap:6px;' },
+                el('strong', { style: 'font-size:13px;color:var(--jld-ink-2);' }, `其餘經文提及城邑（${extraCityIds.length} 處）`),
+                el(
+                  'div',
+                  { style: 'display:flex;flex-wrap:wrap;gap:6px;' },
+                  ...extraCityIds.map((pid) => {
+                    const cname = getPlaceName(pid);
+                    const btn = el('button', { type: 'button', className: 'jld-step-pill', 'data-place-ref': pid }, cname);
+                    btn.addEventListener('click', () => store.selectPlace(pid, cname));
+                    return btn;
+                  }),
+                ),
+              )
+            : null,
         ),
       )
     : null;

@@ -453,7 +453,7 @@
   .jld-map-label--mtn,
   .jld-map-label--region,
   .jld-map-label--alt {
-    font-size: 14px;
+    font-size: 14.1px;
   }
 }
 
@@ -799,4 +799,25 @@
 svg [tabindex]:focus-visible {
   outline: 3px solid var(--jld-accent);
   outline-offset: 2px;
+}
+
+.jld-edge-dir-pill {
+  fill: rgba(251, 250, 247, 0.92);
+  stroke: rgba(110, 96, 76, 0.42);
+  stroke-width: 1px;
+}
+
+.jld-edge-dir-text {
+  fill: var(--jld-ink-2, #4b4338);
+  font-weight: 600;
+  font-family: var(--jld-font-sans);
+}
+
+:root[data-theme='dark'] .jld-edge-dir-pill {
+  fill: rgba(32, 35, 40, 0.92);
+  stroke: rgba(220, 214, 200, 0.36);
+}
+
+:root[data-theme='dark'] .jld-edge-dir-text {
+  fill: var(--jld-ink, #ece9e1);
 }

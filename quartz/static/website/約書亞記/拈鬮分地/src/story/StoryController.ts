@@ -7,24 +7,44 @@ import {
   SAMPLES,
   SCENE_PLACES,
   TRIBE_STYLES,
+  getPlaceCoord,
   getPlaceName,
   verseText,
 } from '../ui/data';
 import { appendPlaceLinkedText, renderContentParagraphs, type PlaceLinkHandler } from '../ui/contentRenderer';
 import { store, type TabId } from '../ui/store';
 import { MapView } from '../map/MapView';
-import { SCENES, type SceneDef } from './scenes';
+import { SCENES, getSceneCamera, type SceneDef } from './scenes';
 
 const REQUIRED_STORY_LANDMARKS: Record<number, readonly string[]> = {
   1: ['place-shihor', 'place-lebo-hamath'],
   2: ['place-medeba', 'place-mahanaim', 'place-arnon'],
-  3: ['place-kadesh-barnea'],
+  3: ['place-hebron', 'place-gilgal', 'place-kadesh-barnea'],
   4: ['place-edom', 'place-wilderness-of-zin', 'place-brook-of-egypt'],
   5: ['place-jericho', 'place-tappuah-ephraim'],
   10: ['place-jericho', 'place-bethel', 'place-hinnom', 'place-jerusalem', 'place-en-rogel'],
   12: ['place-jokneam-stream'],
   14: ['place-hosah', 'place-achzib-asher'],
-  19: ['place-jericho', 'place-jordan'],
+  16: ['place-leshem'],
+  18: ['place-timnath-serah', 'place-shiloh'],
+  19: [
+    'place-kedesh-naphtali',
+    'place-shechem',
+    'place-hebron',
+    'place-bezer',
+    'place-ramoth-gilead',
+    'place-golan',
+    'place-jericho',
+    'place-jordan',
+  ],
+  20: [
+    'place-kedesh-naphtali',
+    'place-shechem',
+    'place-hebron',
+    'place-bezer',
+    'place-ramoth-gilead',
+    'place-golan',
+  ],
 };
 
 const LOT_CN = ['一', '二', '三', '四', '五', '六', '七'];
@@ -111,6 +131,8 @@ export class StoryController {
   private mapView: MapView;
   private streamEl: HTMLElement;
   private sceneEls: HTMLElement[] = [];
+  private scenePlacesEl: HTMLElement;
+  private lastScenePlacesKey = '';
   private currentScene = 1;
   private currentProgress = 0;
   private rafPending = false;
@@ -124,7 +146,11 @@ export class StoryController {
     onJumpToWorkbench: (tab?: TabId) => void,
   ) {
     this.onJumpToWorkbench = onJumpToWorkbench;
-    this.mapView = new MapView('story', { onOpenVersion });
+    this.scenePlacesEl = el('div', { className: 'jld-scene-places', hidden: true, 'aria-label': '本幕地名' });
+    this.mapView = new MapView('story', {
+      onOpenVersion,
+      onStoryPlaceSummary: (info) => this.updateScenePlacesBar(info),
+    });
     this.streamEl = el('div', { className: 'jld-story-stream' });
 
     for (const def of SCENES) {
@@ -133,7 +159,7 @@ export class StoryController {
       this.streamEl.append(node);
     }
 
-    const mapCol = el('div', { className: 'jld-story-map-col' }, this.mapView.root);
+    const mapCol = el('div', { className: 'jld-story-map-col' }, this.mapView.root, this.scenePlacesEl);
     this.root = el('section', { className: 'jld-story', id: 'story-section', 'aria-label': '開場故事：分地的二十一幕' },
       this.streamEl,
       mapCol,
@@ -148,6 +174,13 @@ export class StoryController {
       ro.observe(this.mapView.root);
     }
     this.streamEl.addEventListener('toggle', invalidateMetrics, { capture: true });
+    // 字型與圖片載入完會改變各幕高度（手機上尤其慢），載入後重量一次。
+    const refreshAfterLoad = () => {
+      invalidateMetrics();
+      this.handleScroll();
+    };
+    window.addEventListener('load', refreshAfterLoad, { once: true });
+    document.fonts?.ready.then(refreshAfterLoad).catch(() => {});
     window.addEventListener('scroll', this.handleScroll, { passive: true });
     window.addEventListener('resize', () => {
       invalidateMetrics();
@@ -409,8 +442,8 @@ export class StoryController {
 
   private ensureSceneMetrics() {
     const sy = window.scrollY;
-    const mapRect = this.mapView.root.getBoundingClientRect();
-    this.cachedMapBottom = mapRect.bottom;
+    const mapColRect = (this.mapView.root.parentElement ?? this.mapView.root).getBoundingClientRect();
+    this.cachedMapBottom = mapColRect.bottom;
     this.sceneMetrics = this.sceneEls.map((elNode) => {
       const r = elNode.getBoundingClientRect();
       return { top: sy + r.top, height: r.height };
@@ -427,17 +460,40 @@ export class StoryController {
       this.ensureSceneMetrics();
     }
     const sy = window.scrollY;
-    const triggerAbsY = sy + (isMobilePortrait ? Math.max(this.cachedMapBottom, 52 + this.mapView.root.clientHeight) + 16 : Math.max(120, window.innerHeight * 0.58));
+    const mapCol = this.mapView.root.parentElement ?? this.mapView.root;
+    this.cachedMapBottom = mapCol.getBoundingClientRect().bottom;
+    const stickyH = mapCol.clientHeight;
+    const triggerY = isMobilePortrait ? Math.max(this.cachedMapBottom, 52 + stickyH) + 16 : Math.max(120, window.innerHeight * 0.58);
+    const triggerAbsY = sy + triggerY;
 
     let activeIdx = 0;
-    const metrics = this.sceneMetrics!;
+    let metrics = this.sceneMetrics!;
     for (let i = 0; i < metrics.length; i++) {
       if (metrics[i].top <= triggerAbsY) activeIdx = i;
     }
+    // 總監 2026-12-03：手機實機上字型、圖片晚載入後各幕位置會變，快取沒失效時地圖停在舊幕不跟著動。
+    // 每次只量目前幕與下一幕兩個元素，和快取差超過 4 px 就整批重量。
+    const stale = [activeIdx, activeIdx + 1].some((i) => {
+      const el = this.sceneEls[i];
+      const cached = metrics[i];
+      return el && cached && Math.abs(sy + el.getBoundingClientRect().top - cached.top) > 4;
+    });
+    if (stale) {
+      this.ensureSceneMetrics();
+      metrics = this.sceneMetrics!;
+      activeIdx = 0;
+      for (let i = 0; i < metrics.length; i++) {
+        if (metrics[i].top <= triggerAbsY) activeIdx = i;
+      }
+    }
 
     const m = metrics[activeIdx];
-    const span = Math.max(120, m.height - 80);
-    const rawProgress = (triggerAbsY - m.top) / span;
+    const startAbs = activeIdx === 0 ? Math.max(m.top, triggerY) : m.top;
+    const endAbs =
+      activeIdx === 0 && metrics[1]
+        ? Math.max(startAbs + 120, metrics[1].top)
+        : m.top + Math.max(120, m.height - 80);
+    const rawProgress = (triggerAbsY - startAbs) / Math.max(120, endAbs - startAbs);
     const progress = Math.max(0, Math.min(1, rawProgress));
     const sceneNum = activeIdx + 1;
 
@@ -462,14 +518,20 @@ export class StoryController {
     }
 
     const mentionedPlaceIds = (SCENE_PLACES.get(def.id) ?? []).map((p) => p.placeId);
-    const verseKeys = new Set([...def.verseKeys, ...(def.extraVerseKeys ?? [])]);
-    const scriptureLinks = this.sceneEls[sceneNum - 1]?.querySelectorAll<HTMLElement>('.jld-verse-display [data-place-ref], .jld-verse-more-item [data-place-ref]');
+    const mainVerseKeys = new Set(def.verseKeys);
+    const extraVerseKeys = new Set(def.extraVerseKeys ?? []);
+    const sceneEl = this.sceneEls[sceneNum - 1];
+    const mainLinks = sceneEl?.querySelectorAll<HTMLElement>('.jld-verse-display [data-place-ref]');
+    const extraLinks = sceneEl?.querySelectorAll<HTMLElement>('.jld-verse-more-item [data-place-ref]');
+    const scenePlaces = SCENE_PLACES.get(def.id) ?? [];
     const requiredPlaceIds = [...new Set([
-      ...(SCENE_PLACES.get(def.id) ?? []).filter(place => verseKeys.has(place.firstRef)).map(place => place.placeId),
-      ...Array.from(scriptureLinks ?? [], link => link.dataset.placeRef!).filter(Boolean),
+      ...scenePlaces.filter(place => mainVerseKeys.has(place.firstRef)).map(place => place.placeId),
+      ...Array.from(mainLinks ?? [], link => link.dataset.placeRef!).filter(Boolean),
       ...(REQUIRED_STORY_LANDMARKS[sceneNum] ?? []),
+      ...scenePlaces.filter(place => extraVerseKeys.has(place.firstRef)).map(place => place.placeId),
+      ...Array.from(extraLinks ?? [], link => link.dataset.placeRef!).filter(Boolean),
     ])];
-    const activeCam = window.innerWidth < 1024 && def.mobileCamera ? def.mobileCamera : def.camera;
+    const activeCam = getSceneCamera(def, window.innerWidth < 1024, progress);
     this.mapView.renderStory({
       scene: sceneNum,
       progress,
@@ -497,11 +559,55 @@ export class StoryController {
     }
   }
 
+  private updateScenePlacesBar(info: {
+    scene: number;
+    labelledPlaceIds: ReadonlySet<string>;
+    requiredPlaceIds: readonly string[];
+  }) {
+    const missing = [
+      ...new Set(
+        info.requiredPlaceIds.filter((pid) => Boolean(getPlaceCoord(pid)) && !info.labelledPlaceIds.has(pid)),
+      ),
+    ];
+    const key = `${info.scene}:${missing.join(',')}`;
+    if (key === this.lastScenePlacesKey) return;
+    this.lastScenePlacesKey = key;
+    if (missing.length === 0) {
+      this.scenePlacesEl.replaceChildren();
+      this.scenePlacesEl.hidden = true;
+      this.mapView.syncSvgScale();
+      return;
+    }
+    const chips = missing.map((pid) => {
+      const btn = el(
+        'button',
+        {
+          type: 'button',
+          className: 'jld-scene-place-chip',
+          'data-place-ref': pid,
+          title: '在地圖上標出位置',
+        },
+        getPlaceName(pid),
+      );
+      btn.addEventListener('click', () => {
+        this.mapView.highlightPlace(pid, 'tap');
+      });
+      return btn;
+    });
+    this.scenePlacesEl.replaceChildren(
+      el('span', { className: 'jld-scene-places-title' }, '本幕地名'),
+      el('div', { className: 'jld-scene-places-list' }, ...chips),
+    );
+    this.scenePlacesEl.hidden = false;
+    this.mapView.syncSvgScale();
+  }
+
   scrollToScene(sceneNum: number) {
     const target = this.sceneEls[Math.max(0, Math.min(SCENES.length - 1, sceneNum - 1))];
     if (!target) return;
     const isMobilePortrait = window.innerWidth < 1024 && !(window.innerHeight <= 460 && window.innerWidth > window.innerHeight);
-    const offset = isMobilePortrait ? (52 + this.mapView.root.getBoundingClientRect().height + 12) : 64;
+    const mapColH = this.mapView.root.parentElement?.getBoundingClientRect().height ?? this.mapView.root.getBoundingClientRect().height;
+    const offset = isMobilePortrait ? (52 + mapColH + 12) : 64;
     const y = window.scrollY + target.getBoundingClientRect().top - offset;
     window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
     this.updateFromScroll();

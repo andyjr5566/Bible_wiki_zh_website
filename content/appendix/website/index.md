@@ -12,6 +12,6 @@ title: 互動網站
 - [[03 利未記/第1章|利未記 第1–9章]]：<a href="../static/website/利未記/第1章/dist/index.html" target="_blank">會幕前的一天</a>
 - [[03 利未記/第11章|利未記 第11–15章]]：<a href="../static/website/利未記/第11章/dist/index.html" target="_blank">潔淨與不潔淨</a>
 - [[04 民數記/第2章|民數記 第2、10章]]：<a href="../static/website/民數記/第2章/dist/index.html" target="_blank">環繞會幕</a>
-- [[04 民數記/第32章|民數記 第32、34–35章]]、[[06 約書亞記/第13章|約書亞記 第13–21章]]、士師記 第1章、歷代志上 第6章：<a href="../static/website/約書亞記/拈鬮分地/dist/index.html" target="_blank">拈鬮分地</a>
+- [[06 約書亞記/第13章|約書亞記 第13–21章]]：<a href="../static/website/約書亞記/拈鬮分地/dist/index.html" target="_blank">拈鬮分地</a>
 - [[04 民數記/第33章|民數記 第33章]]：<a href="../static/website/民數記/第33章/dist/index.html" target="_blank">曠野四十二站</a>
 

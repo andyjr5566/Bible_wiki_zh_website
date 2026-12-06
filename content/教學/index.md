@@ -18,6 +18,18 @@ tags:
 
 ---
 
+## 🎬 影片教學
+
+![](https://www.youtube.com/watch?v=Zc0Gt7rBTEk)
+聖經研讀知識庫｜完整介紹與使用教學（11:55）
+
+![](https://www.youtube.com/watch?v=t55qsnTi0fs)
+認識聖經研讀知識庫（介紹篇，2:45）
+
+各功能的示範短片，放在每篇教學文章的開頭。
+
+---
+
 ## 🧭 文章分類導覽
 
 ### 🚀 新手起步

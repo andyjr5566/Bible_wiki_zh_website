@@ -30,6 +30,67 @@ $mobile: "(max-width: 800px)";
   }
 }
 
+/* ---------- 介紹影片卡 ---------- */
+// 用 .bwz-hub a 提高權重，蓋過 Quartz 連結的底色與粗體
+.bwz-hub a.bwz-hub-video {
+  text-decoration: none;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 12px;
+  background: var(--light);
+  color: var(--darkgray);
+
+  img {
+    flex: none;
+    width: 112px;
+    height: 63px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--lightgray);
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--secondary);
+  }
+
+  @media #{$mobile} {
+    gap: 0.65rem;
+    padding-right: 0.75rem;
+
+    img {
+      width: 88px;
+      height: 50px;
+    }
+  }
+}
+.bwz-hub-video-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.bwz-hub-video-title {
+  color: var(--dark);
+  font-weight: 600;
+}
+.bwz-hub-video-sub {
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+.bwz-hub-video-go {
+  flex: none;
+  color: var(--secondary);
+  font-size: 0.9rem;
+}
+
 /* ---------- 搜尋 ---------- */
 .bwz-hub-search {
   display: flex;

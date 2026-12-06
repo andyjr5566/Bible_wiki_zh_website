@@ -39,6 +39,10 @@ function HubTree({ node, ...rootAttrs }: { node: HubNode; [attr: string]: unknow
 const APPENDIX_INDEX = "appendix/index";
 const WEBSITE_HUB = "appendix/website/index";
 
+// 介紹影片（YouTube）：完整介紹與使用教學；各功能的短片放在每篇教學文章開頭
+const INTRO_VIDEO_ID = "Zc0Gt7rBTEk";
+const INTRO_VIDEO_URL = `https://www.youtube.com/watch?v=${INTRO_VIDEO_ID}`;
+
 // 首頁入口：搜尋 → 繼續閱讀 → 書卷 → 互動網站／附錄；最前面是刊頭（網站標題與介紹，來自 index.md）。
 // 繼續閱讀卡的內容是讀者本機的紀錄，只能在瀏覽器裡畫；這裡只嵌入「有哪些章」（章號而已）讓瀏覽器判斷章還在不在。
 // 腳本每頁都會載入（負責記錄閱讀位置），所以非首頁一律不畫任何東西。
@@ -65,6 +69,23 @@ const HomeHub: QuartzComponent = ({ fileData, allFiles, tree }: QuartzComponentP
           Ctrl K
         </kbd>
       </button>
+
+      {/* 介紹影片卡：縮圖固定寬高，載入時版面不跳動；在新分頁打開 YouTube */}
+      <a class="bwz-hub-video" href={INTRO_VIDEO_URL} target="_blank" rel="noopener">
+        <img
+          src={`https://i.ytimg.com/vi/${INTRO_VIDEO_ID}/mqdefault.jpg`}
+          alt=""
+          width={320}
+          height={180}
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="bwz-hub-video-text">
+          <span class="bwz-hub-video-title">🎬 一支影片認識知識庫</span>
+          <span class="bwz-hub-video-sub">完整介紹與使用教學・約 12 分鐘</span>
+        </span>
+        <span class="bwz-hub-video-go" aria-hidden="true">▶</span>
+      </a>
 
       <div class="bwz-hub-resume" data-hub-resume data-state="pending">
         <HubTree node={resumeCardNode(null)} data-resume-skeleton="" aria-hidden="true" />

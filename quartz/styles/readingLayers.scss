@@ -28,7 +28,7 @@ $rl-muted: color-mix(in srgb, var(--darkgray) 78%, var(--gray));
   --bwz-rl-src-line: #8a7bb8;
   --bwz-rl-src-hover-bg: rgba(112, 72, 232, 0.08);
 
-  /* 三種分層卡片：原文（藍綠）、背景（土黃）、應用（綠） */
+  /* 分層卡片：原文（藍綠）、背景（土黃）、應用（綠）、更多註釋（灰紫） */
   --bwz-rl-orig-accent: #1b5e78;
   --bwz-rl-orig-badge-fg: #ffffff;
   --bwz-rl-orig-bg: color-mix(in srgb, #1b5e78 6%, var(--light));
@@ -43,6 +43,11 @@ $rl-muted: color-mix(in srgb, var(--darkgray) 78%, var(--gray));
   --bwz-rl-app-badge-fg: #ffffff;
   --bwz-rl-app-bg: color-mix(in srgb, #2d6a44 6%, var(--light));
   --bwz-rl-app-border: color-mix(in srgb, #2d6a44 36%, var(--lightgray));
+
+  --bwz-rl-commentary-accent: #635478;
+  --bwz-rl-commentary-badge-fg: #ffffff;
+  --bwz-rl-commentary-bg: color-mix(in srgb, #635478 5%, var(--light));
+  --bwz-rl-commentary-border: color-mix(in srgb, #635478 32%, var(--lightgray));
 
   /* 舊格式「原文」小標籤 */
   --bwz-rl-chip-fg: #17526a;
@@ -91,6 +96,11 @@ $rl-muted: color-mix(in srgb, var(--darkgray) 78%, var(--gray));
   --bwz-rl-app-bg: #16241b;
   --bwz-rl-app-border: #2f553d;
 
+  --bwz-rl-commentary-accent: #c3b5d7;
+  --bwz-rl-commentary-badge-fg: #201926;
+  --bwz-rl-commentary-bg: #211d29;
+  --bwz-rl-commentary-border: #494052;
+
   --bwz-rl-chip-fg: #8dd6ee;
   --bwz-rl-chip-bg: #162b35;
   --bwz-rl-chip-border: #3d7d98;
@@ -127,6 +137,70 @@ $rl-muted: color-mix(in srgb, var(--darkgray) 78%, var(--gray));
 
 mark .bwz-rl-cquote {
   background-color: transparent;
+}
+
+.bwz-rl-english-quote {
+  overflow-wrap: break-word;
+}
+
+.bwz-rl-english-toggle {
+  margin-inline: 0.35em 0.15em;
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--bwz-rl-cquote-line);
+  border-radius: 0.35em;
+  background: var(--bwz-rl-cquote-bg);
+  color: var(--bwz-rl-cquote-fg);
+  font: inherit;
+  font-size: 0.78em;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    border-color: currentColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+@media (pointer: coarse), (max-width: 800px) {
+  .bwz-rl-english-toggle {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 50%;
+      block-size: max(100%, 44px);
+      transform: translateY(-50%);
+    }
+  }
+}
+
+.bwz-rl-english-original {
+  color: var(--bwz-rl-cquote-fg);
+
+  &:not([hidden]) {
+    margin-inline: 0.15em 0.3em;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+/* 頁內搜尋需要可套用 layout containment 的盒子。 */
+.bwz-rl-findable .bwz-rl-english-original[hidden="until-found"] {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+:root[data-ux-qcolor="off"] .bwz-rl-english-original {
+  color: inherit;
 }
 
 /* 原句上色關閉（Stage E2：經文原句與註釋原話一起改回一般內文，經節標籤／說明卡／連結維持正常） */
@@ -290,6 +364,13 @@ h4.bwz-rl-q {
     --rl-badge-fg: var(--bwz-rl-app-badge-fg);
     --rl-bg: var(--bwz-rl-app-bg);
     --rl-border: var(--bwz-rl-app-border);
+  }
+
+  &.bwz-rl-card-commentary {
+    --rl-accent: var(--bwz-rl-commentary-accent);
+    --rl-badge-fg: var(--bwz-rl-commentary-badge-fg);
+    --rl-bg: var(--bwz-rl-commentary-bg);
+    --rl-border: var(--bwz-rl-commentary-border);
   }
 
   & > .callout-title {
@@ -700,6 +781,7 @@ a.bwz-rl-pop-link {
 
 @media print {
   .bwz-rl-popover,
+  .bwz-rl-english-toggle,
   button.bwz-rl-vx-btn {
     display: none !important;
   }

@@ -1,10 +1,11 @@
 // 建置時的章節正文處理（分層閱讀 Stage A / B2）：
 // 只在章節頁的「## 本章整理」範圍內執行，不碰經文清單、知識節點、附錄與任何非章節頁。
 // 處理四件事：
-//   1. 分層卡片（[!original] / [!background] / [!application]）：類別標籤、原文出處頁尾、無障礙按鈕屬性（收起時不顯示第一句摘要）。
+//   1. 分層卡片（[!original] / [!background] / [!application] / [!commentary]）：類別標籤、原文出處頁尾、無障礙按鈕屬性。
 //   2. 經文原句（「…」緊接經節括號）：深褐色引文＋經節小標籤（同章跳 #vN，他卷已有頁連去該章，原有 wikilink 保留）。
 //   3. 舊格式原文括號備援：卡片外含希伯來／希臘字或 Strong 編號的括號（含緊接在括號前面的希伯來／希臘字）收成「原文」按鈕（卡片內不收）。
 //   4. 來源名稱：照 config/source-names.yaml 標成點狀底線按鈕，附本頁用到的來源說明與參考網址給前端說明卡。
+//   5. 註釋引句：標記來源的原話，英文與中譯成對時優先顯示中譯。
 import type { Element, ElementContent, Root, RootContent } from "hast"
 import { BIBLE_BOOKS, type BibleBook } from "./bibleBooks"
 import { chapterSlug, parseBookSlug } from "./bookCatalog"
@@ -25,7 +26,7 @@ export interface ReadingLayersContext {
   existingSlugs: ReadonlySet<string>
 }
 
-export type LayerCardKind = "original" | "background" | "application"
+export type LayerCardKind = "original" | "background" | "application" | "commentary"
 
 export interface ParsedVerseReference {
   readonly kind: "same-chapter" | "cross-book"
@@ -40,6 +41,7 @@ const LAYER_CARDS: Readonly<Record<LayerCardKind, { label: string }>> = {
   original: { label: "原文" },
   background: { label: "背景" },
   application: { label: "應用" },
+  commentary: { label: "更多註釋" },
 }
 
 const STEP_ATTRIBUTION = "出處：STEP Bible（CC BY 4.0）"
@@ -188,10 +190,7 @@ function elementDataCallout(node: Element): LayerCardKind | null {
   const raw = node.properties?.dataCallout ?? node.properties?.["data-callout"]
   if (typeof raw !== "string") return null
   const normalized = raw.toLowerCase()
-  if (normalized === "original" || normalized === "background" || normalized === "application") {
-    return normalized
-  }
-  return null
+  return Object.hasOwn(LAYER_CARDS, normalized) ? (normalized as LayerCardKind) : null
 }
 
 function isMermaidElement(node: Element): boolean {
@@ -310,6 +309,14 @@ function transformLayerCard(card: Element, kind: LayerCardKind): void {
   if (!titleDiv || !contentDiv) return
 
   const titleNodes = extractCalloutTitleChildren(titleDiv)
+  let cardTitle = titleNodes
+  if (kind === "commentary") {
+    if (!hasClass(card, "is-collapsible")) addClasses(card, "is-collapsible", "is-collapsed")
+    const title = titleNodes.map(nodeText).join("")
+    const prefix = /^\s*更多註釋(?:\s*[：:]\s*|\s*$)/u.exec(title)
+    if (prefix) cardTitle = sliceInlineText(titleNodes, prefix[0].length, title.length)
+    if (/^commentary$/iu.test(title.trim())) cardTitle = []
+  }
   const collapsed = hasClass(card, "is-collapsed")
   const collapsible = hasClass(card, "is-collapsible")
 
@@ -326,8 +333,12 @@ function transformLayerCard(card: Element, kind: LayerCardKind): void {
 
   const titleChildren: ElementContent[] = [
     el("span", { className: ["bwz-rl-card-badge"] }, [meta.label]),
-    el("span", { className: ["bwz-rl-card-title"] }, titleNodes.length ? titleNodes : [meta.label]),
   ]
+  if (cardTitle.length || kind !== "commentary") {
+    titleChildren.push(
+      el("span", { className: ["bwz-rl-card-title"] }, cardTitle.length ? cardTitle : [meta.label]),
+    )
+  }
   if (collapsible) {
     titleChildren.push(
       el("span", { className: ["bwz-rl-card-toggle"], ariaHidden: "true" }, [
@@ -364,6 +375,33 @@ function sliceInlineChildren(
       if (to > from) result.push({ type: "text", value: node.value.slice(from, to) })
     } else {
       result.push(node)
+    }
+  }
+  return result
+}
+
+/** 依文字位置截取行內節點，保留連結與行內格式。 */
+function sliceInlineText(
+  nodes: readonly ElementContent[],
+  start: number,
+  end: number,
+  replaceText: (text: string) => string = (text) => text,
+): ElementContent[] {
+  const result: ElementContent[] = []
+  let offset = 0
+  for (const node of nodes) {
+    const length = nodeText(node).length
+    const from = Math.max(start - offset, 0)
+    const to = Math.min(end - offset, length)
+    offset += length
+    if (from >= to) continue
+    if (node.type === "text") {
+      result.push({ type: "text", value: replaceText(node.value.slice(from, to)) })
+    } else if (node.type === "element") {
+      result.push({
+        ...node,
+        children: sliceInlineText(node.children, from, to, replaceText),
+      })
     }
   }
   return result
@@ -924,6 +962,100 @@ interface CommentaryQuoteState {
   onResetPending?: () => void
 }
 
+function isPureCommentaryReference(
+  nodes: readonly ElementContent[],
+  text: string,
+  start: number,
+): boolean {
+  let offset = start
+  let hasSeePrefix = false
+  for (const part of text.split(/[；;]/u)) {
+    const trimmed = part.trimStart()
+    const see = /^(?:(?:另)?參(?:見)?|另見)\s*/u.exec(trimmed)
+    const prefixLength = see?.[0].length ?? 0
+    hasSeePrefix ||= Boolean(see)
+    const citation = trimmed
+      .slice(prefixLength)
+      .trimEnd()
+      .replace(/[上中下]$/u, "")
+      .replace(/^(\p{Script=Han}+?)([壹貳參])(?=\s*\d)/u, (_, book: string, number: string) =>
+        book + "一二三"["壹貳參".indexOf(number)],
+      )
+
+    if (!parseVerseReference(citation)) {
+      if (!hasSeePrefix) return false
+      const linkStart = offset + part.length - trimmed.length + prefixLength
+      const linked = sliceInlineText(nodes, linkStart, offset + part.length)
+      const isLink = (node: ElementContent) => node.type === "element" && node.tagName === "a"
+      if (
+        !linked.some(isLink) ||
+        !linked.every(
+          (node) => isLink(node) || (node.type === "text" && /^[\s、,，]*$/u.test(node.value)),
+        )
+      ) {
+        return false
+      }
+    }
+    offset += part.length + 1
+  }
+  return true
+}
+
+function buildEnglishQuote(
+  parenNodes: readonly ElementContent[],
+  registry: SourceNamesRegistry,
+  seenSource: boolean,
+): { nodes: ElementContent[]; punctuation: string; hasSource: boolean } | null {
+  const plain = parenNodes.map(nodeText).join("")
+
+  const trimmed = plain.trimStart()
+  const sourceStart = plain.length - trimmed.length
+  const source = matchSourceNames(trimmed, registry).find((match) => match.start === 0)
+  const separator = source ? /^\s*[：:]\s*/u.exec(trimmed.slice(source.end)) : null
+  if (source ? !separator : !seenSource) return null
+
+  const start = sourceStart + (source && separator ? source.end + separator[0].length : 0)
+  const translation = plain.slice(start).trimEnd()
+  if (
+    !countHanziChars(translation) ||
+    /^(?:(?:編者按|編按|譯者按|譯按|註|注|備註)\s*[：:]|(?:另見|見上文|見下文)|(?:拉丁文|希臘文|希伯來文)\s*[，、：,:])/u.test(translation)
+  ) {
+    return null
+  }
+
+  const punctuation = /(?:[。！？!?．，、；：,;:]+|(?<!\.)\.)$/u.exec(translation)?.[0] ?? ""
+  const body = translation.slice(0, translation.length - punctuation.length)
+  if (isPureCommentaryReference(parenNodes, body, start)) return null
+
+  const end = start + body.length
+  let quoteEnd = end
+  for (const boundary of body.matchAll(/[。！？；;]\s*/gu)) {
+    const refStart = boundary.index + boundary[0].length
+    if (isPureCommentaryReference(parenNodes, body.slice(refStart), start + refStart)) {
+      quoteEnd = start + boundary.index
+      break
+    }
+  }
+  const quote = sliceInlineText(
+    parenNodes,
+    start,
+    quoteEnd,
+    (text) => text.replaceAll("「", "『").replaceAll("」", "』"),
+  )
+  const nodes: ElementContent[] = [
+    el("span", { className: ["bwz-rl-cquote"] }, ["「", ...quote, "」"]),
+  ]
+  if (source) {
+    nodes.push(
+      { type: "text", value: "（" },
+      ...sliceInlineText(parenNodes, sourceStart, sourceStart + source.end),
+      { type: "text", value: "）" },
+    )
+  }
+  nodes.push(...sliceInlineText(parenNodes, quoteEnd, end))
+  return { nodes, punctuation, hasSource: Boolean(source) }
+}
+
 function hasAnyReadingLayerClass(node: Element): boolean {
   return (
     hasClass(node, "bwz-rl-quote") ||
@@ -1045,30 +1177,31 @@ function findClosingCornerQuote(
   return null
 }
 
+function nextInlineTextPosition(
+  children: readonly ElementContent[],
+  idx: number,
+  off: number,
+): InlinePosition | null {
+  for (; idx < children.length; idx += 1, off = 0) {
+    const node = children[idx]
+    if (node.type !== "text") return null
+    while (node.value[off] === " " || node.value[off] === "\t") off += 1
+    if (off < node.value.length) return { idx, off }
+  }
+  return null
+}
+
 /** 從給定位置往後找成對的 （…），支援內部巢狀括號（如（出8:25、28））與連結。 */
 function findBalancedFullwidthParens(
   children: readonly ElementContent[],
   startIdx: number,
   startOff: number,
 ): { open: InlinePosition; close: InlinePosition } | null {
-  let idx = startIdx
-  let off = startOff
-
-  while (idx < children.length) {
-    const node = children[idx]
-    if (node.type !== "text") return null
-    while (off < node.value.length && (node.value[off] === " " || node.value[off] === "\t")) {
-      off += 1
-    }
-    if (off < node.value.length) break
-    idx += 1
-    off = 0
-  }
-
-  if (idx >= children.length) return null
+  const open = nextInlineTextPosition(children, startIdx, startOff)
+  if (!open) return null
+  const { idx, off } = open
   const openNode = children[idx]
   if (openNode.type !== "text" || openNode.value[off] !== "（") return null
-  const open: InlinePosition = { idx, off }
 
   let depth = 1
   let scanIdx = idx
@@ -1093,6 +1226,96 @@ function findBalancedFullwidthParens(
     scanOff = 0
   }
   return null
+}
+
+function findEnglishQuoteGroup(
+  children: readonly ElementContent[],
+  close: InlinePosition,
+  registry: SourceNamesRegistry,
+  seenSource: boolean,
+) {
+  let lastClose = close
+  for (;;) {
+    const parens = findBalancedFullwidthParens(children, lastClose.idx, lastClose.off + 1)
+    if (parens) {
+      const nodes = sliceInlineChildren(
+        children,
+        parens.open.idx,
+        parens.open.off + 1,
+        parens.close.idx,
+        parens.close.off,
+      )
+      const paired = buildEnglishQuote(nodes, registry, seenSource)
+      if (!paired) return null
+
+      let end = { idx: parens.close.idx, off: parens.close.off + 1 }
+      if (!paired.hasSource) {
+        const attribution = findBalancedFullwidthParens(children, end.idx, end.off)
+        if (attribution) {
+          const nodes = sliceInlineChildren(
+            children,
+            attribution.open.idx,
+            attribution.open.off + 1,
+            attribution.close.idx,
+            attribution.close.off,
+          )
+          const text = nodes.map(nodeText).join("").trim()
+          if (
+            matchSourceNames(text, registry).some(
+              (match) => match.start === 0 && match.end === text.length,
+            )
+          ) {
+            paired.nodes.push(
+              { type: "text", value: "（" },
+              ...nodes,
+              { type: "text", value: "）" },
+            )
+            end = { idx: attribution.close.idx, off: attribution.close.off + 1 }
+          }
+        }
+      }
+      return { ...paired, lastClose, end }
+    }
+
+    const open = nextInlineTextPosition(children, lastClose.idx, lastClose.off + 1)
+    const node = open && children[open.idx]
+    if (!open || node?.type !== "text" || node.value[open.off] !== "「") return null
+    const nextClose = findClosingCornerQuote(children, open.idx, open.off)
+    if (!nextClose) return null
+    const plain = sliceInlineChildren(children, open.idx, open.off + 1, nextClose.idx, nextClose.off)
+      .map(nodeText)
+      .join("")
+    if (!isPureEnglishVerbatim(plain)) return null
+    lastClose = nextClose
+  }
+}
+
+function takeFollowingPunctuation(children: readonly ElementContent[], start: InlinePosition) {
+  const nodes: ElementContent[] = []
+  let end = start
+  for (let idx = start.idx; idx < children.length; idx += 1) {
+    const node = children[idx]
+    if (node.type === "text") {
+      const off = idx === start.idx ? start.off : 0
+      const text = node.value.slice(off)
+      if (!text) continue
+      const punctuation = /^(?:[。！？!?．，、；：,;:]+|\.(?!\.))/u.exec(text)?.[0]
+      if (!punctuation) break
+      nodes.push({ type: "text", value: punctuation })
+      end = { idx, off: off + punctuation.length }
+      if (punctuation.length < text.length) break
+    } else if (
+      node.type === "element" &&
+      SAFE_CQUOTE_DESCENT_TAGS.has(node.tagName) &&
+      /^[。！？!?．，、；：,;:]+$/u.test(nodeText(node))
+    ) {
+      nodes.push(node)
+      end = { idx: idx + 1, off: 0 }
+    } else {
+      break
+    }
+  }
+  return { nodes, end }
 }
 
 function collectFollowingText(
@@ -1164,6 +1387,7 @@ function transformCommentaryQuotesInChildren(
   children: readonly ElementContent[],
   registry: SourceNamesRegistry,
   parentState?: CommentaryQuoteState,
+  nextOriginalId?: (() => string) | null,
 ): ElementContent[] {
   const out: ElementContent[] = []
   const pendingQuoteIndices: number[] = []
@@ -1229,10 +1453,60 @@ function transformCommentaryQuotesInChildren(
           .map(nodeText)
           .join("")
 
+        const isEnglish = isPureEnglishVerbatim(innerPlain)
+        const paired =
+          nextOriginalId && state.parenDepth === 0 && isEnglish
+            ? findEnglishQuoteGroup(children, close, registry, state.seenSource)
+            : null
+        if (paired && nextOriginalId) {
+          if (paired.hasSource) {
+            promotePrecedingSentenceQuotes(out, pendingQuoteIndices)
+            state.seenSource = true
+          } else {
+            resetPending()
+          }
+          const id = nextOriginalId()
+          const outside = takeFollowingPunctuation(children, paired.end)
+          const punctuation = outside.nodes.length
+            ? outside.nodes
+            : [{ type: "text" as const, value: paired.punctuation }]
+          updateStateFromOutsideText(punctuation.map(nodeText).join(""), registry, state)
+          const original = sliceInlineChildren(
+            children, idx, k, paired.lastClose.idx, paired.lastClose.off + 1,
+          )
+          out.push(
+            el("span", { className: ["bwz-rl-english-quote"] }, [
+              ...paired.nodes,
+              ...punctuation,
+              el(
+                "button",
+                {
+                  className: ["bwz-rl-english-toggle"],
+                  type: "button",
+                  ariaExpanded: "false",
+                  ariaControls: id,
+                  ariaLabel: "顯示英文原文",
+                },
+                ["原文"],
+              ),
+              el(
+                "span",
+                { className: ["bwz-rl-english-original"], id, lang: "en", hidden: "until-found" },
+                original,
+              ),
+            ]),
+          )
+          emitIdx = idx = outside.end.idx
+          emitOff = off = outside.end.off
+          handled = true
+          break
+        }
+
         let wrapEnd: InlinePosition = { idx: close.idx, off: close.off + 1 }
         let hasPairedTranslation = false
         let isScriptureRef = false
         let trailingStartsWithSource = false
+        let hasEnglishNote = false
 
         const trailingParens = findBalancedFullwidthParens(children, close.idx, close.off + 1)
         if (trailingParens) {
@@ -1244,9 +1518,21 @@ function transformCommentaryQuotesInChildren(
             trailingParens.close.off,
           )
           const parenPlain = parenNodes.map(nodeText).join("")
+          const trimmed = parenPlain.trim()
+          // 章節內未配對的中文註解保留原樣，單獨的來源署名仍可標記引句。
+          hasEnglishNote =
+            isEnglish &&
+            (nextOriginalId === null ||
+              (nextOriginalId !== undefined &&
+                countHanziChars(trimmed) > 0 &&
+                !matchSourceNames(trimmed, registry).some(
+                  (match) => match.start === 0 && match.end === trimmed.length,
+                )))
+
           if (startsWithSourceInParens(parenNodes, registry)) {
             trailingStartsWithSource = true
           } else if (
+            nextOriginalId === undefined &&
             state.seenSource &&
             isPureEnglishVerbatim(innerPlain) &&
             /[\u4E00-\u9FFF]/u.test(parenPlain) &&
@@ -1262,7 +1548,9 @@ function transformCommentaryQuotesInChildren(
         const shouldMark = state.parenDepth === 0 && (state.seenSource || trailingStartsWithSource)
         const afterText = collectFollowingText(children, wrapEnd.idx, wrapEnd.off)
         const invalidQuote =
-          isScriptureRef || isShortTermMention(innerPlain, hasPairedTranslation, afterText)
+          isScriptureRef ||
+          hasEnglishNote ||
+          isShortTermMention(innerPlain, hasPairedTranslation, afterText)
         const qualifiesRetroactive = !invalidQuote && [...innerPlain.trim()].length >= 4
 
         if (!shouldMark) {
@@ -1331,12 +1619,12 @@ function transformCommentaryQuotesInChildren(
         // 鬆散清單 <li> 底下的巢狀區塊獨立一句狀態，不跨越 <p>/<ul>
         out.push({
           ...node,
-          children: transformCommentaryQuotesInChildren(node.children, registry),
+          children: transformCommentaryQuotesInChildren(node.children, registry, undefined, nextOriginalId),
         })
       } else if (SAFE_CQUOTE_DESCENT_TAGS.has(node.tagName)) {
         out.push({
           ...node,
-          children: transformCommentaryQuotesInChildren(node.children, registry, state),
+          children: transformCommentaryQuotesInChildren(node.children, registry, state, nextOriginalId),
         })
       } else {
         out.push(node)
@@ -1426,8 +1714,8 @@ function transformEntryCommentaryBlock(node: Element, registry: SourceNamesRegis
 
 function transformStudyBlock(
   node: Element,
-  ctx: ReadingLayersContext,
-  insideLayerCard: boolean,
+  ctx: ReadingLayersContext & { nextOriginalId: () => string },
+  insideLayerCard: LayerCardKind | null,
   usedEntries: Map<string, SourceEntry>,
 ): Element {
   if (isMermaidElement(node) || SKIPPED_INLINE_TAGS.has(node.tagName)) {
@@ -1446,7 +1734,12 @@ function transformStudyBlock(
       (child): child is Element => child.type === "element" && hasClass(child, "callout-content"),
     )
     if (contentDiv) {
-      const nextContent = transformStudyBlock(contentDiv, ctx, true, usedEntries)
+      const nextContent = transformStudyBlock(
+        contentDiv,
+        ctx,
+        insideLayerCard === "original" ? insideLayerCard : cardKind,
+        usedEntries,
+      )
       node.children = node.children.map((child) => (child === contentDiv ? nextContent : child))
     }
     return node
@@ -1462,7 +1755,12 @@ function transformStudyBlock(
     for (const child of children) {
       withSources.push(...transformSourcesInNode(child, ctx.registry, usedEntries))
     }
-    const withCommentaryQuotes = transformCommentaryQuotesInChildren(withSources, ctx.registry)
+    const withCommentaryQuotes = transformCommentaryQuotesInChildren(
+      withSources,
+      ctx.registry,
+      undefined,
+      insideLayerCard === "original" ? null : ctx.nextOriginalId,
+    )
     return { ...node, children: withCommentaryQuotes }
   }
 
@@ -1534,12 +1832,14 @@ export function applyReadingLayers(root: Root, ctx: ReadingLayersContext): boole
   const { refIndices, urls } = findReferenceRegion(root, startRootIdx + 1, endRootIdx)
   const pageUrls = matchReferenceUrls(urls, ctx.registry)
   const usedEntries = new Map<string, SourceEntry>()
+  let originalCount = 0
+  const studyCtx = { ...ctx, nextOriginalId: () => `bwz-rl-english-${++originalCount}` }
 
   for (let i = startRootIdx + 1; i < endRootIdx; i += 1) {
     if (refIndices.has(i)) continue
     const node = root.children[i]
     if (node?.type !== "element") continue
-    root.children[i] = transformStudyBlock(node, ctx, false, usedEntries)
+    root.children[i] = transformStudyBlock(node, studyCtx, null, usedEntries)
   }
 
   if (usedEntries.size > 0) {

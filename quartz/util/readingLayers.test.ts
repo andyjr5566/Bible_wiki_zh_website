@@ -528,7 +528,7 @@ test("marks commentary verbatim quotes (Chinese, English+translation, chained �
   assert.deepEqual(cquotes.map(textOf), [
     "「創世記的記述，則描繪神的創造與敵對勢力的爭戰無關，反而是個安詳而有條不紊的過程。」",
     "「在聖經裡面，整個宇宙都是為人類而造。」",
-    "「Four times he proposes a compromise (verses 25,28; Exo 10:7-9,24). He will dispute every centimeter of space.」（他四次提出妥協（出8:25、28；10:7-9、24），要為每一寸空間爭辯。）",
+    "「他四次提出妥協（出8:25、28；10:7-9、24），要為每一寸空間爭辯」",
     "「這是舊約聖經中唯一奉獻人為祭物的例子」",
     "「所謂『當作搖祭』是比喻的語法」",
     "「使無變為有(羅四17；來十一3)的嶄新創造」",
@@ -583,6 +583,33 @@ test("marks commentary verbatim quotes in entry page ## 定義 and ## 主題發�
   assert.equal(collectElements(entryPage, (n) => hasClass(n, "bwz-rl-meta")).length, 0)
 })
 
+test("條目頁的定義與主題發展保留英文引句和括號中譯", () => {
+  const definition = "KingComments 說：「God rested.」（神歇了工。）"
+  const development = "「He is the true life.」（KingComments：祂是真正的生命。）"
+  const entryPage: Root = {
+    type: "root",
+    children: [
+      el("h1", {}, ["安息"]),
+      el("h2", { id: "定義" }, ["定義"]),
+      el("p", {}, [definition]),
+      el("h2", { id: "主題發展" }, ["主題發展"]),
+      el("p", {}, [development]),
+    ],
+  }
+  const applied = applyReadingLayers(entryPage, {
+    slug: "link_folder/主題/安息",
+    registry,
+    existingSlugs: new Set(),
+  })
+
+  assert.equal(applied, true)
+  assert.equal(collectElements(entryPage, (n) => hasClass(n, "bwz-rl-english-toggle")).length, 0)
+  assert.deepEqual(collectElements(entryPage, (n) => n.tagName === "p").map(textOf), [
+    definition,
+    development,
+  ])
+})
+
 test("2026-11-26 補充：原話在前、來源在句尾括號（含英文＋名稱冒號中譯與並列原話，參考創2）", () => {
   const root = makeChapterRoot([
     el("p", {}, ["人的肉身出於塵土，死時「也要歸於塵土」（黃迦勒；創3:19）。"]),
@@ -614,25 +641,307 @@ test("2026-11-26 補充：原話在前、來源在句尾括號（含英文＋名
   assert.deepEqual(cquotes.map(textOf), [
     "「也要歸於塵土」",
     "「希伯來語『亞當』(人)和『adamah』(地)是同音詞」",
-    "「The word ‘formed’ describes the work of an artist.」",
-    "「They have nothing to hide from each other.」",
+    "「『塑造』這個字描寫的是藝術家的工作」",
+    "「他們彼此沒有什麼需要隱藏」",
     "「男女的人格平等(肋骨非腳骨)」",
     "「女人當受男人的保護(肋骨位於臂下)」",
     "「女人當為男人所親愛(肋骨挨著心旁)」",
     "「按猶太人的遺傳說，火是從祭壇上取來的」",
   ])
 
-  // （KingComments：中譯）作為附屬不另上色；來源名稱本身仍保留 .bwz-rl-src
-  assert.equal(
-    cquotes.some((el) => textOf(el).includes("『塑造』這個字描寫的是藝術家的工作")),
-    false,
-  )
   assert.equal(collectElements(root, (n) => hasClass(n, "bwz-rl-cquote-pending")).length, 0)
   assert.ok(
     collectElements(root, (n) => hasClass(n, "bwz-rl-src")).some(
       (el) => textOf(el) === "KingComments",
     ),
   )
+})
+
+test("英文引句優先呈現中譯，保留原文、來源、行內格式及行末標點", () => {
+  const root = makeChapterRoot([
+    el("p", {}, [
+      "「The word means delight.」（KingComments：這個詞表示",
+      el("em", {}, ["「愉快」！"]),
+      "）！",
+      "KingComments 說：「They will find rest.」（他們會找到安息。）",
+    ]),
+    makeCallout("background", "安息的意義", [
+      el("p", {}, ["「God rested.」（BibleHub：神歇了工。）"]),
+    ]),
+  ])
+  applyReadingLayers(root, { slug: "01-創世記/第2章", registry, existingSlugs: new Set() })
+
+  const pairs = collectElements(root, (n) => hasClass(n, "bwz-rl-english-quote"))
+  assert.equal(pairs.length, 3)
+  assert.deepEqual(pairs.map((pair) => pair.children.slice(0, -2).map(textOf).join("")), [
+    "「這個詞表示『愉快』」（KingComments）！",
+    "「他們會找到安息」。",
+    "「神歇了工」（BibleHub）。",
+  ])
+  assert.equal(textOf(collectElements(pairs[0], (n) => n.tagName === "em")[0]), "『愉快』")
+  assert.deepEqual(
+    collectElements(root, (n) => hasClass(n, "bwz-rl-src")).map((n) => n.properties.dataRlSrc),
+    ["KingComments", "KingComments", "BibleHub"],
+  )
+  const originals = collectElements(root, (n) => hasClass(n, "bwz-rl-english-original"))
+  const buttons = collectElements(root, (n) => hasClass(n, "bwz-rl-english-toggle"))
+  assert.deepEqual(originals.map(textOf), [
+    "「The word means delight.」",
+    "「They will find rest.」",
+    "「God rested.」",
+  ])
+  assert.equal(new Set(originals.map((original) => original.properties.id)).size, 3)
+  buttons.forEach((button, index) => {
+    assert.equal(button.tagName, "button")
+    assert.equal(textOf(button), "原文")
+    assert.equal(button.properties.ariaLabel, "顯示英文原文")
+    assert.equal(button.properties.ariaExpanded, "false")
+    assert.equal(button.properties.ariaControls, originals[index].properties.id)
+    assert.equal(originals[index].properties.lang, "en")
+    assert.equal(originals[index].properties.hidden, "until-found")
+  })
+})
+
+test("沒有中譯或緊接經節參照的英文引句保留原有呈現", () => {
+  const root = makeChapterRoot([
+    el("p", {}, ["「English without translation.」及「An English note.」（editor’s note）"]),
+    el("p", {}, ["「With attribution only.」（黃迦勒）"]),
+    el("p", {}, ["「A separate English quote.」（編按：另見下文。）"]),
+    el("p", {}, ["「The earth was formless.」（2節；另見第1節）"]),
+    el("p", {}, ["「He spoke, and it came to be.」（詩33:9）"]),
+  ])
+  applyReadingLayers(root, { slug: "01-創世記/第2章", registry, existingSlugs: new Set() })
+
+  assert.equal(collectElements(root, (n) => hasClass(n, "bwz-rl-english-toggle")).length, 0)
+  const paragraphs = collectElements(root, (n) => n.tagName === "p")
+  assert.equal(textOf(paragraphs[0]), "「English without translation.」及「An English note.」（editor’s note）")
+  assert.equal(textOf(paragraphs[1]), "「With attribution only.」（黃迦勒）")
+  assert.equal(textOf(paragraphs[2]), "「A separate English quote.」（編按：另見下文。）")
+  assert.deepEqual(
+    collectElements(root, (n) => hasClass(n, "bwz-rl-vref")).map(textOf),
+    ["2節", "詩33:9"],
+  )
+})
+
+test("更多註釋卡片預設收合，標題前綴由類別標籤呈現一次", () => {
+  const root = makeChapterRoot([
+    makeCallout("commentary", "更多註釋：第七日與人", [
+      el("p", {}, ["「God rested.」（BibleHub：神歇了工。）"]),
+    ]),
+    makeCallout("commentary", "人與土地相連", [el("p", {}, ["卡片內文"])], false),
+  ])
+  applyReadingLayers(root, { slug: "01-創世記/第2章", registry, existingSlugs: new Set() })
+
+  const cards = collectElements(root, (n) => hasClass(n, "bwz-rl-card-commentary"))
+  assert.equal(cards.length, 2)
+  assert.deepEqual(
+    collectElements(root, (n) => hasClass(n, "bwz-rl-card-title")).map(textOf),
+    ["第七日與人", "人與土地相連"],
+  )
+  for (const card of cards) {
+    assert.ok(hasClass(card, "is-collapsed") && hasClass(card, "is-collapsible"))
+    const [title] = collectElements(card, (n) => hasClass(n, "callout-title"))
+    assert.equal(title.properties.role, "button")
+    assert.equal(title.properties.tabIndex, 0)
+    assert.equal(title.properties.ariaExpanded, "false")
+    assert.deepEqual(
+      collectElements(title, (n) => hasClass(n, "bwz-rl-card-badge")).map(textOf),
+      ["更多註釋"],
+    )
+    assert.equal(collectElements(card, (n) => hasClass(n, "bwz-rl-card-body")).length, 1)
+  }
+  assert.equal(collectElements(cards[0], (n) => hasClass(n, "bwz-rl-english-toggle")).length, 1)
+})
+
+test("原文卡片中的詞典英語與括號釋義維持原樣", () => {
+  const wording = "字典的意思是「to cease」（停止）、「to form: formed」（塑造）和「helper」（幫手）。"
+  const card = makeCallout("original", "安息", [el("p", {}, ["BibleHub：", wording])])
+  const root = makeChapterRoot([card])
+  applyReadingLayers(root, { slug: "01-創世記/第2章", registry, existingSlugs: new Set() })
+
+  const [body] = collectElements(card, (n) => hasClass(n, "bwz-rl-card-body"))
+  assert.ok(textOf(body).includes(`BibleHub：${wording}`))
+  assert.equal(collectElements(card, (n) => hasClass(n, "bwz-rl-english-toggle")).length, 0)
+  assert.equal(collectElements(card, (n) => hasClass(n, "bwz-rl-cquote")).length, 0)
+})
+
+test("一般中文註解、未知來源、事後才點名來源及括號內的英語皆維持原樣", () => {
+  const paragraphs = [
+    "「ex nihilo」（拉丁文，從無創造）、「Hovering」（註：分詞）、「logos」（見上文）。",
+    "「They will find rest.」（他們會找到安息。）",
+    "「God rested.」（未知來源：神歇了工。）",
+    "「God rested.」（神歇了工。）（KingComments）",
+    "KingComments（補充：「God rested.」（KingComments：神歇了工。））。",
+    "KingComments 這裡寫「Hovering」（註：分詞）及「logos」（見上文）。",
+  ]
+  const root = makeChapterRoot(paragraphs.map((text) => el("p", {}, [text])))
+  applyReadingLayers(root, { slug: "01-創世記/第2章", registry, existingSlugs: new Set() })
+
+  assert.equal(collectElements(root, (n) => hasClass(n, "bwz-rl-english-toggle")).length, 0)
+  assert.equal(collectElements(root, (n) => hasClass(n, "bwz-rl-cquote")).length, 0)
+  assert.deepEqual(collectElements(root, (n) => n.tagName === "p").slice(0, -1).map(textOf), paragraphs)
+})
+
+test("同句已有來源時，純經節及互文括號仍保留在英文引句後", () => {
+  const prefix = "KingComments 說：「God rested.」"
+  const references = ["創2:2上", "約壹5:12上", "參創2:2", "另參創2:2上；約貳1:6中; 參見約參1:4下"]
+  const riverLink = el("a", { href: "./伊甸園四河" }, ["伊甸園四河"])
+  const markers = ["參", "另參", "參見"]
+  const root = makeChapterRoot([
+    ...references.map((reference) => el("p", {}, [`${prefix}（${reference}）`])),
+    ...markers.map((marker) => el("p", {}, [`${prefix}（${marker}`, riverLink, " ）"])),
+  ])
+  applyReadingLayers(root, { slug: "01-創世記/第2章", registry, existingSlugs: new Set() })
+
+  assert.equal(collectElements(root, (n) => hasClass(n, "bwz-rl-english-toggle")).length, 0)
+  const paragraphs = collectElements(root, (n) => n.tagName === "p").slice(0, -1)
+  assert.deepEqual(paragraphs.map(textOf), [
+    ...references.map((reference) => `${prefix}（${reference}）`),
+    ...markers.map((marker) => `${prefix}（${marker}伊甸園四河 ）`),
+  ])
+  assert.deepEqual(
+    collectElements(root, (n) => n.tagName === "a" && n.properties.href === "./伊甸園四河"),
+    markers.map(() => riverLink),
+  )
+})
+
+test("中譯中的參見連結與後續散文都留在引號內", () => {
+  const riverLink = el("a", { href: "./伊甸園四河" }, ["伊甸園四河"])
+  const root = makeChapterRoot([
+    el("p", {}, [
+      "「God gives grace.」（KingComments：這是第一句。參見",
+      riverLink,
+      el("em", {}, ["所描繪的祝福"]),
+      "，我們就能明白神的恩典。）",
+    ]),
+  ])
+  applyReadingLayers(root, { slug: "01-創世記/第2章", registry, existingSlugs: new Set() })
+
+  const [quote] = collectElements(root, (n) => hasClass(n, "bwz-rl-cquote"))
+  assert.equal(textOf(quote), "「這是第一句。參見伊甸園四河所描繪的祝福，我們就能明白神的恩典」")
+  assert.deepEqual(collectElements(quote, (n) => n.tagName === "a"), [riverLink])
+  assert.equal(textOf(collectElements(quote, (n) => n.tagName === "em")[0]), "所描繪的祝福")
+})
+
+test("中譯尾端的多經節逐段辨識，與互文連結一起保留原樣", () => {
+  const references = ["創2:2上；約壹5:12上", "另參約貳1:6中; 參見約參1:4下"]
+  const riverLink = el("a", { href: "./伊甸園四河" }, ["伊甸園四河"])
+  const root = makeChapterRoot([
+    ...references.map((reference) =>
+      el("p", {}, [`「God rested.」（KingComments：神歇了工。${reference}）`]),
+    ),
+    el("p", {}, ["「God rested.」（KingComments：神歇了工。參見", riverLink, "； 創2:2上 ）"]),
+  ])
+  applyReadingLayers(root, { slug: "01-創世記/第2章", registry, existingSlugs: new Set() })
+
+  const pairs = collectElements(root, (n) => hasClass(n, "bwz-rl-english-quote"))
+  assert.deepEqual(pairs.map((pair) => pair.children.slice(0, -2).map(textOf).join("")), [
+    ...references.map((reference) => `「神歇了工」（KingComments）。${reference}`),
+    "「神歇了工」（KingComments）。參見伊甸園四河； 創2:2上",
+  ])
+  assert.deepEqual(collectElements(pairs[2], (n) => n.tagName === "a"), [riverLink])
+})
+
+test("中譯尾端的跨卷、本章經節與互文連結留在引號外", () => {
+  const root = makeChapterRoot([
+    el("p", {}, ["「He received the church.」（KingComments：娶教會作祂的妻子。弗5:25）"]),
+    el("p", {}, ["「God saw that it was good.」（KingComments：神看著甚好；31節。）"]),
+    el("p", {}, [
+      "「The river is a channel of blessing.」（KingComments：在這裡可以看見。參",
+      el("a", { href: "./伊甸園四河" }, ["伊甸園四河"]),
+      "）",
+    ]),
+    el("p", {}, ["「He is the true life.」（KingComments：祂是真正的生命。約壹5:12上）"]),
+  ])
+  applyReadingLayers(root, { slug: "01-創世記/第2章", registry, existingSlugs: new Set() })
+
+  const pairs = collectElements(root, (n) => hasClass(n, "bwz-rl-english-quote"))
+  assert.deepEqual(
+    collectElements(root, (n) => hasClass(n, "bwz-rl-cquote")).map(textOf),
+    ["「娶教會作祂的妻子」", "「神看著甚好」", "「在這裡可以看見」", "「祂是真正的生命」"],
+  )
+  assert.deepEqual(pairs.map((pair) => pair.children.slice(0, -2).map(textOf).join("")), [
+    "「娶教會作祂的妻子」（KingComments）。弗5:25",
+    "「神看著甚好」（KingComments）；31節。",
+    "「在這裡可以看見」（KingComments）。參伊甸園四河",
+    "「祂是真正的生命」（KingComments）。約壹5:12上",
+  ])
+  const [link] = collectElements(pairs[2], (n) => n.tagName === "a")
+  assert.equal(link.properties.href, "./伊甸園四河")
+})
+
+test("相鄰英文原句共用一個中譯與按鈕，保留英文行內節點", () => {
+  const root = makeChapterRoot([
+    el("p", {}, [
+      "KingComments 說：「",
+      el("em", {}, ["Sentence 1."]),
+      "」",
+      " 「Sentence ",
+      el("strong", {}, ["2."]),
+      "」（KingComments：兩句的中譯。）",
+    ]),
+  ])
+  applyReadingLayers(root, { slug: "01-創世記/第2章", registry, existingSlugs: new Set() })
+
+  const [paragraph] = collectElements(root, (n) => n.tagName === "p")
+  const originals = collectElements(paragraph, (n) => hasClass(n, "bwz-rl-english-original"))
+  assert.deepEqual(originals.map(textOf), ["「Sentence 1.」 「Sentence 2.」"])
+  assert.equal(collectElements(paragraph, (n) => hasClass(n, "bwz-rl-english-toggle")).length, 1)
+  assert.deepEqual(
+    collectElements(paragraph, (n) => hasClass(n, "bwz-rl-cquote")).map(textOf),
+    ["「兩句的中譯」"],
+  )
+  assert.deepEqual(
+    collectElements(originals[0], (n) => n.tagName === "em" || n.tagName === "strong").map(textOf),
+    ["Sentence 1.", "2."],
+  )
+})
+
+test("標點統一在按鈕前，保留省略號與句外不同標點", () => {
+  const root = makeChapterRoot([
+    el("p", {}, ["「He rested.」（BibleHub：祂安息了。）", "。接下來"]),
+    el("p", {}, ["「He rested.」（BibleHub：祂安息了。）", el("em", {}, ["，"]), "又說"]),
+    el("p", {}, ["「He rested.」（BibleHub：祂安息了……）"]),
+    el("p", {}, ["「He rested.」（BibleHub：祂安息了），又說"]),
+    el("p", {}, ["BibleHub 說：「He rested.」（祂安息了。）（BibleHub）！"]),
+    el("p", {}, ["「He rested.」（BibleHub：祂安息了，），又說：「It was finished.」（工作完成了。）"]),
+  ])
+  applyReadingLayers(root, { slug: "01-創世記/第2章", registry, existingSlugs: new Set() })
+
+  const pairs = collectElements(root, (n) => hasClass(n, "bwz-rl-english-quote"))
+  assert.deepEqual(pairs.map((pair) => pair.children.slice(0, -2).map(textOf).join("")), [
+    "「祂安息了」（BibleHub）。",
+    "「祂安息了」（BibleHub），",
+    "「祂安息了……」（BibleHub）",
+    "「祂安息了」（BibleHub），",
+    "「祂安息了」（BibleHub）！",
+    "「祂安息了」（BibleHub），",
+    "「工作完成了」。",
+  ])
+  assert.ok(collectElements(root, (n) => n.tagName === "p").some((n) => textOf(n).endsWith("」接下來")))
+  assert.equal(textOf(collectElements(pairs[1], (n) => n.tagName === "em")[0]), "，")
+})
+
+test("更多註釋省略空白或預設標題、保留行內格式和明確展開設定", () => {
+  const labels = [" ", " commentary ", "更多註釋", "更多註釋: 半形冒號", "更多註釋:", "明確展開"]
+  const cards = labels.map((label) => makeCallout("commentary", label, [], false))
+  const [title] = collectElements(cards[4], (n) => hasClass(n, "callout-title-inner"))
+  title.children = [el("p", {}, ["更多註釋: ", el("em", {}, ["斜體"]), "與", el("strong", {}, ["粗體"])])]
+  cards[5].properties.className = ["callout", "commentary", "is-collapsible"]
+  cards[5].properties.dataCalloutFold = true
+  const root = makeChapterRoot(cards)
+  applyReadingLayers(root, { slug: "01-創世記/第2章", registry, existingSlugs: new Set() })
+
+  assert.deepEqual(
+    cards.map((card) => collectElements(card, (n) => hasClass(n, "bwz-rl-card-title")).map(textOf)),
+    [[], [], [], ["半形冒號"], ["斜體與粗體"], ["明確展開"]],
+  )
+  assert.deepEqual(
+    collectElements(cards[4], (n) => n.tagName === "em" || n.tagName === "strong").map(textOf),
+    ["斜體", "粗體"],
+  )
+  assert.deepEqual(cards.map((card) => hasClass(card, "is-collapsed")), [true, true, true, true, true, false])
+  assert.equal(collectElements(cards[5], (n) => hasClass(n, "callout-title"))[0].properties.ariaExpanded, "true")
 })
 
 test("同一句裡被散文隔開的多個「…」在句尾括號來源前且中間無別的來源時一併標記", () => {

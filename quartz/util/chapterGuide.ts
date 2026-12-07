@@ -102,7 +102,7 @@ export function buildLegendItems(flags: LegendFlags): LegendItem[] {
       key: "card",
       sample: "深入",
       sampleKind: "card",
-      text: "原文／背景／應用卡片＝想深入再點開",
+      text: "原文／背景／應用／更多註釋卡片＝想深入再點開",
     })
   }
   return items

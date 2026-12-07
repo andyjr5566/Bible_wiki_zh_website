@@ -384,7 +384,7 @@ function mount(): void {
   const hasStudy = dom ? selectStudyRegion(dom.descriptions) !== null : false
   const hasLayerFeatures = Boolean(
     hasStudy ||
-      article.querySelector(".bwz-rl-src, .bwz-rl-orig-chip, .bwz-rl-card, .bwz-rl-vref[data-rl-verse]"),
+      article.querySelector(".bwz-rl-src, .bwz-rl-orig-chip, .bwz-rl-card, .bwz-rl-english-toggle, .bwz-rl-vref[data-rl-verse]"),
   )
   if (!hasLayerFeatures) return
 
@@ -397,6 +397,26 @@ function mount(): void {
     mountVerseBoxes(dom, signal)
   }
   bindCards(article, signal)
+
+  const supportsBeforeMatch = Reflect.has(article, "onbeforematch")
+  article.classList.toggle("bwz-rl-findable", supportsBeforeMatch)
+  if (!supportsBeforeMatch) {
+    for (const original of article.querySelectorAll('.bwz-rl-english-original[hidden="until-found"]')) {
+      original.setAttribute("hidden", "")
+    }
+  }
+  article.addEventListener(
+    "beforematch",
+    (event) => {
+      const original = event.target
+      if (!(original instanceof HTMLElement) || !original.classList.contains("bwz-rl-english-original")) return
+      const button = original.previousElementSibling
+      if (button?.getAttribute("aria-controls") === original.id) {
+        button.setAttribute("aria-expanded", "true")
+      }
+    },
+    { signal },
+  )
 
   const activateTrigger = (target: HTMLElement): boolean => {
     const src = target.closest<HTMLElement>(".bwz-rl-src")
@@ -425,6 +445,18 @@ function mount(): void {
       const target = event.target as HTMLElement | null
       if (!target) return
 
+      const englishToggle = target.closest<HTMLButtonElement>(".bwz-rl-english-toggle")
+      if (englishToggle && article.contains(englishToggle)) {
+        const original = englishToggle.nextElementSibling
+        if (original && original.id === englishToggle.getAttribute("aria-controls")) {
+          const opening = original.hasAttribute("hidden")
+          if (opening) original.removeAttribute("hidden")
+          else original.setAttribute("hidden", supportsBeforeMatch ? "until-found" : "")
+          englishToggle.setAttribute("aria-expanded", String(opening))
+        }
+        return
+      }
+
       const vref = target.closest<HTMLElement>(".bwz-rl-vref[data-rl-verse]")
       if (vref && article.contains(vref)) {
         const verse = Number(vref.dataset.rlVerse)
@@ -451,7 +483,7 @@ function mount(): void {
       if (event.key !== "Enter" && event.key !== " ") return
       const target = event.target as HTMLElement | null
       if (!target) return
-      // 原生 <button>（.bwz-rl-orig-chip）按 Enter/Space 會自己觸發 click，這裡只補 role="button" 的 span
+      // 原生 <button> 按 Enter/Space 會自己觸發 click，這裡只補 role="button" 的 span
       if (!target.classList.contains("bwz-rl-src")) return
       event.preventDefault()
       activateTrigger(target)

@@ -45,7 +45,7 @@ test("buildLegendItems：沒有的項目不列，完全無標記時回傳空陣�
   assert.equal(withCards.length, 5)
   assert.equal(withCards[1].key, "cquote")
   assert.equal(withCards[1].text, "青色字＝註釋書的原話（後面括號是哪一本）")
-  assert.equal(withCards[4].text, "原文／背景／應用卡片＝想深入再點開")
+  assert.equal(withCards[4].text, "原文／背景／應用／更多註釋卡片＝想深入再點開")
 })
 
 test("parseVerseOutlineLine 與 parseOutlineFromTableRows：解析清單與表格經節範圍", () => {
@@ -262,7 +262,7 @@ test("stuckObstructionBottom：遮擋高度一律用吸頂後的位置，不用�
   assert.equal(stuckObstructionBottom(null, 0), 0)
   assert.equal(stuckObstructionBottom(null, 121), 121)
   // 手機：工具列吸頂（76）與快捷列（固定，121）取較大者
-  assert.equal(stuckObstructionBottom({ naturalDocTop: 0, stickyTop: 0, height: 76 }, 121), 121)
+  assert.equal(stuckObstructionBottom({ stickyTop: 0, height: 76 }, 121), 121)
 })
 
 test("computeStickyAwareScrollTop：桌機分頁列，目標落在吸頂後分頁列下方（不論從哪裡點）", () => {

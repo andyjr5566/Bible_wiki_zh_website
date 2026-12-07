@@ -1485,9 +1485,9 @@ function transformCommentaryQuotesInChildren(
                   type: "button",
                   ariaExpanded: "false",
                   ariaControls: id,
-                  ariaLabel: "顯示英文原文",
+                  ariaLabel: "英文引文",
                 },
-                ["原文"],
+                ["英文引文"],
               ),
               el(
                 "span",

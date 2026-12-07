@@ -693,8 +693,8 @@ test("英文引句優先呈現中譯，保留原文、來源、行內格式及�
   assert.equal(new Set(originals.map((original) => original.properties.id)).size, 3)
   buttons.forEach((button, index) => {
     assert.equal(button.tagName, "button")
-    assert.equal(textOf(button), "原文")
-    assert.equal(button.properties.ariaLabel, "顯示英文原文")
+    assert.equal(textOf(button), "英文引文")
+    assert.equal(button.properties.ariaLabel, "英文引文")
     assert.equal(button.properties.ariaExpanded, "false")
     assert.equal(button.properties.ariaControls, originals[index].properties.id)
     assert.equal(originals[index].properties.lang, "en")

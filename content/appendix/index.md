@@ -3,11 +3,6 @@ title: 附錄
 ---
 # 附錄
 
-## 🎬 影片示範
-
-![](https://www.youtube.com/watch?v=zkaOCCODMCo)
-影片：延伸探索：圖表・地圖・互動網站（1:41）
-
 ## 資料地圖
 
 - [[appendix/fhl_maps/index.md|FHL 地圖索引]]

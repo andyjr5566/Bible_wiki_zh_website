@@ -33,7 +33,8 @@ for plugin in $(printf '%s\n' "$changed" | sed -n 's#^plugins/\([^/]*\)/src/.*#\
   if [[ -z "${CHANGED_FILES:-}" ]] && [[ -z "$(git ls-files "plugins/$plugin/dist" | head -n 1)" ]]; then
     continue
   fi
-  if ! printf '%s\n' "$changed" | grep -q "^plugins/$plugin/dist/"; then
+  # 用 <<< 不用管線：檔案很多時 grep -q 提早結束，printf 會收到 SIGPIPE，在 pipefail 下被當成「沒找到」
+  if ! grep -q "^plugins/$plugin/dist/" <<< "$changed"; then
     missing+=("$plugin")
   fi
 done

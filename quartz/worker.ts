@@ -15,13 +15,13 @@ import { MarkdownContent, ProcessedContent } from "./plugins/vfile"
 // only called from worker thread
 export async function parseMarkdown(
   partialCtx: WorkerSerializableBuildCtx,
-  fps: FilePath[],
+  files: [FilePath, string][],
 ): Promise<MarkdownContent[]> {
   const ctx: BuildCtx = {
     ...partialCtx,
     cfg,
   }
-  return await createFileParser(ctx, fps)(createMdProcessor(ctx))
+  return await createFileParser(ctx, files)(createMdProcessor(ctx))
 }
 
 // only called from worker thread

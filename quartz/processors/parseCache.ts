@@ -1,7 +1,7 @@
 /**
  * Incremental parse cache for Quartz.
  *
- * On each build, we compute a SHA-256 hash of every markdown file's raw text.
+ * On each full build, we hash every markdown file's raw text and the site fingerprint.
  * If the hash matches the one stored from the previous build, we deserialise the
  * previously-parsed HAST tree and VFile data directly from disk instead of running
  * the full remark/rehype pipeline again.
@@ -24,7 +24,7 @@ import { FilePath } from "../util/path"
 
 /** Everything we persist to disk for one markdown file. */
 export interface CachedEntry {
-  /** SHA-256 of the raw file text at the time of caching. */
+  /** SHA-256 of the raw file text and site fingerprint at the time of caching. */
   hash: string
   /** Serialised HAST (HtmlRoot) – plain JSON-safe object. */
   hast: HtmlRoot

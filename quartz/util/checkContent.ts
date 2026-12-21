@@ -28,6 +28,9 @@ function formatBrokenLinksMarkdown(stats: BrokenLinkStats, scanError?: string): 
   lines.push("", "### 壞連結最多的頁（前 20 名）", "", "| 頁面 | 次數 |", "| --- | ---: |")
   if (stats.byPage.length === 0) lines.push("| （無） | 0 |")
   for (const item of stats.byPage) lines.push(`| ${item.page} | ${item.count} |`)
+  lines.push("", "### 可修復的死連結", "", "| 目標 | 現有頁面 | 頁數 |", "| --- | --- | ---: |")
+  if (stats.repairable.length === 0) lines.push("| （無） | | 0 |")
+  for (const item of stats.repairable) lines.push(`| ${item.target} | ${item.existingPage} | ${item.pages} |`)
   if (scanError) lines.push("", `掃描錯誤：${scanError}`)
   lines.push("")
   return lines
@@ -43,6 +46,15 @@ function printBrokenLinkReport(stats: BrokenLinkStats): void {
   console.log("壞連結最多的頁（前 20 名）：")
   if (stats.byPage.length === 0) console.log("- （無）")
   for (const item of stats.byPage) console.log(`- ${item.page}：${item.count} 個`)
+  console.log("可修復的死連結：")
+  if (stats.repairable.length === 0) console.log("- （無）")
+  for (const item of stats.repairable) {
+    const message = `${item.target} → ${item.existingPage}（${item.pages} 頁）`
+    console.log(`- ${message}`)
+    if (process.env.GITHUB_ACTIONS === "true") {
+      console.log(`::warning title=可修復的死連結::${escapeCommandData(message)}`)
+    }
+  }
 }
 
 async function main(publicDir: string): Promise<void> {
@@ -53,6 +65,7 @@ async function main(publicDir: string): Promise<void> {
     ignoredStatic: 0,
     byTarget: [],
     byPage: [],
+    repairable: [],
   }
   let scanError: string | undefined
   try {

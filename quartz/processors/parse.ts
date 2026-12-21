@@ -6,9 +6,9 @@ import { Root as MDRoot } from "remark-parse/lib"
 import { Root as HTMLRoot } from "hast"
 import { MarkdownContent, ProcessedContent } from "../plugins/vfile"
 import { PerfTimer } from "../util/perf"
-import { read } from "to-vfile"
+import { VFile } from "vfile"
 import { readFile } from "fs/promises"
-import { FilePath, QUARTZ, slugifyFilePath } from "../util/path"
+import { FilePath, FullSlug, QUARTZ, joinSegments, slugifyFilePath } from "../util/path"
 import path from "path"
 import workerpool, { Promise as WorkerPromise } from "workerpool"
 import { QuartzLogger } from "../util/log"
@@ -16,6 +16,7 @@ import { trace } from "../util/trace"
 import { BuildCtx, WorkerSerializableBuildCtx } from "../util/ctx"
 import { styleText } from "util"
 import { hashContent, loadCached, saveToCache, hydrateFromCache } from "./parseCache"
+import { parseFingerprint } from "../util/parseFingerprint"
 
 export type QuartzMdProcessor = Processor<MDRoot, MDRoot, MDRoot>
 export type QuartzHtmlProcessor = Processor<undefined, MDRoot, HTMLRoot>
@@ -84,14 +85,14 @@ async function transpileWorkerScript() {
   })
 }
 
-export function createFileParser(ctx: BuildCtx, fps: FilePath[]) {
+export function createFileParser(ctx: BuildCtx, files: [FilePath, string][]) {
   const { argv, cfg } = ctx
   return async (processor: QuartzMdProcessor) => {
     const res: MarkdownContent[] = []
-    for (const fp of fps) {
+    for (const [fp, raw] of files) {
       try {
         const perf = new PerfTimer()
-        const file = await read(fp)
+        const file = new VFile({ path: fp, value: raw })
 
         // strip leading and trailing whitespace
         file.value = file.value.toString().trim()
@@ -150,35 +151,24 @@ const clamp = (num: number, min: number, max: number) =>
 // ── helpers for incremental parse ─────────────────────────────────────────────
 
 /**
- * Read every file in `fps`, compute its content hash, and split into:
+ * Look up the precomputed hashes and split into:
  * - `hits`: files whose hash matches the cache → restored directly
  * - `misses`: files that changed or are new → must go through parse pipeline
  */
-async function partitionByCache(fps: FilePath[]): Promise<{
+async function partitionByCache(hashes: ReadonlyMap<FilePath, string>): Promise<{
   hits: ProcessedContent[]
   missFps: FilePath[]
 }> {
   const hits: ProcessedContent[] = []
   const missFps: FilePath[] = []
 
-  await Promise.all(
-    fps.map(async (fp) => {
-      try {
-        const raw = (await readFile(fp, "utf-8")).trim()
-        const hash = hashContent(raw)
-        const cached = await loadCached(fp, hash)
-        if (cached) {
-          hits.push(hydrateFromCache(cached))
-        } else {
-          missFps.push(fp)
-        }
-      } catch {
-        // If we can't read the file at all, treat as miss so the normal
-        // parser can produce a proper error message.
-        missFps.push(fp)
-      }
-    }),
+  const entries = await Promise.all(
+    Array.from(hashes, async ([fp, hash]) => ({ fp, cached: await loadCached(fp, hash) })),
   )
+  for (const { fp, cached } of entries) {
+    if (cached) hits.push(hydrateFromCache(cached))
+    else missFps.push(fp)
+  }
 
   return { hits, missFps }
 }
@@ -187,21 +177,26 @@ async function partitionByCache(fps: FilePath[]): Promise<{
  * After the full parse pipeline has run for all miss files, save their results
  * to the cache so future runs can skip them.
  */
-async function saveParsedToCache(fps: FilePath[], results: ProcessedContent[]): Promise<void> {
-  // fps and results are parallel arrays (same length, same order)
+async function saveParsedToCache(
+  hashes: ReadonlyMap<FilePath, string>,
+  results: ProcessedContent[],
+): Promise<void> {
   await Promise.all(
-    results.map(async ([hast, vfile], i) => {
-      const fp = fps[i]
-      if (!fp) return
-      try {
-        const raw = (await readFile(fp, "utf-8")).trim()
-        const hash = hashContent(raw)
-        await saveToCache(fp, hash, hast, vfile)
-      } catch {
-        // Non-fatal
-      }
+    results.map(async ([hast, vfile]) => {
+      const fp = vfile.data.filePath as FilePath | undefined
+      const hash = fp && hashes.get(fp)
+      if (fp && hash) await saveToCache(fp, hash, hast, vfile)
     }),
   )
+}
+
+function collectAliases(ctx: BuildCtx, content: (MarkdownContent | ProcessedContent)[]): void {
+  ctx.allSlugs = [
+    ...new Set([
+      ...ctx.allSlugs,
+      ...content.flatMap(([, file]) => (file.data.aliases ?? []) as FullSlug[]),
+    ]),
+  ]
 }
 
 // ── main entry point ───────────────────────────────────────────────────────────
@@ -212,11 +207,35 @@ export async function parseMarkdown(ctx: BuildCtx, fps: FilePath[]): Promise<Pro
   const log = new QuartzLogger(argv.verbose)
 
   // ── Step 1: cache-first partitioning ──────────────────────────────────────
-  // Only run this when not in worker-incremental (watch) mode and when the
-  // QUARTZ_INCREMENTAL env var is set (CI incremental build) OR always
-  // (incremental cache always helps even on first build for subsequent runs).
+  // A partial watch rebuild cannot compute a complete site fingerprint.
+  const baseSlugs = [...ctx.allSlugs]
+  const rawFiles = new Map<FilePath, string>()
+  const reads = await Promise.all(
+    fps.map(async (fp) => {
+      try {
+        return [fp, await readFile(fp, "utf-8")] as const
+      } catch (err) {
+        trace(`\nFailed to process markdown \`${fp}\``, err as Error)
+        return undefined
+      }
+    }),
+  )
+  for (const entry of reads) if (entry) rawFiles.set(...entry)
+  const allMarkdown = ctx.allFiles.filter((fp) => fp.endsWith(".md"))
+  const useCache =
+    !ctx.incremental &&
+    rawFiles.size === allMarkdown.length &&
+    allMarkdown.every((fp) => rawFiles.has(joinSegments(argv.directory, fp) as FilePath))
+  const hashes = new Map<FilePath, string>()
+  if (useCache) {
+    const fingerprint = parseFingerprint(baseSlugs, rawFiles)
+    for (const [fp, raw] of rawFiles) hashes.set(fp, hashContent(raw + "\n" + fingerprint))
+  }
   log.start(`Checking parse cache for ${fps.length} files`)
-  const { hits, missFps } = await partitionByCache(fps)
+  const { hits, missFps } = useCache
+    ? await partitionByCache(hashes)
+    : { hits: [], missFps: [...rawFiles.keys()] }
+  collectAliases(ctx, hits)
   log.end(
     `Parse cache: ${styleText("green", `${hits.length} hits`)}, ` +
     `${styleText("yellow", `${missFps.length} misses`)}`
@@ -233,7 +252,11 @@ export async function parseMarkdown(ctx: BuildCtx, fps: FilePath[]): Promise<Pro
 
     if (concurrency === 1) {
       try {
-        const mdRes = await createFileParser(ctx, missFps)(createMdProcessor(ctx))
+        const mdRes = await createFileParser(
+          ctx,
+          missFps.map((fp) => [fp, rawFiles.get(fp)!]),
+        )(createMdProcessor(ctx))
+        collectAliases(ctx, mdRes)
         parsedMisses = await createMarkdownParser(ctx, mdRes)(createHtmlProcessor(ctx))
       } catch (error) {
         log.end()
@@ -259,7 +282,9 @@ export async function parseMarkdown(ctx: BuildCtx, fps: FilePath[]): Promise<Pro
         const textToMarkdownPromises: WorkerPromise<MarkdownContent[]>[] = []
         let processedFiles = 0
         for (const chunk of chunks(missFps, CHUNK_SIZE)) {
-          textToMarkdownPromises.push(pool.exec("parseMarkdown", [serializableCtx, chunk]))
+          textToMarkdownPromises.push(
+            pool.exec("parseMarkdown", [serializableCtx, chunk.map((fp) => [fp, rawFiles.get(fp)!])]),
+          )
         }
 
         const mdResults: Array<MarkdownContent[]> = await Promise.all(
@@ -271,6 +296,8 @@ export async function parseMarkdown(ctx: BuildCtx, fps: FilePath[]): Promise<Pro
           }),
         )
 
+        collectAliases(ctx, mdResults.flat())
+        serializableCtx.allSlugs = ctx.allSlugs
         const markdownToHtmlPromises: WorkerPromise<ProcessedContent[]>[] = []
         processedFiles = 0
         for (const mdChunk of mdResults) {
@@ -294,11 +321,7 @@ export async function parseMarkdown(ctx: BuildCtx, fps: FilePath[]): Promise<Pro
     log.end(`Parsed ${parsedMisses.length} files in ${perf.timeSince()}`)
 
     // ── Step 3: save newly-parsed results to cache ─────────────────────────
-    // Do this asynchronously so it doesn't block the emit step.
-    // We intentionally do NOT await this — failures are non-fatal.
-    saveParsedToCache(missFps, parsedMisses).catch((err) => {
-      console.warn(`[parseCache] Background save failed: ${(err as Error).message}`)
-    })
+    if (useCache) await saveParsedToCache(hashes, parsedMisses)
   }
 
   const res = [...hits, ...parsedMisses]

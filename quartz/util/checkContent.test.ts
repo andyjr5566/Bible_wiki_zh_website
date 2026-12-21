@@ -10,6 +10,20 @@ import {
 } from "./contentChecks"
 
 describe("broken internal link reporting", () => {
+  test("reports matching existing pages and counts distinct source pages", () => {
+    const broken = '<a class="internal broken" data-slug="old/逃城" href="../old/逃城">'
+    const stats = analyzeBrokenLinks([
+      { page: "one.html", html: broken + broken + '<a class="internal broken" data-slug="missing">' },
+      { page: "two.html", html: broken },
+      { page: "new/逃城.html", html: "" },
+      { page: "other/逃城.html", html: "" },
+    ])
+    assert.deepStrictEqual(stats.repairable, [
+      { target: "old/逃城", existingPage: "new/逃城.html", pages: 2 },
+      { target: "old/逃城", existingPage: "other/逃城.html", pages: 2 },
+    ])
+  })
+
   test("counts only anchors with internal and broken classes despite attribute order", () => {
     const stats = analyzeBrokenLinks([
       {

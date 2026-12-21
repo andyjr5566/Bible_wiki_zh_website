@@ -19,6 +19,7 @@ export interface BrokenLinkStats {
   pagesWithBrokenLinks: number
   byTarget: BrokenLinkCount[]
   byPage: BrokenPageCount[]
+  repairable: { target: string; existingPage: string; pages: number }[]
 }
 
 interface BrokenLinkAccumulator {
@@ -26,6 +27,7 @@ interface BrokenLinkAccumulator {
   ignoredStatic: number
   targets: Map<string, number>
   pages: Map<string, number>
+  targetPages: Map<string, Set<string>>
 }
 
 function getAttribute(tag: string, name: string): string | undefined {
@@ -65,18 +67,48 @@ function addBrokenLinks(accumulator: BrokenLinkAccumulator, page: string, html: 
     accumulator.total++
     pageCount++
     accumulator.targets.set(target, (accumulator.targets.get(target) ?? 0) + 1)
+    const pages = accumulator.targetPages.get(target) ?? new Set<string>()
+    pages.add(page)
+    accumulator.targetPages.set(target, pages)
   }
 
   if (pageCount > 0) accumulator.pages.set(page, pageCount)
 }
 
-function finishBrokenLinks(accumulator: BrokenLinkAccumulator): BrokenLinkStats {
+function targetName(target: string): string {
+  const pathname = target.split(/[?#]/, 1)[0].replace(/\/$/, "").replace(/\.html$/i, "")
+  const name = pathname.split("/").pop() ?? ""
+  try {
+    return decodeURIComponent(name)
+  } catch {
+    return name
+  }
+}
+
+function finishBrokenLinks(accumulator: BrokenLinkAccumulator, pages: string[]): BrokenLinkStats {
   const sortByCount = <T extends { count: number }>(a: T, b: T): number => b.count - a.count
+  const pagesByName = new Map<string, string[]>()
+  for (const page of pages) {
+    const name = targetName(page)
+    const matches = pagesByName.get(name) ?? []
+    matches.push(page)
+    pagesByName.set(name, matches)
+  }
+  const repairable = [...accumulator.targetPages]
+    .flatMap(([target, sources]) =>
+      (pagesByName.get(targetName(target)) ?? []).map((existingPage) => ({
+        target,
+        existingPage,
+        pages: sources.size,
+      })),
+    )
+    .sort((a, b) => b.pages - a.pages || a.target.localeCompare(b.target) || a.existingPage.localeCompare(b.existingPage))
 
   return {
     total: accumulator.total,
     ignoredStatic: accumulator.ignoredStatic,
     pagesWithBrokenLinks: accumulator.pages.size,
+    repairable,
     byTarget: [...accumulator.targets.entries()]
       .map(([target, count]) => ({ target, count }))
       .sort((a, b) => sortByCount(a, b) || a.target.localeCompare(b.target))
@@ -96,9 +128,10 @@ export function analyzeBrokenLinks(
     ignoredStatic: 0,
     targets: new Map(),
     pages: new Map(),
+    targetPages: new Map(),
   }
   for (const file of files) addBrokenLinks(accumulator, file.page, file.html)
-  return finishBrokenLinks(accumulator)
+  return finishBrokenLinks(accumulator, files.map((file) => file.page))
 }
 
 async function collectHtmlPaths(directory: string, root: string, paths: string[]): Promise<void> {
@@ -122,10 +155,11 @@ export async function scanBrokenLinks(publicDir: string): Promise<BrokenLinkStat
     ignoredStatic: 0,
     targets: new Map(),
     pages: new Map(),
+    targetPages: new Map(),
   }
   for (const page of paths) {
     const html = await readFile(join(publicDir, page), "utf8")
     addBrokenLinks(accumulator, page, html)
   }
-  return finishBrokenLinks(accumulator)
+  return finishBrokenLinks(accumulator, paths)
 }

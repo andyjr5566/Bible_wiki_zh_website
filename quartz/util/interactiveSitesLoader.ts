@@ -1,28 +1,78 @@
-// 互動網站描述資料的讀檔外層：掃 quartz/static/website、讀 config/interactive-sites.json，
-// 規則全部交給 interactiveSites.ts 的純函式。建置時每一頁都會用到，所以同一個 repo 只讀一次；
-// 讀不到任何東西都只記警告、回傳空清單，不讓建置失敗。
+// 每個工作樹建置期間只讀一次新站清單。讀取或驗證失敗時仍可建置 wiki。
 import * as fs from "node:fs"
 import * as path from "node:path"
-import { buildRegistry, coverFileName } from "./interactiveSites"
-import type { InteractiveRegistry, SiteFiles, SiteOverride } from "./interactiveSites"
+import { BIBLE_BOOKS } from "./bibleBooks"
+import type { ChapterRef, InteractiveRegistry, InteractiveSite } from "./interactiveSites"
 
 const registryCache = new Map<string, InteractiveRegistry>()
 
-// Windows 的編輯器常在 UTF-8 檔頭加 BOM，JSON.parse 遇到會丟例外
-function readJson(file: string): unknown {
-  return JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "")) as unknown
+function record(value: unknown): Record<string, unknown> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("清單格式錯誤")
+  return value as Record<string, unknown>
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === "object" && !Array.isArray(value)
+function string(value: unknown): string {
+  if (typeof value !== "string") throw new Error("清單文字格式錯誤")
+  return value
 }
 
-function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error)
+function absoluteUrl(value: unknown): string {
+  const url = string(value)
+  const parsed = new URL(url)
+  if (parsed.protocol !== "https:" || parsed.search || parsed.hash || parsed.username || parsed.password) {
+    throw new Error("清單網址格式錯誤")
+  }
+  return url
 }
 
-function shouldSkipDirectory(name: string): boolean {
-  return name.startsWith(".") || name === "__pycache__" || name.includes("_backup_")
+function chapterRef(value: unknown): ChapterRef {
+  const match = /^(.+)\/第(\d+)章$/u.exec(string(value))
+  const book = BIBLE_BOOKS.find((book) => book.name === match?.[1])
+  const chapter = Number(match?.[2])
+  if (!book || chapter < 1 || chapter > book.chapters) throw new Error("清單章節格式錯誤")
+  return { book: book.num, chapter }
+}
+
+function chapters(value: unknown): ChapterRef[] {
+  if (!Array.isArray(value)) throw new Error("清單章節格式錯誤")
+  return value.map(chapterRef)
+}
+
+export function parseInteractiveRegistry(value: unknown): InteractiveRegistry {
+  const manifest = record(value)
+  if (manifest.version !== 1) throw new Error("不支援的互動網站清單版本")
+  const base = absoluteUrl(manifest.base).replace(/\/$/, "")
+  if (!Array.isArray(manifest.sites)) throw new Error("清單網站格式錯誤")
+  const keys = new Set<string>()
+  const sites = manifest.sites.map((value): InteractiveSite => {
+    const site = record(value)
+    const key = string(site.key)
+    const segments = key.split("/")
+    if (segments.length !== 2 || segments.some((s) => !s || /[. ]$/.test(s) || /[\\:*?"<>|\x00-\x1f]/.test(s)) || keys.has(key)) {
+      throw new Error("清單網站路徑錯誤")
+    }
+    keys.add(key)
+    if (site.scope !== "narrow" && site.scope !== "wide") throw new Error("清單網站範圍錯誤")
+    if (typeof site.tocOnly !== "boolean") throw new Error("清單網站格式錯誤")
+    chapters(site.appendixChapters)
+    const url = absoluteUrl(site.url)
+    const cover = site.cover === undefined ? undefined : absoluteUrl(site.cover)
+    if (!url.startsWith(`${base}/`) || (cover && !cover.startsWith(`${base}/`))) throw new Error("清單網址超出新站範圍")
+    return {
+      key,
+      title: string(site.title),
+      description: string(site.description),
+      type: string(site.type),
+      scope: site.scope,
+      chapters: chapters(site.chapters),
+      ...(site.primary === undefined ? {} : { primary: chapterRef(site.primary) }),
+      url,
+      ...(cover === undefined ? {} : { cover }),
+      ...(site.deepLink === undefined ? {} : { deepLink: string(site.deepLink) }),
+      ...(site.deepLabel === undefined ? {} : { deepLabel: string(site.deepLabel) }),
+    }
+  })
+  return { base, sites, warnings: [] }
 }
 
 export function clearInteractiveRegistryCache(): void {
@@ -30,100 +80,19 @@ export function clearInteractiveRegistryCache(): void {
 }
 
 export function loadInteractiveRegistry(repoRoot = process.cwd()): InteractiveRegistry {
-  const resolvedRoot = path.resolve(repoRoot)
-  const cached = registryCache.get(resolvedRoot)
+  const root = path.resolve(repoRoot)
+  const cached = registryCache.get(root)
   if (cached) return cached
-
-  const warnings: string[] = []
-  const overrides: Record<string, SiteOverride> = {}
-  const files: SiteFiles[] = []
-  const configPath = path.join(resolvedRoot, "config", "interactive-sites.json")
-  const websiteRoot = path.join(resolvedRoot, "quartz", "static", "website")
-  const coversRoot = path.join(resolvedRoot, "quartz", "static", "interactive-covers")
-
-  try {
-    const config = readJson(configPath)
-    if (!isRecord(config) || !isRecord(config.sites)) {
-      warnings.push("互動網站補充檔的 sites 欄位不是物件。")
-    } else {
-      for (const [key, value] of Object.entries(config.sites)) {
-        if (!isRecord(value)) {
-          warnings.push(`網站「${key}」的補充設定不是物件，已略過。`)
-          continue
-        }
-        overrides[key] = value as SiteOverride
-      }
-    }
-  } catch (error) {
-    warnings.push(`讀取互動網站補充檔失敗：${errorMessage(error)}`)
-  }
-
-  try {
-    const folders = fs.readdirSync(websiteRoot, { withFileTypes: true })
-    for (const folder of folders) {
-      if (!folder.isDirectory() || shouldSkipDirectory(folder.name)) continue
-
-      const folderPath = path.join(websiteRoot, folder.name)
-      let websites: fs.Dirent[]
-      try {
-        websites = fs.readdirSync(folderPath, { withFileTypes: true })
-      } catch (error) {
-        warnings.push(`讀取網站資料夾「${folder.name}」失敗：${errorMessage(error)}`)
-        continue
-      }
-
-      for (const website of websites) {
-        if (!website.isDirectory() || shouldSkipDirectory(website.name)) continue
-
-        const key = `${folder.name}/${website.name}`
-        const sitePath = path.join(folderPath, website.name)
-        const indexPath = path.join(sitePath, "index.html")
-        if (!fs.existsSync(indexPath)) continue
-
-        let indexHtml: string
-        try {
-          indexHtml = fs.readFileSync(indexPath, "utf8")
-        } catch (error) {
-          warnings.push(`讀取網站「${key}」的 index.html 失敗：${errorMessage(error)}`)
-          continue
-        }
-
-        let appendixChapters: unknown | undefined
-        const appendixPath = path.join(sitePath, "appendix-chapters.json")
-        if (fs.existsSync(appendixPath)) {
-          try {
-            appendixChapters = readJson(appendixPath)
-          } catch (error) {
-            warnings.push(`讀取網站「${key}」的 appendix-chapters.json 失敗：${errorMessage(error)}`)
-          }
-        }
-
-        const coverPath = path.join(coversRoot, coverFileName(key))
-        const distPath = path.join(sitePath, "dist", "index.html")
-        files.push({
-          key,
-          indexHtml,
-          appendixChapters,
-          hasDist: fs.existsSync(distPath),
-          hasCover: fs.existsSync(coverPath),
-        })
-      }
-    }
-  } catch (error) {
-    warnings.push(`讀取互動網站資料夾失敗：${errorMessage(error)}`)
-  }
 
   let registry: InteractiveRegistry
   try {
-    registry = buildRegistry(files, overrides)
-    registry.warnings.unshift(...warnings)
+    const contents = fs.readFileSync(path.join(root, "config", "interactive-sites.json"), "utf8")
+    registry = parseInteractiveRegistry(JSON.parse(contents.replace(/^\uFEFF/, "")))
   } catch (error) {
-    registry = {
-      sites: [],
-      warnings: [...warnings, `建立互動網站清單失敗：${errorMessage(error)}`],
-    }
+    const warning = `讀取互動網站清單失敗：${error instanceof Error ? error.message : String(error)}`
+    console.warn(warning)
+    registry = { base: "", sites: [], warnings: [warning] }
   }
-
-  registryCache.set(resolvedRoot, registry)
+  registryCache.set(root, registry)
   return registry
 }

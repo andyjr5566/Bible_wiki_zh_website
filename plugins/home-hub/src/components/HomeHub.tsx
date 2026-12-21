@@ -1,3 +1,4 @@
+import { INTERACTIVE_SITE_HOME } from "../../../../quartz/util/interactiveSiteHome";
 import type {
   QuartzComponent,
   QuartzComponentConstructor,
@@ -35,10 +36,8 @@ function HubTree({ node, ...rootAttrs }: { node: HubNode; [attr: string]: unknow
   );
 }
 
-// 入口按鈕連到的頁面（只在這裡定義一次）。互動網站的總入口就是「附錄 › 互動網站」那一頁（網址不變，版面由 quartz/util/interactiveHast.ts 產生）。
+// 入口按鈕連到的頁面。
 const APPENDIX_INDEX = "appendix/index";
-const WEBSITE_HUB = "appendix/website/index";
-
 // 介紹影片（YouTube）：完整介紹與使用教學；各功能的短片放在每篇教學文章開頭
 const INTRO_VIDEO_ID = "Zc0Gt7rBTEk";
 const INTRO_VIDEO_URL = `https://www.youtube.com/watch?v=${INTRO_VIDEO_ID}`;
@@ -113,7 +112,7 @@ const HomeHub: QuartzComponent = ({ fileData, allFiles, tree }: QuartzComponentP
       </div>
 
       <div class="bwz-hub-links">
-        <a href={link(WEBSITE_HUB)}>互動網站</a>
+        <a href={INTERACTIVE_SITE_HOME} data-router-ignore="true">互動網站</a>
         <a href={link(APPENDIX_INDEX)}>附錄</a>
       </div>
     </section>

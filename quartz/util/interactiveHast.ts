@@ -1,28 +1,20 @@
-// 互動網站探索中心的建置時 HAST 轉換（U-24）。建置時插入內容，沒有瀏覽器腳本也看得到，
-// SPA 換頁時也不會先顯示舊清單再閃成新卡片。放置規則依 U-24 的章節附錄與總入口規格。
+// 章節頁的互動網站提示與小卡於建置時插入，沒有瀏覽器腳本也看得到。
 import type { Element, ElementContent, Root } from "hast"
-import type { FullSlug } from "./path"
-import { joinSegments, pathToRoot } from "./path"
-import { chapterSlug, parseBookSlug } from "./bookCatalog"
+import { parseBookSlug } from "./bookCatalog"
 import { selectChapterRegions } from "./chapterRegions"
 import type { ChapterNodeDescription } from "./chapterRegions"
 import {
-  axisGroups,
   chaptersInBook,
   coverageByBook,
   deepLinkFor,
   formatRanges,
   sitesForChapter,
-  wideSites,
 } from "./interactiveSites"
 import type { ChapterRef, InteractiveRegistry, InteractiveSite } from "./interactiveSites"
-
-export const HUB_SLUG = "appendix/website/index"
 
 export interface InteractiveHastContext {
   slug: string
   registry: InteractiveRegistry
-  existingSlugs: ReadonlySet<string>
 }
 
 const WORDS = {
@@ -31,15 +23,7 @@ const WORDS = {
   linePrefix: "🕹️ 本章有 ",
   lineSuffix: " 個互動網站",
   allSites: "全部互動網站 →",
-  intro: "方舟有多大？十二支派怎麼圍著會幕紮營？這些網站把經文畫成場景和地圖，可以自己動手看。點了會開新分頁。",
-  wideHeading: "貫穿好幾卷書",
-  axisHeading: "依聖經順序",
-  railLabel: "跳到書卷",
-  sourceHeading: "依章節的清單",
-  coverageLabel: "涵蓋的書卷",
-  legend: "數字是涵蓋的章數",
   newTab: "（在新分頁開啟）",
-  chapterUnit: " 章",
   previous: "前一章",
   next: "下一章",
 } as const
@@ -140,10 +124,6 @@ function hasTopLevelClass(root: Root, name: string): boolean {
   return root.children.some((node) => node.type === "element" && hasClass(node, name))
 }
 
-function relativePath(slug: string, path: string): string {
-  return joinSegments(pathToRoot(slug as FullSlug), path)
-}
-
 function externalProps(href: string): Element["properties"] {
   // data-router-ignore：SPA 路由只看「被點到的元素」有沒有 target=_blank，點到封面圖（<img>）時看不到 <a> 的 target，
   // 會把互動網站當成站內頁面用 SPA 載入。標上這個屬性，路由就會放手，交給瀏覽器開新分頁。
@@ -166,11 +146,11 @@ function typeCover(site: InteractiveSite): Element {
   ])
 }
 
-function coverArt(site: InteractiveSite, slug: string): Element {
-  if (!site.hasCover) return typeCover(site)
+function coverArt(site: InteractiveSite): Element {
+  if (!site.cover) return typeCover(site)
 
   return el("img", {
-    src: relativePath(slug, site.coverPath),
+    src: site.cover,
     alt: "",
     loading: "lazy",
     decoding: "async",
@@ -179,33 +159,14 @@ function coverArt(site: InteractiveSite, slug: string): Element {
   })
 }
 
-function coverageCells(site: InteractiveSite): Element[] {
-  const cells = coverageByBook(site).map(({ book, count }) =>
-    el("span", { className: ["bwz-ia-cell"], role: "listitem" }, [
-      el("span", { className: ["bwz-ia-cell-b"] }, [book.short]),
-      el("span", { className: ["bwz-ia-cell-n"] }, [String(count)]),
-    ]),
-  )
-
-  return [
-    el("div", {
-      className: ["bwz-ia-cells"],
-      role: "list",
-      "aria-label": WORDS.coverageLabel,
-    }, cells),
-    el("div", { className: ["bwz-ia-legend"] }, [WORDS.legend]),
-  ]
-}
-
 /** frame 的連結只在章節頁套用該章 deep link。 */
 export function buildFrame(
   site: InteractiveSite,
-  slug: string,
-  options: { chapter?: ChapterRef; wide?: boolean } = {},
+  chapter: ChapterRef,
 ): Element {
-  const deep = options.chapter ? deepLinkFor(site, options.chapter) : null
-  const href = `${relativePath(slug, site.entryPath)}${deep?.hash ?? ""}`
-  const artChildren: ElementContent[] = [coverArt(site, slug)]
+  const deep = deepLinkFor(site, chapter)
+  const href = `${site.url}${deep?.hash ?? ""}`
+  const artChildren: ElementContent[] = [coverArt(site)]
   if (site.type) {
     artChildren.push(el("span", { className: ["bwz-ia-type"] }, [site.type]))
   }
@@ -215,18 +176,14 @@ export function buildFrame(
     el("span", { className: ["bwz-ia-ext"], "aria-hidden": "true" }, ["↗"]),
     newTabText(),
   ])
-  const titleTag = options.chapter ? "h4" : "h3"
   // 說明類文字用 div 不用 p：Aa 面板的字級用 !important 放大 article 裡的 p，卡片說明會比卡片標題還大
 
   const plaqueChildren: ElementContent[] = [
-    el(titleTag, { className: ["bwz-ia-title"] }, [titleLink]),
+    el("h4", { className: ["bwz-ia-title"] }, [titleLink]),
     el("div", { className: ["bwz-ia-desc"] }, [site.description]),
   ]
   if (deep) {
     plaqueChildren.push(el("div", { className: ["bwz-ia-deep"] }, [deep.label]))
-  }
-  if (options.wide) {
-    plaqueChildren.push(...coverageCells(site))
   }
 
   return el("article", { className: ["bwz-ia-frame"] }, [
@@ -254,7 +211,7 @@ export function buildTopLine(sites: readonly InteractiveSite[]): Element {
 
 export function buildChapterCard(
   sites: readonly InteractiveSite[],
-  slug: string,
+  base: string,
   ref: ChapterRef,
 ): ElementContent[] {
   const heading = el("h3", { id: WORDS.interactive }, [
@@ -266,11 +223,12 @@ export function buildChapterCard(
     "aria-labelledby": WORDS.interactive,
   }, [
     el("div", { className: ["bwz-ia-wall"] }, [
-      ...sites.map((site) => buildFrame(site, slug, { chapter: ref })),
+      ...sites.map((site) => buildFrame(site, ref)),
     ]),
     el("a", {
       className: ["bwz-ia-all"],
-      href: relativePath(slug, "appendix/website/"),
+      href: `${base}/`,
+      dataRouterIgnore: "",
     }, [WORDS.allSites]),
   ])
   return [heading, txt("\n"), section]
@@ -385,131 +343,6 @@ function verseListRootIndex(root: Root): number | null {
   return selected.verseListIndex === null ? null : rootIndices[selected.verseListIndex]
 }
 
-function hallHeading(title: string): Element {
-  return el("h2", { className: ["bwz-ia-hall"], id: title }, [
-    el("span", {}, [title]),
-  ])
-}
-
-function chapterMarker(
-  slug: string,
-  existingSlugs: ReadonlySet<string>,
-  book: ReturnType<typeof axisGroups>[number]["book"],
-  chapters: number[],
-): Element {
-  const firstSlug = chapterSlug(book, chapters[0])
-  const label = `${book.name} ${formatRanges(chapters)}${WORDS.chapterUnit}`
-  const props: Element["properties"] = { className: ["bwz-ia-ch"] }
-  if (!existingSlugs.has(firstSlug)) return el("span", props, [label])
-  return el("a", { ...props, href: relativePath(slug, firstSlug) }, [label])
-}
-
-/** 書卷在長軸上的錨點 id；書卷列的連結和捲動腳本（interactiveRail.inline.ts）都靠它對應。 */
-export function bookAnchorId(bookNum: number): string {
-  return `bwz-ia-b-${bookNum}`
-}
-
-/** 長軸上方的書卷列：只列「有網站的書卷」，網站變多時列隨之變長，不必手動維護。
- *  純連結，沒有腳本也能跳；捲動高亮與手機吸頂位置由 interactiveRail.inline.ts 補上。 */
-function buildRail(groups: ReturnType<typeof axisGroups>): Element {
-  const chips = groups.map(({ book }) =>
-    el("li", {}, [
-      el("a", {
-        className: ["bwz-ia-rail-chip"],
-        href: `#${bookAnchorId(book.num)}`,
-        "aria-label": book.name,
-        title: book.name,
-        dataBook: String(book.num),
-      }, [
-        el("span", { className: ["bwz-ia-rail-s"], "aria-hidden": "true" }, [book.short]),
-        el("span", { className: ["bwz-ia-rail-f"], "aria-hidden": "true" }, [book.name]),
-      ]),
-    ]),
-  )
-  return el("nav", { className: ["bwz-ia-rail"], "aria-label": WORDS.railLabel }, [
-    el("ol", {}, chips),
-  ])
-}
-
-function buildAxis(
-  sites: readonly InteractiveSite[],
-  slug: string,
-  existingSlugs: ReadonlySet<string>,
-): Element | null {
-  const groups = axisGroups(sites)
-  if (!groups.length) return null
-
-  const items: Element[] = []
-  let stopIndex = 0
-  for (const group of groups) {
-    items.push(el("li", { className: ["bwz-ia-book"], id: bookAnchorId(group.book.num) }, [
-      el("span", { className: ["bwz-ia-book-name"] }, [group.book.name]),
-    ]))
-    for (const item of group.items) {
-      const side = stopIndex % 2 === 0 ? "bwz-ia-l" : "bwz-ia-r"
-      items.push(el("li", { className: ["bwz-ia-stop", side] }, [
-        chapterMarker(slug, existingSlugs, group.book, item.chapters),
-        buildFrame(item.site, slug),
-      ]))
-      stopIndex += 1
-    }
-  }
-
-  return el("div", { className: ["bwz-ia-scroll"] }, [
-    buildRail(groups),
-    el("span", { className: ["bwz-ia-rod"], "aria-hidden": "true" }),
-    el("ol", { className: ["bwz-ia-axis"] }, items),
-    el("span", { className: ["bwz-ia-rod"], "aria-hidden": "true" }),
-  ])
-}
-
-export function buildHub(
-  sites: readonly InteractiveSite[],
-  slug: string,
-  existingSlugs: ReadonlySet<string>,
-): Element {
-  const children: ElementContent[] = [
-    el("p", { className: ["bwz-ia-intro"] }, [WORDS.intro]),
-  ]
-  const wide = wideSites(sites)
-  if (wide.length) {
-    children.push(
-      hallHeading(WORDS.wideHeading),
-      el("div", { className: ["bwz-ia-wall"] }, [
-        ...wide.map((site) => buildFrame(site, slug, { wide: true })),
-      ]),
-    )
-  }
-
-  const axis = buildAxis(sites, slug, existingSlugs)
-  if (axis) children.push(hallHeading(WORDS.axisHeading), axis)
-
-  return el("div", { className: ["bwz-ia-hub"] }, children)
-}
-
-function applyHub(root: Root, ctx: InteractiveHastContext): boolean {
-  if (hasTopLevelClass(root, "bwz-ia-hub")) return false
-
-  const firstH1 = root.children.findIndex(
-    (node) => node.type === "element" && node.tagName === "h1",
-  )
-  const sourceStart = firstH1 < 0 ? 0 : firstH1 + 1
-  const preserved = root.children.slice(0, sourceStart)
-  // 文章的第一層是 ElementContent；保留原節點實體與順序，供折疊後的來源清單使用。
-  const sourceChildren = root.children.slice(sourceStart) as ElementContent[]
-  const source = el("details", { className: ["bwz-ia-source"] }, [
-    el("summary", {}, [WORDS.sourceHeading]),
-    ...sourceChildren,
-  ])
-
-  root.children = [
-    ...preserved,
-    buildHub(ctx.registry.sites, ctx.slug, ctx.existingSlugs),
-    source,
-  ]
-  return true
-}
-
 function applyChapter(
   root: Root,
   ctx: InteractiveHastContext,
@@ -524,7 +357,7 @@ function applyChapter(
   removeStrayInteractiveList(root)
   const verseIndex = verseListRootIndex(root)
   const placement = findCardPlacement(root, verseIndex)
-  insertChapterCard(root, placement, buildChapterCard(sites, ctx.slug, ref))
+  insertChapterCard(root, placement, buildChapterCard(sites, ctx.registry.base, ref))
 
   // 小卡插入會改變索引，重新描述節點才能把上方一行緊貼經文清單。
   const currentVerseIndex = verseListRootIndex(root)
@@ -536,8 +369,6 @@ function applyChapter(
 
 /** 依頁面種類就地修改 root.children；其他頁面完全不動。 */
 export function applyInteractiveSites(root: Root, ctx: InteractiveHastContext): boolean {
-  if (ctx.slug === HUB_SLUG) return applyHub(root, ctx)
-
   const parsed = parseBookSlug(ctx.slug)
   if (!parsed || parsed.kind !== "chapter" || parsed.chapter === undefined) return false
   return applyChapter(root, ctx, { book: parsed.book.num, chapter: parsed.chapter })

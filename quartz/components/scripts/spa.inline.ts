@@ -8,12 +8,14 @@ const NODE_TYPE_ELEMENT = 1
 let announcer = document.createElement("route-announcer")
 const isElement = (target: EventTarget | null): target is Element =>
   (target as Node)?.nodeType === NODE_TYPE_ELEMENT
+// 同一個網域底下還有別的網站（互動網站在 /Bible_interactive_zh/），那些網址要照一般連結開啟，不能塞進本站的外框。
 const isLocalUrl = (href: string) => {
   try {
     const url = new URL(href)
-    if (window.location.origin === url.origin) {
-      return true
-    }
+    if (window.location.origin !== url.origin) return false
+    const base = (document.body.dataset.basepath ?? "").replace(/\/+$/, "")
+    const inBase = (path: string) => path === base || path.startsWith(`${base}/`)
+    return !inBase(window.location.pathname) || inBase(url.pathname)
   } catch (e) {}
   return false
 }

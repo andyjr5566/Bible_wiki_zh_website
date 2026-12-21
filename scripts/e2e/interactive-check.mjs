@@ -1,9 +1,9 @@
 // 用法：node scripts/e2e/interactive-check.mjs <站台根網址> <profile 資料夾> [--full] [--shots <資料夾>]
 // test_content 站可跑基本檢查；--full 需要完整內容站，否則完整內容檢查會顯示 SKIP。
-// 這支腳本驗證 U-24 的使用者決策：從章節頁找到互動網站、依涵蓋經文探索網站，並能回到章節頁。
+// 驗證章節頁的互動網站提示、小卡、直達連結，以及首頁前往新站的入口。
 // 每個工作階段使用獨立的 Chrome 子程序，因為 helpers.mjs 的 finish() 會結束程序。
 import { spawnSync } from "node:child_process"
-import { mkdirSync } from "node:fs"
+import { mkdirSync, readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { clickSel, open, scrollY, sleep, waitFor } from "../../plugins/verse-return/e2e/helpers.mjs"
@@ -30,7 +30,7 @@ const exodus12 = chapterPath("02-出埃及記", "第12章")
 const exodus25 = chapterPath("02-出埃及記", "第25章")
 const leviticus16 = chapterPath("03-利未記", "第16章")
 const deuteronomy1 = chapterPath("05-申命記", "第1章")
-const siteHub = "/appendix/website/"
+const siteHub = JSON.parse(readFileSync(new URL("../../config/interactive-sites.json", import.meta.url), "utf8")).base.replace(/\/$/, "") + "/"
 
 function parseJson(value) {
   if (typeof value !== "string") return {}
@@ -72,17 +72,6 @@ async function saveAt(s, session, name, selector, offset) {
   return true
 }
 
-async function saveTop(s, session, name) {
-  if (!shotsDir) return false
-  await s.ev(`window.scrollTo({ top: 0, behavior: "instant" })`)
-  await sleep(300)
-  mkdirSync(resolve(shotsDir), { recursive: true })
-  const file = join(resolve(shotsDir), `${session}-${name}.png`)
-  await s.saveShot(file)
-  console.log(`SHOT  ${file} scrollY=${await scrollY(s)}`)
-  return true
-}
-
 async function captureChapter6(s, session) {
   if (!shotsDir) return
   await s.go(chapter6, 4500)
@@ -94,10 +83,6 @@ async function captureChapter6(s, session) {
 async function captureFullPages(s, session) {
   if (!shotsDir) return
 
-  await s.go(siteHub, 4500)
-  await waitFor(s, `!!document.querySelector(".bwz-ia-hub")`, 6000)
-  await saveTop(s, session, "總入口頂端")
-  await saveAt(s, session, "總入口長軸", ".bwz-ia-axis", 100)
 
   await s.go(exodus12, 4500)
   await waitFor(s, `!!document.querySelector("article")`, 6000)
@@ -310,7 +295,7 @@ async function inspectHome(s) {
         inOrder: positions.every((index) => index >= 0) &&
           positions[0] < positions[1],
         interactiveHref: href,
-        interactiveHrefOk: href.includes("appendix/website"),
+        interactiveHrefOk: href === ${JSON.stringify(siteHub)} && interactive.hasAttribute("data-router-ignore"),
       })
     })()`),
   )
@@ -448,108 +433,6 @@ async function inspectDeuteronomy1(s) {
   )
 }
 
-async function inspectHub(s) {
-  await s.go(siteHub, 4500)
-  await waitFor(s, `!!document.querySelector(".bwz-ia-hub")`, 6000)
-
-  const state = parseJson(
-    await s.ev(`(() => {
-      const hub = document.querySelector(".bwz-ia-hub")
-      const hall = hub?.querySelector('h2[id="貫穿好幾卷書"]')
-      const wall = hall?.nextElementSibling?.matches(".bwz-ia-wall") ? hall.nextElementSibling : null
-      const frames = [...(wall?.querySelectorAll(".bwz-ia-frame") ?? [])]
-      const firstTitle = frames[0]?.querySelector(".bwz-ia-title")?.textContent.trim() ?? ""
-      const law = frames.find((frame) => frame.textContent.includes("摩西五經的律法"))
-      const cells = law?.querySelectorAll(".bwz-ia-cell").length ?? 0
-      const books = [...document.querySelectorAll(".bwz-ia-axis .bwz-ia-book")].map((item) =>
-        item.querySelector(".bwz-ia-book-name")?.textContent.trim() ?? item.textContent.trim(),
-      )
-      const stops = [...document.querySelectorAll(".bwz-ia-axis .bwz-ia-stop")].map((item) =>
-        item.classList.contains("bwz-ia-l") ? "l" : item.classList.contains("bwz-ia-r") ? "r" : "?",
-      )
-      const source = document.querySelector("details.bwz-ia-source")
-      return JSON.stringify({
-        hubExists: Boolean(hub),
-        wallCount: frames.length,
-        firstTitle,
-        lawHasFiveCells: cells === 5,
-        books,
-        stops,
-        sourceExists: Boolean(source),
-        sourceClosed: Boolean(source && source.open === false),
-        sourceHasList: Boolean(source?.querySelector("ul") && source.querySelector("ul a[href]")),
-        h1Count: [...document.querySelectorAll("h1")].filter((h) => h.offsetParent !== null).length,
-      })
-    })()`),
-  )
-
-  check(s, "總入口存在", state.hubExists)
-  check(s, "貫穿好幾卷書的牆有三張卡", state.wallCount === 3, `數量=${state.wallCount}`)
-  check(
-    s,
-    "總入口第一張卡是摩西五經的律法",
-    state.firstTitle.includes("摩西五經的律法"),
-    state.firstTitle,
-  )
-  check(s, "摩西五經律法卡有五格涵蓋資料", state.lawHasFiveCells)
-  const expectedBooks = ["創世記", "出埃及記", "利未記", "民數記"]
-  check(
-    s,
-    "長軸書卷依序包含創世記至民數記",
-    expectedBooks.every((book, index) => state.books[index] === book),
-    state.books.join("、"),
-  )
-  // 停靠點數量跟內容走：2026-10-27 加入「至於我和我家」（約書亞記 24）後是 7 站，不能寫死個數。
-  // 要守的是規格「從左邊開始、依序左右交錯」；至少 6 站則避免少站時仍然通過。
-  const expectedSides = state.stops.map((_, index) => (index % 2 === 0 ? "l" : "r"))
-  check(
-    s,
-    `長軸停靠點左右交錯（${state.stops.length} 站，至少 6 站、從左開始依序交錯）`,
-    state.stops.length >= 6 && JSON.stringify(state.stops) === JSON.stringify(expectedSides),
-    state.stops.join("、"),
-  )
-  check(
-    s,
-    "原依章節清單收在預設收起的 details 裡",
-    state.sourceExists && state.sourceClosed && state.sourceHasList,
-  )
-  check(s, "總入口只有一個看得到的 h1（頁面標題 h1 本來就隱藏，第 3 批 B3-3）", state.h1Count === 1, `數量=${state.h1Count}`)
-}
-
-async function inspectSpa(s) {
-  await s.go("/?skip=1", 4500)
-  await waitFor(s, `!!document.querySelector(".bwz-hub-links")`, 6000)
-
-  const clickedHubLink = await s.ev(`!!document.querySelector('.bwz-hub-links a[href*="appendix/website"]')`)
-  check(s, "首頁有可點擊的互動網站入口", clickedHubLink)
-  const hubClicked = clickedHubLink
-    ? await clickSel(s, '.bwz-hub-links a[href*="appendix/website"]')
-    : false
-  check(s, "點擊首頁互動網站入口", hubClicked)
-
-  const hubReady = hubClicked
-    ? await waitFor(s, `!!document.querySelector(".bwz-ia-hub")`, 6000)
-    : false
-  const pathOk = hubReady
-    ? await s.ev(`decodeURIComponent(location.pathname).includes("appendix/website")`)
-    : false
-  check(s, "SPA 換頁後到達互動網站總入口", Boolean(hubReady && pathOk), `path=${await s.ev("location.pathname")}`)
-
-  const firstAxisLink = hubReady
-    ? await s.ev(`!!document.querySelector(".bwz-ia-axis a.bwz-ia-ch")`)
-    : false
-  check(s, "總入口長軸有可點擊的第一個章節", firstAxisLink)
-  const axisClicked = firstAxisLink
-    ? await clickSel(s, ".bwz-ia-axis a.bwz-ia-ch")
-    : false
-  check(s, "點擊長軸第一個章節", axisClicked)
-
-  const lineReady = axisClicked
-    ? await waitFor(s, `!!document.querySelector(".bwz-ia-line")`, 6000)
-    : false
-  check(s, "SPA 換到章節頁後出現上方一行", Boolean(lineReady))
-}
-
 async function runBasicChecks(s, session) {
   await s.go(chapter6, 4500)
   await waitFor(s, `!!document.querySelector("article")`, 6000)
@@ -565,8 +448,6 @@ async function runFullChecks(s, session) {
   await inspectExodus25(s)
   await inspectLeviticus16(s)
   await inspectDeuteronomy1(s)
-  await inspectHub(s)
-  await inspectSpa(s)
   await captureFullPages(s, session)
 }
 

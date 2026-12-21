@@ -175,7 +175,6 @@ function Add-WebsiteTitles {
         @{ Path = 'INSTALL_MOBILE.md';   Title = 'Obsidian 手機版安裝說明'; Create = $false },
         @{ Path = 'README.md';           Title = '本站簡介';       Create = $false },
         @{ Path = 'appendix\index.md';   Title = '附錄';           Create = $false },
-        @{ Path = 'appendix\website\index.md'; Title = '互動網站'; Create = $false },
         @{ Path = 'link_folder\index.md'; Title = '知識節點';      Create = $true },
         @{ Path = '教學\index.md';        Title = '教學';          Create = $true }
     )
@@ -185,6 +184,19 @@ function Add-WebsiteTitles {
         if ($changed) { Write-Host "Added title '$($entry.Title)' to $($entry.Path)." }
     }
 }
+
+# 互動網站清單由新站產生，知識庫同步它的逐位元組複本。
+$sitesSrc = Join-Path $source 'appendix\website\sites.json'
+if (-not (Test-Path -LiteralPath $sitesSrc -PathType Leaf)) {
+    throw "Missing interactive site list: $sitesSrc"
+}
+$sitesConfig = Join-Path $repoPath 'config\interactive-sites.json'
+$sitesManifest = Get-Content -LiteralPath $sitesSrc -Raw -Encoding UTF8 | ConvertFrom-Json -ErrorAction Stop
+if ($sitesManifest.version -ne 1 -or -not $sitesManifest.base) {
+    throw "Invalid interactive site list: $sitesSrc"
+}
+$interactiveBase = $sitesManifest.base.TrimEnd('/')
+Copy-Item -LiteralPath $sitesSrc -Destination $sitesConfig -Force -ErrorAction Stop
 
 New-Item -ItemType Directory -Path $target -Force | Out-Null
 
@@ -201,7 +213,7 @@ foreach ($item in $items) {
                 #   video/            demo video (README links it through GitHub raw)
                 #   fhl_maps/texts/   raw map texts, not referenced by any page
                 #   fhl_maps build files (build.py and *.json indexes)
-                #   website/          interactive apps: handled below, never under content/
+                #   website/          only the opening page is published here
                 $fhl = Join-Path $itemPath 'fhl_maps'
                 $skipDirs = @(
                     (Join-Path $itemPath 'website'),
@@ -217,23 +229,14 @@ foreach ($item in $items) {
                     Remove-IfExists -Path (Join-Path $destination $skip.Substring($itemPath.Length).TrimStart('\', '/'))
                 }
 
-                # content/appendix/website keeps only the index page and the opening page
-                # that quartz/build.ts copies out. The apps themselves live in
-                # quartz/static/website (synced below); under content/ Quartz would turn
-                # every .md into a page and publish every source file as an asset.
+                # content/appendix/website 只保留首頁開場頁。
                 $websiteSrc = Join-Path $itemPath 'website'
                 $websiteDst = Join-Path $destination 'website'
-                $indexSrc = Join-Path $websiteSrc 'index.md'
                 $openingSrc = Join-Path $websiteSrc '.opening'
-                if (-not (Test-Path -LiteralPath $indexSrc) -or -not (Test-Path -LiteralPath $openingSrc)) {
-                    throw "appendix/website must contain index.md and .opening: $websiteSrc"
+                if (-not (Test-Path -LiteralPath $openingSrc)) {
+                    throw "Missing opening page: $openingSrc"
                 }
-                New-Item -ItemType Directory -Path $websiteDst -Force | Out-Null
-                Copy-Item -LiteralPath $indexSrc -Destination $websiteDst -Force
                 Sync-WithRobocopy -SourcePath $openingSrc -DestinationPath (Join-Path $websiteDst '.opening') -Mirror
-                Get-ChildItem -LiteralPath $websiteDst -Force |
-                    Where-Object { $_.Name -notin @('index.md', '.opening') } |
-                    Remove-Item -Recurse -Force
 
                 Get-ChildItem -LiteralPath $destination -Recurse -Directory -Force -Filter '__pycache__' -ErrorAction SilentlyContinue |
                     Remove-Item -Recurse -Force
@@ -297,98 +300,27 @@ if (Test-Path $rulesTxtPath) {
     Write-Host 'Generated quartz/static/collapse-rules.json from config/collapse-rules.txt.'
 }
 
-# ── Sync static website assets to quartz/static/website ────────
-$websiteSource = Join-Path $source 'appendix\website'
-$staticWebsiteTarget = Join-Path $repoPath 'quartz\static\website'
-
-if (Test-Path $websiteSource) {
-    # quartz/static/website is the CI build workspace for the interactive apps
-    # (npm ci + vite build, then only each app's dist/ is copied into public/).
-    # It needs the Vite project, never the working material around it:
-    #   tools/ lab/ review/ .vite/   dev scripts, scene lab, screenshots, cache
-    #   collect/ scripts/blender/     source material and Blender scene scripts (large; not needed to build)
-    #   design/ 示意稿/              design screenshots and mockups (large; not needed to build)
-    #   GOAL*/HANDOFF/SPEC/README/位置考證 .md   notes for whoever builds the app
-    #   .opening/ (served from content/) and the top-level index.md (served from content/)
-    $devDirNames = @('tools', 'lab', 'review', '.vite', 'collect', 'scripts\blender', 'design', '示意稿')
-    $devFilePatterns = @('GOAL*.md', 'HANDOFF.md', 'SPEC.md', 'README.md', '位置考證.md')
-    $skipDirs = @((Join-Path $websiteSource '.opening'))
-    $skipFiles = @((Join-Path $websiteSource 'index.md'))
-    $appDirs = Get-ChildItem -LiteralPath $websiteSource -Directory |
-        Where-Object { $_.Name -notin @('.opening', '__pycache__') } |
-        ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -Directory }
-    foreach ($app in $appDirs) {
-        foreach ($name in $devDirNames) { $skipDirs += (Join-Path $app.FullName $name) }
-        foreach ($pattern in $devFilePatterns) {
-            # robocopy rejects wildcards inside a path, so expand to the real file names.
-            Get-ChildItem -LiteralPath $app.FullName -File -Force |
-                Where-Object { $_.Name -like $pattern } |
-                ForEach-Object { $skipFiles += $_.FullName }
-        }
-    }
-    Sync-WithRobocopy -SourcePath $websiteSource -DestinationPath $staticWebsiteTarget -Mirror -ExcludeDir $skipDirs -ExcludeFile $skipFiles
-
-    Remove-IfExists -Path (Join-Path $staticWebsiteTarget '.opening')
-    Remove-IfExists -Path (Join-Path $staticWebsiteTarget 'index.md')
-    Remove-IfExists -Path (Join-Path $staticWebsiteTarget '__pycache__')
-    $staleApps = Get-ChildItem -LiteralPath $staticWebsiteTarget -Directory |
-        Where-Object { $_.Name -notin @('.opening', '__pycache__') } |
-        ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -Directory }
-    foreach ($app in $staleApps) {
-        foreach ($name in $devDirNames) { Remove-IfExists -Path (Join-Path $app.FullName $name) }
-        foreach ($pattern in $devFilePatterns) {
-            Get-ChildItem -LiteralPath $app.FullName -File -Force |
-                Where-Object { $_.Name -like $pattern } |
-                Remove-Item -Force
-        }
-    }
-    Write-Host 'Static website assets synced to quartz/static/website.'
-}
-
-# ── Auto-transform appendix/website links in content .md files ──
-# 互動網站（家譜等）的連結若寫成相對路徑，Quartz 建置時會把 # 後面的部分當成頁內標題來 slug 化
-# （例如 #p=%E4%BF%9D%E7%BE%85 會變成 #p保羅），互動網站讀不到 #p=<人物代號>，點了不會跳到人物。
-# Quartz 不會改寫完整網址（https://...），所以含 # 的連結改用完整網址；baseUrl 從 quartz.config.yaml 讀。
-# 讀不到時退回相對寫法（同步不會失敗），只是該連結的 # 錨點可能失效。
-$siteBaseUrl = $null
-try {
-    $baseUrlLine = Get-Content -LiteralPath (Join-Path $repoPath 'quartz.config.yaml') -Encoding UTF8 -ErrorAction Stop |
-        Where-Object { $_ -match '^\s*baseUrl:' } | Select-Object -First 1
-    if ($baseUrlLine) {
-        $baseUrl = ($baseUrlLine -replace '^\s*baseUrl:\s*', '').Trim().Trim([char]'"', [char]"'").Trim().TrimEnd('/')
-        if ($baseUrl) { $siteBaseUrl = "https://$baseUrl" }
-    }
-} catch {
-    $siteBaseUrl = $null
-}
-if (-not $siteBaseUrl) {
-    Write-Host 'WARNING: baseUrl not found in quartz.config.yaml; links with # fall back to relative paths (the #p= anchor may break).'
-}
-
+# ── 新站的 Markdown 連結開在新分頁，保留 query 與 hash ──
+$escapedBase = [regex]::Escape($interactiveBase)
+# 同時支援一般網址與 Obsidian 的 <網址> 形式，並保留網址裡成對的括號。
+$plainHref = '(?<href>' + $escapedBase + '(?=[/?#)])(?:[^()\s<>]|\((?<depth>)|\)(?<-depth>))*(?(depth)(?!)))'
+$angleHref = '<(?<href>' + $escapedBase + '(?=[/?#>])[^<>\r\n]*)>'
+$interactivePattern = '\[([^\]\r\n]+)\]\((?:' + $plainHref + '|' + $angleHref + ')\)'
 Get-ChildItem -Path $target -Recurse -Filter *.md | ForEach-Object {
     $filePath = $_.FullName
-    $fileContent = Get-Content -Path $filePath -Raw -Encoding UTF8
+    $fileContent = Get-Content -LiteralPath $filePath -Raw -Encoding UTF8
     if ($fileContent -match 'appendix/website/') {
-        $relDir = [System.IO.Path]::GetDirectoryName($filePath).Substring($target.Length).TrimStart('\', '/')
-        $depth = if ($relDir.Length -gt 0) { ($relDir -split '[\\/]').Count } else { 0 }
-        # Quartz 發佈時會自己依頁面深度重算相對路徑，只認開頭的一個 "../"；
-        # 依層數累加 ".." 會在深度 2 以上（例如 appendix/website/index.md）多跳出站台根目錄而 404。
-        $prefix = if ($depth -gt 0) { '..' } else { '.' }
-
-        # 同時支援一般形式 (path) 與角括號形式 (<path>)：Obsidian 對含中文或空白的路徑會寫成角括號，
-        # 不認得的話連結不會被轉換，網站上點了就是 404。路徑與前綴都不跨過 ")"、"<"、">"，避免同一行多個連結互相吞掉。
-        $updated = [regex]::Replace($fileContent, '\[([^\]]+)\]\(<?(?:\./)?(?:[^)<>\r\n]*?/)?appendix/website/([^)<>\r\n]+)>?\)', {
+        Write-Warning "舊互動網站連結：$filePath"
+    }
+    if ($fileContent) {
+        $updated = [regex]::Replace($fileContent, $interactivePattern, {
             param($match)
-            $title = $match.Groups[1].Value
-            $relPath = $match.Groups[2].Value
-            # 含 # 的連結用完整網址（見上方說明），並加 class 讓樣式藏掉 Quartz 加的外部連結箭頭。
-            if ($siteBaseUrl -and $relPath.Contains('#')) {
-                return "<a href=""$siteBaseUrl/static/website/$relPath"" class=""bwz-site-link"" target=""_blank"">$title</a>"
-            }
-            return "<a href=""$prefix/static/website/$relPath"" target=""_blank"">$title</a>"
+            $title = [System.Net.WebUtility]::HtmlEncode($match.Groups[1].Value)
+            $href = [System.Net.WebUtility]::HtmlEncode($match.Groups['href'].Value)
+            return "<a href=""$href"" class=""bwz-site-link"" target=""_blank"" rel=""noopener"">$title</a>"
         })
         if ($updated -ne $fileContent) {
-            Set-Content -Path $filePath -Value $updated -Encoding UTF8
+            Set-Content -LiteralPath $filePath -Value $updated -Encoding UTF8
         }
     }
 }

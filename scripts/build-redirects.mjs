@@ -22,7 +22,7 @@ export function redirectHtml(url) {
   <script>location.replace(${scriptUrl} + location.search + location.hash)</script>
   <noscript><meta http-equiv="refresh" content="0; url=${href}"></noscript>
 </head>
-<body><h1>這個網頁搬家了</h1><p><a href="${href}">前往新的互動網站</a></p></body>
+<body><h1>這個網頁搬家了</h1><p><a href="${href}" data-router-ignore>前往新的互動網站</a></p></body>
 </html>
 `
 }

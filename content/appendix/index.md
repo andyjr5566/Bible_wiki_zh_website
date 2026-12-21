@@ -18,4 +18,5 @@ title: 附錄
 
 ## 互動網站
 
-- [[appendix/website/index.md|互動網站索引]]
+- <a href="https://andyjr5566.github.io/Bible_interactive_zh/" class="bwz-site-link" target="_blank" rel="noopener">互動網站索引</a>
+

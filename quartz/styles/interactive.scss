@@ -1,15 +1,10 @@
 /* ==========================================================================
-   互動網站探索中心的樣式（第 8 批，使用者決策 U-24）
+   章節頁互動網站的樣式（使用者決策 U-24）
 
-   用在三個地方：
-   1. 總入口頁（附錄 › 互動網站）：上段「貫穿好幾卷書」的畫框卡片牆（附涵蓋表），下段「依經文的位置」的經卷長軸。
-   2. 章節頁經文正上方的一行提示（.bwz-ia-line），點了捲到頁面最下面。
-   3. 章節頁最下面的封面小卡（.bwz-ia-chapter），取代筆記庫產生的舊清單。
+   經文正上方的一行提示（.bwz-ia-line），點了捲到下方封面小卡（.bwz-ia-chapter）。
    HTML 是建置時由 quartz/util/interactiveHast.ts 插進去的，class 一律 bwz-ia- 開頭；改 class 名稱要兩邊一起改。
 
-   外觀是使用者看過樣稿後選定的：卡片像掛在牆上的畫（封面在上、名稱與說明在下），
-   依經文位置排的那段像攤開的經卷（一支木軸串起各書卷）。使用者要求比一般卡片有藝術感，但以好用為準，
-   所以裝飾只有段落標題的花飾和木軸，其餘維持素雅。
+   外觀是使用者看過樣稿後選定的，卡片封面在上、名稱與說明在下。
 
    寫法上的幾個「為什麼」：
    - 這個檔案由 custom.scss 最上面 @use 進來，和 custom.scss 一樣不在 cascade layer 裡。
@@ -19,11 +14,11 @@
    - 例外是封面：封面圖本身是深色畫面，圖框底色和書法封面（網站還沒拍封面圖時的備用）固定用深色，不隨主題變。
    - 站台的 Aa「字級」設定是用分層的 !important 設在 article 的 p／li 上，這裡蓋不過；
      所以卡片裡若是 <p>，使用者調過字級後會跟著變。標題、標籤用 rem 自己設，不受影響。
-   - 只有「上方一行」和「全部互動網站 →」是獨立的點擊目標，所以只有它們（和收合清單的標題）保證 44px 高；
+   - 只有「上方一行」和「全部互動網站 →」是獨立的點擊目標，所以只有它們保證 44px 高；
      卡片的封面和名稱本身就夠大。
    ========================================================================== */
 
-// 桌機版面的分界：牆變兩欄、經卷長軸改成置中左右交錯。手機（含平板直立）一欄。只在這裡定義一次。
+// 桌機卡片牆兩欄，手機（含平板直立）一欄。
 $bwz-ia-wide: 900px;
 
 // 動態效果（封面放大）的條件：只給有滑鼠的裝置，而且使用者沒有要求減少動態效果
@@ -32,13 +27,11 @@ $bwz-ia-motion: "(hover: hover) and (prefers-reduced-motion: no-preference)";
 /* ---------- 共用：連結、只給螢幕閱讀器的字、新分頁圖示 ---------- */
 
 /* 站台的連結底色與底線（主題和 custom.scss 的 article a）在卡片裡不要。
-   只處理自己產生的連結（卡片、章號標籤、「全部互動網站」、上方一行），不碰頁尾收合清單裡筆記庫原本的連結。
+   只處理自己產生的連結（卡片、「全部互動網站」、上方一行）。
    :where() 讓卡片內的連結權重是 0，下面各元件自己設的 color 等不會被它蓋掉 */
 :where(.bwz-ia-frame) a,
-.bwz-ia-ch,
 .bwz-ia-all,
-.bwz-ia-line,
-.bwz-ia-rail-chip {
+.bwz-ia-line {
   text-decoration: none;
   background: none;
 }
@@ -117,7 +110,7 @@ $bwz-ia-motion: "(hover: hover) and (prefers-reduced-motion: no-preference)";
   }
 }
 
-/* ---------- 畫框卡片（總入口的牆、長軸、章節頁小卡共用） ---------- */
+/* ---------- 章節頁畫框卡片 ---------- */
 
 .bwz-ia-wall {
   display: grid;
@@ -217,7 +210,7 @@ $bwz-ia-motion: "(hover: hover) and (prefers-reduced-motion: no-preference)";
   writing-mode: vertical-rl;
 }
 
-/* 名牌：名稱、說明、（章節頁）直達說明、（總入口）涵蓋表 */
+/* 名牌：名稱、說明、直達說明 */
 .bwz-ia-plaque {
   padding: 0.7rem 0.3rem 0.9rem;
 }
@@ -267,60 +260,6 @@ $bwz-ia-motion: "(hover: hover) and (prefers-reduced-motion: no-preference)";
   letter-spacing: normal;
 }
 
-/* ---------- 涵蓋表（總入口的跨卷網站）：只放有涵蓋的書卷，所以每一格都是亮的 ---------- */
-
-.bwz-ia-cells {
-  --bwz-ia-cell-size: 38px;
-
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 0.5rem;
-}
-
-.bwz-ia-cell {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-width: var(--bwz-ia-cell-size);
-  height: var(--bwz-ia-cell-size);
-  border: 1px solid color-mix(in srgb, var(--secondary) 55%, transparent);
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--secondary) 16%, transparent);
-  color: var(--bwz-accent-strong, var(--secondary));
-  font-size: 0.8rem;
-  line-height: 1.1;
-}
-
-.bwz-ia-cell-b {
-  font-weight: 700;
-}
-
-.bwz-ia-cell-n {
-  font-size: 0.7rem;
-}
-
-.bwz-ia-legend {
-  margin: 0.35rem 0 0;
-  color: var(--darkgray);
-  font-size: 0.75rem;
-  line-height: 1.4;
-  letter-spacing: normal;
-}
-
-/* ---------- 總入口頁 ---------- */
-
-.bwz-ia-hub {
-  margin-top: 0.5rem;
-}
-
-.bwz-ia-intro {
-  margin: 0 0 1.25rem;
-  color: var(--darkgray);
-}
-
 /* 段落標題：左右各一條細線，文字兩側有花飾（純裝飾，用 CSS 產生，螢幕閱讀器不會讀） */
 .bwz-ia-hall {
   display: flex;
@@ -346,369 +285,6 @@ $bwz-ia-motion: "(hover: hover) and (prefers-reduced-motion: no-preference)";
     margin: 0 0.5em;
     font-size: 0.7em;
     opacity: 0.8;
-  }
-}
-
-/* ---------- 經卷長軸（依經文的位置） ---------- */
-
-.bwz-ia-scroll {
-  --bwz-ia-wood: color-mix(in srgb, #7a4e24 70%, var(--light));
-  // 桌機版：停靠點離中軸的距離（停靠點寬度和圓點位置都從這個算）
-  --bwz-ia-gap: 1.6rem;
-
-  position: relative;
-  padding: 0.25rem 0;
-}
-
-/* ---------- 書卷列：長軸上方跟著捲動的快速跳轉 ----------
-   網站變多、長軸變長時，讀者不必一路往下滑，點書卷就到。只列有網站的書卷（interactiveHast 依資料產生）。
-   sticky 貼在長軸容器裡，捲過長軸就跟著離開，不會一直占著畫面（手機尤其不浪費）。
-   top 由 interactiveRail.inline.ts 寫進 --bwz-ia-top：手機的工具列也貼頂，書卷列要排在它下面；桌機是 0。
-   平常每卷只顯示簡稱（一到兩個字，窄），捲到的那一卷展開成全名並填上強調色。
-   列太長放不下時可以橫向捲動（手機滑動，隱藏捲軸，高亮的那顆自動捲進視野），另外出現「全部」按鈕，點開看所有書卷。 */
-.bwz-ia-rail {
-  position: sticky;
-  top: var(--bwz-ia-top, 0px);
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin: 0 0 0.6rem;
-  padding: 0.2rem 0.25rem;
-  border-bottom: 1px solid var(--lightgray);
-  background: color-mix(in srgb, var(--light) 92%, transparent);
-  backdrop-filter: blur(6px);
-
-  /* 橫向捲動的是這一列；捲軸隱藏，放不下的部分靠「全部」按鈕看 */
-  ol {
-    display: flex;
-    flex: 1;
-    gap: 0.3rem;
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    overflow-x: auto;
-    list-style: none;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* 放得下就置中；放不下時 auto 變 0，從左邊開始 */
-    > li:first-child {
-      margin-left: auto;
-    }
-
-    > li:last-child {
-      margin-right: auto;
-    }
-  }
-
-  li {
-    flex: none;
-    margin: 0;
-    padding: 0;
-  }
-}
-
-/* 「全部」按鈕：列放不下時才由腳本顯示（沒有腳本就不會出現） */
-.bwz-ia-rail-all {
-  flex: none;
-  box-sizing: border-box;
-  min-height: 2.5rem;
-  padding: 0 0.8rem;
-  border: 1px solid var(--lightgray);
-  border-radius: 999px;
-  background: var(--light);
-  color: var(--dark);
-  font-family: var(--headerFont);
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-
-  &::after {
-    content: "▾";
-    margin-left: 0.3em;
-    font-size: 0.8em;
-  }
-
-  &[aria-expanded="true"]::after {
-    content: "▴";
-  }
-
-  &:hover {
-    border-color: var(--bwz-accent-strong, var(--secondary));
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--bwz-accent-strong, var(--secondary));
-    outline-offset: 2px;
-  }
-
-  &[hidden] {
-    display: none;
-  }
-}
-
-/* 「全部」面板：浮在書卷列下面，所有書卷以全名排好（太多時面板自己捲） */
-.bwz-ia-rail-panel {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  left: 0;
-  max-height: min(60vh, 28rem);
-  margin-top: 0.35rem;
-  padding: 0.6rem;
-  overflow-y: auto;
-  border: 1px solid var(--lightgray);
-  border-radius: 12px;
-  background: var(--light);
-  box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.4);
-
-  &[hidden] {
-    display: none;
-  }
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    margin: 0;
-    padding: 0;
-  }
-
-  /* 面板裡每顆都顯示全名；選擇器要比 .bwz-ia-rail-chip .bwz-ia-rail-f 更具體，不然會被它蓋掉 */
-  .bwz-ia-rail-chip .bwz-ia-rail-s {
-    display: none;
-  }
-
-  .bwz-ia-rail-chip .bwz-ia-rail-f {
-    display: inline;
-  }
-}
-
-.bwz-ia-rail-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-width: 2.5rem;
-  min-height: 2.5rem;
-  padding: 0 0.6rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  color: var(--darkgray);
-  font-family: var(--headerFont);
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-
-  &:hover {
-    border-color: var(--lightgray);
-    color: var(--dark);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--bwz-accent-strong, var(--secondary));
-    outline-offset: 2px;
-  }
-
-  .bwz-ia-rail-f {
-    display: none;
-  }
-
-  &[aria-current="true"] {
-    border-color: var(--bwz-accent-strong, var(--secondary));
-    background: var(--bwz-accent-strong, var(--secondary));
-    color: var(--light);
-
-    .bwz-ia-rail-s {
-      display: none;
-    }
-
-    .bwz-ia-rail-f {
-      display: inline;
-    }
-  }
-}
-
-@media #{$bwz-ia-motion} {
-  .bwz-ia-rail-chip {
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  }
-}
-
-@media print {
-  .bwz-ia-rail {
-    display: none;
-  }
-}
-
-/* 沒有腳本時點書卷用瀏覽器內建的跳轉：標題要讓開書卷列（有腳本時由腳本自己算位置） */
-.bwz-ia-book {
-  scroll-margin-top: 5rem;
-}
-
-/* 上下兩支木軸 */
-.bwz-ia-rod {
-  display: block;
-  height: 12px;
-  margin: 0 -6px;
-  border-radius: 6px;
-  background: linear-gradient(var(--bwz-ia-wood), color-mix(in srgb, var(--bwz-ia-wood) 70%, #000));
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
-}
-
-.bwz-ia-axis {
-  position: relative;
-  margin: 0;
-  padding: 1rem 0 1rem 40px;
-  background: color-mix(in srgb, var(--light) 55%, transparent);
-  list-style: none;
-
-  /* 手機：軸在左邊，圓點對在 x = 20px 這條線上 */
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 18.5px;
-    width: 3px;
-    border-radius: 2px;
-    background: color-mix(in srgb, var(--secondary) 45%, transparent);
-  }
-}
-
-/* 書卷：軸上的大圓點加書卷名 */
-.bwz-ia-book {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0.4rem 0 0.6rem;
-  padding: 0;
-
-  /* 圓點垂直對在書卷名那一行的正中間（書卷名 1.2rem、行高 1.5；圓點高 16px） */
-  &::before {
-    content: "";
-    position: absolute;
-    top: calc(1.2rem * 1.5 / 2 - 8px);
-    left: -28px;
-    width: 16px;
-    height: 16px;
-    box-sizing: border-box;
-    border-radius: 50%;
-    background: var(--bwz-accent-strong, var(--secondary));
-    box-shadow: 0 0 0 4px var(--light);
-  }
-}
-
-.bwz-ia-book-name {
-  color: var(--dark);
-  font-family: var(--headerFont);
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-/* 停靠點：章號標籤加一張畫框，軸上有一個空心小圓點 */
-.bwz-ia-stop {
-  position: relative;
-  margin: 0 0 1rem;
-  padding: 0;
-
-  /* 圓點垂直對在章號標籤那一行的正中間（標籤字級 0.85rem、行高 1.88，小圓點高 10px） */
-  &::before {
-    content: "";
-    position: absolute;
-    top: calc(0.85rem * 1.88 / 2 - 5px);
-    left: -25px;
-    width: 10px;
-    height: 10px;
-    box-sizing: border-box;
-    border: 2px solid var(--bwz-accent-strong, var(--secondary));
-    border-radius: 50%;
-    background: var(--light);
-  }
-}
-
-/* 章號標籤（連到該卷第一章頁，頁面不存在時是 span） */
-.bwz-ia-ch {
-  display: block;
-  margin-bottom: 0.25rem;
-  color: var(--bwz-accent-strong, var(--secondary));
-  font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1.88;
-  letter-spacing: normal;
-}
-
-a.bwz-ia-ch:hover {
-  text-decoration: underline;
-}
-
-a.bwz-ia-ch:focus-visible {
-  outline: 2px solid var(--bwz-accent-strong, var(--secondary));
-  outline-offset: 2px;
-  border-radius: 3px;
-}
-
-/* 桌機：軸在正中間，停靠點左右交錯（interactiveHast 依序輪流給 bwz-ia-l／bwz-ia-r） */
-@media (min-width: $bwz-ia-wide) {
-  .bwz-ia-axis {
-    padding: 1.25rem 0;
-
-    &::before {
-      left: calc(50% - 1.5px);
-    }
-  }
-
-  .bwz-ia-book {
-    justify-content: center;
-    margin: 0.8rem 0;
-
-    /* 書卷名蓋住軸線，圓點不要 */
-    &::before {
-      display: none;
-    }
-  }
-
-  .bwz-ia-book-name {
-    position: relative;
-    padding: 0 0.75rem;
-    background: var(--light);
-  }
-
-  .bwz-ia-stop {
-    width: calc(50% - var(--bwz-ia-gap));
-
-    &.bwz-ia-r {
-      margin-left: auto;
-
-      &::before {
-        left: calc(-1 * var(--bwz-ia-gap) - 5px);
-      }
-    }
-
-    &.bwz-ia-l {
-      .bwz-ia-ch {
-        text-align: right;
-      }
-
-      &::before {
-        right: calc(-1 * var(--bwz-ia-gap) - 5px);
-        left: auto;
-      }
-    }
   }
 }
 
@@ -742,77 +318,7 @@ a.bwz-ia-ch:focus-visible {
   }
 }
 
-/* ---------- 總入口頁尾：原本筆記庫寫的清單，預設收合（內容不刪，只是退到後面） ---------- */
-
-.bwz-ia-source {
-  margin: 2.5rem 0 1rem;
-  border: 1px solid var(--lightgray);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--light) 60%, transparent);
-
-  > summary {
-    display: flex;
-    align-items: center;
-    box-sizing: border-box;
-    min-height: 44px;
-    padding: 0.5rem 1rem;
-    border-radius: 7px;
-    color: var(--bwz-accent-strong, var(--secondary));
-    font-family: var(--headerFont);
-    font-size: 1.05rem;
-    font-weight: 700;
-    list-style: none;
-    cursor: pointer;
-    user-select: none;
-
-    &::-webkit-details-marker {
-      display: none;
-    }
-
-    /* 和站上其他收合區段一樣的小箭頭（custom.scss 的 collapsible-title） */
-    &::before {
-      content: "";
-      flex-shrink: 0;
-      display: inline-block;
-      width: 0.38rem;
-      height: 0.38rem;
-      margin-right: 0.75rem;
-      border-right: 2px solid var(--bwz-accent-strong, var(--secondary));
-      border-bottom: 2px solid var(--bwz-accent-strong, var(--secondary));
-      transform: rotate(-45deg);
-      transition: transform 0.2s ease;
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--bwz-accent-strong, var(--secondary));
-      outline-offset: -2px;
-    }
-  }
-
-  &[open] > summary {
-    border-bottom: 1px solid var(--lightgray);
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-
-    &::before {
-      transform: rotate(45deg);
-      margin-top: -2px;
-    }
-  }
-
-  /* summary 以外的內容（筆記庫原本的清單）往內縮，不要貼著框線 */
-  > :not(summary) {
-    margin-right: 1rem;
-    margin-left: 1rem;
-  }
-
-  > :last-child {
-    margin-bottom: 0.5rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .bwz-ia-source > summary::before,
   .bwz-ia-line {
     transition: none;
   }

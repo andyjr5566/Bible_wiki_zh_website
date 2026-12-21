@@ -19,6 +19,8 @@ name: Smoke test (test_content)
       - "quartz.lock.json"
       - "test_content/**"
       - "scripts/semantic-index/**"
+      - "scripts/build-redirects*"
+      - "config/interactive-sites.json"
       - ".github/workflows/deploy.yml"
       - ".github/workflows/smoke.yml"
   pull_request:
@@ -31,6 +33,8 @@ name: Smoke test (test_content)
       - "quartz.lock.json"
       - "test_content/**"
       - "scripts/semantic-index/**"
+      - "scripts/build-redirects*"
+      - "config/interactive-sites.json"
       - ".github/workflows/deploy.yml"
       - ".github/workflows/smoke.yml"
   workflow_dispatch:
@@ -68,7 +72,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # 外掛的準備方式和正式部署一樣（共用腳本）；不建互動網站、不跑 build.py
+      # 外掛的準備方式和正式部署一樣（共用腳本）
       - name: Prepare Quartz plugins
         # 本地外掛清單與套用 dist 的外掛都在這支腳本裡（deploy.yml 與 smoke.yml 共用，新增外掛只改那裡）
         run: bash .github/scripts/prepare-plugins.sh
@@ -80,6 +84,9 @@ jobs:
           sed -i 's|baseUrl: andyjr5566.github.io/Bible_wiki_zh_website|baseUrl: localhost:8090/Bible_wiki_zh_website|' quartz.config.yaml
           grep -n "baseUrl" quartz.config.yaml
           npx quartz build -d test_content -o test_public
+
+      - name: Build interactive site redirects
+        run: node --import tsx scripts/build-redirects.mjs test_public
 
       - name: Restore semantic search model cache
         uses: actions/cache@v4

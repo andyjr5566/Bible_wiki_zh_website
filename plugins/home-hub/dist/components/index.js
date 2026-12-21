@@ -28,9 +28,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// ../../node_modules/inline-style-parser/cjs/index.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/inline-style-parser/cjs/index.js
 var require_cjs = __commonJS({
-  "../../node_modules/inline-style-parser/cjs/index.js"(exports, module) {
+  "../../../Bible_wiki_zh_website_quartz/node_modules/inline-style-parser/cjs/index.js"(exports, module) {
     var COMMENT_REGEX = /\/\*[^*]*\*+([^/*][^*]*\*+)*\//g;
     var NEWLINE_REGEX = /\n/g;
     var WHITESPACE_REGEX = /^\s*/;
@@ -166,9 +166,9 @@ var require_cjs = __commonJS({
   }
 });
 
-// ../../node_modules/style-to-object/cjs/index.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/style-to-object/cjs/index.js
 var require_cjs2 = __commonJS({
-  "../../node_modules/style-to-object/cjs/index.js"(exports) {
+  "../../../Bible_wiki_zh_website_quartz/node_modules/style-to-object/cjs/index.js"(exports) {
     var __importDefault = exports && exports.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
     };
@@ -199,9 +199,9 @@ var require_cjs2 = __commonJS({
   }
 });
 
-// ../../node_modules/style-to-js/cjs/utilities.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/style-to-js/cjs/utilities.js
 var require_utilities = __commonJS({
-  "../../node_modules/style-to-js/cjs/utilities.js"(exports) {
+  "../../../Bible_wiki_zh_website_quartz/node_modules/style-to-js/cjs/utilities.js"(exports) {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.camelCase = void 0;
     var CUSTOM_PROPERTY_REGEX = /^--[a-zA-Z0-9_-]+$/;
@@ -237,9 +237,9 @@ var require_utilities = __commonJS({
   }
 });
 
-// ../../node_modules/style-to-js/cjs/index.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/style-to-js/cjs/index.js
 var require_cjs3 = __commonJS({
-  "../../node_modules/style-to-js/cjs/index.js"(exports, module) {
+  "../../../Bible_wiki_zh_website_quartz/node_modules/style-to-js/cjs/index.js"(exports, module) {
     var __importDefault = exports && exports.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
     };
@@ -261,6 +261,9 @@ var require_cjs3 = __commonJS({
     module.exports = StyleToJS;
   }
 });
+
+// ../../quartz/util/interactiveSiteHome.ts
+var INTERACTIVE_SITE_HOME = "https://andyjr5566.github.io/Bible_interactive_zh/";
 
 // ../../config/bible-books.json
 var bible_books_default = {
@@ -841,7 +844,7 @@ function buildCatalog(slugs) {
     }
   }
   return BIBLE_BOOKS.map((book) => {
-    const foundChapters = [...chapters.get(book.num) ?? []].sort((a3, b3) => a3 - b3);
+    const foundChapters = [...chapters.get(book.num) ?? []].sort((a3, b2) => a3 - b2);
     const hasToc = toc.has(book.num);
     const hasIntro = intro.has(book.num);
     const status = foundChapters.length > 0 ? "ready" : hasToc || hasIntro ? "outline" : "empty";
@@ -874,7 +877,7 @@ function bookLinkSlug(entry) {
   return entry.hasIntro ? introSlug(entry.book) : void 0;
 }
 function openBooksSummary(catalog) {
-  const open = catalog.filter(isBookOpen).sort((a3, b3) => a3.book.num - b3.book.num);
+  const open = catalog.filter(isBookOpen).sort((a3, b2) => a3.book.num - b2.book.num);
   const runs = [];
   for (const entry of open) {
     const last = runs.at(-1);
@@ -896,9 +899,9 @@ l = { __e: function(n3, l3, u5, t3) {
     n3 = l4;
   }
   throw n3;
-} }, "function" == typeof Promise ? Promise.prototype.then.bind(Promise.resolve()) : setTimeout, Math.random().toString(8);
+} }, "function" == typeof Promise ? Promise.prototype.then.bind(Promise.resolve()) : setTimeout;
 
-// ../book-picker/node_modules/preact/jsx-runtime/dist/jsxRuntime.mjs
+// ../../../Bible_wiki_zh_website_quartz/node_modules/preact/jsx-runtime/dist/jsxRuntime.mjs
 var f2 = 0;
 function u2(e3, t3, n3, o3, i3, u5) {
   t3 || (t3 = {});
@@ -1080,10 +1083,10 @@ function shortcutGridNode(cards) {
   return { tag: "div", className: "bwz-hub-shortcuts-grid", children: cards.map((c3) => shortcutCardNode(c3.kind, c3.label)) };
 }
 function shortcutSkeletonGridNode() {
-  return shortcutGridNode(Array.from({ length: 6 }, (_3, i3) => ({ kind: i3 < 4 ? "v" : "n", label: placeholder(8) })));
+  return shortcutGridNode(Array.from({ length: 6 }, (_2, i3) => ({ kind: i3 < 4 ? "v" : "n", label: placeholder(8) })));
 }
 
-// ../../node_modules/comma-separated-tokens/index.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/comma-separated-tokens/index.js
 function stringify(values, options) {
   const settings = {};
   const input = values[values.length - 1] === "" ? [...values, ""] : values;
@@ -1092,11 +1095,11 @@ function stringify(values, options) {
   ).trim();
 }
 
-// ../../node_modules/devlop/lib/default.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/devlop/lib/default.js
 function ok() {
 }
 
-// ../../node_modules/estree-util-is-identifier-name/lib/index.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/estree-util-is-identifier-name/lib/index.js
 var nameRe = /^[$_\p{ID_Start}][$_\u{200C}\u{200D}\p{ID_Continue}]*$/u;
 var nameReJsx = /^[$_\p{ID_Start}][-$_\u{200C}\u{200D}\p{ID_Continue}]*$/u;
 var emptyOptions = {};
@@ -1106,7 +1109,7 @@ function name(name2, options) {
   return re2.test(name2);
 }
 
-// ../../node_modules/hast-util-whitespace/lib/index.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/hast-util-whitespace/lib/index.js
 var re = /[ \t\n\f\r]/g;
 function whitespace(thing) {
   return typeof thing === "object" ? thing.type === "text" ? empty(thing.value) : false : empty(thing);
@@ -1115,7 +1118,7 @@ function empty(value) {
   return value.replace(re, "") === "";
 }
 
-// ../../node_modules/property-information/lib/util/schema.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/util/schema.js
 var Schema = class {
   /**
    * @param {SchemaType['property']} property
@@ -1139,7 +1142,7 @@ Schema.prototype.normal = {};
 Schema.prototype.property = {};
 Schema.prototype.space = void 0;
 
-// ../../node_modules/property-information/lib/util/merge.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/util/merge.js
 function merge(definitions, space) {
   const property = {};
   const normal = {};
@@ -1150,12 +1153,12 @@ function merge(definitions, space) {
   return new Schema(property, normal, space);
 }
 
-// ../../node_modules/property-information/lib/normalize.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/normalize.js
 function normalize(value) {
   return value.toLowerCase();
 }
 
-// ../../node_modules/property-information/lib/util/info.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/util/info.js
 var Info = class {
   /**
    * @param {string} property
@@ -1183,7 +1186,7 @@ Info.prototype.property = "";
 Info.prototype.spaceSeparated = false;
 Info.prototype.space = void 0;
 
-// ../../node_modules/property-information/lib/util/types.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/util/types.js
 var types_exports = {};
 __export(types_exports, {
   boolean: () => boolean,
@@ -1206,7 +1209,7 @@ function increment() {
   return 2 ** ++powers;
 }
 
-// ../../node_modules/property-information/lib/util/defined-info.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/util/defined-info.js
 var checks = (
   /** @type {ReadonlyArray<keyof typeof types>} */
   Object.keys(types_exports)
@@ -1244,7 +1247,7 @@ function mark(values, key, value) {
   }
 }
 
-// ../../node_modules/property-information/lib/util/create.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/util/create.js
 function create(definition) {
   const properties = {};
   const normals = {};
@@ -1265,7 +1268,7 @@ function create(definition) {
   return new Schema(properties, normals, definition.space);
 }
 
-// ../../node_modules/property-information/lib/aria.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/aria.js
 var aria = create({
   properties: {
     ariaActiveDescendant: null,
@@ -1318,22 +1321,22 @@ var aria = create({
     ariaValueText: null,
     role: null
   },
-  transform(_3, property) {
+  transform(_2, property) {
     return property === "role" ? property : "aria-" + property.slice(4).toLowerCase();
   }
 });
 
-// ../../node_modules/property-information/lib/util/case-sensitive-transform.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/util/case-sensitive-transform.js
 function caseSensitiveTransform(attributes, attribute) {
   return attribute in attributes ? attributes[attribute] : attribute;
 }
 
-// ../../node_modules/property-information/lib/util/case-insensitive-transform.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/util/case-insensitive-transform.js
 function caseInsensitiveTransform(attributes, property) {
   return caseSensitiveTransform(attributes, property.toLowerCase());
 }
 
-// ../../node_modules/property-information/lib/html.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/html.js
 var html = create({
   attributes: {
     acceptcharset: "accept-charset",
@@ -1697,7 +1700,7 @@ var html = create({
   transform: caseInsensitiveTransform
 });
 
-// ../../node_modules/property-information/lib/svg.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/svg.js
 var svg = create({
   attributes: {
     accentHeight: "accent-height",
@@ -2259,7 +2262,7 @@ var svg = create({
   transform: caseSensitiveTransform
 });
 
-// ../../node_modules/property-information/lib/xlink.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/xlink.js
 var xlink = create({
   properties: {
     xLinkActuate: null,
@@ -2271,12 +2274,12 @@ var xlink = create({
     xLinkType: null
   },
   space: "xlink",
-  transform(_3, property) {
+  transform(_2, property) {
     return "xlink:" + property.slice(5).toLowerCase();
   }
 });
 
-// ../../node_modules/property-information/lib/xmlns.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/xmlns.js
 var xmlns = create({
   attributes: { xmlnsxlink: "xmlns:xlink" },
   properties: { xmlnsXLink: null, xmlns: null },
@@ -2284,16 +2287,16 @@ var xmlns = create({
   transform: caseInsensitiveTransform
 });
 
-// ../../node_modules/property-information/lib/xml.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/xml.js
 var xml = create({
   properties: { xmlBase: null, xmlLang: null, xmlSpace: null },
   space: "xml",
-  transform(_3, property) {
+  transform(_2, property) {
     return "xml:" + property.slice(3).toLowerCase();
   }
 });
 
-// ../../node_modules/property-information/lib/hast-to-react.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/hast-to-react.js
 var hastToReact = {
   classId: "classID",
   dataType: "datatype",
@@ -2314,7 +2317,7 @@ var hastToReact = {
   xmlnsXLink: "xmlnsXlink"
 };
 
-// ../../node_modules/property-information/lib/find.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/lib/find.js
 var cap = /[A-Z]/g;
 var dash = /-[a-z]/g;
 var valid = /^data[-\w.:]+$/i;
@@ -2350,16 +2353,16 @@ function camelcase($0) {
   return $0.charAt(1).toUpperCase();
 }
 
-// ../../node_modules/property-information/index.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/property-information/index.js
 var html2 = merge([aria, html, xlink, xmlns, xml], "html");
 var svg2 = merge([aria, svg, xlink, xmlns, xml], "svg");
 
-// ../../node_modules/space-separated-tokens/index.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/space-separated-tokens/index.js
 function stringify2(values) {
   return values.join(" ").trim();
 }
 
-// ../../node_modules/hast-util-to-jsx-runtime/lib/index.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/hast-util-to-jsx-runtime/lib/index.js
 var import_style_to_js = __toESM(require_cjs3());
 var pointStart = point("start");
 function point(type) {
@@ -2376,7 +2379,7 @@ function point(type) {
   }
 }
 
-// ../../node_modules/unist-util-stringify-position/lib/index.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/unist-util-stringify-position/lib/index.js
 function stringifyPosition(value) {
   if (!value || typeof value !== "object") {
     return "";
@@ -2402,7 +2405,7 @@ function index(value) {
   return value && typeof value === "number" ? value : 1;
 }
 
-// ../../node_modules/vfile-message/lib/index.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/vfile-message/lib/index.js
 var VFileMessage = class extends Error {
   /**
    * Create a message for `reason`.
@@ -2538,7 +2541,7 @@ VFileMessage.prototype.place = void 0;
 VFileMessage.prototype.ruleId = void 0;
 VFileMessage.prototype.source = void 0;
 
-// ../../node_modules/hast-util-to-jsx-runtime/lib/index.js
+// ../../../Bible_wiki_zh_website_quartz/node_modules/hast-util-to-jsx-runtime/lib/index.js
 var own = {}.hasOwnProperty;
 var emptyMap = /* @__PURE__ */ new Map();
 var cap2 = /[A-Z]/g;
@@ -2678,7 +2681,7 @@ function root(state, node, key) {
   addChildren(props, createChildren(state, node));
   return state.create(node, state.Fragment, props, key);
 }
-function text(_3, node) {
+function text(_2, node) {
   return node.value;
 }
 function addNode(state, props, type, node) {
@@ -2694,9 +2697,9 @@ function addChildren(props, children) {
     }
   }
 }
-function productionCreate(_3, jsx, jsxs) {
+function productionCreate(_2, jsx, jsxs) {
   return create2;
-  function create2(_4, type, props, key) {
+  function create2(_3, type, props, key) {
     const isStaticChildren = Array.isArray(props.children);
     const fn = isStaticChildren ? jsxs : jsx;
     return key ? fn(type, props, key) : fn(type, props);
@@ -2916,12 +2919,12 @@ function toDash($0) {
   return "-" + $0.toLowerCase();
 }
 
-// node_modules/preact/dist/preact.mjs
+// ../../../Bible_wiki_zh_website_quartz/plugins/home-hub/node_modules/preact/dist/preact.mjs
 var n2;
 var l2;
 var u3;
 var w2 = [];
-function k(l3, u5, t3) {
+function k2(l3, u5, t3) {
   var i3, r3, o3, e3 = {};
   for (o3 in u5) "key" == o3 ? i3 = u5[o3] : "ref" == o3 ? r3 = u5[o3] : e3[o3] = u5[o3];
   if (arguments.length > 2 && (e3.children = arguments.length > 3 ? n2.call(arguments, 2) : t3), "function" == typeof l3 && null != l3.defaultProps) for (o3 in l3.defaultProps) void 0 === e3[o3] && (e3[o3] = l3.defaultProps[o3]);
@@ -2943,7 +2946,7 @@ n2 = w2.slice, l2 = { __e: function(n3, l3, u5, t3) {
   throw n3;
 } }, u3 = 0, "function" == typeof Promise ? Promise.prototype.then.bind(Promise.resolve()) : setTimeout, Math.random().toString(8);
 
-// node_modules/preact/jsx-runtime/dist/jsxRuntime.mjs
+// ../../../Bible_wiki_zh_website_quartz/plugins/home-hub/node_modules/preact/jsx-runtime/dist/jsxRuntime.mjs
 var f4 = 0;
 function u4(e3, t3, n3, o3, i3, u5) {
   t3 || (t3 = {});
@@ -2954,7 +2957,7 @@ function u4(e3, t3, n3, o3, i3, u5) {
   return l2.vnode && l2.vnode(l3), l3;
 }
 
-// node_modules/@quartz-community/utils/dist/jsx.js
+// ../../../Bible_wiki_zh_website_quartz/plugins/home-hub/node_modules/@quartz-community/utils/dist/jsx.js
 function childrenToString(children) {
   if (typeof children === "string") return children;
   if (Array.isArray(children)) return children.map(childrenToString).join("");
@@ -2962,8 +2965,8 @@ function childrenToString(children) {
 }
 var builtinComponents = {
   table: (props) => /* @__PURE__ */ u4("div", { class: "table-container", children: /* @__PURE__ */ u4("table", { ...props }) }),
-  style: ({ children, ...rest }) => k("style", { ...rest, dangerouslySetInnerHTML: { __html: childrenToString(children) } }),
-  script: ({ children, ...rest }) => k("script", { ...rest, dangerouslySetInnerHTML: { __html: childrenToString(children) } })
+  style: ({ children, ...rest }) => k2("style", { ...rest, dangerouslySetInnerHTML: { __html: childrenToString(children) } }),
+  script: ({ children, ...rest }) => k2("script", { ...rest, dangerouslySetInnerHTML: { __html: childrenToString(children) } })
 };
 function htmlToJsx(tree, components) {
   return toJsxRuntime(tree, {
@@ -3006,7 +3009,6 @@ function HubTree({ node, ...rootAttrs }) {
   ] });
 }
 var APPENDIX_INDEX = "appendix/index";
-var WEBSITE_HUB = "appendix/website/index";
 var INTRO_VIDEO_ID = "Zc0Gt7rBTEk";
 var INTRO_VIDEO_URL = `https://www.youtube.com/watch?v=${INTRO_VIDEO_ID}`;
 var HomeHub = ({ fileData, allFiles, tree }) => {
@@ -3065,7 +3067,7 @@ var HomeHub = ({ fileData, allFiles, tree }) => {
       /* @__PURE__ */ u4("p", { class: "bwz-hub-note", children: "\u7070\u8272\u7684\u66F8\u5377\u7814\u8B80\u9801\u9084\u5728\u6574\u7406\u4E2D\uFF0C\u6703\u9678\u7E8C\u958B\u653E\u3002" })
     ] }),
     /* @__PURE__ */ u4("div", { class: "bwz-hub-links", children: [
-      /* @__PURE__ */ u4("a", { href: link(WEBSITE_HUB), children: "\u4E92\u52D5\u7DB2\u7AD9" }),
+      /* @__PURE__ */ u4("a", { href: INTERACTIVE_SITE_HOME, "data-router-ignore": "true", children: "\u4E92\u52D5\u7DB2\u7AD9" }),
       /* @__PURE__ */ u4("a", { href: link(APPENDIX_INDEX), children: "\u9644\u9304" })
     ] })
   ] });

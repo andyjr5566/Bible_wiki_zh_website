@@ -1,3 +1,4 @@
+import { INTERACTIVE_SITE_HOME } from "../../../../../quartz/util/interactiveSiteHome"
 // 聖經研讀知識庫 - 互動導覽引擎
 // 三層教學：
 //   1. 第一次來訪時，右下角的邀請卡（不遮擋內容）
@@ -65,7 +66,6 @@ const SLUG = {
   outline: "02-出埃及記/全書目錄及綱要",
   myNotes: "my-notes",
   maps: "appendix/fhl_maps/地圖索引",
-  websites: "appendix/website/index", // 互動網站總入口（第 8 批）
   map: "appendix/fhl_maps/maps/018",
 }
 
@@ -1212,7 +1212,7 @@ function openHelp() {
     </div>
     <h4>延伸探索</h4>
     <dl class="bwz-keys">
-      <dt>互動網站</dt><dd>把經文畫成場景和地圖，可以自己動手看。讀到有互動網站的章節，經文上方會提示；各卷〈全書目錄及綱要〉最下方也有。<a data-h="doc" data-slug="${SLUG.websites}">看全部 →</a>　<a data-h="outline">看出埃及記的例子 →</a></dd>
+      <dt>互動網站</dt><dd>把經文畫成場景和地圖，可以自己動手看。讀到有互動網站的章節，經文上方會提示；各卷〈全書目錄及綱要〉最下方也有。<a href="${INTERACTIVE_SITE_HOME}" data-router-ignore="true">看全部 →</a>　<a data-h="outline">看出埃及記的例子 →</a></dd>
       <dt>聖經地圖</dt><dd>章節頁最下方的「附錄 · 相關地圖」，或從 <a data-h="maps">地圖索引</a> 進入。</dd>
       <dt>觀看序幕</dt><dd>介紹聖經與研讀方式的序幕。<a href="${openingHref}" data-router-ignore="true">播放序幕 →</a></dd>
       <dt>導讀影片</dt><dd>大衛鮑森舊約縱覽，同樣放在各卷〈全書目錄及綱要〉。</dd>

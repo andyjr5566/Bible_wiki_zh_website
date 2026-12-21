@@ -12,6 +12,8 @@ name: Deploy Quartz to GitHub Pages
       - "quartz.config.yaml"
       - "quartz.lock.json"
       - "scripts/semantic-index/**"
+      - "scripts/build-redirects*"
+      - "config/interactive-sites.json"
       - ".github/workflows/deploy.yml"
       - ".github/scripts/**"
   workflow_dispatch:
@@ -80,17 +82,6 @@ jobs:
         # 本地外掛清單與套用 dist 的外掛都在這支腳本裡（deploy.yml 與 smoke.yml 共用，新增外掛只改那裡）
         run: bash .github/scripts/prepare-plugins.sh
 
-      - name: Build interactive websites
-        run: |
-          python quartz/static/website/build.py --ci-build > build_interactive.log 2>&1 || {
-            git config --global user.name "github-actions"
-            git config --global user.email "github-actions@github.com"
-            git add build_interactive.log
-            git commit -m "chore: upload build log"
-            git push origin HEAD
-            exit 1
-          }
-
       - name: Build Quartz
         env:
           # Enable incremental mode only when:
@@ -100,6 +91,9 @@ jobs:
         run: |
           echo "QUARTZ_INCREMENTAL=$QUARTZ_INCREMENTAL"
           npx quartz build --concurrency=2
+
+      - name: Build interactive site redirects
+        run: node --import tsx scripts/build-redirects.mjs public
 
       - name: Check slim content index
         run: npx tsx quartz/util/checkContentIndex.ts public
@@ -118,26 +112,9 @@ jobs:
 
       - name: Save public/ output cache
         uses: actions/cache/save@v4
-        if: always()
         with:
           path: public
           key: quartz-public-${{ github.sha }}
-
-      - name: Copy interactive website dist to public
-        run: |
-          # Only each app's own dist/ (website/<book>/<app>/dist). A bare `-name dist`
-          # also matched every dist/ inside node_modules and published ~14 MB of
-          # package files per app.
-          find quartz/static/website -mindepth 3 -maxdepth 3 -type d -name "dist" | while read dist_dir; do
-            dest_dir="public/${dist_dir#quartz/}"
-            mkdir -p "$(dirname "$dest_dir")"
-            cp -r "$dist_dir" "$(dirname "$dest_dir")/"
-          done
-
-      - name: Interactive sites check
-        # 互動網站（U-24）：列出缺封面、缺類型、缺 dist 的網站，寫進步驟摘要。只警告不擋部署（U-11）
-        continue-on-error: true
-        run: npx tsx quartz/util/checkInteractiveSites.ts
 
       - name: Restore semantic search model cache
         # 模型檔（約 23 MB）只在第一次從 Hugging Face 下載，之後從快取還原

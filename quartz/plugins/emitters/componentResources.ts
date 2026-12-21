@@ -26,7 +26,6 @@ import backButtonScript from "../../components/scripts/backButton.inline"
 // @ts-ignore
 import knowledgeHubScript from "../../components/scripts/knowledgeHub.inline"
 // @ts-ignore
-import interactiveRailScript from "../../components/scripts/interactiveRail.inline"
 // @ts-ignore
 import readingLayersScript from "../../components/scripts/readingLayers.inline"
 // @ts-ignore
@@ -143,7 +142,6 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
   componentResources.afterDOMLoaded.push(knowledgeHubScript)
 
   // Interactive hub book rail (互動網站總入口的書卷列：點書卷跳到位置、捲動高亮)
-  componentResources.afterDOMLoaded.push(interactiveRailScript)
 
   // Reading layers (章節頁「本章整理」的來源說明卡、舊格式原文小卡、卡片鍵盤操作與經節跳轉)
   componentResources.afterDOMLoaded.push(readingLayersScript)

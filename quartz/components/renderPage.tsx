@@ -19,7 +19,7 @@ import type { TreeTransform } from "../plugins/types"
 import type { BuildCtx } from "../util/ctx"
 import { transformYoutubeEmbeds } from "../util/youtubeFacade"
 import { wrapStrongNumbers } from "../util/strongNumbers"
-import { applyInteractiveSites, HUB_SLUG as INTERACTIVE_HUB_SLUG } from "../util/interactiveHast"
+import { applyInteractiveSites } from "../util/interactiveHast"
 import { applyKnowledgeHub } from "../util/knowledgeHast"
 import { applyHomeAbout } from "../util/homeAbout"
 import { loadInteractiveRegistry } from "../util/interactiveSitesLoader"
@@ -348,13 +348,12 @@ export function renderPage(
   }
 
   root.children = transformYoutubeEmbeds(root).children
-  const needsAllSlugs = slug === INTERACTIVE_HUB_SLUG || parseBookSlug(slug)?.kind === "chapter"
+  const needsAllSlugs = parseBookSlug(slug)?.kind === "chapter"
   const existingSlugs = needsAllSlugs ? slugsForBuild(componentData.allFiles) : new Set<string>()
-  // 互動網站（U-24）：章節頁插入上方一行與最下面的小卡，總入口頁換成經卷長軸。
+  // 互動網站（U-24）：章節頁插入上方一行與最下面的小卡。
   applyInteractiveSites(root, {
     slug,
     registry: loadInteractiveRegistry(),
-    existingSlugs,
   })
   // 知識節點（link_folder）：總入口與各類別頁在建置時產生分類卡、篩選工具與條目清單。其他頁面不動。
   applyKnowledgeHub(root, { slug, files: componentData.allFiles })

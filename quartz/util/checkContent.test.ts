@@ -63,18 +63,18 @@ describe("broken internal link reporting", () => {
 
 describe("static/ links", () => {
   test("resolves the href against the page path", () => {
-    assert.ok(isStaticAssetLink("appendix/website/index.html", "../.././static/website/a/dist/"))
-    assert.ok(isStaticAssetLink("01-創世記/全書目錄及綱要.html", "../static/website/全聖經/dist/index.html"))
-    assert.ok(!isStaticAssetLink("appendix/家譜.html", "../appendix/website/a/dist/#x"))
+    assert.ok(isStaticAssetLink("appendix/地圖/index.html", "../.././static/maps/a.png"))
+    assert.ok(isStaticAssetLink("01-創世記/全書目錄及綱要.html", "../static/maps/全聖經.png"))
+    assert.ok(!isStaticAssetLink("appendix/家譜.html", "../appendix/地圖/#x"))
     assert.ok(!isStaticAssetLink("a.html", undefined))
   })
 
   test("are counted as ignored, not broken", () => {
     const stats = analyzeBrokenLinks([
       {
-        page: "appendix/website/index.html",
+        page: "appendix/地圖/index.html",
         html:
-          '<a href="../../static/website/a/dist/" class="internal broken" data-slug="static/website/a/dist/index">' +
+          '<a href="../../static/maps/a.png" class="internal broken" data-slug="static/maps/a.png">' +
           '<a href="../missing" class="internal broken" data-slug="missing">',
       },
     ])

@@ -16,7 +16,7 @@
     "docs": "npx quartz build --serve -d docs",
     "check": "tsc --noEmit && npx prettier . --check",
     "format": "npx prettier . --write",
-    "test": "tsx --test \"quartz/{cli,components,util}/**/*.test.{ts,js}\" \"scripts/semantic-index/**/*.test.mjs\"",
+    "test": "tsx --test \"quartz/{cli,components,util}/**/*.test.{ts,js}\" \"scripts/semantic-index/**/*.test.mjs\" \"scripts/build-redirects.test.mjs\"",
     "test:plugins": "node scripts/run-plugin-tests.mjs",
     "profile": "0x -D prof ./quartz/bootstrap-cli.mjs build --concurrency=1"
   },

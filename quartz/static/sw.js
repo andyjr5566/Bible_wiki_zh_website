@@ -6,7 +6,7 @@
 // （只刪 bible-wiki-zh- 開頭的，同一個 github.io 網域下的其他網站不受影響）：
 //   self.addEventListener("install", () => self.skipWaiting())
 //   self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("bible-wiki-zh-")).map((k) => caches.delete(k)))).then(() => self.registration.unregister())))
-const CACHE_NAME = "bible-wiki-zh-v5"
+const CACHE_NAME = "bible-wiki-zh-v6"
 // 快取筆數上限：快取無限增長時，瀏覽器在空間不足會「整個網域」一起清除，
 // 連 IndexedDB 裡尚未同步的個人筆記也會被清掉（dev-notes/personal-notes 03 §4.7）。
 const MAX_ENTRIES = 400
@@ -137,6 +137,8 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
+  // 舊互動網站與總入口已搬家，一律重新向網路取得轉址頁。
+  if (/\/static\/website\//.test(url.pathname) || /\/appendix\/website(?:\/index(?:\.html)?|\.html|\/)?$/.test(url.pathname)) return
   // 個人筆記的設定檔（含緊急開關）一律走網路、不快取
   if (url.pathname.endsWith("/static/personal-notes/config.json")) return
   // 帶 Range 標頭的請求（語意搜尋只抓部分列）一律放行：回應是 206，不能存，也不該被離線快取蓋掉

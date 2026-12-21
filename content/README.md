@@ -75,7 +75,7 @@ Bible_wiki_zh/
 | [問題回報](https://github.com/andyjr5566/Bible_wiki_zh/issues) | 回報錯誤或提出建議                    |
 | [讀者反饋與勘誤問卷](https://docs.google.com/forms/d/e/1FAIpQLSflHkD1jUCct87qDcPrI07PrAgzIWmxqbC4RiPQIuWyNbo5AQ/viewform) | 線上回報勘誤、使用體驗與功能建議          |
 | [問題回報 (GitHub Issues)](https://github.com/andyjr5566/Bible_wiki_zh/issues) | 回報錯誤或提出建議                    |
-| [授權條款](LICENSE)                                            | 專案授權資訊                       |
+| [授權條款](https://github.com/andyjr5566/Bible_wiki_zh/blob/main/LICENSE)                                            | 專案授權資訊                       |
 
 ## 資料來源
 
@@ -84,7 +84,7 @@ Bible_wiki_zh/
 - 原文詞形、Strong 編號、morphology 與 brief lexicon 資料取自 [STEP Bible](https://www.stepbible.org/) 的 [STEPBible-Data](https://github.com/STEPBible/STEPBible-Data)，依 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。`raw_data/stepbible_*.txt` 是由本專案工具產生的衍生擷取檔，使用或再散布時仍須標示 STEP Bible 與原授權。
 - STEP 是原文證據層，不是第五套註釋；lexicon 列的是可能義域，morphology 列的是語法形態，兩者不自動決定本節語境義或神學結論。
 - 正式來源與 prompt context 分層：四套 commentary 的 raw 原檔由 Agent 全文閱讀並驗 read receipt；STEP 完整 raw 檔由 deterministic parser 驗證並留 SHA-256 receipt。Manual M3/M6 不重貼 commentary 全文，只放 task-aware STEP compact projection；需要更多資料可用 `python util/step_context.py 書名 章 --verses ...` 查本章正式來源。
-- 本 repository 自有程式與文件仍依 [`LICENSE`](LICENSE) 的 Apache-2.0 授權；這不會改變或取代上游 STEP 資料的 CC BY 4.0 條款。
+- 本 repository 自有程式與文件仍依 [`LICENSE`](https://github.com/andyjr5566/Bible_wiki_zh/blob/main/LICENSE) 的 Apache-2.0 授權；這不會改變或取代上游 STEP 資料的 CC BY 4.0 條款。
 
 批註
 - **BibleHub** — 聖經研究工具
@@ -100,8 +100,8 @@ Bible_wiki_zh/
 
 | 檔案 | 說明 |
 |------|------|
-| [`scheme.md`](./scheme.md) | 完整規則與工作流程文檔（必讀） |
-| [`agent_prompt.md`](./agent_prompt.md) | AI 助手提示詞（開發用） |
+| [`scheme.md`](https://github.com/andyjr5566/Bible_wiki_zh/blob/main/scheme.md) | 完整規則與工作流程文檔（必讀） |
+| [`agent_start_prompt.md`](https://github.com/andyjr5566/Bible_wiki_zh/blob/main/agent_start_prompt.md) | AI 助手提示詞（開發用） |
 | `_config/bible_books.json` | 聖經書卷章數配置 |
 
 ---
@@ -110,10 +110,9 @@ Bible_wiki_zh/
 
 - 🏠 [GitHub 專案](https://github.com/andyjr5566/Bible_wiki_zh)
 - 📝 [讀者反饋與勘誤問卷 (Google 表單)](https://docs.google.com/forms/d/e/1FAIpQLSflHkD1jUCct87qDcPrI07PrAgzIWmxqbC4RiPQIuWyNbo5AQ/viewform)
-- 📖 [核心規則文檔](./scheme.md)
+- 📖 [核心規則文檔](https://github.com/andyjr5566/Bible_wiki_zh/blob/main/scheme.md)
 - 🐛 [報告問題](https://github.com/andyjr5566/Bible_wiki_zh/issues)
 - 🐛 [GitHub 問題回報](https://github.com/andyjr5566/Bible_wiki_zh/issues)
-- 🔧 [技術討論](https://github.com/andyjr5566/Bible_wiki_zh/discussions)
 - 📱 [Obsidian 官網](https://obsidian.md/)
 - 📚 [Obsidian 官方文檔](https://help.obsidian.md/)
 - 🔑 [GitHub Token 生成](https://github.com/settings/tokens)

@@ -242,7 +242,10 @@ foreach ($item in $items) {
                     Remove-Item -Recurse -Force
             }
             else {
-                Sync-WithRobocopy -SourcePath $itemPath -DestinationPath $destination
+                # link_folder 要鏡像：筆記庫合併、搬移或刪掉的條目，網站也要跟著拿掉。
+                # 舊檔留著會和新檔同名（例如 互文/逃城 與 文化/逃城），[[逃城]] 就對不到頁面。
+                # index.md 是網站自己的（只有中文標題），筆記庫沒有，不能清掉。
+                Sync-WithRobocopy -SourcePath $itemPath -DestinationPath $destination -Mirror -ExcludeFile @('index.md')
             }
         }
         else {

@@ -369,9 +369,8 @@ function collectResources(dom: ChapterDom, sourcesHref: string): ResourceLinkIte
         cur &&
         !["h2", "h3", "hr"].includes(cur.tagName.toLowerCase())
       ) {
-        count +=
-          cur.querySelectorAll(".bwz-ia-frame, li").length ||
-          (cur.matches("a") ? 1 : cur.querySelectorAll("a").length)
+        // 一張小卡有封面與標題兩個連結，後面還有「全部互動網站」，所以數小卡，不數連結
+        count += (cur.matches(".bwz-ia-frame") ? 1 : 0) + cur.querySelectorAll(".bwz-ia-frame").length
         cur = cur.nextElementSibling
       }
       if (count > 0) {

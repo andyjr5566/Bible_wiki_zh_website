@@ -288,6 +288,17 @@ try {
       gen1Info.lvl4.some((t) => t.includes("神的形像")) &&
       gen1Info.resTitles.includes("互動網站"),
     JSON.stringify(gen1Info))
+  const iaCount = JSON.parse(
+    await s.ev(`JSON.stringify((() => {
+      const btn = [...document.querySelectorAll('#bwz-guide .bwz-guide-res-btn')].find(b => b.textContent.includes('互動網站'))
+      return {
+        shown: btn?.querySelector('.bwz-guide-res-count')?.textContent.trim() ?? null,
+        cards: document.querySelectorAll('.bwz-ia-chapter .bwz-ia-frame').length,
+      }
+    })())`),
+  )
+  s.check("桌機創1研讀頁：互動網站的個數＝小卡張數（不是連結數）",
+    iaCount.cards > 0 && iaCount.shown === `${iaCount.cards} 個`, JSON.stringify(iaCount))
   await saveShot("gen1-study-1440-light.png")
 
   await setTheme("dark")

@@ -323,6 +323,30 @@
       }
     },
     {
+      "key": "約書亞記/第6章",
+      "title": "耶利哥的城牆",
+      "description": "喇合救了兩個探子，以色列人繞城七天，耶利哥的城牆塌了。約書亞記第 2、6 章的立體紙雕故事。",
+      "type": "場景導覽",
+      "scope": "narrow",
+      "tocOnly": false,
+      "primary": "約書亞記/第6章",
+      "chapters": [
+        "約書亞記/第2章",
+        "約書亞記/第6章"
+      ],
+      "appendixChapters": [
+        "約書亞記/第2章",
+        "約書亞記/第6章"
+      ],
+      "url": "https://andyjr5566.github.io/Bible_interactive_zh/%E7%B4%84%E6%9B%B8%E4%BA%9E%E8%A8%98/%E7%AC%AC6%E7%AB%A0/",
+      "cover": "https://andyjr5566.github.io/Bible_interactive_zh/covers/%E7%B4%84%E6%9B%B8%E4%BA%9E%E8%A8%98-%E7%AC%AC6%E7%AB%A0.webp",
+      "deepLink": "#ch={chapter}",
+      "deepLabel": "直接看「{book} {chapter} 章」的故事",
+      "readAt": {
+        "約書亞記": 2
+      }
+    },
+    {
       "key": "創世記/第6章",
       "title": "方舟",
       "description": "往下捲，看挪亞把方舟一根根木頭搭起來，動物走進船艙，大雨淹過高山，鴿子叼著葉子飛回來。看完可以自己走進方舟，逛三層船艙。",

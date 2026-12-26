@@ -128,6 +128,26 @@
       }
     },
     {
+      "key": "民數記/第6章",
+      "title": "拿細耳人",
+      "description": "拿細耳人是誰？他們為的是什麼？聖經為什麼特別講他們？民數記第 6 章的有聲畫面故事，另有參孫、撒母耳、施洗約翰、保羅等六組人物。",
+      "type": "場景導覽",
+      "scope": "narrow",
+      "tocOnly": false,
+      "primary": "民數記/第6章",
+      "chapters": [
+        "民數記/第6章"
+      ],
+      "appendixChapters": [
+        "民數記/第6章"
+      ],
+      "url": "https://andyjr5566.github.io/Bible_interactive_zh/%E6%B0%91%E6%95%B8%E8%A8%98/%E7%AC%AC6%E7%AB%A0/",
+      "cover": "https://andyjr5566.github.io/Bible_interactive_zh/covers/%E6%B0%91%E6%95%B8%E8%A8%98-%E7%AC%AC6%E7%AB%A0.webp",
+      "readAt": {
+        "民數記": 6
+      }
+    },
+    {
       "key": "全聖經/亞當到耶穌",
       "title": "從亞當到耶穌",
       "description": "一張可以放大、拖著看的家譜。從亞當往下找，找得到挪亞、亞伯拉罕、大衛，一直到耶穌；馬太和路加記的兩條線都在上面。點一個名字，就看得到他的家人和寫到他的經文。",

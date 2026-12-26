@@ -24,6 +24,8 @@ import sidebarToggleScript from "../../components/scripts/sidebarToggle.inline"
 // @ts-ignore
 import backButtonScript from "../../components/scripts/backButton.inline"
 // @ts-ignore
+import visitCounterScript from "../../components/scripts/visitCounter.inline"
+// @ts-ignore
 import knowledgeHubScript from "../../components/scripts/knowledgeHub.inline"
 // @ts-ignore
 // @ts-ignore
@@ -137,6 +139,9 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
 
   // Back button (每頁「上一頁」／「返回上一層」；規則在 backNav.ts)
   componentResources.afterDOMLoaded.push(backButtonScript)
+
+  // 頁尾瀏覽人數（規則在 util/visitCounter.ts）
+  componentResources.afterDOMLoaded.push(visitCounterScript)
 
   // Knowledge hub filters (知識節點類別頁的書卷／關鍵字篩選、總入口的搜尋鈕)
   componentResources.afterDOMLoaded.push(knowledgeHubScript)

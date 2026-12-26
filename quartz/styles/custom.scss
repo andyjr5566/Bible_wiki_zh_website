@@ -181,6 +181,16 @@ html[saved-theme="dark"] .page > div#quartz-body footer {
   background-color: transparent;
 }
 
+/* 頁尾的瀏覽人數（visitCounter.inline.ts）：淡色小字，跟頁尾其他文字對齊，手機上自然換行 */
+footer .bwz-visits {
+  padding-top: 0.75rem; /* 手機上頁尾緊貼關係圖譜，留一點距離 */
+  margin: 0 0 0.25rem;
+  color: var(--darkgray);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
 /* 基礎保底：所有可能的佈局容器 */
 #quartz-root, .page, .center, .sidebar, article,
 div#quartz-body, .page-header, .popover-hint,

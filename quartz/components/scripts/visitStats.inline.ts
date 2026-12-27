@@ -27,6 +27,11 @@ import {
   visibleBooks,
   DAYS_SHOWN,
   booksFromSlugs,
+  CounterRow,
+  INTERACTIVE_LIST_URL,
+  INTERACTIVE_START,
+  interactiveRows,
+  sortedRows,
   dayKey,
   hourKey,
   parseCache,
@@ -57,6 +62,23 @@ async function readCounter(key: string): Promise<number | null> {
       referrerPolicy: "origin",
     })
     return readingFrom(res.status, res.ok ? parseValue(await res.json()) : null)
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+async function readSiteList(): Promise<CounterRow[] | null> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
+  try {
+    const res = await fetch(INTERACTIVE_LIST_URL, {
+      signal: controller.signal,
+      cache: "no-cache",
+      credentials: "omit",
+    })
+    return res.ok ? interactiveRows(await res.json()) : null
   } catch {
     return null
   } finally {
@@ -150,6 +172,12 @@ function columns(
   return box
 }
 
+function shareChart(rows: Parameters<typeof chart>[0]): HTMLElement {
+  const list = chart(rows)
+  list.classList.add("bwz-stats-share")
+  return list
+}
+
 function section(title: string, ...body: HTMLElement[]): HTMLElement[] {
   return [el("h2", "bwz-stats-title", title), ...body]
 }
@@ -178,21 +206,24 @@ async function start(container: Element) {
   container.replaceChildren(el("p", "bwz-stats-status", "讀取中…"))
 
   let books: { key: string; name: string }[] | null = null
+  const siteList = readSiteList()
   try {
     books = booksFromSlugs(Object.keys(await fetchData))
   } catch {}
+  const interactive = await siteList
   if (stale()) return
 
   const today = taipeiDate(Date.now())
   const days = recentDays(today)
   const bookRows = books && [...books, { key: OTHER_BOOK_KEY, name: "其他頁面" }]
-  // 順序就是畫面出現的順序：總數、每日、裝置、時段、書卷
+  // 順序就是畫面出現的順序：總數、每日、裝置、時段、互動網站、書卷
   const keys = [
     SITE_KEY,
     dayKey(today),
     ...[...days].reverse().map(dayKey),
     ...DEVICE_KEYS,
     ...HOURS.map(hourKey),
+    ...(interactive ?? []).map((s) => s.key),
     ...(bookRows ?? []).map((b) => b.key),
   ]
   const unique = [...new Set(keys)]
@@ -256,7 +287,7 @@ async function start(container: Element) {
       ),
       ...section(
         "手機與電腦",
-        chart([
+        shareChart([
           { label: "手機", value: mobile, text: share(mobile) },
           { label: "電腦", value: desktop, text: share(desktop) },
         ]),
@@ -277,6 +308,12 @@ async function start(container: Element) {
         ),
       ),
       ...section(
+        "互動網站瀏覽次數（累計）",
+        interactive
+          ? chart(sortedRows(interactive, get).map((s) => ({ label: s.name, value: s.value })))
+          : el("p", "bwz-stats-status", "互動網站清單讀取失敗，請重新整理。"),
+      ),
+      ...section(
         "各書卷瀏覽次數（累計）",
         ...(shownBooks
           ? [
@@ -292,6 +329,7 @@ async function start(container: Element) {
         "bwz-stats-hint",
         `總瀏覽次數從 ${COUNT_START} 起算；日期、時段、書卷、裝置的分類從 ${BREAKDOWN_START} 起算，` +
           "所以各分類加起來不一定等於總數。同一個瀏覽器、同一頁、一天只算一次。" +
+          `互動網站從 ${INTERACTIVE_START} 起算，也算進總數、每日、時段和手機電腦的比例，但不算進各書卷。` +
           "這些是概略數字，可能被人刻意灌高；每日紀錄若約 6 個月沒有被讀寫，可能消失。",
       ),
     )

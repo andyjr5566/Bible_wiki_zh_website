@@ -1,3 +1,5 @@
+import { interactiveKey } from "./visitCounter"
+
 // 聖經研讀知識庫 - 網站統計的規則（不碰 DOM、不直接連網路）
 //
 // 頁尾算到一次新瀏覽時（visitCounter.inline.ts），另外在「日期、時段、書卷、裝置」四個計數器各加一；
@@ -13,6 +15,10 @@ export const COUNT_START = "2026-12-27"
 /** 日期、時段、書卷、裝置分類開始計算的日期（統計頁上線日） */
 export const BREAKDOWN_START = "2026-12-27"
 export const DAYS_SHOWN = 30
+/** 互動網站開始計算的日期 */
+export const INTERACTIVE_START = "2026-12-28"
+/** 線上的互動網站清單：新網站上線後自動出現在統計頁，不必在 wiki 登記 */
+export const INTERACTIVE_LIST_URL = "https://andyjr5566.github.io/Bible_interactive_zh/sites.json"
 
 /** Abacus 每個 IP 每 10 秒 30 次；頁尾也要用，所以統計頁只用 18 次 */
 export const BATCH_SIZE = 18
@@ -188,4 +194,34 @@ export function visibleBooks(
     )
   }
   return shown
+}
+
+export interface CounterRow {
+  key: string
+  name: string
+}
+
+/** 互動網站清單轉成要讀的計數器（總覽首頁排第一）；清單不對回傳 null */
+export function interactiveRows(list: unknown): CounterRow[] | null {
+  const sites = (list as { sites?: unknown } | null)?.sites
+  if (!Array.isArray(sites)) return null
+  const rows = [{ key: interactiveKey("home"), name: "總覽首頁" }]
+  for (const site of sites as { key?: unknown; title?: unknown }[]) {
+    if (typeof site?.key !== "string") continue
+    const name = typeof site.title === "string" && site.title ? site.title : site.key
+    rows.push({ key: interactiveKey(site.key), name })
+  }
+  return rows
+}
+
+/** 全部列出（0 次也列）；全部讀完才由多到少排，讀不到的放最後 */
+export function sortedRows(
+  rows: CounterRow[],
+  get: (key: string) => Value,
+): (CounterRow & { value: Value })[] {
+  const all = rows.map((row) => ({ ...row, value: get(row.key) }))
+  if (all.every((row) => row.value !== undefined)) {
+    all.sort((a, b) => (b.value ?? -1) - (a.value ?? -1))
+  }
+  return all
 }

@@ -237,12 +237,17 @@ article .bwz-stats ul.bwz-stats-chart {
 
 article .bwz-stats li.bwz-stats-row {
   display: grid;
-  grid-template-columns: 6.5em minmax(0, 1fr) 9.5em;
+  grid-template-columns: 8em minmax(0, 1fr) 3.5em;
   align-items: center;
   gap: 0.5rem;
   margin: 0;
   padding: 0.15rem 0;
   font-size: 0.9rem;
+}
+
+/* 手機與電腦：數值欄要放得下「68%（1,520 次）」 */
+article .bwz-stats ul.bwz-stats-share li.bwz-stats-row {
+  grid-template-columns: 3em minmax(0, 1fr) 9.5em;
 }
 
 .bwz-stats-track {

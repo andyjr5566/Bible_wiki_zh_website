@@ -6,6 +6,8 @@ import {
   BATCH_WINDOW_MS,
   STATS_CONTAINER_CLASS,
   STATS_SLUG,
+  interactiveRows,
+  sortedRows,
   axisLabels,
   peakText,
   visibleBooks,
@@ -21,6 +23,7 @@ import {
   taipeiDate,
   taipeiHour,
 } from "./visitStats"
+import { interactiveKey } from "./visitCounter"
 
 const at = (iso: string) => Date.parse(iso)
 
@@ -205,6 +208,44 @@ describe("圖表文字", () => {
     assert.deepStrictEqual(
       keys(() => 0),
       [],
+    )
+  })
+})
+
+describe("互動網站", () => {
+  // 這組固定值和 Bible_interactive_zh 的 tests/visitCount.test.mjs 相同，兩邊的算法跑掉就會不過
+  test("固定值：網站代號、台灣日期與時段", () => {
+    assert.strictEqual(interactiveKey("創世記/第6章"), "s-dcc9e72a10b8209e")
+    assert.strictEqual(interactiveKey("全聖經/亞當到耶穌"), "s-1c03d69ca8804d82")
+    assert.strictEqual(interactiveKey("home"), "s-home")
+    const keys = (iso: string) => breakdownKeys("index", at(iso), 390).slice(0, 2)
+    assert.deepStrictEqual(keys("2026-12-31T15:59:59Z"), ["d-2026-12-31", "h-23"])
+    assert.deepStrictEqual(keys("2026-12-31T16:00:00Z"), ["d-2027-01-01", "h-00"])
+  })
+
+  test("清單裡的每一站都列出，新增的不必登記", () => {
+    const rows = interactiveRows({ sites: [{ key: "新書/新站", title: "新網站" }, {}] })!
+    assert.deepStrictEqual(
+      rows.map((r) => r.name),
+      ["總覽首頁", "新網站"],
+    )
+    assert.strictEqual(rows[1].key, interactiveKey("新書/新站"))
+    assert.strictEqual(interactiveRows(null), null)
+    assert.strictEqual(interactiveRows({ sites: "x" }), null)
+  })
+
+  test("0 次也列，讀完才排序", () => {
+    const rows = ["a", "b", "c"].map((key) => ({ key, name: key }))
+    const values: Record<string, number | null> = { a: 0, b: null, c: 5 }
+    const keys = (get: (k: string) => number | null | undefined) =>
+      sortedRows(rows, get).map((r) => r.key)
+    assert.deepStrictEqual(
+      keys((k) => values[k]),
+      ["c", "a", "b"],
+    )
+    assert.deepStrictEqual(
+      keys((k) => (k === "a" ? undefined : values[k])),
+      ["a", "b", "c"],
     )
   })
 })

@@ -32,12 +32,21 @@ export function namespaceFor(hostname: string, pathname: string): string | null 
 
 /** 64 位元 FNV-1a（UTF-8 位元組），頁面約四萬個也幾乎不會撞號 */
 export function pageKey(slug: string): string {
+  return `p-${fnv1a64(slug)}`
+}
+
+/** 互動網站的計數器代號；Bible_interactive_zh 的 shared/visitCount.js 用同一套算法 */
+export function interactiveKey(siteKey: string): string {
+  return siteKey === "home" ? "s-home" : `s-${fnv1a64(siteKey)}`
+}
+
+function fnv1a64(text: string): string {
   let hash = BigInt("0xcbf29ce484222325")
   const prime = BigInt("0x100000001b3")
-  for (const byte of new TextEncoder().encode(slug)) {
+  for (const byte of new TextEncoder().encode(text)) {
     hash = BigInt.asUintN(64, (hash ^ BigInt(byte)) * prime)
   }
-  return `p-${hash.toString(16).padStart(16, "0")}`
+  return hash.toString(16).padStart(16, "0")
 }
 
 /** Abacus 回應 {"value": n}；格式不對就當沒有 */

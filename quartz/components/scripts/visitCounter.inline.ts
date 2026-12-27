@@ -25,6 +25,7 @@ import {
   shouldBeat,
   visibleOnline,
 } from "../../util/visitCounter"
+import { breakdownKeys } from "../../util/visitStats"
 
 const LINE_CLASS = "bwz-visits"
 /** 多久看一次「該不該送在線訊號」；多數時候只讀 localStorage，不連網路 */
@@ -103,7 +104,11 @@ async function fetchViews(slug: string): Promise<Views> {
   const action = counted ? "get" : "hit"
   const [page, site] = await Promise.all([call(action, key), call(action, SITE_KEY)])
   // 本頁那一次有成功才記下來；就算讀者已經換頁也要記
-  if (!counted && page !== null) markCounted(key)
+  if (!counted && page !== null) {
+    markCounted(key)
+    // 網站統計頁用的分類計數：送出就好，不等、失敗不管，不拖慢頁尾
+    for (const k of breakdownKeys(slug, Date.now(), window.innerWidth)) void call("hit", k)
+  }
   return { page, site }
 }
 

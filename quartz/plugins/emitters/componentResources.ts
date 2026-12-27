@@ -26,6 +26,8 @@ import backButtonScript from "../../components/scripts/backButton.inline"
 // @ts-ignore
 import visitCounterScript from "../../components/scripts/visitCounter.inline"
 // @ts-ignore
+import visitStatsScript from "../../components/scripts/visitStats.inline"
+// @ts-ignore
 import knowledgeHubScript from "../../components/scripts/knowledgeHub.inline"
 // @ts-ignore
 // @ts-ignore
@@ -142,6 +144,8 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
 
   // 頁尾瀏覽人數（規則在 util/visitCounter.ts）
   componentResources.afterDOMLoaded.push(visitCounterScript)
+  // 網站統計頁（規則在 util/visitStats.ts）
+  componentResources.afterDOMLoaded.push(visitStatsScript)
 
   // Knowledge hub filters (知識節點類別頁的書卷／關鍵字篩選、總入口的搜尋鈕)
   componentResources.afterDOMLoaded.push(knowledgeHubScript)

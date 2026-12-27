@@ -191,6 +191,145 @@ footer .bwz-visits {
   overflow-wrap: anywhere;
 }
 
+/* 網站統計頁（visitStats.inline.ts）：純 CSS 長條，窄螢幕不橫向捲動 */
+.bwz-stats {
+  --bwz-bar-deep: #6b1f2a;
+  --bwz-bar-mid: #b4593a;
+  --bwz-bar-light: #d9a84e;
+}
+
+html[saved-theme="dark"] .bwz-stats {
+  --bwz-bar-deep: #9c3d4a;
+  --bwz-bar-mid: #d07a52;
+  --bwz-bar-light: #ebc57a;
+}
+
+.bwz-stats-status,
+.bwz-stats-hint {
+  color: var(--darkgray);
+  font-size: 0.9rem;
+}
+
+.bwz-stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem;
+}
+
+.bwz-stats-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--gray);
+  border-radius: 8px;
+}
+
+.bwz-stats-number {
+  font-size: 1.4rem;
+}
+
+article .bwz-stats ul.bwz-stats-chart {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+article .bwz-stats li.bwz-stats-row {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr) 9.5em;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.15rem 0;
+  font-size: 0.9rem;
+}
+
+.bwz-stats-track {
+  height: 0.8rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bwz-bar-mid) 14%, transparent);
+  overflow: hidden;
+}
+
+.bwz-stats-bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  /* 橫條：酒紅 → 陶土 → 古金 */
+  background: linear-gradient(90deg, var(--bwz-bar-deep), var(--bwz-bar-mid), var(--bwz-bar-light));
+}
+
+.bwz-stats-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+article .bwz-stats p.bwz-stats-readout {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bwz-stats-plot {
+  display: grid;
+  grid-template-rows: 160px;
+  border-bottom: 1px solid var(--gray);
+}
+
+.bwz-stats-plot > button.bwz-stats-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 1px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--gray) 25%, transparent);
+  }
+
+  /* 直條：由下往上漸亮，圓拱頂 */
+  & > .bwz-stats-bar {
+    width: 100%;
+    max-width: 1.5rem;
+    border-radius: 999px 999px 0 0;
+    background: linear-gradient(0deg, var(--bwz-bar-deep), var(--bwz-bar-mid) 55%, var(--bwz-bar-light));
+    opacity: 0.92;
+  }
+
+  &:hover > .bwz-stats-bar,
+  &:focus-visible > .bwz-stats-bar {
+    opacity: 1;
+    filter: brightness(1.12);
+  }
+}
+
+.bwz-stats-axis {
+  position: relative;
+  height: 1.4rem;
+  font-size: 0.7rem;
+  color: var(--darkgray);
+}
+
+.bwz-stats-tick {
+  position: absolute;
+  top: 0.2rem;
+  white-space: nowrap;
+}
+
+.bwz-stats-tick-center {
+  transform: translateX(-50%);
+}
+
 /* 基礎保底：所有可能的佈局容器 */
 #quartz-root, .page, .center, .sidebar, article,
 div#quartz-body, .page-header, .popover-hint,

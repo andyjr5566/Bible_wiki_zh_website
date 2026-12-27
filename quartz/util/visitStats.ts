@@ -3,8 +3,8 @@
 // 頁尾算到一次新瀏覽時（visitCounter.inline.ts），另外在「日期、時段、書卷、裝置」四個計數器各加一；
 // 網站統計頁（visitStats.inline.ts）再把這些計數器讀回來。只有總數，沒有任何個人資料。
 
-/** 統計頁的 slug；content/教學/網站統計.md 與 quartz.config.yaml 的頁尾連結要跟著它（有測試把關） */
-export const STATS_SLUG = "教學/網站統計"
+/** 統計頁的 slug；content/網站統計.md 與 quartz.config.yaml 的頁尾連結要跟著它（有測試把關） */
+export const STATS_SLUG = "網站統計"
 export const STATS_CONTAINER_CLASS = "bwz-stats"
 export const STATS_CACHE_KEY = "bwz-stats-cache"
 

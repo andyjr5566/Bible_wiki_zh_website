@@ -12,7 +12,7 @@ source_scope: collected_only
 
 民數記26:52-56 交代分地的原則：人數多的多分、人數少的少分，但地點由拈鬮決定。
 
-**兩個原則並用。** GT《民數記串珠聖經註釋》：「分配地業是根據兩個原則：１ 按以上統計的人數，人數多的支派便多分地業；２ 地點的選擇卻用拈鬮作出決定，以免支派間因地理環境、土質不同而產生爭執。」CT 說得更實務：「意指按照拈鬮決定地點，然後視人數多寡而調整大小。」GT 丁良才《民數記註釋》一句話概括：「分地的時候，一按人數定多少，二按拈鬮定方向。」
+**兩個原則並用。** GT 拾穗：「分配地業是根據兩個原則：１ 按以上統計的人數，人數多的支派便多分地業；２ 地點的選擇卻用拈鬮作出決定，以免支派間因地理環境、土質不同而產生爭執。」CT 說：「意指按照拈鬮決定地點，然後視人數多寡而調整大小。」GT 丁良才《民數記註釋》一句話概括：「分地的時候，一按人數定多少，二按拈鬮定方向。」
 
 **「拈鬮」在原文是什麼。** STEP 顯示民26:55 的「拈鬮」，原形是 גּוֹרָל（go.ral，H1486），字典的意思是「allotted」（分配的），這一節譯作『by lot』（藉著拈鬮）。CT〔原文字義〕給的答案很具體：「拈鬮」小鵝卵石。同段的「產業」，原形是 נַחֲלָה（na.cha.lah，H5159），字典的意思是「inheritance」（產業）；「支派」的原形是 מַטֶּה（mat.teh，H4294H），字典的意思是「tribe」（支派）。
 
@@ -47,7 +47,7 @@ source_scope: collected_only
 <!-- accumulation:民數記:34:start -->
 #### [[04 民數記/第34章|第34章]]
 - 本章重點：第13節「這地就是耶和華吩咐拈鬮給九個半支派承受為業的」。GT《聖經精讀本》註在這裡用拈鬮的方法，是為了讓以色列百姓明白土地的主人是神，以此防止對自己所分得的土地心存不滿。
-- 與本章關聯：STEP 顯示第2節「歸你們為業」的動詞是 na.phal（H5307I，字典的意思是「to fall: allot」）——「落下」與「拈鬮」在本章是同一個畫面的兩端：鬮落下，地就歸屬。
+- 與本章關聯：STEP 顯示第2節「歸你們為業」的動詞是 na.phal（H5307I，字典的意思是「to fall: allot」）——落下與「拈鬮」在本章是同一個畫面的兩端：鬮落下，地就歸屬。
 <!-- accumulation:民數記:34:end -->
 
 <!-- accumulation:民數記:36:start -->
@@ -135,6 +135,6 @@ source_scope: collected_only
 
 - 原文資料（STEP Bible）: Numbers 26 — 第55節 be./go.Ral（H1486，簡要義域 go.ral: allotted，本節譯義 by lot）與 ma.tot-（H4294H）；第53節 be./na.cha.Lah（H5159）（<https://github.com/STEPBible/STEPBible-Data>）
 - 逐節註解（ccbiblestudy CT）: 民數記第二十六章註解 — 民二十六55〔原文字義〕「拈鬮」小鵝卵石；「承受為業」得到產業；〔話中之光〕『拈鬮分地』表示神的主權（<https://www.ccbiblestudy.org/Old%20Testament/04Num/04CT26.htm>）
-- 拾穗（ccbiblestudy GT）: 民數記第二十六章拾穗 — 民二十六52《民數記串珠聖經註釋》分配地業是根據兩個原則；《聖經精讀本》使用拈鬮的兩個理由；民二十六55《舊約聖經背景註釋》馬里的君王也是用這方法將封地分配給藩屬和退伍者；丁良才《民數記註釋》一按人數定多少，二按拈鬮定方向（<https://www.ccbiblestudy.org/Old%20Testament/04Num/04GT26.htm>）
+- 拾穗（ccbiblestudy GT）: 民數記第二十六章拾穗 — 民二十六52 拾穗 分配地業是根據兩個原則；《聖經精讀本》使用拈鬮的兩個理由；民二十六55《舊約聖經背景註釋》馬里的君王也是用這方法將封地分配給藩屬和退伍者；丁良才《民數記註釋》一按人數定多少，二按拈鬮定方向（<https://www.ccbiblestudy.org/Old%20Testament/04Num/04GT26.htm>）
 - 研經註解（KingComments）: Numbers 26 — 52 - 56 段：產業的大小取決於家族的大小（<https://www.kingcomments.com/en/bible-studies/Num/26>）
 - 研經註解（BibleHub Study）: Numbers 26 — Numbers 26:55 段：lots were often used to make decisions believed to be guided by divine will，並引 1 Samuel 10:20-24、Acts 1:26（<https://biblehub.com/study/numbers/26.htm>）
